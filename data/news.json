@@ -1,7 +1,37 @@
 {
-  "updated": "2026-11-28T22:12:44+09:00",
-  "count": 1220,
+  "updated": "2026-11-29T06:01:24+09:00",
+  "count": 1205,
   "items": [
+    {
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "link": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to cre…",
+      "ts": 1795887940,
+      "published": "2026-11-28T17:45:40+00:00",
+      "collected_at": "2026-11-29T06:00:42+09:00"
+    },
+    {
+      "title": "Google Enhances its Open-Source MaxText Training Framework for Long-Context Training",
+      "link": "https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "To address the computational, memory, and communication bottlenecks of long-context training, Google has integrated four context-parallelism strategies into MaxText, its open-source JAX training framework, enabling LLM…",
+      "ts": 1795881600,
+      "published": "2026-11-28T16:00:00+00:00",
+      "collected_at": "2026-11-29T06:00:42+09:00"
+    },
+    {
+      "title": "An apology from Yuval Peres appears to be forthcoming.",
+      "link": "https://statmodeling.stat.columbia.edu/2026/11/28/yuval-peres-forthcoming-apology/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "I know Yuval from when we were both assistant professors in the statistics department at the University of California. He was a great person to talk with about math, very lively and interested in everything. A couple ye…",
+      "ts": 1795875634,
+      "published": "2026-11-28T14:20:34+00:00",
+      "collected_at": "2026-11-29T06:00:42+09:00"
+    },
     {
       "title": "How to Test LLM State Tracking With a StateBench-Style Deployment Log",
       "link": "https://towardsdatascience.com/how-to-test-llm-state-tracking-with-a-statebench-style-deployment-log/",
@@ -12021,186 +12051,6 @@
       "ts": 1793308882,
       "published": "2026-10-29T21:21:22+00:00",
       "collected_at": "2026-10-30T06:40:01+09:00"
-    },
-    {
-      "title": "Node.js 27.0.0-alpha.0.0.0 (Alpha)",
-      "link": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.0.0",
-      "source": "Node.js Blog",
-      "category": "Node",
-      "summary": "",
-      "ts": 1793303549,
-      "published": "2026-10-29T19:52:29+00:00",
-      "collected_at": "2026-11-03T22:16:51+09:00"
-    },
-    {
-      "title": "Google Adopts DPoP to Strengthen OAuth 2.0 Against Token Theft and Replay Attacks",
-      "link": "https://www.infoq.com/news/2026/10/google-dpop-oauth2/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Google's OAuth Platform has recently introduces support for Demonstrating Proof-of-Possession (DPoP), an OAuth 2.0 security mechanism designed to mitigate token theft and replay attacks. By Sergio De Simone",
-      "ts": 1793300400,
-      "published": "2026-10-29T19:00:00+00:00",
-      "collected_at": "2026-10-30T04:26:20+09:00"
-    },
-    {
-      "title": "Building a multiplayer game world with autonomous Fable-class models",
-      "link": "https://simonwillison.net/2026/Oct/29/how-i-built-the-most-ai-pilled-company-in-the-world/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "How I Built the Most AI-Pilled Company in the World Don't be put off by the clickbait headline, this piece by Jacob Sansbury describing how they are building Spawn is a fascinating exploration of the bleeding edge of wh…",
-      "ts": 1793293226,
-      "published": "2026-10-29T17:00:26+00:00",
-      "collected_at": "2026-10-30T04:26:20+09:00"
-    },
-    {
-      "title": "An updated Model Spec for more capable and beneficial AI",
-      "link": "https://openai.com/index/updated-model-spec",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI’s updated Model Spec outlines five core values to guide more capable AI toward sound judgment, human agency, and faithfulness to human intent.",
-      "ts": 1793293200,
-      "published": "2026-10-29T17:00:00+00:00",
-      "collected_at": "2026-10-30T04:26:20+09:00"
-    },
-    {
-      "title": "Catching Bugs Before They Land: JiTTesting’s Human-on-the-Loop Approach at Full Scale",
-      "link": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/",
-      "source": "Meta Engineering",
-      "category": "Architecture",
-      "summary": "Over the last year we’ve been sharing our work leveraging large language models to catch bugs on the fly — a novel approach we call Catching Just-in-Time Tests (JiTTests). Now, we’re sharing the results and positive imp…",
-      "ts": 1793289612,
-      "published": "2026-10-29T16:00:12+00:00",
-      "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "Can Frontier Models See Past a Decoy? Elorian Tests Visual Reasoning",
-      "link": "https://latent.space/p/elorian/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "A new decoy counting benchmark exposes a gap between seeing and reasoning. Elorian’s Glimpse tries to bridge it by thinking with images.",
-      "ts": 1793289600,
-      "published": "2026-10-29T16:00:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Launch HN: Simantic (YC F26) – Firmware Simulation for AI Agents",
-      "link": "https://news.ycombinator.com/item?id=50291116",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Hi HN, we're Ahnaf and Seungmin from Simantic ( https://simantic.com ). We are building the simulation layer that lets engineers and AI agents test and validate firmware without hardware. Before Simantic, we were ex-fir…",
-      "ts": 1793289392,
-      "published": "2026-10-29T15:56:32+00:00",
-      "collected_at": "2026-10-30T10:43:36+09:00"
-    },
-    {
-      "title": "When Labels Say No, But Embeddings Say Yes",
-      "link": "https://towardsdatascience.com/when-labels-say-no-but-embeddings-say-yes/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Why traditional retrieval metrics miss meaningful similarities The post When Labels Say No, But Embeddings Say Yes appeared first on Towards Data Science .",
-      "ts": 1793287800,
-      "published": "2026-10-29T15:30:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Bug0 Releases QA Agent to Automate Regression Testing With Cached Playwright Replays",
-      "link": "https://www.infoq.com/news/2026/10/bug0-agent-testing-cached-replay/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "QA Agent is a new source-available Playwright library for agentic browser regression testing. The agent associates test instructions expressed in natural language to actions on the user interface, caches those when appr…",
-      "ts": 1793287020,
-      "published": "2026-10-29T15:17:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Bliki: LLM Voice",
-      "link": "https://martinfowler.com/bliki/LLM-Voice.html",
-      "source": "Martin Fowler",
-      "category": "Architecture",
-      "summary": "Sometimes when I read a post, I get the growing feeling that I'm reading the output of an LLM. I can't necessarily define why, although there are the common tells (it's not the em-dashes, it's the load-bearing tapestrie…",
-      "ts": 1793284080,
-      "published": "2026-10-29T14:28:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "v5.22.0: Mistral Large 4 (Le Chonk)",
-      "link": "https://github.com/huggingface/transformers/releases/tag/v5.22.0",
-      "source": "Transformers",
-      "category": "AI",
-      "summary": "New Models Mistral Large 4 (Le Chonk) Mistral Large 4 is Mistral's largest and most capable model to date: a 1 trillion-parameter natively multimodal Mixture-of-Experts model with 49 billion active parameters per token…",
-      "ts": 1793283418,
-      "published": "2026-10-29T14:16:58+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Quoting Ben Hylak",
-      "link": "https://simonwillison.net/2026/Oct/29/ben-hylak/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "every product i use should just be a headless mcp, that feeds into an agent, where i never have to think about anything underneath. except for our product, of course. in our product, customers love the ui and love us ve…",
-      "ts": 1793282787,
-      "published": "2026-10-29T14:06:27+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Learn With Mentor AI: A Guided Journey Through Async Python",
-      "link": "https://realpython.com/learn-with-mentor-ai-async-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Experience a new way of learning on Real Python by working through async Python in conversation with Mentor AI, one well-placed question at a time.",
-      "ts": 1793282400,
-      "published": "2026-10-29T14:00:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "The AI Skills That Actually Show Up in Job Postings Right Now",
-      "link": "https://www.kdnuggets.com/the-ai-skills-that-actually-show-up-in-job-postings-right-now",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Which AI skills appear most often in job postings right now, and what do they mean for your career?",
-      "ts": 1793282400,
-      "published": "2026-10-29T14:00:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Difference-in-Differences vs Lagged-Outcome Regression",
-      "link": "https://towardsdatascience.com/difference-in-differences-vs-lagged-outcome-regression/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "A simulation study and a pre-period check for choosing the right design for self-selected treatments in product analytics. The post Difference-in-Differences vs Lagged-Outcome Regression appeared first on Towards Data S…",
-      "ts": 1793282400,
-      "published": "2026-10-29T14:00:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Why are good developers so wary of agentic development?",
-      "link": "https://martinfowler.com/rachels-ramblings/good-devs-wary.html",
-      "source": "Martin Fowler",
-      "category": "Architecture",
-      "summary": "TL;DR Good developers’ caution about agentic development comes from knowing that built isn’t the same as working in production. I’ve been surprised by how many excellent developers have been hesitant to go all in on cod…",
-      "ts": 1793281800,
-      "published": "2026-10-29T13:50:00+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "Granite Switch 4.1.1 — Update models like you update software",
-      "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793281027,
-      "published": "2026-10-29T13:37:07+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
-    },
-    {
-      "title": "“In the run-up to the trial, the brothers conducted an elaborate public relations campaign . . . also arranged for payments to influencers and podcasters who made sympathetic social media posts about…",
-      "link": "https://statmodeling.stat.columbia.edu/2026/10/29/in-the-run-up-to-the-trial-the-brothers-conducted-an-elaborate-public-relations-campaign-also-arranged-for-payments-to-influencers-and-podcasters-who-made-sympathetic-social-media-posts-about/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "From a news article about some recently-convicted rapists: Three brothers who ran a yearslong conspiracy to traffic women and girls for sex were sentenced to 30 years each in prison on Tuesday . . . The brothers, more a…",
-      "ts": 1793280336,
-      "published": "2026-10-29T13:25:36+00:00",
-      "collected_at": "2026-10-30T01:45:32+09:00"
     }
   ]
 }
