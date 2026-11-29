@@ -1,7 +1,27 @@
 {
-  "updated": "2026-11-29T19:39:44+09:00",
-  "count": 1193,
+  "updated": "2026-11-30T04:24:33+09:00",
+  "count": 1167,
   "items": [
+    {
+      "title": "Paper Tiger: A short and sincere review",
+      "link": "https://statmodeling.stat.columbia.edu/2026/11/29/paper-tiger-a-short-and-sincere-review/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "We saw Paper Tiger. It was good—well executed in all respects, excellent performances, amazing set design, well-paced, good cinematography and sound, the whole thing—and it has an absolutely wonderful retro-style movie…",
+      "ts": 1795963423,
+      "published": "2026-11-29T14:43:43+00:00",
+      "collected_at": "2026-11-30T04:24:02+09:00"
+    },
+    {
+      "title": "Quiz: What Are Python Wheels and Why Should You Care?",
+      "link": "https://realpython.com/quizzes/python-wheels/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Test your understanding of Python wheels, how they compare to source distributions, and how to build portable wheels for your own packages.",
+      "ts": 1795953600,
+      "published": "2026-11-29T12:00:00+00:00",
+      "collected_at": "2026-11-30T04:24:02+09:00"
+    },
     {
       "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL",
       "link": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
@@ -41,6 +61,16 @@
       "ts": 1795910400,
       "published": "2026-11-29T00:00:00+00:00",
       "collected_at": "2026-11-29T19:39:35+09:00"
+    },
+    {
+      "title": "Transforming JVM Memory Troubleshooting: AI Agents and LangChain4j in Action",
+      "link": "https://inside.java/2026/11/29/jvm-memory-debugging/",
+      "source": "Inside Java",
+      "category": "Java",
+      "summary": "Explore Java memory troubleshooting with heap dumps, GC logs, NMT, plus LangChain4j AI agents to diagnose issues faster, reduce downtime, and boost performance.",
+      "ts": 1795910400,
+      "published": "2026-11-29T00:00:00+00:00",
+      "collected_at": "2026-11-30T04:24:02+09:00"
     },
     {
       "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
@@ -11641,296 +11671,6 @@
       "ts": 1793397562,
       "published": "2026-10-30T21:59:22+00:00",
       "collected_at": "2026-10-31T09:33:34+09:00"
-    },
-    {
-      "title": "nemotron-halloween",
-      "link": "https://huggingface.co/blog/nvidia/nemotron-halloween",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793383044,
-      "published": "2026-10-30T17:57:24+00:00",
-      "collected_at": "2026-10-31T05:33:46+09:00"
-    },
-    {
-      "title": "4 real? Tracking exploitation and patching of eMudhra’s weak keys",
-      "link": "https://blog.cloudflare.com/emudhra-patching/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "Four, just four: that’s the key to break into any unpatched connection on the Internet that is using eMudhra certificates. Here’s how we quickly patched Cloudflare, what evidence we can see of attempted exploitation, an…",
-      "ts": 1793381930,
-      "published": "2026-10-30T17:38:50+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Anthropic may not secure investment-grade rating after IPO, Blackstone says",
-      "link": "https://www.ft.com/content/59383c7f-8d82-493f-bf01-d2e862a1018f",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.ft.com/content/59383c7f-8d82-493f-bf01-d2e862a1018f Comments URL: https://news.ycombinator.com/item?id=50307219 Points: 169 # Comments: 111",
-      "ts": 1793381245,
-      "published": "2026-10-30T17:27:25+00:00",
-      "collected_at": "2026-10-31T05:33:46+09:00"
-    },
-    {
-      "title": "Pick a Number Between 1 and 10",
-      "link": "https://towardsdatascience.com/pick-a-number-between-1-and-10/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "A viral tweet says LLMs pick 7 because of gradient descent. The math says it’s more interesting than that. The post Pick a Number Between 1 and 10 appeared first on Towards Data Science .",
-      "ts": 1793374200,
-      "published": "2026-10-30T15:30:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Cloudflare services for private origins is now generally available",
-      "link": "https://blog.cloudflare.com/private-origins-public-to-private/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "Public traffic to private origins, with WAF, bot management, caching, and Workers, is now available to every customer with Cloudflare One connectivity.",
-      "ts": 1793370223,
-      "published": "2026-10-30T14:23:43+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Anthropic Cracking Down on Video Game Rewrites",
-      "link": "https://twitter.com/chasmmmmmmmmmmm/status/2116062991686721968",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://twitter.com/chasmmmmmmmmmmm/status/2116062991686721968 Comments URL: https://news.ycombinator.com/item?id=50304358 Points: 52 # Comments: 50",
-      "ts": 1793370172,
-      "published": "2026-10-30T14:22:52+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Speeding up planning decisions with AI",
-      "link": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "Google DeepMind and UK government work together to reduce planning assessment times",
-      "ts": 1793369910,
-      "published": "2026-10-30T14:18:30+00:00",
-      "collected_at": "2026-11-02T19:20:12+09:00"
-    },
-    {
-      "title": "GPT-6.1 Terra Draws a Python Reading a Book",
-      "link": "https://realpython.com/ai-benchmark-gpt-6-1-terra/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Explore GPT-6.1 Terra's Python code, turtle drawing, and responses to small tasks that check modern syntax, release knowledge, focused edits, and made-up functions.",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Binning or Feature Selection: Which One Won Us an Insurance Hackathon?",
-      "link": "https://towardsdatascience.com/binning-or-feature-selection-which-one-won-us-an-insurance-hackathon/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "For a year, we believed that supervised binning carried our winning entry to an insurance competition. After four seeds per arm and one shared feature set, the credit belongs elsewhere. The post Binning or Feature Selec…",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Python's Requests Library (Guide)",
-      "link": "https://realpython.com/python-requests/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "The Requests library is the go-to tool for making HTTP requests in Python. Learn how to use its intuitive API to send requests and interact with the web.",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-10-31T22:27:29+09:00"
-    },
-    {
-      "title": "How to Write Beautiful Python Code With PEP 8",
-      "link": "https://realpython.com/python-pep8/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Learn how to write readable, high-quality Python code by following the PEP 8 style guide and using linters and autoformatters to enforce it.",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-10-31T22:27:29+09:00"
-    },
-    {
-      "title": "Inheritance and Composition: A Python OOP Guide",
-      "link": "https://realpython.com/inheritance-composition-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Learn how inheritance and composition in Python model is-a and has-a relationships, and when to use each to design flexible object-oriented code.",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-10-31T22:27:29+09:00"
-    },
-    {
-      "title": "Python range(): Represent Numerical Ranges",
-      "link": "https://realpython.com/python-range/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Master the Python range() function, see how it works under the hood, and learn when enumerate() or zip() beat ranges in your loops.",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-10-31T22:27:29+09:00"
-    },
-    {
-      "title": "Getters and Setters: Manage Attributes in Python",
-      "link": "https://realpython.com/python-getter-setter/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Learn what Python getter and setter methods are, why properties are usually the better choice, and when getters and setters still make sense.",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-10-31T22:27:29+09:00"
-    },
-    {
-      "title": "Vibe Coding a Classic Game: Building Breakout Step by Step with an AI Assistant",
-      "link": "https://www.kdnuggets.com/vibe-coding-a-classic-game-building-breakout-step-by-step-with-an-ai-assistant",
-      "source": "KDnuggets",
-      "category": "Agents",
-      "summary": "Vibe coding is a workflow where you describe what you want in natural language and let an AI agent handle code generation, execution, and iteration rather than typing every line yourself.",
-      "ts": 1793368800,
-      "published": "2026-10-30T14:00:00+00:00",
-      "collected_at": "2026-11-04T06:42:10+09:00"
-    },
-    {
-      "title": "DoorDash Cuts Grocery Reorder Latency from 16 to 2 Seconds with AI Agents",
-      "link": "https://www.infoq.com/news/2026/10/doordash-ai-grocery-reorder/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "DoorDash reduced grocery reorder latency from 16 to 2 seconds by precomputing recurring purchase needs using batch LLM inference and deterministic validation. Live catalog resolution keeps product selections current, wh…",
-      "ts": 1793367060,
-      "published": "2026-10-30T13:31:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "DoorDash Cuts Grocery Reorder Latency from 16 to 2 Seconds with AI Agents",
-      "link": "https://www.infoq.com/news/2026/10/doordash-ai-grocery-reorder/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "DoorDash reduced grocery reorder latency from 16 to 2 seconds by precomputing recurring purchase needs using batch LLM inference and deterministic validation. Live catalog resolution keeps product selections current, wh…",
-      "ts": 1793367060,
-      "published": "2026-10-30T13:31:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Stochastic potential outcomes: A discussion with Ang Yu and Jonas Mikhaeil",
-      "link": "https://statmodeling.stat.columbia.edu/2026/10/30/stochastic-potential-outcomes-a-discussion-with-ang-yu-and-jonas-mikhaeil/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "Ang Yu read the Russian Roulette paper (by Jonas Mikhaeil and me) and wrote: I was wondering whether it might be useful to alternatively frame the problem in terms of stochastic versus deterministic interventions as opp…",
-      "ts": 1793366205,
-      "published": "2026-10-30T13:16:45+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Your Agent’s Tools Can Make Decisions, Too",
-      "link": "https://towardsdatascience.com/your-agents-tools-can-make-decisions-too/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "Decision models as tools: a hands-on guide The post Your Agent’s Tools Can Make Decisions, Too appeared first on Towards Data Science .",
-      "ts": 1793363400,
-      "published": "2026-10-30T12:30:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Kodee’s Kotlin Roundup: Shipaton 2026 Winners, Kotlin 2.5.0-Beta2, and KotlinConf 2027",
-      "link": "https://blog.jetbrains.com/kotlin/2026/10/kodee-s-kotlin-roundup-shipaton-2026-winners-kotlin-2-5-0-beta2-and-kotlinconf-2027/",
-      "source": "Kotlin",
-      "category": "Kotlin",
-      "summary": "Hi everyone! It’s been a busy few weeks since my last roundup: the Shipaton 2026 winners are in, and three Kotlin Multiplatform apps took the Ship Kotlin Everywhere Award. In other news, Kotlin 2.5.0 is taking shape wit…",
-      "ts": 1793361753,
-      "published": "2026-10-30T12:02:33+00:00",
-      "collected_at": "2026-11-03T22:16:51+09:00"
-    },
-    {
-      "title": "Netflix Treats GPU Reliability as a Distributed Systems Problem",
-      "link": "https://www.infoq.com/news/2026/10/netflix-gpu-distributed-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Netflix has detailed how it is building a reliability platform for large-scale GPU training and inference, using layered health checks, automated remediation, and fault-tolerant training to keep jobs running despite har…",
-      "ts": 1793361600,
-      "published": "2026-10-30T12:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "The Real Python Podcast – Episode #317: Demystifying Python Memory Management & Choosing a Project Layout",
-      "link": "https://realpython.com/podcasts/rpp/317/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "How does Python manage memory behind the scenes? What are the common ways to lay out a Python project? Christopher Trudeau is back on the show this week with another batch of PyCoder's Weekly articles and projects.",
-      "ts": 1793361600,
-      "published": "2026-10-30T12:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Quiz: Python's Mutable vs Immutable Types: What's the Difference?",
-      "link": "https://realpython.com/quizzes/python-mutable-vs-immutable-types/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Find out how Python's mutable and immutable types behave, and see how mutability shapes lists, tuples, dictionaries, and your own classes.",
-      "ts": 1793361600,
-      "published": "2026-10-30T12:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Quiz: Inheritance and Composition: A Python OOP Guide",
-      "link": "https://realpython.com/quizzes/inheritance-composition-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "In this quiz, you'll test your understanding of inheritance and composition in Python. These are two major concepts in object-oriented programming that help model the relationship between two classes. By working through…",
-      "ts": 1793361600,
-      "published": "2026-10-30T12:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Silent Data Errors That Survive Every Cleaning Pipeline",
-      "link": "https://www.kdnuggets.com/silent-data-errors-that-survive-every-cleaning-pipeline",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "4 bugs that pass every null check, duplicate check, and schema test.",
-      "ts": 1793361600,
-      "published": "2026-10-30T12:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Backdoors in official Claude Code extensions",
-      "link": "https://cyberplace.social/@GossiTheDog/117528831681803563",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://cyberplace.social/@GossiTheDog/117528831681803563 Comments URL: https://news.ycombinator.com/item?id=50302334 Points: 641 # Comments: 17",
-      "ts": 1793358353,
-      "published": "2026-10-30T11:05:53+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Presentation: The Ladder Is Missing Rungs: Engineering Progression When AI Ate the Middle",
-      "link": "https://www.infoq.com/presentations/ai-software-engineering-pipeline/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Alasdair Allan discusses empirical research from METR and Anthropic on AI coding adoption. He explains the \"supervision paradox,\" where reliance on AI tools disrupts junior skill development, risks institutional context…",
-      "ts": 1793358000,
-      "published": "2026-10-30T11:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Presentation: The Ladder Is Missing Rungs: Engineering Progression When AI Ate the Middle",
-      "link": "https://www.infoq.com/presentations/ai-software-engineering-pipeline/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Alasdair Allan discusses empirical research from METR and Anthropic on AI coding adoption. He explains the \"supervision paradox,\" where reliance on AI tools disrupts junior skill development, risks institutional context…",
-      "ts": 1793358000,
-      "published": "2026-10-30T11:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
-    },
-    {
-      "title": "Claude Code Mods: Custom Hooks to Fix My Biggest AI Coding Frustrations",
-      "link": "https://towardsdatascience.com/claude-code-mods-custom-hooks-to-fix-my-biggest-ai-coding-frustrations/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "How I built four Claude Code mods to protect API keys, track plan progress, catch untested code, and monitor context usage — with 135 passing tests and up to 100× less overhead than traditional hooks — and why they can…",
-      "ts": 1793358000,
-      "published": "2026-10-30T11:00:00+00:00",
-      "collected_at": "2026-10-31T00:42:52+09:00"
     }
   ]
 }
