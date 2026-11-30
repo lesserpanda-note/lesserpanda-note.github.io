@@ -1,6 +1,52 @@
 {
   "digests": [
     {
+      "date": "2026-11-29",
+      "summary": "Anthropic이 PR 리뷰·수정·정책 기반 승인을 맡는 Claude Ship을 내놓았고, Google은 MaxText에 컨텍스트 병렬화를 더해 TPU에서 1,400만 토큰 학습을 가능하게 했습니다. 에이전트 쪽에서는 Pydantic AI v2.77.0이 대화 저장소와 히스토리 압축 기능을 추가하면서 많은 호환성 변경을 담았습니다. 아키텍처 분야에서는 AWS가 IAM 역할 기반 중앙 워크포스 접근인 Account Access Manager를, Microsoft가 독립 서비스로 분리된 Azure AI Gateway GA를 발표했습니다.",
+      "highlights": [
+        {
+          "category": "AI",
+          "title": "Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy",
+          "link": "https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "summary": "Anthropic이 GitHub 풀 리퀘스트를 리뷰하고, 수정하고, 팀 정책이 허용하는 범위에서 승인까지 하는 에이전트 묶음 Claude Ship을 Team·Enterprise 플랜에 내놓았습니다. Code Review는 정식 출시이고 PR Steward와 Claude Approvals는 베타입니다.",
+          "detail": "Claude Ship은 세 구성 요소로 이뤄집니다. Code Review(GA)는 PR을 검사하고 발견 사항을 검증한 뒤 게시하며, 관리자가 저장소별로 Quick·Standard·Deep 깊이를 고릅니다. PR Steward(베타)는 실패한 CI, 머지 충돌, 리뷰 피드백을 처리하지만 승인이나 머지는 하지 않도록 설계됐습니다. Anthropic은 쓰기 권한자가 \"@claude steward\"라고 댓글을 달 때만 동작하는 Manual 모드로 시작할 것을 권하며, Claude Code의 `/ship` 명령으로 PR 생성·리뷰·체크 수정을 이어서 할 수 있습니다. Claude Approvals(베타)는 기본 브랜치에 `.claude/approvals.yml`(version: 1)이 있을 때 켜지며, 경로 패턴별로 필요한 사람 수(seats)와 Claude의 approves/comments/blocks 판정을 정의합니다. 먼저 `mode: observe`로 정책 판정만 보고하도록 권장하고, mode 줄을 빼면 정책이 강제됩니다. 작성자가 seat 하나를 채울 수 있어 `seats: 1`이면 다른 리뷰어가 없을 수 있고, `seats: 0`이면 봇이 만든 PR이 사람 없이 머지될 수 있습니다. 정책은 기본 브랜치에서 읽으므로 정책 파일을 바꾸는 PR은 기존 규칙으로 판정되며, 스타터 정책은 `.claude/` 경로에 두 명을 요구하고 Claude 승인을 막습니다. 과금은 토큰 기반이고, ZDR·HIPAA·고객 관리 키 환경에서는 쓸 수 없습니다. 커뮤니티에서는 에이전트가 테스트를 약화하거나 리뷰 후 코드를 바꿀 수 있다는 우려와 함께 정확한 head SHA에 머지를 고정하자는 제안이 나왔습니다."
+        },
+        {
+          "category": "AI",
+          "title": "Google Enhances its Open-Source MaxText Training Framework for Long-Context Training",
+          "link": "https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "summary": "Google이 오픈소스 JAX 학습 프레임워크 MaxText에 네 가지 컨텍스트 병렬화 전략을 추가해 Cloud TPU에서 최대 1,400만 토큰 컨텍스트로 LLM을 학습할 수 있게 했습니다.",
+          "detail": "긴 시퀀스 학습에서는 어텐션 비용이 시퀀스 길이에 대해 제곱으로, 활성값과 KV 캐시는 선형으로 늘어납니다. MaxText는 전체 시퀀스를 모든 칩에 올리는 대신 시퀀스를 여러 칩에 나누고 키·값을 칩 사이로 스트리밍하는 컨텍스트 병렬화를 도입했습니다. 전략은 All-Gather, All-to-All(Ulysses), P2P(Ring Attention), A2A+P2P(USP) 네 가지이며, HBM 요구량, 통신·연산 겹침 정도, KV 헤드 수를 넘어선 확장성이 서로 다릅니다. 초장문 학습에는 P2P(Ring Attention)가 기본 선택이고, KV가 메모리에 들어가면 All-Gather가 기준선입니다. Llama 3.1 8B 기준 TPU 5p에서 4M 토큰까지 약 70% MFU를 냈고, TPU 5p와 TPU 7 모두에서 14M 토큰 컨텍스트에 도달했습니다. P2P의 MFU는 TPU 7에서 48.7%, TPU 5p에서 37.1%입니다. Google의 Nathan Beach는 TPU에서 수백만 토큰을 학습할 때 \"처음 부딪히는 벽은 연산이 아니라 어텐션 메모리\"라고 말했습니다. 앞으로 슬라이딩 윈도·글로벌 어텐션 혼합 모델과 Gated Delta Net, Kimi Delta Attention 같은 선형 어텐션 지원, Tokamax 커널 최적화와 P2P 역전파 개선을 계획하고 있습니다. MaxText v0.2.4는 PyPI, DockerHub, GitHub에서 받을 수 있습니다."
+        },
+        {
+          "category": "Agents",
+          "title": "v2.77.0 (2026-11-27)",
+          "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
+          "source": "Pydantic AI",
+          "summary": "Pydantic AI v2.77.0이 SQLite·Postgres·MongoDB 대화 저장소, 히스토리 압축(compaction) 훅과 이벤트, 서브에이전트 권한 처리를 추가했습니다. 동작이 바뀌는 호환성 변경이 많아 업그레이드 전에 확인이 필요합니다.",
+          "detail": "새 기능으로 `ConversationStore`에 SQLite, Postgres, MongoDB 백엔드가 추가됐고 Pax 세션 저장소는 `SqliteSessionStore`로 이름이 바뀌었습니다(옛 이름은 경고와 함께 동작합니다). `Agent.compact_history()`, `RunContext.request_compaction()`, 압축 시작·종료 스트림 이벤트가 생겨 `AgentStreamEvent`를 빠짐없이 매칭하는 코드는 영향을 받습니다. 압축 영수증은 `CompactionReceiptPart`를 씁니다. Memory·Planning 컨텍스트가 사용자 프롬프트 앞에 놓이면서 메시지 인덱스가 바뀝니다. Anthropic·Bedrock에서 통합 thinking 옵션을 쓰면 요약된 thinking을 요청해 첫 토큰 지연이 늘 수 있습니다. 서브에이전트 정의 파일은 'operator' 권한 미만이면 건너뛰며, durable 실행은 업그레이드 전에 진행 중 작업을 끝내야 합니다. 그 밖에 제공자 종료 이벤트 전에 끝난 스트림은 `state='incomplete'`로 보고하고, XSearch·ImageGeneration 폴백 요청이 `UsageLimits`에 포함되며, GPT-5.4/5.6에 reasoning과 tools를 함께 보내면 `ModelRequestRejectedError`가 납니다. `agent.run()`으로 띄운 stdio MCP 서버는 에이전트가 스코프를 벗어나면 종료되고, `MCPToolset`이 오래된 도구 목록을 캐시하던 문제가 고쳐졌습니다. `CodeMode` 샌드박스의 `external_modules`, `StructuredDict(validate=True)`도 추가됐습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "AWS Introduces Centralized Workforce Access to IAM Roles Across Accounts",
+          "link": "https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "summary": "AWS가 조직 전체의 기존 IAM 역할에 워크포스 사용자·그룹을 중앙에서 할당하는 Account Access Manager(AAM)를 추가 비용 없이 모든 상용 리전에 출시했습니다.",
+          "detail": "그동안 워크포스 접근은 계정마다 IdP를 설정해야 하는 IAM 역할 직접 페더레이션과, 중앙화됐지만 계정별 역할이 필요할 때 제약이 큰 IAM Identity Center 권한 세트 중 하나를 골라야 했습니다. AAM은 커스텀 신뢰 정책, 역할 경로, ABAC 설정을 그대로 유지하면서 Identity Center의 단일 페더레이션 지점과 사용자 단위 감사를 결합합니다. 개별 사용자 신원을 IAM 역할 세션에 전달하므로 여러 사람이 같은 역할을 써도 행위를 특정인에게 추적할 수 있습니다. 전용 `account-access` API 네임스페이스와 별도 IAM 권한, CloudTrail 이벤트가 제공됩니다. AWS는 관리 계정에서 Identity Center와 같은 리전에 활성화하고 역할 생성 파이프라인에서 신뢰 정책 갱신을 자동화할 것을 권장합니다. 단독으로도, 기존 권한 세트와 같은 사용자·그룹으로 함께 쓸 수도 있습니다. 권한 세트나 SAML 기반 페더레이션에서 옮겨 오는 오픈소스 AAM Migration Tool(브라우저 UI·CLI, CloudFormation 템플릿 생성)도 GitHub에 공개됐습니다. 다만 `aws sso configure` 같은 Identity Center CLI는 AAM 할당에서 동작하지 않아 `aws login`을 써야 합니다. Okta, Ping Identity, Pulumi 등이 출시 파트너이며, Corey Quinn은 선택지가 늘어나는 것이 파편화의 해법은 아니라고 비판했습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Azure AI Gateway Reaches General Availability as a Standalone Service",
+          "link": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "summary": "Microsoft가 애플리케이션과 AI 에이전트의 모델·MCP 도구 접근을 통제하는 Azure AI Gateway를 APIM에서 분리된 독립 서비스로 정식 출시했습니다.",
+          "detail": "Azure AI Gateway는 약 3개월간 Azure API Management의 전용 티어로 공개 프리뷰를 거쳤습니다. 8월 프리뷰는 East US 2와 Sweden Central 두 리전뿐이었고 SLA와 가격이 없었지만, GA에서는 17개 리전으로 늘었고 AI 중심 로드맵을 가진 별도 제품이 됐습니다. 리소스 공급자는 Microsoft.ApiManagement로 같지만 리소스 타입이 다르며, Microsoft는 비즈니스 API는 APIM에 두고 모델·도구 트래픽은 AI Gateway로 보내라고 권장하고 AIGateway SKU에서의 이전 경로를 문서화했습니다. 백엔드로 Microsoft Foundry, Azure OpenAI, OpenAI, Anthropic, Amazon Bedrock, Google Vertex AI와 OpenAI 호환 엔드포인트를 둘 수 있고, 우선순위·가중치·조건 기반 라우팅과 백엔드 간 페일오버를 지원합니다. 클라이언트는 OpenAI 호환 API나 Anthropic Messages API로 호출합니다. 비용·품질 기반 Model Router는 아직 프리뷰입니다. 도구 측면에서는 MCP 서버를 페더레이션하고 OpenAPI 명세, 커넥터, APIM API를 MCP 도구로 변환하며, Microsoft Agent 365가 이 MCP 서버를 발견해 게이트웨이가 강제하는 도구 정책을 적용합니다. 게이트웨이당 월 1만 요청은 무료이고, 2027년 1월 1일부터 게이트웨이당 월 500달러(1,000만 요청까지), 추가 100만 요청당 20달러가 과금됩니다."
+        }
+      ]
+    },
+    {
       "date": "2026-11-28",
       "summary": "미국 추수감사절 다음 날이라 피드가 얇아 9건을 실었습니다. 하루를 관통하는 주제는 에이전트가 만든 변경과 호출을 무엇으로 믿고 통제하느냐입니다. Meta·PyTorch의 RADAR/GreenLight와 Anthropic의 Claude Ship은 정책이 허용하는 범위에서 AI가 코드를 승인하게 하고, Netflix Quasar는 API 변경의 영향 범위를 MCP로 에이전트에게도 내줍니다. 보안 쪽에서는 MCP 레퍼런스 서버의 취약점 8건 수정, OpenRouter의 프롬프트 유출 공급자 차단, Kotlin 보안 뉴스레터 창간이 있었고, Rust 1.100.1 회귀 수정과 Maven 4 변경점, Code Mode 벤치마크처럼 빌드와 비용에 바로 닿는 소식도 함께 실었습니다.",
       "highlights": [
