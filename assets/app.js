@@ -653,8 +653,32 @@ function initShortcuts() {
   });
 }
 
+// Light / dark toggle. index.html applies the saved choice before first paint;
+// this keeps the button and the browser's theme-color in step with it.
+const THEME_KEY = "lesserpanda_theme";
+
+function initThemeToggle() {
+  const btn = document.getElementById("theme-btn");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
+    meta.content = dark ? "#151922" : "#F7F8FA";
+  };
+  btn.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    if (dark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch { /* keep for this visit only */ }
+    sync();
+  });
+  sync();
+}
+
 (async function init() {
   initShortcuts();
+  initThemeToggle();
   const [news, digest, archive, status, sources, security] = await Promise.all([
     loadJSON("data/news.json"),
     loadJSON("data/digest.json"),
