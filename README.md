@@ -8,8 +8,9 @@ Java · Spring Boot · AI 최신 뉴스를 모아 보여주는 정적 사이트.
 
 ```
 index.html                            화면 (바닐라 HTML/CSS/JS)
-assets/style.css                      스타일 (라이트/다크 자동)
-assets/app.js                         data/*.json 을 읽어 렌더 (다이제스트·보안 공지·뉴스·아카이브·소스) + 검색
+assets/style.css                      스타일 (라이트/다크 자동, 토큰은 design/stitch/DESIGN.md)
+assets/logo.svg                       로고·파비콘
+assets/app.js                         data/*.json 을 읽어 렌더 (다이제스트·보안 공지·뉴스·아카이브·소스) + 검색 + 내 보관함(localStorage) + J/K·/ 단축키
 data/news.json                        RSS 수집 결과 (배치가 생성)
 data/digest.json                      오늘의 데일리 다이제스트
 data/archive.json                     지난 다이제스트 보관

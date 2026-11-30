@@ -1,0 +1,921 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lesserpanda-note — 기술 브리핑 저널</title>
+  <link rel="icon" type="image/svg+xml" href="../../images/robot-lesser-panda.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3155E7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DDE1FF',
+        'light-on-primary-container': '#001257',
+        'light-secondary': '#434751',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FD',
+        'light-on-secondary-container': '#151922',
+        'light-tertiary': '#434751',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DFE2EF',
+        'light-on-tertiary-container': '#151922',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#151922',
+        'light-surface': '#F7F8FA',
+        'light-surface-dim': '#DFE2EF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F2F7',
+        'light-surface-container': '#E8ECF4',
+        'light-surface-container-high': '#DFE2EF',
+        'light-surface-container-highest': '#D5DAE8',
+        'light-on-surface': '#151922',
+        'light-surface-variant': '#E8ECF4',
+        'light-on-surface-variant': '#434751',
+        'light-outline': '#5A5E69',
+        'light-outline-variant': '#DFE2EF',
+        'light-inverse-surface': '#151922',
+        'light-inverse-on-surface': '#F7F8FA',
+        'light-inverse-primary': '#B9C3FF',
+        'light-warning': '#855300',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDDB8',
+        'light-on-warning-container': '#2A1700',
+        'light-info': '#3155E7',
+        'light-on-info': '#FFFFFF',
+        'light-info-container': '#DDE1FF',
+        'light-on-info-container': '#001257',
+        'dark-primary': '#B9C3FF',
+        'dark-on-primary': '#00228A',
+        'dark-primary-container': '#3155E7',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C3C6D3',
+        'dark-on-secondary': '#151922',
+        'dark-secondary-container': '#2C303A',
+        'dark-on-secondary-container': '#DFE2EF',
+        'dark-tertiary': '#C3C6D3',
+        'dark-on-tertiary': '#151922',
+        'dark-tertiary-container': '#2C303A',
+        'dark-on-tertiary-container': '#DFE2EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#151922',
+        'dark-on-background': '#F7F8FA',
+        'dark-surface': '#151922',
+        'dark-surface-dim': '#151922',
+        'dark-surface-bright': '#2C303A',
+        'dark-surface-container-lowest': '#0F1219',
+        'dark-surface-container-low': '#181C25',
+        'dark-surface-container': '#1E222D',
+        'dark-surface-container-high': '#2C303A',
+        'dark-surface-container-highest': '#363B47',
+        'dark-on-surface': '#F7F8FA',
+        'dark-surface-variant': '#2C303A',
+        'dark-on-surface-variant': '#C3C6D3',
+        'dark-outline': '#8D909C',
+        'dark-outline-variant': '#2C303A',
+        'dark-inverse-surface': '#F7F8FA',
+        'dark-inverse-on-surface': '#151922',
+        'dark-inverse-primary': '#3155E7',
+        'dark-warning': '#FFB95F',
+        'dark-on-warning': '#472A00',
+        'dark-warning-container': '#653E00',
+        'dark-on-warning-container': '#FFDDB8',
+        'dark-info': '#B9C3FF',
+        'dark-on-info': '#00228A',
+        'dark-info-container': '#0033C1',
+        'dark-on-info-container': '#DDE1FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-expand': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chevron-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Top Narrow Header -->
+  <header class="sticky top-0 z-30 h-12 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-[1160px] mx-auto h-full px-6 flex items-center justify-between">
+      <a href="#digest" class="inline-flex items-center gap-2.5 text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+          <path d="M5 13L7.5 3.5L13.5 8.5H18.5L24.5 3.5L27 13L29 18L24 25.5L16 28.5L8 25.5L3 18L5 13Z" fill="#151922"></path>
+          <rect x="7.5" y="14.5" width="17" height="4.5" rx="2.25" fill="#F7F8FA"></rect>
+          <rect x="10.5" y="15.8" width="2.5" height="2" rx="1" fill="#151922"></rect>
+          <rect x="19" y="15.8" width="2.5" height="2" rx="1" fill="#151922"></rect>
+          <path d="M16 8.5V14.5" stroke="#F7F8FA" stroke-width="1.6" stroke-linecap="square"></path>
+        </svg>
+        <span class="font-headline text-title-sm tracking-tight text-light-on-surface">lesserpanda-note</span>
+      </a>
+      <div class="flex items-center gap-5">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">매일 07:00 KST</span>
+        <span class="text-light-outline-variant" aria-hidden="true">|</span>
+        <a href="#bookmarks" class="inline-flex items-center gap-1.5 text-label-md font-medium text-light-primary hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+          </svg>
+          <span>내 보관함</span>
+          <span id="header-bookmark-count" class="font-mono text-mono-sm tabular-nums">(2)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop 2-Column Editorial Grid -->
+  <div class="max-w-[1160px] mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-[200px_minmax(0,740px)] gap-16 items-start">
+
+    <!-- Left Sticky Section Navigation -->
+    <aside class="hidden md:block sticky top-20 pt-1">
+      <nav aria-label="섹션 메뉴">
+        <p class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-wider mb-3">Sections</p>
+        <ul class="space-y-1 border-l border-light-outline-variant">
+          <li>
+            <a href="#digest" data-nav-link class="block -ml-px pl-3.5 py-1.5 border-l-2 border-light-primary text-label-lg font-semibold text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              오늘 다이제스트
+            </a>
+          </li>
+          <li>
+            <a href="#security" data-nav-link class="flex items-center justify-between -ml-px pl-3.5 py-1.5 border-l-2 border-transparent text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>보안 공지</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">6</span>
+            </a>
+          </li>
+          <li>
+            <a href="#news" data-nav-link class="flex items-center justify-between -ml-px pl-3.5 py-1.5 border-l-2 border-transparent text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>최신 뉴스</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">48</span>
+            </a>
+          </li>
+          <li>
+            <a href="#archive" data-nav-link class="block -ml-px pl-3.5 py-1.5 border-l-2 border-transparent text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              아카이브
+            </a>
+          </li>
+          <li>
+            <a href="#sources" data-nav-link class="flex items-center justify-between -ml-px pl-3.5 py-1.5 border-l-2 border-transparent text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>카테고리별 소스</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">12</span>
+            </a>
+          </li>
+          <li>
+            <a href="#bookmarks" data-nav-link class="flex items-center justify-between -ml-px pl-3.5 py-1.5 border-l-2 border-transparent text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span>내 보관함</span>
+              <span id="nav-bookmark-count" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">2</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mt-8 pt-4 border-t border-light-outline-variant space-y-1.5 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+        <p>단축키 <span class="text-light-on-surface">J / K</span> 기사 이동</p>
+        <p>단축키 <span class="text-light-on-surface">/</span> 뉴스 검색</p>
+      </div>
+    </aside>
+
+    <!-- Main Reading Column (740px) -->
+    <main class="min-w-0 space-y-16 pb-20">
+
+      <!-- 1. 오늘 다이제스트 -->
+      <section id="digest" class="scroll-mt-20">
+        <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums mb-2">
+          2026.11.30 (월) · KST
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-4">
+          <h1 class="font-headline text-display-lg text-light-on-surface">오늘 다이제스트</h1>
+          <div class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums flex items-center gap-3">
+            <span>다이제스트 갱신 07:12 KST</span>
+            <span class="text-light-outline-variant" aria-hidden="true">·</span>
+            <span>마지막 실행 07:05 KST</span>
+          </div>
+        </div>
+
+        <p class="text-body-lg text-light-on-surface-variant mb-8 max-w-[68ch]">
+          오늘 아침은 멀티 에이전트 실행 환경의 샌드박스 격리 표준, Spring Boot 3.4의 Virtual Threads 커넥션 풀 안정화 패치, 그리고 대규모 분산 캐시의 테일 레이턴시를 줄이는 적응형 복제 전략이 핵심입니다. 아래 주요 기사 3건과 보안 공지 1건을 먼저 훑어보세요.
+        </p>
+
+        <!-- Editorial Article List -->
+        <div class="border-t border-b border-light-outline-variant divide-y divide-light-outline-variant">
+
+          <!-- Article 1 (Bookmarked state + Expanded '자세히') -->
+          <article class="py-6" data-article-id="art-agents-sandbox" data-category="Agents" data-source="Anthropic Engineering" data-title="Building Sandboxed Tool Runtimes for Long-Running Coding Agents in Production" data-url="https://www.anthropic.com/engineering">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-label-md text-light-on-surface-variant mb-2">
+                  <span class="font-semibold text-light-on-surface">Agents</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Anthropic Engineering</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-mono text-mono-sm tabular-nums">06:40 KST</span>
+                </div>
+
+                <h2 class="text-title-lg leading-snug mb-2">
+                  <a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                    Building Sandboxed Tool Runtimes for Long-Running Coding Agents in Production
+                  </a>
+                </h2>
+              </div>
+
+              <button type="button" data-bookmark-btn="art-agents-sandbox" aria-label="보관 해제" aria-pressed="true" class="shrink-0 mt-0.5 p-1.5 rounded text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-body-md text-light-on-surface mb-3">
+              장시간 실행되는 코딩 에이전트가 로컬 파일시스템과 네트워크에 직접 접근할 때 발생하는 권한 상승 위험을 커널 네임스페이스와 읽기 전용 스냅샷으로 격리하는 프로덕션 아키텍처를 정리했습니다.
+            </p>
+
+            <details open data-component-id="accordion-single-expanded" class="group">
+              <summary class="inline-flex items-center gap-1.5 text-label-md font-semibold text-light-on-surface cursor-pointer select-none py-1 px-2 -ml-2 rounded hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface transition-colors duration-state-change">
+                <span>자세히</span>
+                <svg class="chevron-icon w-3.5 h-3.5 transition-transform duration-panel-expand" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </summary>
+              <div class="mt-3 pl-4 border-l-2 border-light-outline-variant space-y-2 text-body-sm text-light-on-surface-variant">
+                <p><strong class="text-light-on-surface font-semibold">핵심 포인트:</strong> 에이전트 툴 호출마다 40ms 이내로 기동되는 경량 microVM 풀을 유지하고, 외부 패키지 레지스트리 요청은 허용 목록 기반의 아웃바운드 프록시로만 통과시킵니다.</p>
+                <p><strong class="text-light-on-surface font-semibold">실무 적용:</strong> CI 파이프라인이나 사내 코드 리뷰 봇에 셸 실행 도구를 붙일 때, 워크스페이스 디렉터리 외 쓰기 권한을 차단하는 기본 정책으로 바로 참고할 수 있습니다.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Article 2 (Unbookmarked state + Long Mixed Korean-English Title) -->
+          <article class="py-6" data-article-id="art-spring-vthreads" data-category="Spring" data-source="Spring Blog" data-title="Spring Boot 3.4.2와 HikariCP 환경에서 Virtual Threads Pinning 현상을 추적하고 JDBC 커넥션 풀 고갈을 예방하는 실전 진단 가이드" data-url="https://spring.io/blog">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-label-md text-light-on-surface-variant mb-2">
+                  <span class="font-semibold text-light-on-surface">Spring</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Spring Blog</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-mono text-mono-sm tabular-nums">05:55 KST</span>
+                </div>
+
+                <h2 class="text-title-lg leading-snug mb-2">
+                  <a href="https://spring.io/blog" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                    Spring Boot 3.4.2와 HikariCP 환경에서 Virtual Threads Pinning 현상을 추적하고 JDBC 커넥션 풀 고갈을 예방하는 실전 진단 가이드
+                  </a>
+                </h2>
+              </div>
+
+              <button type="button" data-bookmark-btn="art-spring-vthreads" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 mt-0.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-body-md text-light-on-surface mb-3">
+              Java 21 기반 Spring Boot 서비스에서 <code class="font-mono text-mono-sm bg-light-surface-container-low px-1.5 py-0.5 rounded-sm">synchronized</code> 블록 내부의 JDBC 호출이 캐리어 스레드를 점유할 때 발생하는 지연 급증을 JFR 이벤트로 잡아내는 절차를 설명합니다.
+            </p>
+
+            <details data-component-id="accordion-single" class="group">
+              <summary class="inline-flex items-center gap-1.5 text-label-md font-semibold text-light-on-surface cursor-pointer select-none py-1 px-2 -ml-2 rounded hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface transition-colors duration-state-change">
+                <span>자세히</span>
+                <svg class="chevron-icon w-3.5 h-3.5 transition-transform duration-panel-expand" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </summary>
+              <div class="mt-3 pl-4 border-l-2 border-light-outline-variant space-y-2 text-body-sm text-light-on-surface-variant">
+                <p><strong class="text-light-on-surface font-semibold">핵심 포인트:</strong> 드라이버 42.7.x 이상에서 <code class="font-mono text-mono-sm">ReentrantLock</code> 전환이 완료되었으나, 레거시 커스텀 DataSource 래퍼가 남아 있으면 여전히 피닝이 발생합니다.</p>
+                <p><strong class="text-light-on-surface font-semibold">실무 적용:</strong> <code class="font-mono text-mono-sm">-Djdk.tracePinnedThreads=short</code> 옵션 대신 JFR <code class="font-mono text-mono-sm">jdk.VirtualThreadPinned</code> 임계치를 20ms로 설정해 운영 환경 부하 없이 모니터링하세요.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Article 3 (Unbookmarked state) -->
+          <article class="py-6" data-article-id="art-cf-hedged" data-category="Architecture" data-source="Cloudflare Blog" data-title="Reducing P99 Tail Latency in Distributed KV Stores with Adaptive Hedged Reads" data-url="https://blog.cloudflare.com">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-label-md text-light-on-surface-variant mb-2">
+                  <span class="font-semibold text-light-on-surface">Architecture</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Cloudflare Blog</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-mono text-mono-sm tabular-nums">04:20 KST</span>
+                </div>
+
+                <h2 class="text-title-lg leading-snug mb-2">
+                  <a href="https://blog.cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                    Reducing P99 Tail Latency in Distributed KV Stores with Adaptive Hedged Reads
+                  </a>
+                </h2>
+              </div>
+
+              <button type="button" data-bookmark-btn="art-cf-hedged" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 mt-0.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-body-md text-light-on-surface mb-3">
+              리전 간 분산 KV 스토리지에서 느린 복제본에 요청이 걸릴 때 일정 백분위수 지연이 지나면 보조 노드로 병렬 읽기를 발행해 P99 응답 시간을 38% 단축한 실험 결과를 공유합니다.
+            </p>
+
+            <details data-component-id="accordion-single" class="group">
+              <summary class="inline-flex items-center gap-1.5 text-label-md font-semibold text-light-on-surface cursor-pointer select-none py-1 px-2 -ml-2 rounded hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface transition-colors duration-state-change">
+                <span>자세히</span>
+                <svg class="chevron-icon w-3.5 h-3.5 transition-transform duration-panel-expand" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </summary>
+              <div class="mt-3 pl-4 border-l-2 border-light-outline-variant space-y-2 text-body-sm text-light-on-surface-variant">
+                <p><strong class="text-light-on-surface font-semibold">핵심 포인트:</strong> 고정 타임아웃 대신 최근 60초 P95 지연을 기준으로 헤지 임계치를 동적 계산하고, 토큰 버킷으로 전체 추가 트래픽 비율을 3% 이하로 제한합니다.</p>
+              </div>
+            </details>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 2. 보안 공지 -->
+      <section id="security" class="scroll-mt-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">보안 공지</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">최근 90일 공식 공지 · 최신순</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="보안 공지 런타임 필터">
+            <button type="button" data-sec-filter="all" class="px-2.5 py-1 rounded text-label-md bg-light-on-surface text-light-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">전체</button>
+            <button type="button" data-sec-filter="Java" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Java</button>
+            <button type="button" data-sec-filter="Spring" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Spring</button>
+            <button type="button" data-sec-filter="Node" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Node</button>
+            <button type="button" data-sec-filter="Go" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Go</button>
+            <button type="button" data-sec-filter="Python" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Python</button>
+            <button type="button" data-sec-filter="Rust" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Rust</button>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-label-md text-light-on-surface cursor-pointer select-none">
+            <input type="checkbox" id="hide-med-low" class="w-4 h-4 accent-light-on-surface rounded-sm">
+            <span>Medium·Low 숨기기</span>
+          </label>
+        </div>
+
+        <div id="security-list" class="divide-y divide-light-outline-variant border-b border-light-outline-variant">
+
+          <!-- Critical (Bookmarked) -->
+          <article class="py-5 sec-item" data-runtime="Spring" data-severity="Critical" data-article-id="sec-spring-jwt" data-category="Spring 보안" data-source="Spring Security" data-title="Authorization Bypass in Spring Security OAuth2 Resource Server JWT Claim Mapping When Nested Scope Claims Are Malformed" data-url="https://spring.io/security">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-sm font-mono text-mono-sm font-semibold bg-light-error-container text-light-on-error-container">
+                    CRITICAL · 9.8
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">CVE-2026-41902</span>
+                  <span class="text-label-md text-light-on-surface-variant">Spring · Spring Security</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026.11.29 KST</span>
+                </div>
+                <h3 class="text-title-md leading-snug mb-1.5">
+                  <a href="https://spring.io/security" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4 break-words focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                    Authorization Bypass in Spring Security OAuth2 Resource Server JWT Claim Mapping When Nested Scope Claims Are Malformed
+                  </a>
+                </h3>
+              </div>
+
+              <button type="button" data-bookmark-btn="sec-spring-jwt" aria-label="보관 해제" aria-pressed="true" class="shrink-0 mt-0.5 p-1.5 rounded text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant">
+              중첩된 JWT 스코프 클레임을 파싱할 때 권한 검증이 우회될 수 있는 취약점입니다. Spring Security 6.3.5 / 6.4.2 이상으로 즉시 업데이트가 필요합니다.
+            </p>
+          </article>
+
+          <!-- Unclassified (Unbookmarked) -->
+          <article class="py-5 sec-item" data-runtime="Go" data-severity="Unclassified" data-article-id="sec-go-tar" data-category="Go 보안" data-source="Go Vulnerability DB" data-title="Unexpected Panic in archive/tar Reader When Processing Sparse File Headers Across Symlink Boundaries" data-url="https://pkg.go.dev/vuln">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-sm font-mono text-mono-sm font-medium bg-light-surface-container text-light-on-surface-variant">
+                    등급 미분류
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">GO-2026-3104</span>
+                  <span class="text-label-md text-light-on-surface-variant">Go · Go Vulnerability DB</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026.11.22 KST</span>
+                </div>
+                <h3 class="text-title-md leading-snug mb-1.5">
+                  <a href="https://pkg.go.dev/vuln" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4 break-words focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                    Unexpected Panic in archive/tar Reader When Processing Sparse File Headers Across Symlink Boundaries
+                  </a>
+                </h3>
+              </div>
+
+              <button type="button" data-bookmark-btn="sec-go-tar" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 mt-0.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant">
+              특수 조작된 tar 아카이브의 sparse 헤더 처리 중 패닉이 발생할 수 있습니다. CVSS 점수 산정 전 단계로, Go 1.23.4에서 사전 패치되었습니다.
+            </p>
+          </article>
+
+          <!-- Medium (Unbookmarked) -->
+          <article class="py-5 sec-item" data-runtime="Python" data-severity="Medium" data-article-id="sec-py-urllib" data-category="Python 보안" data-source="Python Security" data-title="urllib.parse IPv6 Zone Identifier Stripping Discrepancy on Reverse Proxy Forwarding" data-url="https://python.org/news/security">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-sm font-mono text-mono-sm font-semibold bg-light-warning-container text-light-on-warning-container">
+                    MEDIUM · 5.3
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">CVE-2026-38105</span>
+                  <span class="text-label-md text-light-on-surface-variant">Python · Python Security</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2026.11.18 KST</span>
+                </div>
+                <h3 class="text-title-md leading-snug mb-1.5">
+                  <a href="https://python.org/news/security" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4 break-words focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+                    urllib.parse IPv6 Zone Identifier Stripping Discrepancy on Reverse Proxy Forwarding
+                  </a>
+                </h3>
+              </div>
+
+              <button type="button" data-bookmark-btn="sec-py-urllib" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 mt-0.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant">
+              URL 파싱 시 IPv6 Zone ID 처리 불일치로 내부 호스트 검증이 어긋날 수 있는 이슈입니다.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3. 최신 뉴스 -->
+      <section id="news" class="scroll-mt-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">최신 뉴스</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">총 48건 · 12개 카테고리</span>
+        </div>
+
+        <div class="space-y-3 pb-4 border-b border-light-outline-variant">
+          <div class="relative">
+            <svg class="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="7" cy="7" r="5"></circle>
+              <path d="M11 11l3.5 3.5" stroke-linecap="round"></path>
+            </svg>
+            <input id="news-search" type="search" placeholder="제목, 출처, 키워드로 최신 뉴스 검색..." class="w-full pl-9 pr-3 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-on-surface focus-visible:ring-2 focus-visible:ring-light-on-surface">
+          </div>
+
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="카테고리별 건수 필터">
+            <button type="button" data-news-cat="all" class="px-2.5 py-1 rounded text-label-md bg-light-on-surface text-light-surface font-mono tabular-nums">전체 48</button>
+            <button type="button" data-news-cat="Java" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Java 6</button>
+            <button type="button" data-news-cat="Kotlin" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Kotlin 3</button>
+            <button type="button" data-news-cat="Spring" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Spring 5</button>
+            <button type="button" data-news-cat="Node" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Node 4</button>
+            <button type="button" data-news-cat="Go" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Go 4</button>
+            <button type="button" data-news-cat="Rust" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Rust 3</button>
+            <button type="button" data-news-cat="TypeScript" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">TypeScript 4</button>
+            <button type="button" data-news-cat="AI" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">AI 7</button>
+            <button type="button" data-news-cat="Agents" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Agents 5</button>
+            <button type="button" data-news-cat="Architecture" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Architecture 3</button>
+            <button type="button" data-news-cat="Python" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">Python 2</button>
+            <button type="button" data-news-cat="DataScience" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-mono tabular-nums">DataScience 2</button>
+          </div>
+        </div>
+
+        <div id="news-list" class="divide-y divide-light-outline-variant border-b border-light-outline-variant">
+          <!-- Synced duplicate article from 오늘 다이제스트 -->
+          <article class="py-5 news-item" data-cat="Agents" data-article-id="art-agents-sandbox" data-category="Agents" data-source="Anthropic Engineering" data-title="Building Sandboxed Tool Runtimes for Long-Running Coding Agents in Production" data-url="https://www.anthropic.com/engineering">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-label-md text-light-on-surface-variant mb-1.5">
+                  <span class="font-semibold text-light-on-surface">Agents</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Anthropic Engineering</span>
+                  <span class="font-mono text-mono-sm tabular-nums">2026.11.30 06:40 KST</span>
+                </div>
+                <h3 class="text-title-md leading-snug mb-1.5">
+                  <a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">
+                    Building Sandboxed Tool Runtimes for Long-Running Coding Agents in Production
+                  </a>
+                </h3>
+              </div>
+              <button type="button" data-bookmark-btn="art-agents-sandbox" aria-label="보관 해제" aria-pressed="true" class="shrink-0 mt-0.5 p-1.5 rounded text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant">
+              장시간 실행되는 코딩 에이전트의 파일시스템·네트워크 접근 권한을 커널 네임스페이스와 읽기 전용 스냅샷으로 격리하는 아키텍처입니다.
+            </p>
+          </article>
+
+          <article class="py-5 news-item" data-cat="AI" data-article-id="news-openai-structured" data-category="AI" data-source="OpenAI Engineering" data-title="Structured Outputs Latency Benchmarks Across Batch and Streaming Inference" data-url="https://openai.com/news">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-label-md text-light-on-surface-variant mb-1.5">
+                  <span class="font-semibold text-light-on-surface">AI</span>
+                  <span aria-hidden="true">·</span>
+                  <span>OpenAI Engineering</span>
+                  <span class="font-mono text-mono-sm tabular-nums">2026.11.30 06:10 KST</span>
+                </div>
+                <h3 class="text-title-md leading-snug mb-1.5">
+                  <a href="https://openai.com/news" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">
+                    Structured Outputs Latency Benchmarks Across Batch and Streaming Inference
+                  </a>
+                </h3>
+              </div>
+              <button type="button" data-bookmark-btn="news-openai-structured" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 mt-0.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant">
+              JSON Schema 기반 구조화 출력에서 문법 제약 디코딩이 첫 토큰 지연(TTFT)에 미치는 영향을 배치·스트리밍 환경별로 측정했습니다.
+            </p>
+          </article>
+
+          <article class="py-5 news-item" data-cat="Rust" data-article-id="news-rust-async" data-category="Rust" data-source="Inside Rust Blog" data-title="Async Closures Stabilization Report and Ergonomic Improvements in Rust 1.85" data-url="https://blog.rust-lang.org">
+            <div class="flex items-start justify-between gap-4">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 text-label-md text-light-on-surface-variant mb-1.5">
+                  <span class="font-semibold text-light-on-surface">Rust</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Inside Rust Blog</span>
+                  <span class="font-mono text-mono-sm tabular-nums">2026.11.29 22:30 KST</span>
+                </div>
+                <h3 class="text-title-md leading-snug mb-1.5">
+                  <a href="https://blog.rust-lang.org" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">
+                    Async Closures Stabilization Report and Ergonomic Improvements in Rust 1.85
+                  </a>
+                </h3>
+              </div>
+              <button type="button" data-bookmark-btn="news-rust-async" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 mt-0.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="text-body-md text-light-on-surface-variant">
+              비동기 클로저 안정화 이후 소유권 캡처와 트레이트 바운드 작성이 어떻게 단순화되었는지 컴파일러 팀의 회고를 담았습니다.
+            </p>
+          </article>
+        </div>
+
+        <div class="pt-4">
+          <button type="button" class="px-4 py-2 rounded-md border border-light-outline-variant bg-light-surface text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+            더 보기 (45건 남음)
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. 아카이브 -->
+      <section id="archive" class="scroll-mt-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">아카이브</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">지난 다이제스트 기록</span>
+        </div>
+
+        <div class="pb-4 border-b border-light-outline-variant">
+          <input id="archive-search" type="search" placeholder="아카이브 기사 검색 (예: Kafka, LangGraph)..." class="w-full px-3 py-2 bg-light-surface-container-low border border-light-outline-variant rounded-md text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:border-light-on-surface focus-visible:ring-2 focus-visible:ring-light-on-surface">
+        </div>
+
+        <div class="divide-y divide-light-outline-variant border-b border-light-outline-variant">
+          <details open class="py-4">
+            <summary class="flex items-center justify-between cursor-pointer select-none py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface rounded-sm">
+              <div class="flex items-baseline gap-3">
+                <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">2026.11.29 (일)</span>
+                <span class="text-body-sm text-light-on-surface-variant">Kafka 4.0 KRaft 기본 전환과 LLM 평가 파이프라인</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12건</span>
+            </summary>
+            <ul class="mt-3 pl-4 border-l border-light-outline-variant space-y-2.5 text-body-md">
+              <li class="flex items-center justify-between gap-3" data-article-id="arch-kafka-4" data-category="Architecture" data-source="Apache Blog" data-title="Apache Kafka 4.0 Removes ZooKeeper Dependency in Production Clusters" data-url="https://kafka.apache.org/blog">
+                <div class="min-w-0 flex-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <a href="https://kafka.apache.org/blog" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">Apache Kafka 4.0 Removes ZooKeeper Dependency in Production Clusters</a>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Architecture · Apache Blog</span>
+                </div>
+                <button type="button" data-bookmark-btn="arch-kafka-4" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                  </svg>
+                </button>
+              </li>
+              <li class="flex items-center justify-between gap-3" data-article-id="arch-langgraph" data-category="Agents" data-source="LangChain Blog" data-title="Deterministic Replay Testing for Multi-Step LangGraph Workflows" data-url="https://blog.langchain.dev">
+                <div class="min-w-0 flex-1 flex flex-wrap items-baseline justify-between gap-2">
+                  <a href="https://blog.langchain.dev" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">Deterministic Replay Testing for Multi-Step LangGraph Workflows</a>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Agents · LangChain Blog</span>
+                </div>
+                <button type="button" data-bookmark-btn="arch-langgraph" aria-label="기사 보관하기" aria-pressed="false" class="shrink-0 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface">
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z"></path>
+                  </svg>
+                </button>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <!-- 5. 카테고리별 소스 -->
+      <section id="sources" class="scroll-mt-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">카테고리별 소스</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">RSS 피드 12개 카테고리</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-x-8 gap-y-6 pt-2">
+          <div>
+            <h3 class="font-mono text-mono-md font-semibold text-light-on-surface mb-2">Java · Kotlin</h3>
+            <ul class="space-y-1 text-body-sm">
+              <li><a href="https://inside.java" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">Inside.java</a></li>
+              <li><a href="https://blog.jetbrains.com/kotlin" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">Kotlin Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-mono text-mono-md font-semibold text-light-on-surface mb-2">Spring · Node</h3>
+            <ul class="space-y-1 text-body-sm">
+              <li><a href="https://spring.io/blog" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">Spring Blog</a></li>
+              <li><a href="https://nodejs.org/en/blog" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">Node.js Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-mono text-mono-md font-semibold text-light-on-surface mb-2">AI · Agents</h3>
+            <ul class="space-y-1 text-body-sm">
+              <li><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">Anthropic Engineering</a></li>
+              <li><a href="https://openai.com/news" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">OpenAI News</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 내 보관함 (Saved Bookmarks + Empty State) -->
+      <section id="bookmarks" class="scroll-mt-20">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2.5">
+            <h2 class="font-headline text-headline-lg text-light-on-surface">내 보관함</h2>
+            <span id="bookmarks-section-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2건 · 최근 보관순</span>
+          </div>
+          <div class="flex items-center gap-1.5" role="group" aria-label="보관함 상태 보기">
+            <button type="button" id="tab-bm-list" class="px-2.5 py-1 rounded text-label-md bg-light-on-surface text-light-surface">보관 목록</button>
+            <button type="button" id="tab-bm-empty" class="px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface">빈 상태 보기</button>
+          </div>
+        </div>
+
+        <!-- Populated Bookmarks List -->
+        <div id="bookmarks-list" class="divide-y divide-light-outline-variant border-b border-light-outline-variant">
+          <!-- Rendered by JS from localStorage -->
+        </div>
+
+        <!-- Empty State (shown when list is empty or 빈 상태 보기 is selected) -->
+        <div id="bookmarks-empty" class="hidden py-10 border-b border-light-outline-variant text-center space-y-2">
+          <p class="text-title-md text-light-on-surface">보관한 기사가 없습니다</p>
+          <p class="text-body-sm text-light-on-surface-variant">기사 오른쪽의 북마크 아이콘을 눌러 나중에 읽을 글을 모아 보세요.</p>
+          <div class="pt-1">
+            <a href="#digest" class="inline-block text-label-lg font-medium text-light-primary hover:underline underline-offset-4">오늘 다이제스트 보기</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'lesserpanda_bookmarks_v1';
+    const DEFAULT_BOOKMARKS = [
+      {
+        id: 'art-agents-sandbox',
+        category: 'Agents',
+        source: 'Anthropic Engineering',
+        title: 'Building Sandboxed Tool Runtimes for Long-Running Coding Agents in Production',
+        url: 'https://www.anthropic.com/engineering',
+        savedAt: '2026.11.30 07:15 KST',
+        ts: 1796022900000
+      },
+      {
+        id: 'sec-spring-jwt',
+        category: 'Spring 보안',
+        source: 'Spring Security',
+        title: 'Authorization Bypass in Spring Security OAuth2 Resource Server JWT Claim Mapping When Nested Scope Claims Are Malformed',
+        url: 'https://spring.io/security',
+        savedAt: '2026.11.29 21:40 KST',
+        ts: 1795988400000
+      }
+    ];
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BOOKMARKS));
+          return [...DEFAULT_BOOKMARKS];
+        }
+        return JSON.parse(raw);
+      } catch {
+        return [...DEFAULT_BOOKMARKS];
+      }
+    }
+
+    function saveBookmarks(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+    }
+
+    let bookmarks = loadBookmarks();
+    let forceEmptyPreview = false;
+
+    function formatKstNow() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())} KST`;
+    }
+
+    function syncBookmarkUI() {
+      const savedIds = new Set(bookmarks.map((b) => b.id));
+
+      // Sync all bookmark buttons across every section
+      document.querySelectorAll('[data-bookmark-btn]').forEach((btn) => {
+        const id = btn.dataset.bookmarkBtn;
+        const isSaved = savedIds.has(id);
+        btn.setAttribute('aria-pressed', String(isSaved));
+        btn.setAttribute('aria-label', isSaved ? '보관 해제' : '기사 보관하기');
+        const svg = btn.querySelector('svg');
+        if (isSaved) {
+          btn.className = 'shrink-0 mt-0.5 p-1.5 rounded text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
+          svg.setAttribute('fill', 'currentColor');
+        } else {
+          btn.className = 'shrink-0 mt-0.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-surface';
+          svg.setAttribute('fill', 'none');
+        }
+      });
+
+      // Update counts
+      document.getElementById('header-bookmark-count').textContent = `(${bookmarks.length})`;
+      document.getElementById('nav-bookmark-count').textContent = String(bookmarks.length);
+      document.getElementById('bookmarks-section-count').textContent = `${bookmarks.length}건 · 최근 보관순`;
+
+      // Render 내 보관함 list or empty state
+      const listEl = document.getElementById('bookmarks-list');
+      const emptyEl = document.getElementById('bookmarks-empty');
+      const showEmpty = forceEmptyPreview || bookmarks.length === 0;
+
+      if (showEmpty) {
+        listEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        const sorted = [...bookmarks].sort((a, b) => b.ts - a.ts);
+        listEl.innerHTML = sorted.map((item) => `
+          <article class="py-5 flex items-start justify-between gap-4">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 text-label-md text-light-on-surface-variant mb-1.5">
+                <span class="font-semibold text-light-on-surface">${item.category}</span>
+                <span aria-hidden="true">·</span>
+                <span>${item.source}</span>
+                <span aria-hidden="true">·</span>
+                <span class="font-mono text-mono-sm tabular-nums">보관 ${item.savedAt}</span>
+              </div>
+              <h3 class="text-title-md leading-snug mb-2">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">${item.title}</a>
+              </h3>
+              <div class="flex items-center gap-4 text-label-md">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-light-primary hover:underline underline-offset-4">원문 열기</a>
+                <button type="button" data-remove-bookmark="${item.id}" class="text-light-on-surface-variant hover:text-light-on-surface">보관 해제</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bookmark-btn]');
+      if (btn) {
+        const id = btn.dataset.bookmarkBtn;
+        const idx = bookmarks.findIndex((b) => b.id === id);
+        if (idx >= 0) {
+          bookmarks.splice(idx, 1);
+        } else {
+          const card = btn.closest('[data-article-id]');
+          bookmarks.unshift({
+            id,
+            category: card.dataset.category,
+            source: card.dataset.source,
+            title: card.dataset.title,
+            url: card.dataset.url,
+            savedAt: formatKstNow(),
+            ts: Date.now()
+          });
+        }
+        forceEmptyPreview = false;
+        saveBookmarks(bookmarks);
+        syncBookmarkUI();
+        return;
+      }
+
+      const removeBtn = e.target.closest('[data-remove-bookmark]');
+      if (removeBtn) {
+        const id = removeBtn.dataset.removeBookmark;
+        bookmarks = bookmarks.filter((b) => b.id !== id);
+        saveBookmarks(bookmarks);
+        syncBookmarkUI();
+      }
+    });
+
+    const tabList = document.getElementById('tab-bm-list');
+    const tabEmpty = document.getElementById('tab-bm-empty');
+    tabList.addEventListener('click', () => {
+      forceEmptyPreview = false;
+      tabList.className = 'px-2.5 py-1 rounded text-label-md bg-light-on-surface text-light-surface';
+      tabEmpty.className = 'px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface';
+      syncBookmarkUI();
+    });
+    tabEmpty.addEventListener('click', () => {
+      forceEmptyPreview = true;
+      tabEmpty.className = 'px-2.5 py-1 rounded text-label-md bg-light-on-surface text-light-surface';
+      tabList.className = 'px-2.5 py-1 rounded text-label-md bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface';
+      syncBookmarkUI();
+    });
+
+    syncBookmarkUI();
+  </script>
+
+
+</body></html>
