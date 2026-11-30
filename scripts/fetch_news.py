@@ -67,6 +67,9 @@ FEEDS = [
     ("https://github.com/microsoft/TypeScript/releases.atom", "TypeScript Releases", "TypeScript"),
     ("https://openai.com/news/rss.xml", "OpenAI", "AI"),
     ("https://deepmind.google/blog/rss.xml", "DeepMind", "AI"),
+    # Google's own AI announcements, where Gemini model releases land; the DeepMind feed
+    # above carries the research side, not the launches.
+    ("https://blog.google/technology/ai/rss/", "Google AI", "AI"),
     ("https://huggingface.co/blog/feed.xml", "Hugging Face", "AI"),
     ("https://www.technologyreview.com/topic/artificial-intelligence/feed", "MIT Tech Review", "AI"),
     ("https://feed.infoq.com/ai-ml-data-eng/", "InfoQ AI/ML", "AI"),
@@ -86,6 +89,11 @@ FEEDS = [
     # The same mirror's engineering feed: Anthropic's own posts on Claude Code, agent
     # harnesses and context engineering, which the news feed above does not carry.
     ("https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", "Anthropic Engineering", "Agents"),
+    # Claude product posts live on claude.com and claude.dev, outside both mirrors above:
+    # of their 71 entries on 2026-11-30, 2 had reached data/ (through HN). The claude.com
+    # feed carries titles only and mixes in customer stories, so selection reads the body.
+    ("https://claude.com/resources/articles/rss.xml", "Claude Blog", "Agents"),
+    ("https://claude.dev/rss.xml", "claude.dev", "Agents"),
     ("https://hnrss.org/newest?q=Anthropic&points=50", "Hacker News", "AI"),
     # Models / LLM trends folded into AI (weekly newsletters + local-LLM releases).
     ("https://ollama.com/blog/rss.xml", "Ollama", "AI"),
@@ -136,6 +144,8 @@ FEEDS = [
     ("https://blog.cloudflare.com/rss/", "Cloudflare", "Architecture"),
     # Git and GitHub platform vulnerabilities, GitHub Security Lab research.
     ("https://github.blog/security/feed/", "GitHub Security", "Architecture"),
+    # GitHub's own infrastructure write-ups (Git storage, push throughput), full text in feed.
+    ("https://github.blog/engineering/feed/", "GitHub Engineering", "Architecture"),
     # Large-scale system write-ups from outside InfoQ, which supplied 40 of the 48
     # Architecture picks in the four weeks to 2026-11-25. Netflix is served by Medium;
     # if Actions gets 403 from it the way it does from Woowahan below, it comes out.
@@ -144,10 +154,14 @@ FEEDS = [
     # Korean backend and AI-platform case studies (Spring services, agent platforms on
     # segregated networks). Culture and event posts ride along and are left to selection.
     # techblog.woowahan.com/feed/ is absent on purpose: Cloudflare answers 200 from a home
-    # connection but 403 to GitHub Actions runners, where this script runs (2026-11-20).
+    # connection but 403 to GitHub Actions runners, where this script runs (2026-11-20;
+    # still 403 on 3 of 3 runner requests on 2026-11-30).
     ("https://toss.tech/rss.xml", "Toss Tech", "Architecture"),
     ("https://tech.kakao.com/feed/", "Kakao Tech", "Architecture"),
     ("https://d2.naver.com/d2.atom", "NAVER D2", "Architecture"),
+    # Daangn posts some articles in both Korean and English; take one of the pair.
+    # Served by medium.com, which answered 200 to runners on 3 of 3 (2026-11-30).
+    ("https://medium.com/feed/daangn", "Daangn Tech", "Architecture"),
     # Python — the AI-agent-development stack (language, packaging, performance, PyPI security)
     ("https://realpython.com/atom.xml", "Real Python", "Python"),
     ("https://blog.python.org/feeds/posts/default", "Python Insider", "Python"),
@@ -347,6 +361,9 @@ def source_home(feed_url: str) -> str:
     # GitHub release feeds: .../owner/repo/releases.atom -> the repo page.
     if host == "github.com" and p.path.endswith("/releases.atom"):
         return f"https://github.com{p.path[: -len('/releases.atom')]}"
+    # Medium publication feeds: medium.com/feed/<pub> -> medium.com/<pub>.
+    if host == "medium.com" and p.path.startswith("/feed/"):
+        return f"https://medium.com/{p.path[len('/feed/'):]}"
     return f"{p.scheme}://{host}/"
 
 
