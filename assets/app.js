@@ -1,7 +1,9 @@
 "use strict";
 
-const KST_DATE = { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" };
-const KST_FULL = { ...KST_DATE, hour: "2-digit", minute: "2-digit" };
+const KST_FMT = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+  weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
 
 async function loadJSON(path) {
   try {
@@ -14,10 +16,15 @@ async function loadJSON(path) {
   }
 }
 
-function fmtDate(iso, opts = KST_DATE) {
-  if (!iso) return "";
+// KST pieces of a timestamp: date "2026.11.30", day "2026.11.30 (월)", time "07:12".
+function kst(iso) {
+  if (!iso) return null;
   const d = new Date(iso);
-  return isNaN(d) ? iso : new Intl.DateTimeFormat("ko-KR", opts).format(d);
+  if (isNaN(d)) return null;
+  const p = {};
+  for (const { type, value } of KST_FMT.formatToParts(d)) p[type] = value;
+  const date = `${p.year}.${p.month}.${p.day}`;
+  return { date, day: `${date} (${p.weekday})`, time: `${p.hour}:${p.minute}` };
 }
 
 function escapeHTML(s) {
@@ -98,33 +105,163 @@ function searchMatch(query, text) {
   return { match: true, score };
 }
 
-// One digest highlight: category badge + title (links to the article) + summary.
-// dateLabel (optional) tags the item with the day it appeared — used by archive search.
-function digestItem(h, dateLabel) {
-  const short = h.summary || h.note || "";
-  const li = el("li", "digest-item");
-  let html =
-    `<div class="digest-head">` +
-    `<span class="badge cat-${escapeHTML(h.category)}">${escapeHTML(h.category)}</span> ` +
-    (h.source ? `<span class="digest-src">${escapeHTML(h.source)}</span> ` : "") +
-    `<a href="${escapeHTML(h.link)}" target="_blank" rel="noopener">${escapeHTML(h.title)}</a>` +
-    (dateLabel ? ` <span class="digest-date">${escapeHTML(dateLabel)}</span>` : "") +
-    `</div>`;
-  if (short) html += `<p class="digest-item-summary">${escapeHTML(short)}</p>`;
-  if (h.detail) {
-    html +=
-      `<details class="digest-detail">` +
-      `<summary>자세히</summary>` +
-      `<div class="digest-detail-body">${escapeHTML(h.detail)}</div>` +
-      `</details>`;
+// --- bookmarks (내 보관함) ------------------------------------------------------
+// Kept in this browser's localStorage, keyed by article URL so the same story
+// saved from the digest, the news list or the archive is one bookmark.
+const BM_KEY = "lesserpanda_bookmarks_v1";
+const BM_PATH =
+  "M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z";
+const BM_ICON =
+  `<svg class="icon" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="${BM_PATH}"/></svg>`;
+
+function loadBookmarks() {
+  try {
+    const list = JSON.parse(localStorage.getItem(BM_KEY) || "[]");
+    return Array.isArray(list) ? list.filter((b) => b && b.url) : [];
+  } catch {
+    return [];
   }
-  li.innerHTML = html;
-  return li;
 }
 
-function digestList(highlights) {
-  const ul = el("ul", "digest-list");
-  for (const h of highlights || []) ul.appendChild(digestItem(h));
+let bookmarks = loadBookmarks();
+const bmInfo = new Map(); // url -> {url, title, category, source} for every rendered entry
+
+function saveBookmarks() {
+  try { localStorage.setItem(BM_KEY, JSON.stringify(bookmarks)); } catch { /* private mode: keep in memory */ }
+}
+
+function isSaved(url) {
+  return bookmarks.some((b) => b.url === url);
+}
+
+function bmButton(rec) {
+  if (!rec.url) return "";
+  bmInfo.set(rec.url, rec);
+  const saved = isSaved(rec.url);
+  return (
+    `<button type="button" class="bm-btn" data-bm="${escapeHTML(rec.url)}" ` +
+    `aria-pressed="${saved}" aria-label="${saved ? "보관 해제" : "기사 보관하기"}">${BM_ICON}</button>`
+  );
+}
+
+function toggleBookmark(url) {
+  if (isSaved(url)) {
+    bookmarks = bookmarks.filter((b) => b.url !== url);
+  } else {
+    const rec = bmInfo.get(url);
+    if (!rec) return;
+    bookmarks.unshift({ ...rec, savedAt: new Date().toISOString() });
+  }
+  saveBookmarks();
+  syncBookmarks();
+}
+
+function syncBookmarks() {
+  const saved = new Set(bookmarks.map((b) => b.url));
+  for (const btn of document.querySelectorAll(".bm-btn")) {
+    const on = saved.has(btn.dataset.bm);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", on ? "보관 해제" : "기사 보관하기");
+  }
+  const n = bookmarks.length;
+  for (const c of document.querySelectorAll("[data-bm-count]")) {
+    c.textContent = c.dataset.bmCount === "paren" ? `(${n})` : String(n);
+  }
+  document.getElementById("bookmarks-note").textContent = `${n}건 · 최근 보관순`;
+
+  const list = document.getElementById("bookmarks-list");
+  const empty = document.getElementById("bookmarks-empty");
+  list.hidden = !n;
+  empty.hidden = !!n;
+  list.innerHTML = bookmarks
+    .map((b) => {
+      const saved = kst(b.savedAt);
+      return (
+        `<article class="entry">` +
+        entryMeta([
+          b.category && catTag(b.category),
+          b.source && `<span>${escapeHTML(b.source)}</span>`,
+          saved && `<span class="mono">보관 ${saved.date} ${saved.time} KST</span>`,
+        ]) +
+        `<h3 class="entry-title"><a href="${escapeHTML(b.url)}" target="_blank" rel="noopener">${escapeHTML(b.title)}</a></h3>` +
+        `<div class="entry-actions">` +
+        `<a href="${escapeHTML(b.url)}" target="_blank" rel="noopener">원문 열기</a>` +
+        `<button type="button" class="text-btn" data-bm-remove="${escapeHTML(b.url)}">보관 해제</button>` +
+        `</div></article>`
+      );
+    })
+    .join("");
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".bm-btn");
+  if (btn) { toggleBookmark(btn.dataset.bm); return; }
+  const remove = e.target.closest("[data-bm-remove]");
+  if (remove) {
+    bookmarks = bookmarks.filter((b) => b.url !== remove.dataset.bmRemove);
+    saveBookmarks();
+    syncBookmarks();
+  }
+});
+
+// --- entries ------------------------------------------------------------------
+const CHEVRON =
+  `<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">` +
+  `<path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Category label with its colour dot. "Spring 보안" (a saved advisory) takes Spring's colour.
+function catTag(category) {
+  const key = String(category).split(" ")[0];
+  return `<span class="entry-cat cat-${escapeHTML(key)}">${escapeHTML(category)}</span>`;
+}
+
+// Meta line "Category · Source · date"; falsy parts are dropped.
+function entryMeta(parts) {
+  const shown = parts.filter(Boolean);
+  if (!shown.length) return "";
+  return `<div class="entry-meta">${shown.join(`<span aria-hidden="true">·</span>`)}</div>`;
+}
+
+// One article row shared by every list: meta line, linked title, bookmark toggle,
+// optional summary and a collapsible detail.
+function entry({ tag = "li", lead = false, heading = "h3", meta, title, link, summary, detail, bm }) {
+  const node = el(tag, "entry" + (lead ? " entry-lead" : ""));
+  node.innerHTML =
+    `<div class="entry-row"><div class="entry-main">` +
+    entryMeta(meta) +
+    `<${heading} class="entry-title"><a href="${escapeHTML(link)}" target="_blank" rel="noopener">${escapeHTML(title)}</a></${heading}>` +
+    `</div>` +
+    bmButton({ url: link, title, ...bm }) +
+    `</div>` +
+    (summary ? `<p class="entry-summary">${escapeHTML(summary)}</p>` : "") +
+    (detail
+      ? `<details class="entry-detail"><summary><span>자세히</span>${CHEVRON}</summary>` +
+        `<div class="entry-detail-body">${escapeHTML(detail)}</div></details>`
+      : "");
+  return node;
+}
+
+// One digest highlight. dateLabel (optional) tags the day it ran — used by archive search.
+function digestItem(h, { dateLabel, lead } = {}) {
+  return entry({
+    lead,
+    heading: lead ? "h2" : "h3",
+    meta: [
+      catTag(h.category),
+      h.source && `<span>${escapeHTML(h.source)}</span>`,
+      dateLabel && `<span class="code">${escapeHTML(dateLabel)}</span>`,
+    ],
+    title: h.title,
+    link: h.link,
+    summary: h.summary || h.note || "",
+    detail: h.detail,
+    bm: { category: h.category, source: h.source },
+  });
+}
+
+function digestList(highlights, opts) {
+  const ul = el("ul", "entry-list");
+  for (const h of highlights || []) ul.appendChild(digestItem(h, opts));
   return ul;
 }
 
@@ -136,32 +273,40 @@ function renderDigest(data) {
     section.hidden = true; // hide until a digest exists
     return;
   }
-  if (data.summary) body.appendChild(el("p", "digest-summary", escapeHTML(data.summary)));
-  if (highlights.length) body.appendChild(digestList(highlights));
-  if (data.updated) {
-    document.getElementById("digest-updated").textContent =
-      "갱신: " + fmtDate(data.updated, KST_FULL) + " KST";
+  const updated = kst(data.updated);
+  if (updated) {
+    document.getElementById("digest-date").textContent = `${updated.day} · KST`;
+    document.getElementById("digest-updated").textContent = `다이제스트 갱신 ${updated.time} KST`;
   }
+  if (data.summary) body.appendChild(el("p", "digest-summary", escapeHTML(data.summary)));
+  if (highlights.length) body.appendChild(digestList(highlights, { lead: true }));
 }
 
-// "last run time" = when the routine last ran (data/digest-status.json.checked_at),
-// shown at the top. All times KST. A stale value means the routine stopped running.
-function renderLastRun(status) {
-  if (!status || !status.checked_at) return;
+// When the routine last ran (data/digest-status.json.checked_at). A stale value
+// means the routine stopped running, so the date shows whenever it is not the digest's day.
+function renderLastRun(status, digest) {
+  const ran = kst(status && status.checked_at);
+  if (!ran) return;
+  const digestDay = kst(digest && digest.updated);
+  const when = digestDay && digestDay.date === ran.date ? ran.time : `${ran.date} ${ran.time}`;
   const note =
     status.result === "no-new-items" ? " (새 항목 없음)" :
     status.result === "already-today" ? " (오늘 이미 갱신됨)" : "";
-  document.getElementById("last-run").textContent =
-    "last run time: " + fmtDate(status.checked_at, KST_FULL) + " KST" + note;
+  document.getElementById("last-run").textContent = `마지막 실행 ${when} KST${note}`;
 }
 
 // One archived day, as a collapsible accordion (browse mode, no query).
 function archiveItem(d) {
-  const det = el("details", "archive-item");
+  const det = el("details", "archive-day");
+  const n = (d.highlights || []).length;
+  const day = kst(d.date);
   const summary = el("summary");
   summary.innerHTML =
-    `<span class="archive-date">${escapeHTML(d.date || "")}</span>` +
-    (d.summary ? ` <span class="archive-summary">${escapeHTML(d.summary)}</span>` : "");
+    `<span class="archive-day-head">` +
+    `<span class="archive-date mono">${escapeHTML(day ? day.day : d.date || "")}</span>` +
+    (d.summary ? `<span class="archive-summary">${escapeHTML(d.summary)}</span>` : "") +
+    `</span>` +
+    `<span class="archive-count mono">${n}건</span>`;
   det.appendChild(summary);
   det.appendChild(digestList(d.highlights));
   return det;
@@ -176,6 +321,7 @@ function renderArchive(data) {
     wrap.appendChild(el("p", "empty", "아직 보관된 다이제스트가 없습니다. 매일 갱신되면 이전 다이제스트가 여기 쌓입니다."));
     return;
   }
+  document.getElementById("nav-n-archive").textContent = digests.length;
   // Flat index of every archived article, so a search returns matching ARTICLES
   // (not whole days). Each entry carries its own searchable text and the day it ran.
   const articles = [];
@@ -205,7 +351,9 @@ function renderArchive(data) {
   function showBrowse() {
     wrap.innerHTML = "";
     setNote("");
-    for (const d of digests) wrap.appendChild(archiveItem(d));
+    const days = el("div", "archive-days");
+    for (const d of digests) days.appendChild(archiveItem(d));
+    wrap.appendChild(days);
   }
 
   function search(q) {
@@ -221,8 +369,11 @@ function renderArchive(data) {
       wrap.appendChild(el("p", "empty", "검색 결과가 없습니다. 다른 키워드로 시도해 보세요."));
       return;
     }
-    const ul = el("ul", "digest-list");
-    for (const a of hits) ul.appendChild(digestItem(a.h, a.date));
+    const ul = el("ul", "entry-list");
+    for (const a of hits) {
+      const day = kst(a.date);
+      ul.appendChild(digestItem(a.h, { dateLabel: day ? day.date : a.date }));
+    }
     wrap.appendChild(ul);
   }
 
@@ -235,24 +386,60 @@ function renderArchive(data) {
   showBrowse();
 }
 
-const NEWS_PAGE = 24; // cards per "더 보기" step — rendering all 480+ at once is wasteful
+// Category / ecosystem filter chips. counts(label) is read on every refresh, so a
+// chip never promises rows the list won't show.
+function filterChips(bar, labels, onPick) {
+  bar.innerHTML = "";
+  const buttons = labels.map((label, i) => {
+    const btn = el("button", "filter" + (i === 0 ? " on" : ""));
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", String(i === 0));
+    btn.innerHTML = `${escapeHTML(label)}<span class="filter-n"></span>`;
+    btn.addEventListener("click", () => {
+      buttons.forEach((b, j) => {
+        b.classList.toggle("on", j === i);
+        b.setAttribute("aria-pressed", String(j === i));
+      });
+      onPick(label);
+    });
+    bar.appendChild(btn);
+    return btn;
+  });
+  return {
+    setCounts(countOf) {
+      buttons.forEach((b, i) => { b.querySelector(".filter-n").textContent = countOf(labels[i]); });
+    },
+  };
+}
+
+function moreButton(remaining, onClick) {
+  const more = el("button", "more", `더 보기 (${remaining}건 남음)`);
+  more.type = "button";
+  more.addEventListener("click", onClick);
+  return more;
+}
+
+const NEWS_PAGE = 24; // rows per "더 보기" step — rendering all 1,000+ at once is wasteful
 
 function newsCard(it) {
-  const card = el("article", "card");
-  card.innerHTML =
-    `<div class="card-top">` +
-    `<span class="badge cat-${escapeHTML(it.category)}">${escapeHTML(it.category)}</span>` +
-    `<span class="src">${escapeHTML(it.source)}</span>` +
-    `<time>${fmtDate(it.published)}</time>` +
-    `</div>` +
-    `<h3><a href="${escapeHTML(it.link)}" target="_blank" rel="noopener">${escapeHTML(it.title)}</a></h3>` +
-    (it.summary ? `<p>${escapeHTML(it.summary)}</p>` : "");
-  return card;
+  const pub = kst(it.published);
+  return entry({
+    tag: "article",
+    meta: [
+      catTag(it.category),
+      `<span>${escapeHTML(it.source)}</span>`,
+      // Many feeds publish a date only (midnight UTC), so a time would be invented.
+      pub && `<time class="code">${pub.date}</time>`,
+    ],
+    title: it.title,
+    link: it.link,
+    summary: it.summary,
+    bm: { category: it.category, source: it.source },
+  });
 }
 
 function renderNews(data) {
   const list = document.getElementById("news-list");
-  const filterBar = document.getElementById("filters");
   const items = (data && data.items) || [];
   if (!items.length) {
     list.appendChild(el("p", "empty", "뉴스를 불러오지 못했습니다. 잠시 후 다시 시도하세요."));
@@ -262,6 +449,9 @@ function renderNews(data) {
   const counts = { "전체": items.length };
   for (const i of items) counts[i.category] = (counts[i.category] || 0) + 1;
   const categories = ["전체", ...new Set(items.map((i) => i.category))];
+  document.getElementById("news-note").textContent = `총 ${items.length}건 · ${categories.length - 1}개 카테고리`;
+  document.getElementById("nav-n-news").textContent = items.length;
+
   let active = "전체";
   let query = "";
   let limit = NEWS_PAGE;
@@ -275,39 +465,26 @@ function renderNews(data) {
     );
     list.innerHTML = "";
     if (!shown.length) {
-      list.appendChild(el("p", "empty", "검색 결과가 없습니다. 다른 키워드나 카테고리를 시도해 보세요."));
+      list.appendChild(el("p", "empty", "검색 결과가 없습니다. 검색어를 지우거나 다른 카테고리를 골라 보세요."));
       return;
     }
-    for (const it of shown.slice(0, limit)) list.appendChild(newsCard(it));
+    const rows = el("div", "entry-list");
+    for (const it of shown.slice(0, limit)) rows.appendChild(newsCard(it));
+    list.appendChild(rows);
     if (shown.length > limit) {
-      const more = el("button", "more", `더 보기 <span class="more-n">+${shown.length - limit}</span>`);
-      more.addEventListener("click", () => { limit += NEWS_PAGE; draw(); });
-      list.appendChild(more);
+      list.appendChild(moreButton(shown.length - limit, () => { limit += NEWS_PAGE; draw(); }));
     }
   }
 
   if (searchInput) {
     searchInput.addEventListener("input", () => { query = searchInput.value; limit = NEWS_PAGE; draw(); });
   }
-
-  filterBar.innerHTML = "";
-  const buttons = categories.map((c) => {
-    const btn = el("button", "filter" + (c === active ? " on" : ""));
-    btn.setAttribute("aria-pressed", String(c === active));
-    btn.innerHTML = `${escapeHTML(c)} <span class="filter-n">${counts[c]}</span>`;
-    btn.addEventListener("click", () => {
-      active = c;
-      limit = NEWS_PAGE;
-      buttons.forEach((b, i) => {
-        const on = categories[i] === c;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      draw();
-    });
-    filterBar.appendChild(btn);
-    return btn;
+  const chips = filterChips(document.getElementById("filters"), categories, (c) => {
+    active = c;
+    limit = NEWS_PAGE;
+    draw();
   });
+  chips.setCounts((c) => counts[c]);
   draw();
 }
 
@@ -321,23 +498,26 @@ const SEC_ECOSYSTEMS = ["Java", "Spring", "Node", "Go", "Python", "Rust"];
 const SEC_MINOR = new Set(["MEDIUM", "LOW"]);
 
 function secItem(a) {
-  const li = el("li", "sec-item");
+  const pub = kst(a.published);
   const sev = a.severity
-    ? `<span class="sev sev-${escapeHTML(a.severity.toLowerCase())}">${escapeHTML(a.severity)}</span> `
-    : "";
-  li.innerHTML =
-    `<div class="digest-head">` +
-    `<span class="badge cat-${escapeHTML(a.ecosystem)}">${escapeHTML(a.ecosystem)}</span> ` +
-    sev +
-    `<a href="${escapeHTML(a.link)}" target="_blank" rel="noopener">${escapeHTML(a.title)}</a>` +
-    `</div>` +
-    `<div class="sec-meta"><span class="src">${escapeHTML(a.source)}</span> · <time>${fmtDate(a.published)}</time></div>`;
-  return li;
+    ? `<span class="sev sev-${escapeHTML(a.severity.toLowerCase())}">${escapeHTML(a.severity)}</span>`
+    : `<span class="sev sev-none">등급 미분류</span>`;
+  const id = a.ids && a.ids[0];
+  return entry({
+    meta: [
+      sev,
+      id && `<span class="code sec-id">${escapeHTML(id)}</span>`,
+      `<span>${escapeHTML(a.ecosystem)} · ${escapeHTML(a.source)}</span>`,
+      pub && `<time class="code">${pub.date}</time>`,
+    ],
+    title: a.title,
+    link: a.link,
+    bm: { category: `${a.ecosystem} 보안`, source: a.source },
+  });
 }
 
 function renderSecurity(data) {
   const list = document.getElementById("sec-list");
-  const filterBar = document.getElementById("sec-filters");
   const severeBox = document.getElementById("sec-severe");
   const since = Date.now() - SEC_DAYS * 86_400_000;
   const items = ((data && data.items) || []).filter((a) => a.published && new Date(a.published) >= since);
@@ -345,52 +525,33 @@ function renderSecurity(data) {
     list.appendChild(el("p", "empty", "최근 90일 보안 공지를 불러오지 못했습니다."));
     return;
   }
+  document.getElementById("nav-n-security").textContent = items.length;
   let active = "전체";
   let limit = SEC_PAGE;
-  const tabs = ["전체", ...SEC_ECOSYSTEMS];
 
   function draw() {
     const severeOnly = severeBox && severeBox.checked;
     const bySeverity = items.filter((a) => !severeOnly || !SEC_MINOR.has(a.severity));
     // Counts follow the severity toggle so a chip never promises rows it won't show.
-    buttons.forEach((b, i) => {
-      const t = tabs[i];
-      const n = t === "전체" ? bySeverity.length : bySeverity.filter((a) => a.ecosystem === t).length;
-      b.querySelector(".filter-n").textContent = n;
-    });
+    chips.setCounts((t) => (t === "전체" ? bySeverity.length : bySeverity.filter((a) => a.ecosystem === t).length));
     const shown = bySeverity.filter((a) => active === "전체" || a.ecosystem === active);
     list.innerHTML = "";
     if (!shown.length) {
       list.appendChild(el("p", "empty", "조건에 맞는 공지가 없습니다."));
       return;
     }
-    const ul = el("ul", "digest-list sec-list");
+    const ul = el("ul", "entry-list");
     for (const a of shown.slice(0, limit)) ul.appendChild(secItem(a));
     list.appendChild(ul);
     if (shown.length > limit) {
-      const more = el("button", "more", `더 보기 <span class="more-n">+${shown.length - limit}</span>`);
-      more.addEventListener("click", () => { limit += SEC_PAGE; draw(); });
-      list.appendChild(more);
+      list.appendChild(moreButton(shown.length - limit, () => { limit += SEC_PAGE; draw(); }));
     }
   }
 
-  filterBar.innerHTML = "";
-  const buttons = tabs.map((t) => {
-    const btn = el("button", "filter" + (t === active ? " on" : ""));
-    btn.setAttribute("aria-pressed", String(t === active));
-    btn.innerHTML = `${escapeHTML(t)} <span class="filter-n"></span>`;
-    btn.addEventListener("click", () => {
-      active = t;
-      limit = SEC_PAGE;
-      buttons.forEach((b, i) => {
-        const on = tabs[i] === t;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      draw();
-    });
-    filterBar.appendChild(btn);
-    return btn;
+  const chips = filterChips(document.getElementById("sec-filters"), ["전체", ...SEC_ECOSYSTEMS], (t) => {
+    active = t;
+    limit = SEC_PAGE;
+    draw();
   });
   if (severeBox) severeBox.addEventListener("change", () => { limit = SEC_PAGE; draw(); });
   draw();
@@ -404,25 +565,126 @@ function renderSources(data) {
     wrap.appendChild(el("p", "empty", "소스 정보를 불러오지 못했습니다."));
     return;
   }
+  document.getElementById("sources-note").textContent = `RSS 피드 ${cats.length}개 카테고리`;
+  document.getElementById("nav-n-sources").textContent = cats.length;
   for (const c of cats) {
     const block = el("div", "source-cat");
+    const sources = c.sources || [];
     block.innerHTML =
-      `<div class="source-cat-head">` +
-      `<span class="badge cat-${escapeHTML(c.category)}">${escapeHTML(c.category)}</span>` +
-      `<span class="source-count">${(c.sources || []).length}개 소스</span>` +
-      `</div>`;
-    const ul = el("ul", "source-links");
-    for (const s of c.sources || []) {
-      const li = el("li");
-      li.innerHTML = `<a href="${escapeHTML(s.url)}" target="_blank" rel="noopener">${escapeHTML(s.name)}</a>`;
-      ul.appendChild(li);
-    }
-    block.appendChild(ul);
+      `<h3>${catTag(c.category)}<span class="source-count">${sources.length}</span></h3>` +
+      `<ul class="source-links">` +
+      sources.map((s) => `<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener">${escapeHTML(s.name)}</a></li>`).join("") +
+      `</ul>`;
     wrap.appendChild(block);
   }
 }
 
+// --- navigation: active section, J/K and "/" shortcuts ------------------------
+// Height of whichever bar sticks to the top: the brand bar on desktop, the section
+// menu on phones.
+function stickyHeight() {
+  const mnav = document.querySelector(".mnav");
+  const bar = getComputedStyle(mnav).display !== "none" ? mnav : document.querySelector(".topbar");
+  return bar.offsetHeight;
+}
+
+function initScrollSpy() {
+  const links = [...document.querySelectorAll("[data-nav]")];
+  const sections = [...new Set(links.map((a) => a.getAttribute("href")))]
+    .map((h) => document.querySelector(h))
+    .filter(Boolean);
+  const mnav = document.querySelector(".mnav");
+  let current = null;
+  let queued = false;
+
+  function update() {
+    queued = false;
+    const line = stickyHeight() + 48;
+    const visible = sections.filter((s) => !s.hidden);
+    let next = visible[0];
+    for (const s of visible) if (s.getBoundingClientRect().top <= line) next = s;
+    const doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) next = visible[visible.length - 1];
+    if (!next || next === current) return;
+    current = next;
+    const href = "#" + next.id;
+    for (const a of links) {
+      const on = a.getAttribute("href") === href;
+      a.setAttribute("aria-current", String(on));
+      if (on && a.parentElement === mnav) {
+        // keep the active item in view in the one-line phone menu
+        const left = a.offsetLeft - 16;
+        if (left < mnav.scrollLeft || a.offsetLeft + a.offsetWidth > mnav.scrollLeft + mnav.clientWidth) mnav.scrollLeft = left;
+      }
+    }
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
+// J / K move between articles on screen; "/" jumps to the news search. Matched on
+// e.code so the keys still work with a Korean input method active.
+function moveEntry(dir) {
+  const entries = [...document.querySelectorAll("main .entry")].filter((n) => n.getClientRects().length);
+  const line = stickyHeight() + 24; // where scroll-margin-top parks an entry
+  const target = dir > 0
+    ? entries.find((n) => n.getBoundingClientRect().top > line + 4)
+    : entries.findLast((n) => n.getBoundingClientRect().top < line - 4);
+  if (!target) return;
+  target.scrollIntoView({ block: "start", behavior: "instant" });
+  const link = target.querySelector(".entry-title a");
+  if (link) link.focus({ preventScroll: true });
+}
+
+function initShortcuts() {
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    if (e.target.closest("input, textarea, select, [contenteditable]")) {
+      if (e.key === "Escape") e.target.blur();
+      return;
+    }
+    if (e.code === "KeyJ" || e.code === "KeyK") {
+      e.preventDefault();
+      moveEntry(e.code === "KeyJ" ? 1 : -1);
+    } else if (e.code === "Slash" && !e.shiftKey) {
+      e.preventDefault();
+      const search = document.getElementById("news-search");
+      search.scrollIntoView({ block: "center", behavior: "instant" });
+      search.focus({ preventScroll: true });
+    }
+  });
+}
+
+// Light / dark toggle. index.html applies the saved choice before first paint;
+// this keeps the button and the browser's theme-color in step with it.
+const THEME_KEY = "lesserpanda_theme";
+
+function initThemeToggle() {
+  const btn = document.getElementById("theme-btn");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
+    meta.content = dark ? "#151922" : "#F7F8FA";
+  };
+  btn.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme !== "dark";
+    if (dark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch { /* keep for this visit only */ }
+    sync();
+  });
+  sync();
+}
+
 (async function init() {
+  initShortcuts();
+  initThemeToggle();
   const [news, digest, archive, status, sources, security] = await Promise.all([
     loadJSON("data/news.json"),
     loadJSON("data/digest.json"),
@@ -432,13 +694,15 @@ function renderSources(data) {
     loadJSON("data/security.json"),
   ]);
   renderDigest(digest);
-  renderLastRun(status);
+  renderLastRun(status, digest);
   renderSecurity(security);
   renderNews(news);
   renderArchive(archive);
   renderSources(sources);
-  if (news && news.updated) {
-    document.getElementById("updated").textContent =
-      "뉴스 갱신: " + fmtDate(news.updated, KST_FULL) + " KST";
+  syncBookmarks();
+  const updated = kst(news && news.updated);
+  if (updated) {
+    document.getElementById("updated").textContent = `뉴스 갱신 ${updated.date.slice(5)} ${updated.time} KST`;
   }
+  initScrollSpy();
 })();
