@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30T11:00:52+09:00",
-  "count": 1166,
+  "updated": "2026-11-30T20:49:23+09:00",
+  "count": 1176,
   "items": [
     {
       "title": "This Week in Spring - December 1st, 2026",
@@ -11,6 +11,116 @@
       "ts": 1796083200,
       "published": "2026-12-01T00:00:00+00:00",
       "collected_at": "2026-11-30T10:59:50+09:00"
+    },
+    {
+      "title": "Edge AI in wonderland",
+      "link": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796037392,
+      "published": "2026-11-30T11:16:32+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "1.15.46",
+      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.46",
+      "source": "CrewAI",
+      "category": "Agents",
+      "summary": "What's Changed Features Add Jev Choice decision tool Create a temporary account when deploy or evals need a login Answer human feedback in chat and skip classification for exact options Give conversational agents a type…",
+      "ts": 1796034621,
+      "published": "2026-11-30T10:30:21+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "AI learns from us. How can we learn from AI?",
+      "link": "https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/",
+      "source": "MIT Tech Review",
+      "category": "AI",
+      "summary": "“Is data failing us?” That was the question AI reporter Grace Huckins set out to answer in their award-winning book proposal, which explored how AI was fundamentally changing science. The resulting book, The Prediction…",
+      "ts": 1796032800,
+      "published": "2026-11-30T10:00:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "Microsoft Foundry Adds an Optimization Loop for Production Agents",
+      "link": "https://www.infoq.com/news/2026/11/foundry-agent-optimizer-loop/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Microsoft has added continuous improvement to Microsoft Foundry, linking production traces, expert annotations, and evaluations to an agent optimizer that proposes and ranks changes to an agent's instructions, skills, a…",
+      "ts": 1796020260,
+      "published": "2026-11-30T06:31:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "Microsoft Foundry Adds an Optimization Loop for Production Agents",
+      "link": "https://www.infoq.com/news/2026/11/foundry-agent-optimizer-loop/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Microsoft has added continuous improvement to Microsoft Foundry, linking production traces, expert annotations, and evaluations to an agent optimizer that proposes and ranks changes to an agent's instructions, skills, a…",
+      "ts": 1796020260,
+      "published": "2026-11-30T06:31:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "JDK 28: jlink strip-debug Plugin Filters External Debug Symbols - Quality Outreach Heads-up",
+      "link": "https://inside.java/2026/11/30/quality-heads-up/",
+      "source": "Inside Java",
+      "category": "Java",
+      "summary": "jlink strip-debug plugin now omits external native debug files from input modules.",
+      "ts": 1795996800,
+      "published": "2026-11-30T00:00:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "Zero-Boilerplate Tests of Database and UI, with TestContainers, FlowLogix and Jakarta EE",
+      "link": "https://foojay.io/today/no-boilerplate-jee-testing/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Arquillian tests used to be hard to set up and slow. Now a Jakarta EE test, UI tests included, is two annotations. No deployment method and no setup, and quick execution.",
+      "ts": 1795996800,
+      "published": "2026-11-30T00:00:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "Type-Safe SQL with jOOQ and Embedded Analytics with DuckDB",
+      "link": "https://foojay.io/today/jooq-with-duckdb/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Combine jOOQ's type-safe SQL builder with DuckDB's analytical engine for powerful Java data applications.",
+      "ts": 1795996800,
+      "published": "2026-11-30T00:00:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "Foojay Podcast #106: Are We Still Writing Code? How AI Changes the Way Java Developers Work",
+      "link": "https://foojay.io/today/foojay-podcast-106/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Anton Arhipov of JetBrains reacts to four JFall interviews on code quality, junior developers, the cost of AI and keeping your hands on the code.",
+      "ts": 1795996800,
+      "published": "2026-11-30T00:00:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "An Introduction to OpenID AuthZEN and authzen-enforcer, a Java SDK",
+      "link": "https://foojay.io/today/an-introduction-to-openid-authzen-and-authzen-enforcer/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "An introduction to OpenID AuthZEN, the standard API between PEPs and PDPs, with Keycloak as the PDP and authzen-enforcer, a Java SDK.",
+      "ts": 1795996800,
+      "published": "2026-11-30T00:00:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "From ChatMemory to the Session API in Spring AI 2.1",
+      "link": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "Spring AI: Session API | Migrating to Session Memory | Demo With Spring AI 2.1, the ChatMemory API, its repositories and the MessageChatMemoryAdvisor are deprecated, and they will be removed in Spring AI 3.0.0. The depr…",
+      "ts": 1795996800,
+      "published": "2026-11-30T00:00:00+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
     },
     {
       "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
@@ -31,6 +141,26 @@
       "ts": 1795991302,
       "published": "2026-11-29T22:28:22+00:00",
       "collected_at": "2026-11-30T10:59:50+09:00"
+    },
+    {
+      "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
+      "link": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3 Comments URL: https://news.ycombinator.com/item?id=50692564 Points: 289 # Comments: 191",
+      "ts": 1795988762,
+      "published": "2026-11-29T21:46:02+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
+    },
+    {
+      "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+      "link": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://twitter.com/AndrewCurran_/status/2127127873802911864 Comments URL: https://news.ycombinator.com/item?id=50691466 Points: 476 # Comments: 407",
+      "ts": 1795982042,
+      "published": "2026-11-29T19:54:02+00:00",
+      "collected_at": "2026-11-30T20:49:02+09:00"
     },
     {
       "title": "Paper Tiger: A short and sincere review",
@@ -11631,36 +11761,6 @@
       "ts": 1793448000,
       "published": "2026-10-31T12:00:00+00:00",
       "collected_at": "2026-10-31T22:27:29+09:00"
-    },
-    {
-      "title": "Kubernetes Confidential Containers Get Fortanix Attestation and Key Management",
-      "link": "https://www.infoq.com/news/2026/10/k8s-confidential-containers/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Fortanix's CoCo integration connects workload attestation to decryption-key release for Kubernetes AI workloads. GPU-verification settings affect protection, while upstream Trustee and Azure Secure Key Release offer alt…",
-      "ts": 1793434680,
-      "published": "2026-10-31T08:18:00+00:00",
-      "collected_at": "2026-10-31T22:27:29+09:00"
-    },
-    {
-      "title": "Google Discloses PageBreak AI Security Agent That Found 500+ XSS Bugs",
-      "link": "https://www.infoq.com/news/2026/10/google-pagebreak-security-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "According to a paper published by Google, its AI-powered security agent has uncovered more than 500 XSS vulnerabilities across its web applications since entering full operation in January. PageBreak uses Gemini models…",
-      "ts": 1793427600,
-      "published": "2026-10-31T06:20:00+00:00",
-      "collected_at": "2026-10-31T15:47:52+09:00"
-    },
-    {
-      "title": "[AINews] Google admits AI Mode hurts Search revenue; -15% $500B drop worst since 2004 IPO. AI Bear Market coming?",
-      "link": "https://latent.space/p/ainews-google-admits-ai-mode-hurts-search-revenue-15-500b-drop-worst-since-2004-ipo-ai-bear-market-c/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "It turns out you cannot have your cake AND eat it",
-      "ts": 1793422848,
-      "published": "2026-10-31T05:00:48+00:00",
-      "collected_at": "2026-10-31T15:47:52+09:00"
     }
   ]
 }
