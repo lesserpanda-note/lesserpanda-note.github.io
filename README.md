@@ -48,10 +48,15 @@ security-announce@python.org(Python), rust-lang/rust·cargo 의 GitHub 보안 �
 
 `scripts/fetch_news.py` 의 `FEEDS` 에서 관리한다.
 
-- **Java** (Kotlin·JVM 포함): Inside Java, InfoQ Java, Foojay, Hibernate, Kotlin
+- **Java** (JVM): Inside Java, InfoQ Java, Foojay, Hibernate
+- **Kotlin**: Kotlin (JetBrains 블로그)
 - **Spring**: Spring Blog (Spring Boot 릴리스 포함), Spring Security (CVE 권고)
+- **Node**: Node.js Blog (릴리스), Node.js Security (보안 릴리스)
+- **Go**: Go Blog, Go Releases (golang/go 릴리스 태그)
+- **Rust**: Rust Blog, Rust Releases (rust-lang/rust 릴리스 태그)
+- **TypeScript**: TypeScript Blog, TypeScript Releases (microsoft/TypeScript 릴리스 태그)
 - **AI** (모델·LLM 트렌드 포함): OpenAI, DeepMind, Google AI, Hugging Face, MIT Tech Review, InfoQ AI/ML, Anthropic, Ollama, Ahead of AI, Import AI, Hacker News (Grok / Llama / Anthropic), Transformers (라이브러리 릴리스)
-- **Agents**: Anthropic Engineering, Claude Blog, claude.dev, MCP Blog, Simon Willison, Latent Space, Hacker News (Claude Code / 에이전트 / 컨텍스트 엔지니어링 / MCP), 프레임워크 릴리스 (MCP servers · LangGraph · Pydantic AI · OpenAI Agents SDK · LlamaIndex · CrewAI)
+- **Agents**: Anthropic Engineering, Claude Blog, claude.dev, MCP Blog, Simon Willison, Latent Space, Hacker News (Claude Code / 에이전트 / 컨텍스트 엔지니어링 / MCP), 프레임워크 릴리스 (MCP servers · Pydantic AI · LlamaIndex · CrewAI)
 - **Architecture**: InfoQ Architecture, Martin Fowler, Cloudflare, GitHub Security, GitHub Engineering, Netflix TechBlog, Meta Engineering, 토스·카카오·NAVER D2·당근 기술블로그
 - **Python**: Real Python, Python Insider, Astral (uv·ruff), PyPI Blog·Socket (공급망·보안)
 - **DataScience**: KDnuggets, Towards Data Science, Statistical Modeling, NumPy·pandas (라이브러리 릴리스) — 실무 예측모델(scikit-learn·XGBoost·표 데이터·특성공학·통계기법). LLM·agent·RAG 글은 제목 기준으로 AI·Agents 에 자동 재분류(`reclassify`)한다.
