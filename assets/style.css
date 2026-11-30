@@ -24,23 +24,25 @@
   --topbar-h: 48px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #151922;
-    --bg-bright: #2C303A;
-    --surface-low: #181C25;
-    --surface: #1E222D;
-    --ink: #F7F8FA;
-    --ink-2: #C3C6D3;
-    --line: #2C303A;
-    --primary: #B9C3FF;
-    --error: #FFB4AB;
-    --on-error: #690005;
-    --error-c: #93000B;
-    --on-error-c: #FFDAD6;
-    --warn-c: #653E00;
-    --on-warn-c: #FFDDB8;
-  }
+/* Light is the default, as in the mock-up; the top-bar toggle sets data-theme="dark"
+   on <html> (saved in localStorage, applied before first paint in index.html). */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151922;
+  --bg-bright: #2C303A;
+  --surface-low: #181C25;
+  --surface: #1E222D;
+  --ink: #F7F8FA;
+  --ink-2: #C3C6D3;
+  --line: #2C303A;
+  --primary: #B9C3FF;
+  --error: #FFB4AB;
+  --on-error: #690005;
+  --error-c: #93000B;
+  --on-error-c: #FFDAD6;
+  --warn-c: #653E00;
+  --on-warn-c: #FFDDB8;
 }
 
 * { box-sizing: border-box; }
@@ -121,6 +123,20 @@ a:hover { text-decoration: underline; }
 .topbar-meta { display: flex; align-items: center; gap: 20px; min-width: 0; }
 .topbar-updated { font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; }
 .topbar-sep { color: var(--line); }
+.theme-btn {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color var(--fast), background-color var(--fast);
+}
+.theme-btn:hover { color: var(--ink); background: var(--surface-low); }
+.theme-btn .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-btn .icon-moon { display: none; }
 .bm-link {
   display: inline-flex;
   align-items: center;

@@ -6,8 +6,16 @@
   <title>lesserpanda-note · Java · Spring · Node · Rust · AI</title>
   <meta name="description" content="Java, Spring Boot, Kotlin, Node.js, Go, Rust, TypeScript, AI 최신 뉴스와 매일 다이제스트" />
   <link rel="canonical" href="https://lesserpanda-note.github.io/" />
-  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151922" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <script>
+    // Apply the saved theme before first paint so a dark choice never flashes white.
+    try {
+      if (localStorage.getItem("lesserpanda_theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        document.querySelector('meta[name="theme-color"]').content = "#151922";
+      }
+    } catch { /* storage blocked: stay light */ }
+  </script>
 
   <!-- Open Graph / Twitter — link previews on Slack, KakaoTalk, X, etc. -->
   <meta property="og:type" content="website" />
@@ -44,6 +52,15 @@
       <div class="topbar-meta">
         <span class="mono topbar-updated" id="updated"></span>
         <span class="topbar-sep" aria-hidden="true">|</span>
+        <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" aria-label="다크 모드로 전환">
+          <svg class="icon icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" stroke-linejoin="round" />
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke-linecap="round" />
+          </svg>
+        </button>
         <a class="bm-link" href="#bookmarks">
           <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z" />
