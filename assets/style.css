@@ -16,8 +16,11 @@
   --warn-c: #FFDDB8;
   --on-warn-c: #2A1700;
 
-  --font-display: "Archivo", "Noto Sans KR", sans-serif;
-  --font-body: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  /* Pretendard sets Hangul and Latin to one rhythm, which mixed Korean summaries
+     under English titles need; headings use it too (Archivo had no Hangul). */
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: var(--font-body);
   --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --fast: 100ms ease-out;
@@ -61,6 +64,7 @@ body {
   font-size: 14px;
   line-height: 22px;
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all; /* break Korean between words, not inside them */
 }
 
 ::selection { background: #DDE1FF; color: #001257; }
@@ -70,7 +74,10 @@ a:hover { text-decoration: underline; }
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
 
-.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* .mono = aligned digits in the body face (safe for Korean labels);
+   .code = the monospace face, only for digits and identifiers (it has no Hangul). */
+.mono { font-variant-numeric: tabular-nums; }
+.code { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .icon { width: 16px; height: 16px; flex: none; }
 [hidden] { display: none !important; }
 
@@ -274,8 +281,30 @@ h1, h2, h3 { margin: 0; }
   letter-spacing: 0.2px;
   color: var(--ink-2);
 }
-.entry-meta .mono { font-weight: 400; letter-spacing: 0; }
-.entry-cat { font-weight: 600; color: var(--ink); }
+.entry-meta .mono, .entry-meta .code { font-weight: 400; letter-spacing: 0; }
+.entry-cat { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+.entry-cat::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat, var(--line));
+}
+/* category hues from the previous design; Kotlin, Go and TypeScript are nudged off
+   AI, DataScience and Python, which their brand colours would otherwise sit on */
+.cat-Java { --cat: #e76f00; }
+.cat-Kotlin { --cat: #6a2ee8; }
+.cat-Spring { --cat: #6db33f; }
+.cat-Node { --cat: #3d7a2f; }
+.cat-Go { --cat: #0098bd; }
+.cat-Rust { --cat: #c0392b; }
+.cat-TypeScript { --cat: #1d4ed8; }
+.cat-AI { --cat: #7c3aed; }
+.cat-Agents { --cat: #0d9488; }
+.cat-LLM { --cat: #db2777; }
+.cat-Architecture { --cat: #64748b; }
+.cat-Python { --cat: #3776ab; }
+.cat-DataScience { --cat: #06b6d4; }
 .entry-title { font-size: 16px; line-height: 1.45; font-weight: 600; letter-spacing: -0.1px; margin-bottom: 6px; }
 .entry-lead .entry-title { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 8px; }
 .entry-summary { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-2); }

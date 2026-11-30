@@ -179,7 +179,7 @@ function syncBookmarks() {
       return (
         `<article class="entry">` +
         entryMeta([
-          b.category && `<span class="entry-cat">${escapeHTML(b.category)}</span>`,
+          b.category && catTag(b.category),
           b.source && `<span>${escapeHTML(b.source)}</span>`,
           saved && `<span class="mono">보관 ${saved.date} ${saved.time} KST</span>`,
         ]) +
@@ -208,6 +208,12 @@ document.addEventListener("click", (e) => {
 const CHEVRON =
   `<svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">` +
   `<path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Category label with its colour dot. "Spring 보안" (a saved advisory) takes Spring's colour.
+function catTag(category) {
+  const key = String(category).split(" ")[0];
+  return `<span class="entry-cat cat-${escapeHTML(key)}">${escapeHTML(category)}</span>`;
+}
 
 // Meta line "Category · Source · date"; falsy parts are dropped.
 function entryMeta(parts) {
@@ -241,9 +247,9 @@ function digestItem(h, { dateLabel, lead } = {}) {
     lead,
     heading: lead ? "h2" : "h3",
     meta: [
-      `<span class="entry-cat">${escapeHTML(h.category)}</span>`,
+      catTag(h.category),
       h.source && `<span>${escapeHTML(h.source)}</span>`,
-      dateLabel && `<span class="mono">${escapeHTML(dateLabel)}</span>`,
+      dateLabel && `<span class="code">${escapeHTML(dateLabel)}</span>`,
     ],
     title: h.title,
     link: h.link,
@@ -420,10 +426,10 @@ function newsCard(it) {
   return entry({
     tag: "article",
     meta: [
-      `<span class="entry-cat">${escapeHTML(it.category)}</span>`,
+      catTag(it.category),
       `<span>${escapeHTML(it.source)}</span>`,
       // Many feeds publish a date only (midnight UTC), so a time would be invented.
-      pub && `<time class="mono">${pub.date}</time>`,
+      pub && `<time class="code">${pub.date}</time>`,
     ],
     title: it.title,
     link: it.link,
@@ -500,9 +506,9 @@ function secItem(a) {
   return entry({
     meta: [
       sev,
-      id && `<span class="mono sec-id">${escapeHTML(id)}</span>`,
+      id && `<span class="code sec-id">${escapeHTML(id)}</span>`,
       `<span>${escapeHTML(a.ecosystem)} · ${escapeHTML(a.source)}</span>`,
-      pub && `<time class="mono">${pub.date}</time>`,
+      pub && `<time class="code">${pub.date}</time>`,
     ],
     title: a.title,
     link: a.link,
@@ -565,7 +571,7 @@ function renderSources(data) {
     const block = el("div", "source-cat");
     const sources = c.sources || [];
     block.innerHTML =
-      `<h3 class="mono">${escapeHTML(c.category)}<span class="source-count">${sources.length}</span></h3>` +
+      `<h3>${catTag(c.category)}<span class="source-count">${sources.length}</span></h3>` +
       `<ul class="source-links">` +
       sources.map((s) => `<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener">${escapeHTML(s.name)}</a></li>`).join("") +
       `</ul>`;
