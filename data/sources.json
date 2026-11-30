@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07-15T00:10:18.041016+00:00",
+  "updated": "2026-11-30T14:29:14.534040+00:00",
   "categories": [
     {
       "category": "Java",
@@ -17,6 +17,15 @@
           "url": "https://foojay.io/"
         },
         {
+          "name": "Hibernate",
+          "url": "https://in.relation.to/"
+        }
+      ]
+    },
+    {
+      "category": "Kotlin",
+      "sources": [
+        {
           "name": "Kotlin",
           "url": "https://blog.jetbrains.com/"
         }
@@ -28,12 +37,76 @@
         {
           "name": "Spring Blog",
           "url": "https://spring.io/"
+        },
+        {
+          "name": "Spring Security",
+          "url": "https://spring.io/"
+        }
+      ]
+    },
+    {
+      "category": "Node",
+      "sources": [
+        {
+          "name": "Node.js Blog",
+          "url": "https://nodejs.org/"
+        },
+        {
+          "name": "Node.js Security",
+          "url": "https://nodejs.org/"
+        }
+      ]
+    },
+    {
+      "category": "Go",
+      "sources": [
+        {
+          "name": "Go Blog",
+          "url": "https://go.dev/"
+        },
+        {
+          "name": "Go Releases",
+          "url": "https://github.com/golang/go"
+        }
+      ]
+    },
+    {
+      "category": "Rust",
+      "sources": [
+        {
+          "name": "Rust Blog",
+          "url": "https://blog.rust-lang.org/"
+        },
+        {
+          "name": "Rust Releases",
+          "url": "https://github.com/rust-lang/rust"
+        }
+      ]
+    },
+    {
+      "category": "TypeScript",
+      "sources": [
+        {
+          "name": "TypeScript Blog",
+          "url": "https://devblogs.microsoft.com/"
+        },
+        {
+          "name": "TypeScript Releases",
+          "url": "https://github.com/microsoft/TypeScript"
         }
       ]
     },
     {
       "category": "AI",
       "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/"
+        },
+        {
+          "name": "DeepMind",
+          "url": "https://deepmind.google/"
+        },
         {
           "name": "Google AI",
           "url": "https://blog.google/"
@@ -55,6 +128,10 @@
           "url": "https://www.anthropic.com/news"
         },
         {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/"
+        },
+        {
           "name": "Ollama",
           "url": "https://ollama.com/"
         },
@@ -64,11 +141,7 @@
         },
         {
           "name": "Import AI",
-          "url": "https://importai.substack.com/"
-        },
-        {
-          "name": "Hacker News",
-          "url": "https://news.ycombinator.com/"
+          "url": "https://jack-clark.net/"
         },
         {
           "name": "Transformers",
@@ -80,6 +153,18 @@
       "category": "Agents",
       "sources": [
         {
+          "name": "Anthropic Engineering",
+          "url": "https://www.anthropic.com/news"
+        },
+        {
+          "name": "Claude Blog",
+          "url": "https://claude.com/"
+        },
+        {
+          "name": "claude.dev",
+          "url": "https://claude.dev/"
+        },
+        {
           "name": "Simon Willison",
           "url": "https://simonwillison.net/"
         },
@@ -88,28 +173,20 @@
           "url": "https://www.latent.space/"
         },
         {
-          "name": "Eugene Yan",
-          "url": "https://eugeneyan.com/"
-        },
-        {
           "name": "Hacker News",
           "url": "https://news.ycombinator.com/"
+        },
+        {
+          "name": "MCP Blog",
+          "url": "https://blog.modelcontextprotocol.io/"
         },
         {
           "name": "MCP servers",
           "url": "https://github.com/modelcontextprotocol/servers"
         },
         {
-          "name": "LangGraph",
-          "url": "https://github.com/langchain-ai/langgraph"
-        },
-        {
           "name": "Pydantic AI",
           "url": "https://github.com/pydantic/pydantic-ai"
-        },
-        {
-          "name": "OpenAI Agents SDK",
-          "url": "https://github.com/openai/openai-agents-python"
         },
         {
           "name": "LlamaIndex",
@@ -118,10 +195,6 @@
         {
           "name": "CrewAI",
           "url": "https://github.com/crewAIInc/crewAI"
-        },
-        {
-          "name": "Agent Framework",
-          "url": "https://github.com/microsoft/agent-framework"
         }
       ]
     },
@@ -135,6 +208,42 @@
         {
           "name": "Martin Fowler",
           "url": "https://martinfowler.com/"
+        },
+        {
+          "name": "Cloudflare",
+          "url": "https://blog.cloudflare.com/"
+        },
+        {
+          "name": "GitHub Security",
+          "url": "https://github.blog/"
+        },
+        {
+          "name": "GitHub Engineering",
+          "url": "https://github.blog/"
+        },
+        {
+          "name": "Netflix TechBlog",
+          "url": "https://netflixtechblog.com/"
+        },
+        {
+          "name": "Meta Engineering",
+          "url": "https://engineering.fb.com/"
+        },
+        {
+          "name": "Toss Tech",
+          "url": "https://toss.tech/"
+        },
+        {
+          "name": "Kakao Tech",
+          "url": "https://tech.kakao.com/"
+        },
+        {
+          "name": "NAVER D2",
+          "url": "https://d2.naver.com/"
+        },
+        {
+          "name": "Daangn Tech",
+          "url": "https://medium.com/daangn"
         }
       ]
     },
@@ -150,12 +259,16 @@
           "url": "https://blog.python.org/"
         },
         {
-          "name": "Python Speed",
-          "url": "https://pythonspeed.com/"
+          "name": "Astral",
+          "url": "https://astral.sh/"
         },
         {
           "name": "PyPI Blog",
           "url": "https://blog.pypi.org/"
+        },
+        {
+          "name": "Socket",
+          "url": "https://socket.dev/"
         }
       ]
     },
@@ -163,16 +276,8 @@
       "category": "DataScience",
       "sources": [
         {
-          "name": "ML Mastery",
-          "url": "https://machinelearningmastery.com/"
-        },
-        {
           "name": "KDnuggets",
           "url": "https://www.kdnuggets.com/"
-        },
-        {
-          "name": "Analytics Vidhya",
-          "url": "https://www.analyticsvidhya.com/"
         },
         {
           "name": "Towards Data Science",
