@@ -6,8 +6,16 @@
   <title>lesserpanda-note · Java · Spring · Node · Rust · AI</title>
   <meta name="description" content="Java, Spring Boot, Kotlin, Node.js, Go, Rust, TypeScript, AI 최신 뉴스와 매일 다이제스트" />
   <link rel="canonical" href="https://lesserpanda-note.github.io/" />
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <script>
+    // Apply the saved theme before first paint so a dark choice never flashes white.
+    try {
+      if (localStorage.getItem("lesserpanda_theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        document.querySelector('meta[name="theme-color"]').content = "#151922";
+      }
+    } catch { /* storage blocked: stay light */ }
+  </script>
 
   <!-- Open Graph / Twitter — link previews on Slack, KakaoTalk, X, etc. -->
   <meta property="og:type" content="website" />
@@ -20,76 +28,166 @@
   <meta name="twitter:title" content="lesserpanda-note · Java · Spring · Node · Rust · AI" />
   <meta name="twitter:description" content="Java, Spring Boot, Kotlin, Node.js, Go, Rust, TypeScript, AI 최신 뉴스와 매일 다이제스트" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" />
   <link rel="stylesheet" href="assets/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐼</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
-  <header class="site-header">
-    <h1>🐼 lesserpanda-note</h1>
-    <p class="tagline">Java · Spring · Kotlin · Node.js · Go · Rust · TypeScript · AI — 최신 뉴스 &amp; 데일리 다이제스트</p>
-    <p class="updated" id="updated"></p>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#digest">
+        <svg class="logo" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <path class="logo-ink" d="M5 13L7.5 3.5L13.5 8.5H18.5L24.5 3.5L27 13L29 18L24 25.5L16 28.5L8 25.5L3 18L5 13Z" />
+          <rect class="logo-paper" x="7.5" y="14.5" width="17" height="4.5" rx="2.25" />
+          <rect class="logo-ink" x="10.5" y="15.8" width="2.5" height="2" rx="1" />
+          <rect class="logo-ink" x="19" y="15.8" width="2.5" height="2" rx="1" />
+          <path class="logo-line" d="M16 8.5V14.5" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+        <span>lesserpanda-note</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="mono topbar-updated" id="updated"></span>
+        <span class="topbar-sep" aria-hidden="true">|</span>
+        <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" aria-label="다크 모드로 전환">
+          <svg class="icon icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" stroke-linejoin="round" />
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3" stroke-linecap="round" />
+          </svg>
+        </button>
+        <a class="bm-link" href="#bookmarks">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h5A1.5 1.5 0 0 1 12 2.5v11.8a.4.4 0 0 1-.64.32L8 12.1l-3.36 2.52a.4.4 0 0 1-.64-.32V2.5Z" />
+          </svg>
+          <span>내 보관함</span>
+          <span class="mono" data-bm-count="paren">(0)</span>
+        </a>
+      </div>
+    </div>
   </header>
+
+  <nav class="mnav" aria-label="섹션 메뉴">
+    <a href="#digest" data-nav>오늘 다이제스트</a>
+    <a href="#security" data-nav>보안 공지</a>
+    <a href="#news" data-nav>최신 뉴스</a>
+    <a href="#archive" data-nav>아카이브</a>
+    <a href="#sources" data-nav>카테고리별 소스</a>
+    <a href="#bookmarks" data-nav>내 보관함</a>
+  </nav>
 
   <div class="layout">
     <aside class="sidebar">
-      <nav aria-label="섹션 이동">
-        <a href="#digest">🧭 오늘 다이제스트</a>
-        <a href="#security">🛡️ 보안 공지</a>
-        <a href="#news">📰 뉴스</a>
-        <a href="#archive">🗂️ 아카이브</a>
-        <a href="#sources">🔎 소스</a>
+      <nav aria-label="섹션 메뉴">
+        <p class="nav-label code">Sections</p>
+        <ul class="nav-list">
+          <li><a href="#digest" data-nav><span>오늘 다이제스트</span></a></li>
+          <li><a href="#security" data-nav><span>보안 공지</span><span class="code nav-n" id="nav-n-security"></span></a></li>
+          <li><a href="#news" data-nav><span>최신 뉴스</span><span class="code nav-n" id="nav-n-news"></span></a></li>
+          <li><a href="#archive" data-nav><span>아카이브</span><span class="code nav-n" id="nav-n-archive"></span></a></li>
+          <li><a href="#sources" data-nav><span>카테고리별 소스</span><span class="code nav-n" id="nav-n-sources"></span></a></li>
+          <li><a href="#bookmarks" data-nav><span>내 보관함</span><span class="code nav-n" data-bm-count="plain">0</span></a></li>
+        </ul>
       </nav>
+      <div class="shortcuts mono">
+        <p>단축키 <kbd>J</kbd> / <kbd>K</kbd> 기사 이동</p>
+        <p>단축키 <kbd>/</kbd> 뉴스 검색</p>
+      </div>
     </aside>
 
     <main id="main">
-      <section id="digest" class="panel">
-        <h2>🧭 오늘 다이제스트</h2>
-        <p class="digest-updated" id="last-run"></p>
-        <p class="digest-updated" id="digest-updated"></p>
+      <section id="digest" class="section">
+        <p class="mono dateline" id="digest-date"></p>
+        <div class="digest-titlebar">
+          <h1>오늘 다이제스트</h1>
+          <div class="mono digest-times">
+            <span id="digest-updated"></span>
+            <span id="last-run"></span>
+          </div>
+        </div>
         <div id="digest-body"></div>
       </section>
 
-      <section id="security" class="panel">
-        <div class="panel-head">
-          <h2>🛡️ 보안 공지</h2>
-          <label class="sec-toggle"><input type="checkbox" id="sec-severe" /> Medium·Low 숨기기</label>
+      <section id="security" class="section">
+        <div class="section-head">
+          <h2>보안 공지</h2>
+          <span class="mono section-note">최근 90일 공식 공지 · 최신순</span>
         </div>
-        <p class="sources-intro">Java·Spring·Node·Go·Python·Rust 공식 사이트의 보안 공지를 최근 90일치 모았습니다. 제목을 누르면 원문 공지로 갑니다.</p>
-        <div class="filters" id="sec-filters"></div>
+        <div class="toolbar">
+          <div class="filters" id="sec-filters" role="group" aria-label="보안 공지 생태계 필터"></div>
+          <label class="sec-toggle"><input type="checkbox" id="sec-severe" /> <span>Medium·Low 숨기기</span></label>
+        </div>
         <div id="sec-list"></div>
       </section>
 
-      <section id="news" class="panel">
-        <div class="panel-head">
-          <h2>📰 최신 뉴스</h2>
-          <input type="search" id="news-search" class="search" placeholder="뉴스 검색…"
-                 aria-label="뉴스 검색" autocomplete="off" />
+      <section id="news" class="section">
+        <div class="section-head">
+          <h2>최신 뉴스</h2>
+          <span class="mono section-note" id="news-note"></span>
         </div>
-        <div class="filters" id="filters"></div>
-        <div id="news-list" class="news-grid"></div>
+        <div class="toolbar toolbar-stack">
+          <div class="search-wrap">
+            <svg class="icon search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="news-search" class="search" placeholder="제목, 출처, 키워드로 최신 뉴스 검색…"
+                   aria-label="뉴스 검색" autocomplete="off" />
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+        </div>
+        <div id="news-list"></div>
       </section>
 
-      <section id="archive" class="panel">
-        <div class="panel-head">
-          <h2>🗂️ 아카이브</h2>
-          <input type="search" id="archive-search" class="search" placeholder="검색… (예: 예측 모델, RAG)"
-                 aria-label="아카이브 검색" autocomplete="off" />
+      <section id="archive" class="section">
+        <div class="section-head">
+          <h2>아카이브</h2>
+          <span class="mono section-note">지난 다이제스트 기록</span>
         </div>
-        <p class="search-note" id="archive-search-note" hidden></p>
-        <div id="archive-list" class="archive"></div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="icon search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="archive-search" class="search" placeholder="아카이브 기사 검색 (예: 예측 모델, RAG)…"
+                   aria-label="아카이브 검색" autocomplete="off" />
+          </div>
+        </div>
+        <p class="search-note mono" id="archive-search-note" hidden></p>
+        <div id="archive-list"></div>
       </section>
 
-      <section id="sources" class="panel">
-        <h2>🔎 카테고리별 소스</h2>
-        <p class="sources-intro">각 카테고리 뉴스가 어떤 매체(RSS)에서 자동 수집되는지 정리했습니다.</p>
+      <section id="sources" class="section">
+        <div class="section-head section-head-rule">
+          <h2>카테고리별 소스</h2>
+          <span class="mono section-note" id="sources-note"></span>
+        </div>
+        <p class="section-intro">각 카테고리 뉴스가 어떤 매체(RSS)에서 자동 수집되는지 정리했습니다.</p>
         <div id="sources-list"></div>
+      </section>
+
+      <section id="bookmarks" class="section">
+        <div class="section-head section-head-rule">
+          <h2>내 보관함</h2>
+          <span class="mono section-note" id="bookmarks-note"></span>
+        </div>
+        <div id="bookmarks-list" class="entry-list"></div>
+        <div id="bookmarks-empty" class="empty-state" hidden>
+          <p class="empty-title">보관한 기사가 없습니다</p>
+          <p class="empty-desc">기사 오른쪽의 북마크 아이콘을 눌러 나중에 읽을 글을 모아 보세요. 보관함은 이 브라우저에만 저장됩니다.</p>
+          <p><a href="#digest">오늘 다이제스트 보기</a></p>
+        </div>
       </section>
     </main>
   </div>
 
   <footer class="site-footer">
-    <p>RSS 자동 수집 · 6시간마다 갱신 · 다이제스트 매일 09:00 KST ·
+    <p>RSS 자동 수집 · 매시간 갱신 · 다이제스트 매일 09:39 KST ·
       <a href="https://github.com/lesserpanda-note/lesserpanda-note.github.io">GitHub</a>
     </p>
   </footer>
