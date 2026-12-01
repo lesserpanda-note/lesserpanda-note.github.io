@@ -144,17 +144,31 @@ function bmButton(rec) {
   );
 }
 
-function toggleBookmark(url) {
-  if (isSaved(url)) {
-    bookmarks = bookmarks.filter((b) => b.url !== url);
-  } else {
-    const rec = bmInfo.get(url);
-    if (!rec) return;
-    bookmarks.unshift({ ...rec, savedAt: new Date().toISOString() });
-  }
+// Every change starts from what is stored now, so a save in another open tab is
+// not overwritten by this tab's older copy.
+function updateBookmarks(change) {
+  bookmarks = loadBookmarks();
+  change();
   saveBookmarks();
   syncBookmarks();
 }
+
+function toggleBookmark(url) {
+  updateBookmarks(() => {
+    if (isSaved(url)) {
+      bookmarks = bookmarks.filter((b) => b.url !== url);
+    } else if (bmInfo.has(url)) {
+      bookmarks.unshift({ ...bmInfo.get(url), savedAt: new Date().toISOString() });
+    }
+  });
+}
+
+// Another tab changed the bookmarks: show them here too.
+window.addEventListener("storage", (e) => {
+  if (e.key !== BM_KEY && e.key !== null) return;
+  bookmarks = loadBookmarks();
+  syncBookmarks();
+});
 
 function syncBookmarks() {
   const saved = new Set(bookmarks.map((b) => b.url));
@@ -198,9 +212,8 @@ document.addEventListener("click", (e) => {
   if (btn) { toggleBookmark(btn.dataset.bm); return; }
   const remove = e.target.closest("[data-bm-remove]");
   if (remove) {
-    bookmarks = bookmarks.filter((b) => b.url !== remove.dataset.bmRemove);
-    saveBookmarks();
-    syncBookmarks();
+    const url = remove.dataset.bmRemove;
+    updateBookmarks(() => { bookmarks = bookmarks.filter((b) => b.url !== url); });
   }
 });
 
@@ -224,12 +237,12 @@ function entryMeta(parts) {
 
 // One article row shared by every list: meta line, linked title, bookmark toggle,
 // optional summary and a collapsible detail.
-function entry({ tag = "li", lead = false, heading = "h3", meta, title, link, summary, detail, bm }) {
+function entry({ tag = "li", lead = false, meta, title, link, summary, detail, bm }) {
   const node = el(tag, "entry" + (lead ? " entry-lead" : ""));
   node.innerHTML =
     `<div class="entry-row"><div class="entry-main">` +
     entryMeta(meta) +
-    `<${heading} class="entry-title"><a href="${escapeHTML(link)}" target="_blank" rel="noopener">${escapeHTML(title)}</a></${heading}>` +
+    `<h3 class="entry-title"><a href="${escapeHTML(link)}" target="_blank" rel="noopener">${escapeHTML(title)}</a></h3>` +
     `</div>` +
     bmButton({ url: link, title, ...bm }) +
     `</div>` +
@@ -245,7 +258,6 @@ function entry({ tag = "li", lead = false, heading = "h3", meta, title, link, su
 function digestItem(h, { dateLabel, lead } = {}) {
   return entry({
     lead,
-    heading: lead ? "h2" : "h3",
     meta: [
       catTag(h.category),
       h.source && `<span>${escapeHTML(h.source)}</span>`,
@@ -630,10 +642,20 @@ function initScrollSpy() {
 // e.code so the keys still work with a Korean input method active.
 function moveEntry(dir) {
   const entries = [...document.querySelectorAll("main .entry")].filter((n) => n.getClientRects().length);
-  const line = stickyHeight() + 24; // where scroll-margin-top parks an entry
-  const target = dir > 0
-    ? entries.find((n) => n.getBoundingClientRect().top > line + 4)
-    : entries.findLast((n) => n.getBoundingClientRect().top < line - 4);
+  // Step from the focused article while it is on screen: near the page bottom the
+  // next one cannot scroll up to the line, so position alone would pick it again.
+  const focused = document.activeElement.closest(".entry");
+  const at = focused ? entries.indexOf(focused) : -1;
+  const rect = at >= 0 ? focused.getBoundingClientRect() : null;
+  let target;
+  if (rect && rect.bottom > 0 && rect.top < window.innerHeight) {
+    target = entries[at + dir];
+  } else {
+    const line = stickyHeight() + 24; // where scroll-margin-top parks an entry
+    target = dir > 0
+      ? entries.find((n) => n.getBoundingClientRect().top > line + 4)
+      : entries.findLast((n) => n.getBoundingClientRect().top < line - 4);
+  }
   if (!target) return;
   target.scrollIntoView({ block: "start", behavior: "instant" });
   const link = target.querySelector(".entry-title a");
@@ -650,7 +672,7 @@ function initShortcuts() {
     if (e.code === "KeyJ" || e.code === "KeyK") {
       e.preventDefault();
       moveEntry(e.code === "KeyJ" ? 1 : -1);
-    } else if (e.code === "Slash" && !e.shiftKey) {
+    } else if (e.key === "/" || (e.code === "Slash" && !e.shiftKey)) { // e.key covers layouts where "/" is Shift+7
       e.preventDefault();
       const search = document.getElementById("news-search");
       search.scrollIntoView({ block: "center", behavior: "instant" });
@@ -702,7 +724,10 @@ function initThemeToggle() {
   syncBookmarks();
   const updated = kst(news && news.updated);
   if (updated) {
-    document.getElementById("updated").textContent = `뉴스 갱신 ${updated.date.slice(5)} ${updated.time} KST`;
+    const text = `뉴스 갱신 ${updated.date.slice(5)} ${updated.time} KST`;
+    document.getElementById("updated").textContent = text;
+    // phones hide the top-bar copy, so the news section note carries it there
+    document.getElementById("news-note").appendChild(el("span", "news-updated", ` · ${escapeHTML(text)}`));
   }
   initScrollSpy();
 })();

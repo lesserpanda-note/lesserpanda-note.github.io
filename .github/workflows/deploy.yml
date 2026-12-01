@@ -57,6 +57,12 @@ jobs:
             echo "news.json and security.json unchanged; nothing to commit"
           fi
 
+      # design/ holds the Stitch mock-ups the site was built from. They carry sample
+      # articles and an unpinned Tailwind CDN, so they stay in the repo but off the
+      # public site. Runs after the persist step, so nothing commits the removal.
+      - name: Keep design sources off the site
+        run: rm -rf design
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
