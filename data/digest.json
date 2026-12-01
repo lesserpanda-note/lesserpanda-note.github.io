@@ -1,78 +1,62 @@
 {
-  "updated": "2026-12-01T03:29:46Z",
-  "summary": "오늘은 Spring AI 2.1의 Session API 전환 가이드와 Node.js 26.14.0·24.23.0 LTS 업데이트, JDK 28의 jlink 동작 변경 등 백엔드 스택 변화가 중심입니다. MCP 서버가 스킬과 Tasks, Elicitation을 지원하게 되어 Claude와 Claude Code의 에이전트 연동 방식이 넓어졌습니다. Anthropic의 격자 암호 연구에 대해 Cloudflare는 배포된 ML-KEM·ML-DSA가 여전히 안전하다고 평가했습니다. DoorDash의 검색 비용 98% 절감 사례와 Ai2의 하이브리드 소형 모델 Olmicro도 함께 다룹니다.",
+  "updated": "2026-12-01T15:04:18Z",
+  "summary": "오늘은 JVM 운영에서 바로 부딪힐 변화가 중심입니다. Spring Boot 4.2로 올릴 때 깨지는 RabbitMQ 스타터와 Forwarded 헤더 변경, JDK 25 AOT 캐시가 CPU 기능 차이로 SIGILL을 내는 문제, JSON 라이브러리 교체 하나로 내보내기가 7배 느려진 DHIS2 사례를 다룹니다. Spring 팀은 가상 스레드용 스트리밍 라이브러리 stream-source를 내고 Spring AI와 MCP Java SDK의 기반으로 삼기로 했습니다. AI 쪽에서는 Anthropic 격자 암호 결과에 대한 전문가 그룹의 평가, Hugging Face의 하네스별 LoRA 어댑터, Claude 프로젝트의 Team·Enterprise 베타가 나왔습니다.",
   "highlights": [
     {
       "category": "Java",
-      "title": "Java News Roundup: Quarkus 4.0, Hibernate Reactive 5, Apache Juneau 10, Vector API, Lottie4J",
-      "link": "https://www.infoq.com/news/2026/11/java-news-roundup-nov23-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
-      "source": "InfoQ Java",
-      "summary": "InfoQ의 11월 23일 주간 Java 뉴스 정리로, Quarkus 4.0 GA와 Hibernate Reactive 5.0, Apache Juneau 10.0 출시와 JDK 28을 겨냥한 Vector API 진행 상황을 담고 있습니다.",
-      "detail": "JEP 548 Vector API(13차 인큐베이터)가 JDK 28 대상 Proposed to Target 단계로 올라갔습니다. 이번 라운드의 핵심 변화는 IEEE 754 binary16 형식의 16비트 부동소수점을 담는 Vector<Float16> 지원이며, Project Valhalla 기능이 프리뷰로 나올 때까지 인큐베이터에 머뭅니다. 리뷰는 2026년 12월 1일 종료 예정입니다. Quarkus 4.0은 약 2년 개발 끝에 GA가 되었으며, 최소 JDK 21에 Vert.x 5, Netty 4.2, Jackson 3을 기반으로 합니다. HTTP 서버와 REST Client용 옵트인 HTTP/3 확장, Jakarta CDI 5.0 지원이 추가되었고 REST 엔드포인트에서 가상 스레드를 기본으로 켤 수 있습니다. Hibernate Reactive는 5.0.0.Final과 5.1.0.CR3를 냈으며, hibernate.jdbc.time_zone이 LocalTime, java.sql.Time 등 시간 컬럼에도 적용되도록 Hibernate ORM과 동작을 맞췄습니다. 5.0.0.Final은 5.0 라인의 마지막 릴리스로 EOL이 선언되었습니다. Apache Juneau 10.0.0은 뷰 기반 프로젝션, CBOR·Hjson·HOCON·JSONL·Protobuf 텍스트 포맷, Spring Boot의 @ConfigurationProperties를 본뜬 @ConfigProperties를 추가했고 호환성을 깨는 변경을 포함합니다. JDK 28 EA 빌드 26도 나왔으며, JetBrains는 올해 CVE 급증에 대응해 월간 Kotlin Security Newsletter를 시작했습니다."
+      "title": "Spring Boot 4.2 Is Out. What Will Change If You Just Bump the Version?",
+      "link": "https://foojay.io/today/spring-boot-4-2/",
+      "source": "Foojay",
+      "summary": "11월 19일 나온 Spring Boot 4.2.0으로 버전만 올렸을 때 깨질 수 있는 지점을 Axelix 기술 리드가 공식 릴리스 노트를 바탕으로 정리했습니다. RabbitMQ 스타터 분리, RestTemplate 폐기, Forwarded 헤더 처리 변경이 핵심입니다.",
+      "detail": "가장 위험한 변경은 AMQP입니다. 4.2부터 spring-boot-starter-amqp는 Qpid ProtonJ2 기반 AMQP 1.0용이 되고, 기존 AMQP 0-9-1 RabbitMQ 연동은 spring-boot-starter-rabbitmq로 옮겨졌습니다. 스타터를 그대로 두면 RabbitTemplate 빈이 없어 기동에 실패할 수 있고, 자동 구성 클래스 패키지도 org.springframework.boot.amqp에서 org.springframework.boot.rabbitmq로 바뀌었습니다. Spring Framework 7.1에서 RestTemplate이 제거 예정으로 폐기된 데 이어 Boot도 RestTemplateBuilder·RestTemplateCustomizer·TestRestTemplate을 폐기했으며, 대안은 RestClient와 RestTestClient입니다. X-Forwarded-Prefix는 기본으로 무시되므로 프록시 뒤 서비스는 server.request.header.forwarded.use-prefix를 켜야 하고, 기존 server.forward-headers-strategy와 새 키를 함께 두면 기동 시 실패합니다. 그 밖에 중첩 JAR 탐색 최적화로 실행 JAR 기동이 빨라졌고, management.opentelemetry.otlp.endpoint로 OTLP 주소를 한 번에 지정할 수 있으며, Paketo 기본 빌더가 Ubuntu 26.04 기반으로 바뀌면서 Spring Cloud Bindings가 이미지 기동을 깨뜨릴 수 있다는 점도 짚었습니다."
     },
     {
       "category": "Java",
-      "title": "JDK 28: jlink strip-debug Plugin Filters External Debug Symbols - Quality Outreach Heads-up",
-      "link": "https://inside.java/2026/11/30/quality-heads-up/",
-      "source": "Inside Java",
-      "summary": "JDK 28에서 jlink의 --strip-debug 플러그인이 외부 네이티브 디버그 심볼 파일까지 런타임 이미지에서 제외하도록 바뀝니다.",
-      "detail": "지금까지 --with-native-debug-symbols=external로 빌드된 JDK의 모듈을 링크하면 --strip-debug를 써도 외부 디버그 파일이 런타임 이미지에 복사되었습니다. 기본 설정으로 빌드된 릴리스 JDK처럼 외부 디버그 파일이 없는 모듈은 영향을 받지 않았습니다. JDK 28부터 strip-debug 플러그인은 Linux·AIX의 .debuginfo와 .diz, macOS의 .dSYM 번들과 .diz, Windows의 .pdb, .map, .diz 파일을 이미지에서 제외합니다. 외부 디버그 파일을 계속 이미지에 넣어야 하는 경우 --strip-debug 대신 --strip-java-debug-attributes --strip-native-debug-symbols=exclude-debuginfo-files 조합으로 바꿔야 합니다. 관련 이슈는 JDK-8387324이며, OpenJDK Quality Outreach 프로그램의 사전 공지로 발표되었습니다. jlink로 커스텀 런타임을 만드는 빌드 파이프라인이라면 JDK 28 이전에 옵션을 점검하는 것이 좋습니다."
+      "title": "SIGILL on Startup: How the JDK AOT Cache Crashed Axelix in Docker",
+      "link": "https://foojay.io/today/aot-cache-sigill/",
+      "source": "Foojay",
+      "summary": "JDK 25 AOT 캐시를 미리 만들어 넣은 Docker 이미지가 CPU 기능이 다른 머신에서 SIGILL로 죽는 문제를 Axelix 팀이 분석했습니다. 원인은 캐시에 저장되는 CPU 전용 어댑터 기계어였습니다.",
+      "detail": "Project Leyden의 AOT 캐시(JEP 483·514·515)는 클래스 메타데이터, 메서드 프로파일, 힙 객체와 함께 인터프리터와 JIT 코드를 잇는 i2c·c2i 어댑터 기계어를 저장합니다. JDK 25는 AOTAdapterCaching이 기본으로 켜져 있는데, 캐시 검증은 아키텍처(x64·aarch64)만 보고 같은 아키텍처 안의 CPU 기능은 확인하지 않습니다. 그래서 AVX-512가 있는 GitHub 러너나 SVE를 에뮬레이션하는 QEMU에서 만든 캐시가 AVX 없는 x86이나 Apple Silicon·Graviton2처럼 SVE 없는 ARM64에서 vzeroupper·ptrue 명령으로 SIGILL을 냈습니다. OpenJDK는 JDK-8388703에 따라 JDK 25.0.5에서 어댑터 캐싱을 기본으로 끄고, JDK 27에서는 JDK-8377507·JDK-8381975로 CPU 기능이 정확히 일치할 때만 캐시된 코드를 씁니다. Axelix는 -XX:+UnlockDiagnosticVMOptions -XX:-AOTAdapterCaching으로 캐시를 만들어 해결했고, 기동 중 로드된 클래스의 72%(15,201개 중 10,933개)가 여전히 캐시에서 나와 컨텍스트 리프레시까지의 시간이 약 7.3초에서 5.4초로 줄었습니다. 미리 빌드한 이미지에 AOT 캐시를 넣는다면 확인해야 할 사례입니다."
+    },
+    {
+      "category": "Java",
+      "title": "One character at a time: a 7× regression in DHIS2",
+      "link": "https://foojay.io/today/one-character-at-a-time-a-7x-regression-in-dhis2/",
+      "source": "Foojay",
+      "summary": "70여 개국 보건부가 쓰는 DHIS2의 dataValueSets JSON 내보내기가 2.43에서 2.42보다 7.3배 느려진 원인을 측정으로 추적한 글입니다. 새로 바꾼 JSON 라이브러리가 문자마다 동기화된 flush를 호출한 것이 원인이었습니다.",
+      "detail": "같은 데이터베이스와 같은 요청(값 973,730개)에서 JSON 내보내기는 3.25초에서 23.79초로, gzip을 켠 JSON은 4.29초에서 51.17초로 늘었지만 CSV는 3.77초에서 7.39초에 그쳤고 PostgreSQL 시간은 2.91초로 같았습니다. 값 하나당 비용은 JSON이 3.3µs에서 24.4µs, CSV가 3.9µs에서 7.6µs입니다. 저자는 CSV를 대조군으로, gzip을 진단 도구로 써서 DB·네트워크·JVM 설정을 배제했습니다. JFR 결과 샘플의 60%가 JsonAppender에 있었고, 2.43이 Jackson 대신 도입한 json-tree 1.8.1이 PrintStream.append(char)로 출력해 동기화와 flush가 문자마다, 내보내기 한 번에 약 2억 5천만 번 일어났습니다. 최신 json-tree로 빌드하면 gzip 손해가 27.4초에서 0.5초로 줄지만 2.43은 아직 옛 버전을 고정하고 있습니다. 저자는 분석을 Claude Code로 진행하되 잘못된 가지를 쳐내는 일은 사람이 맡았다고 적었고, 이웃 경로를 벤치마크 행렬에 넣고 이전 버전을 같은 하드웨어에서 측정할 수 있게 유지하라고 권합니다."
     },
     {
       "category": "Spring",
-      "title": "From ChatMemory to the Session API in Spring AI 2.1",
-      "link": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api",
+      "title": "Introducing Stream-Source: Virtual-Thread Friendly Data Streaming",
+      "link": "https://spring.io/blog/2026/12/01/stream-source-announcement",
       "source": "Spring Blog",
-      "summary": "Spring AI 2.1이 ChatMemory와 MessageChatMemoryAdvisor를 deprecated 처리하고, 대화 이력을 append-only 이벤트 로그로 관리하는 Session API로 이전하는 방법을 안내합니다.",
-      "detail": "ChatMemory 계열은 Spring AI 3.0.0에서 제거되며 그때까지는 동작합니다. ChatMemory가 대화 ID별 메시지 목록을 유지하고 윈도잉 시 오래된 메시지를 영구 삭제하는 반면, 세션은 도구 호출과 결과까지 포함한 SessionEvent의 append-only 로그를 보존하고 모델에는 로그의 뷰만 전달합니다. 이전 방법은 의존성을 spring-ai-starter-model-session-jdbc로 바꾸고(PostgreSQL, MySQL, MariaDB, SQL Server, H2 지원), MessageChatMemoryAdvisor를 SessionAdvisors.builder(sessionService).build()로 교체한 뒤, 매 호출에 SessionAdvisors.session(sessionId)를 넘기는 것입니다. ID가 없으면 IllegalStateException이 발생합니다. 압축은 TurnCountTrigger, TokenCountTrigger 같은 트리거와 WindowCompactionStrategy, 선택적 ChatModelSummarizer로 구성되며 asyncCompaction(true)로 응답 후 비동기 실행할 수 있습니다. SessionRecallTools는 conversation_search 도구로 세션 로그 키워드 검색을 모델에 노출합니다. 기존 대화는 자동 이전되지 않고, 시스템 메시지는 저장되지 않으며, 세션은 기본 60일 후 만료되고 같은 세션 호출은 애플리케이션이 직렬화해야 합니다."
-    },
-    {
-      "category": "Node",
-      "title": "Node.js 26.14.0 (LTS)",
-      "link": "https://nodejs.org/en/blog/release/v26.14.0",
-      "source": "Node.js Blog",
-      "summary": "Node.js 26 'Lithium' LTS 라인의 26.14.0이 2026년 11월 30일 공개되었으며, 다수의 semver-minor 기능과 의존성 업데이트를 담고 있습니다.",
-      "detail": "새 기능으로 child_process의 subprocess.timedOut, fs.mkstemp(), zlib의 crc32c, 더 빨라진 AbortSignal, Web Worker 스레드용 \"worker\" export 조건, --experimental-strip-private-modules 플래그가 추가되었습니다. test_runner에는 mockReturnValue와 프로미스 헬퍼, --test-forbid-only 옵션이 들어갔고, process의 finalization 등록이 해제 함수를 반환하도록 바뀌었습니다. 암호화·TLS 측면에서는 BoringSSL 기반 SHA-3과 TLS 1.3 암호 설정이 연결되었고 X509Certificate에 검사용 getter와 직렬화가 추가되었습니다. FFI는 핸들 누수 수정과 포인터 기반 함수 호출 지원을 받았고, stream/iter와 웹 스트림 성능이 크게 개선되었습니다. 권한 모델에서는 엔트리포인트가 없을 때 현재 작업 디렉터리에 읽기 권한을 주지 않도록 바뀌었습니다. 의존성은 npm 11.21.3, nghttp2 1.71.0, nghttp3 1.19.0, ngtcp2 1.26.0, simdjson 5.1.1 등으로 올라갔습니다."
-    },
-    {
-      "category": "Node",
-      "title": "Node.js 24.23.0 (LTS)",
-      "link": "https://nodejs.org/en/blog/release/v24.23.0",
-      "source": "Node.js Blog",
-      "summary": "Node.js 24 'Krypton' LTS 라인의 24.23.0이 2026년 11월 30일 공개되었으며, 변경 로그에 CVE-2026-106072 관련 수정이 포함되어 있습니다.",
-      "detail": "새 기능으로 Buffer.stringLength()와 isLatin1, http의 isValidHeaderName()/isValidHeaderValue(), perf_hooks의 histogram.diff()/snapshot()이 추가되었고, process.ref/unref가 실험 단계를 벗어났습니다. test_runner에는 --test-coverage-include-all 옵션이 생겼고 Alpine Linux가 tier 2 지원으로 격상되었습니다. Web Crypto에서는 짧은 AES-KW 입력 거부, PBKDF2 반복 횟수 제한 처리, JWK 내보내기 실패를 OperationError로 매핑하는 등 다수의 수정이 들어갔습니다. TLS 1.3 암호 설정이 BoringSSL로 연결되었고 금지된 코드 포인트를 가진 호스트명을 거부합니다. net의 BlockList는 피어 주소를 알 수 없을 때 차단하는 fail-closed로 바뀌었고, HTTP CONNECT 경로가 정규화됩니다. 설정 파일 기능은 stable로 지정되었고 권한 플래그가 자식 프로세스로 전파됩니다. 변경 로그에는 CVE-2026-106072(PR #66984)가 명시되어 있으나 상세 내용은 페이지에 없습니다. 의존성은 npm 11.21.3, nghttp2 1.71.0, ngtcp2 1.26.0, lief 1.0.0 등으로 갱신되었습니다."
+      "summary": "Spring 팀이 가상 스레드에 맞춘 풀(pull) 방식 데이터 스트리밍 라이브러리 stream-source 0.8.0을 공개했습니다. Spring AI 3.0과 MCP Java SDK가 2027년 5월 GA에서 이 라이브러리를 스트리밍 API의 기반으로 쓸 계획입니다.",
+      "detail": "Rossen Stoyanchev는 SSE, LLM 토큰, MCP 응답이 모두 스트림인데 Loom 기반 블로킹 스택에는 Reactive Streams에 해당하는 표준이 없다는 점을 배경으로 들었습니다. 핵심 계약인 Source는 try-with-resources 안에서 receiveNext()로 다음 항목을 기다리고 next()로 꺼내는 단순한 소비 루프를 제공합니다. Exchange는 BlockingQueue로 생산자와 소비자를 다른 스레드에 두고 속도 차이를 배압으로 처리하며, SourceTask는 생산자를 백그라운드 스레드에서 돌려 Exchange에 밀어 넣습니다. Spring에 의존하지 않는 Micrometer·Reactor 급의 저수준 라이브러리로 의존성은 JSpecify와 SLF4J뿐이고, Java 17이 기준이며 Java 21 이상에서는 가상 스레드를 기본으로 씁니다. 기존 코드와 잇기 위한 Reactive Streams 어댑터도 들어 있습니다. 내년 초 마일스톤을 거쳐 2027년 5월 1.0 GA를 목표로 하고, Spring Framework 7.2(2027년 11월)가 지원을 넣을 예정입니다. JDK에 '채널'이 제안되면 그에 맞추겠다고 밝혔고, Spring AI 쪽 후속 발표는 12월 3일로 예고됐습니다."
     },
     {
       "category": "AI",
-      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
-      "link": "https://huggingface.co/blog/allenai/olmicro",
-      "source": "Hugging Face",
-      "summary": "Ai2가 Gated DeltaNet과 어텐션을 섞은 하이브리드 구조의 완전 공개 소형 베이스 모델 Olmicro 5종을 공개했습니다.",
-      "detail": "모델 크기는 275M, 450M, 810M, 1.4B, 2.7B 다섯 가지입니다. 약 80%가 순환형 Gated DeltaNet 레이어, 20%가 풀 어텐션 레이어이며, DeltaNet 4개 뒤에 어텐션 1개가 오는 블록을 반복하고 위치 인코딩을 쓰지 않습니다. 사전학습은 크기별 4,230억~5.07조 토큰이며, 미드트레이닝 1,000억 토큰과 롱컨텍스트 확장 1,000억 토큰으로 64K 컨텍스트까지 늘렸습니다. 2.7B 모델은 OlmoBaseEval 평균 56.5로 SmolLM3 3B(56.7)와 비슷하지만 학습 토큰은 5.27T로 SmolLM3의 11.2T의 절반 이하입니다. 65,536 토큰에서 2.7B 모델의 컨텍스트 메모리는 약 1.55GiB로, Llama 3.2 3B(7.00GiB)나 SmolLM3 3B(4.50GiB)보다 훨씬 작습니다. 베이스 모델에 RL을 400스텝 적용하자 MATH-500 정확도가 37.4%에서 77.3%로 올랐습니다. 모델 5종과 중간 체크포인트 1,707개, 학습 데이터, 학습 코드, 평가 결과가 모두 공개되었으며 Ai2 'Beyond the Model' 시리즈의 첫 번째 릴리스입니다."
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "link": "https://cirg.org/statements/1/",
+      "source": "Hacker News",
+      "summary": "21명의 암호 전문가로 구성된 Cryptography Incident Review Group이 Anthropic의 격자 암호 연구 결과에 대한 첫 평가를 내고, 양자 내성 암호 전환을 계속하라고 권고했습니다.",
+      "detail": "Anthropic은 11월 16일 일부 전문가에게 결과를 공유했고, 가장 주목받은 주장은 Ring-LWE·Module-LWE 일부 문제를 양자 준다항 시간에 공격하는 알고리즘입니다. CIRG에 따르면 이 공격을 NIST 표준 ML-KEM·ML-DSA에 적용하면 기존 최선의 공격보다 훨씬 많은 연산이 필요해 실용적 위협이 아니며, 가장 작은 파라미터(ML-KEM-512·ML-DSA-44)에서도 2^1000 양자 연산을 크게 넘는 비용이 듭니다. 의미는 점근적인 데 있어 구조화 성분의 차수 n이 커질수록 보안이 예상보다 느리게 늘어난다는 것인데, ML-KEM·ML-DSA는 n=256을 고정하고 랭크 k를 늘려 보안 수준을 올립니다. 고전적 공격의 개선은 없었고 비구조화 격자의 이론적 기반은 오히려 강화됐습니다. 권고는 전환을 미루지 말 것, 각 응용이 감당할 수 있는 가장 높은 보안 수준을 고를 것, 서로 다른 수학적 기반을 섞는 하이브리드와 알고리즘을 빨리 바꿀 수 있는 설계를 갖출 것, NIST가 다양한 설계의 공개키 방식을 추가로 표준화할 것입니다. 공격이 가까운 시일 안에 개선될 가능성은 열어 두었습니다."
+    },
+    {
+      "category": "AI",
+      "title": "Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes",
+      "link": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "summary": "Hugging Face가 특정 에이전트 하네스 안에서 강화학습으로 훈련한 소형 LoRA 어댑터, 즉 하네스 어댑터의 재현 가능한 레시피를 공개했습니다. Qwen3.8-27B의 Terminal-Bench 2.1 점수가 39%에서 55%로 올랐습니다.",
+      "detail": "베이스 모델은 고정하고 Pi·OpenCode·Hermes Agent 하네스별로 LoRA를 훈련했으며, 어댑터와 GGUF 빌드, 훈련 과제, safeagents 플러그인을 함께 공개했습니다. Pi 하네스에서 Terminal-Bench 2.1 pass@1은 39%에서 55%로 오르고 과제당 토큰은 약 2.9K에서 1.5K로 줄었으며, SWE-bench Pro 최난도 51문제는 39.2%에서 64.7%가 됐습니다. 주로 도구 호출을 줄이고 첫 시도에 성공한 덕분입니다. 에이전트 루프를 다시 구현하지 않고 실제 하네스를 돌리면서 하네스와 vLLM 사이 프록시가 기록한 토큰으로 TRL의 AsyncGRPOTrainer, OpenEnv, Harbor를 써서 훈련했고, 어댑터마다 B200 GPU 2장을 썼습니다. 랭크 32 LoRA 세 개를 이어 붙인 랭크 96 슈퍼 어댑터도 냈지만 하네스 하나만 쓴다면 전용 어댑터가 낫습니다(Pi의 SWE-bench Pro 64% 대 46%). Pi만 컨텍스트 압축을 기본으로 해 하네스 간 수치는 비교할 수 없고, AutomationBench 300개 과제에서는 베이스 모델과 비슷했습니다. Pi 제작자 Mario Zechner는 차이가 추론 누락이 아니라 자동 압축 때문이라고 정정했습니다."
     },
     {
       "category": "Agents",
-      "title": "MCP servers can now ship skills, run tasks, and more with Claude",
-      "link": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+      "title": "Claude projects are now in beta on Team and Enterprise plans",
+      "link": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
       "source": "Claude Blog",
-      "summary": "MCP 서버가 도구와 함께 스킬을 배포하고, 장시간 작업을 Tasks로 실행하며, Elicitation으로 사용자 입력을 요청할 수 있게 되어 Claude와 Claude Code에서 지원됩니다.",
-      "detail": "Skills over MCP는 Claude와 Claude Code에서 퍼블릭 베타로 제공되며, 서버가 도구 옆에 스킬을 게시하면 Claude가 필요할 때만 로드합니다. Pro, Max, Ultra 플랜에서는 기본 활성화되고 Team은 관리자가 켜야 하며 Enterprise는 곧 지원됩니다. Tasks는 정식 출시되어 서버가 긴 작업이나 전체 에이전트 루프를 실행하는 동안 Claude가 다른 일을 계속하다가 결과를 나중에 받아올 수 있습니다. Elicitation도 정식 출시되어 서버가 호출 중간에 폼이나 링크로 사용자 입력을 받고 이어서 진행할 수 있습니다. PDF·스프레드시트·이미지를 컨텍스트 창을 거치지 않고 서버에 보내는 File Uploads는 실험적 확장으로 곧 배포됩니다. 최신 MCP 스펙은 무상태인 2026-07-28 버전이며, 도구 검색으로 멀티 서버 환경의 도구 정의 컨텍스트 사용량을 85% 이상 줄일 수 있다고 밝혔습니다. MCP SDK 월간 다운로드는 7억 건, Claude용 커넥터는 1만 개를 넘었고, 스킬은 Shopify·HubSpot·Atlassian, Tasks는 ZoomInfo, Elicitation은 Supabase·Railway·GitHub가 채택했습니다. 모두 공개 MCP 스펙의 일부라 다른 클라이언트에서도 동작합니다."
-    },
-    {
-      "category": "Architecture",
-      "title": "Post-quantum cryptography is still safe",
-      "link": "https://blog.cloudflare.com/pq-is-still-safe/",
-      "source": "Cloudflare",
-      "summary": "Anthropic이 격자 기반 암호에 대한 양자 알고리즘 논문을 공개하자, Cloudflare는 이 결과가 순수 이론적이며 배포된 ML-KEM·ML-DSA의 보안에 영향을 주지 않는다고 평가했습니다.",
-      "detail": "Anthropic은 11월 30일 Module-LWE와 Module-SIS 문제를 공격할 새 양자 알고리즘 전략을 담은 수학 논문들을 공개했습니다. Module-LWE나 Module-SIS의 효율적 해법은 ML-DSA를 약화시키며, ML-KEM은 Module-LWE에만 의존합니다. Cloudflare는 이 공격이 실용적이지 않은 이유로 두 가지를 듭니다. 첫째, 단순 구현에도 수십억 개의 논리 큐비트가 필요하지만 현재 양자 컴퓨터는 수천 큐비트 수준입니다. 둘째, 배포된 파라미터에서는 은하에 존재하는 자원보다 많은 자원이 필요한 'galactic algorithm'으로, ML-DSA의 경우 추정 복잡도가 2^1000을 넘어 작은 인스턴스의 목표 보안 수준 2^128을 크게 웃돕니다. 양자 컴퓨터는 격자 방식보다 타원곡선과 RSA를 먼저 깨뜨릴 가능성이 높다고 덧붙였습니다. Cloudflare는 2019년 포스트 양자 전환을 시작해 2022년 모든 웹사이트와 API에 포스트 양자 암호화를 적용했으며, 현재 사람 트래픽의 73%가 포스트 양자 암호화되어 있습니다. 결론적으로 ML-KEM·ML-DSA로의 전환 계획을 바꿀 근거는 없다는 입장입니다."
-    },
-    {
-      "category": "Architecture",
-      "title": "DoorDash Cuts LLM Search Costs by 98% by Decoupling Retrieval from Reasoning",
-      "link": "https://www.infoq.com/news/2026/11/doordash-decoupled-search/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "summary": "DoorDash가 LLM 기반 쿼리 이해 시스템에서 검색 근거 수집과 모델 추론을 분리한 Decoupled Search Grounding을 도입해 검색 비용을 98% 이상 줄였습니다.",
-      "detail": "DSG는 MCP 호환 게이트웨이로, 증거 검색을 모델 추론과 분리해 모델을 바꾸지 않고 검색 제공자를 교체할 수 있게 합니다. Serper, Bright Data, Firecrawl, Exa, Tavily와 OpenAI·Anthropic 네이티브 검색을 지원하며 응답을 제목·URL·스니펫으로 정규화합니다. 요청은 쿼리 정규화, 정확 일치 및 시맨틱 캐시 조회, 제공자 라우팅 순으로 처리되고 캐시 미스일 때만 외부 검색을 호출하며, 실패 시 다른 제공자로 폴백합니다. YAML 어댑터로 코드 변경 없이 제공자를 추가할 수 있습니다. 소매 쿼리 7,988건에서 Gemini Flash와 Serper 조합의 정확도는 93.90%로 네이티브 Google 검색 그라운딩(93.40%)과 비슷했고, 1,000 쿼리당 검색 비용은 7.90달러에서 0.11달러로 떨어졌습니다. 웜 캐시 테스트에서는 적중률이 6.2%에서 99.4%로, 평균 지연은 4,570ms에서 1,465ms로 개선되었습니다. 검색 결과 수를 2개에서 6개로 늘리면 SimpleQA 정확도가 78.7%에서 84.9%로 올랐으나 그 이상은 효과가 줄었습니다. 다만 최신성이 중요한 FreshQA에서는 네이티브 검색이 더 좋았습니다."
+      "summary": "새 Claude 프로젝트 경험이 Team·Enterprise 플랜에 베타로 열렸습니다. 프로젝트마다 코디네이터 채팅이 일을 스레드로 나눠 병렬로 실행합니다.",
+      "detail": "지금까지 프로젝트는 채팅과 파일, 지침을 묶는 폴더였고 채팅은 사용자가 직접 시작했습니다. 새 프로젝트에서는 코디네이터라는 메인 채팅에 일을 설명하면 Claude가 스레드를 만들어 병렬로 진행하고, 스레드는 프로젝트 지침을 이어받으며 클라우드 스레드는 프로젝트 메모리도 써서 노트북을 닫아도 계속 일합니다. 웹·데스크톱·모바일에서 동작하고 Chat과 Code 탭 모두에서 열리며, 저장소마다 스레드와 PR을 하나씩 만들어 새 린트 설정을 일괄 적용하는 식의 사용 예를 들었습니다. 기존 프로젝트는 클래식 프로젝트로 남고 업그레이드는 선택이며, 업그레이드하면 원본은 보관 처리됩니다. HIPAA 구성, Claude Code를 포함한 데이터 무보존, 고객 관리 암호화 키, Amazon Bedrock 같은 제3자 경유 조직은 쓸 수 없습니다. 적격 Team 조직은 Owner가 끄지 않으면 12월 9일부터 기본으로 켜지고 Enterprise는 Owner가 켜야 합니다. 단일 채팅보다 한도를 빨리 쓰며, Chat 탭에서 만든 프로젝트는 Cowork로, Code 탭에서 만든 것은 Claude Code로 과금됩니다."
     }
   ]
 }
