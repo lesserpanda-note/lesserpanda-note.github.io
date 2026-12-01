@@ -1,6 +1,28 @@
 {
   "digests": [
     {
+      "date": "2026-11-30",
+      "summary": "주말 사이 들어온 후보 가운데 두 건을 골랐습니다. AI 분야에서는 Pinecone이 PostgreSQL 안에서 검색 중 필터링을 수행하는 오픈소스 벡터 검색 확장 pg_pinecone을 공개했으며, 자체 벤치마크에서 pgvector HNSW 대비 훨씬 작은 인덱스와 높은 recall을 제시했습니다. Agents 분야에서는 Simon Willison이 코딩 에이전트 시대에도 엔지니어링 판단은 남고 코드 타이핑만 사라지고 있다고 정리했습니다. 나머지 카테고리는 기준을 넘는 새 소식이 없어 비워 두었습니다.",
+      "highlights": [
+        {
+          "category": "AI",
+          "title": "Pinecone Introduces Open Source Vector Search Extension for PostgreSQL",
+          "link": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "summary": "Pinecone이 기존 pgvector 컬럼에 벡터 검색을 더하는 오픈소스 PostgreSQL 확장 pg_pinecone을 Apache 2.0으로 공개했습니다. Pinecone 계정 없이 로컬 PostgreSQL 안에서 동작합니다.",
+          "detail": "pg_pinecone은 Apache 2.0 라이선스로 GitHub(pinecone-io/pg_pinecone)에 공개되었으며, 기존 pgvector 컬럼과 인덱스를 그대로 지원합니다. 네이티브 엔진은 유사 벡터를 클러스터링하는 IVF 인덱스와, 벡터를 차원당 약 1비트와 보정값으로 압축하는 RaBitQ 양자화를 사용합니다. 그래프 대신 벡터별 압축 요약을 저장하므로 검색 시 연속된 메모리 페이지를 읽습니다. 핵심 차별점은 필터링으로, pgvector가 최근접 이웃을 가져온 뒤 필터를 적용해 선택도가 높은 필터에서 결과가 부족해지거나 추가 스캔이 필요한 것과 달리, pg_pinecone은 검색 도중 필터를 적용합니다. 필터 컬럼 값을 RaBitQ 코드 옆에 저장하고 빌드 시 값별 행 수를 세어 선택도에 따라 전략을 고릅니다. Pinecone 자체 벤치마크(768차원 100만 벡터)에서 인덱스 크기는 136MB로, half-precision pgvector HNSW의 2GB보다 훨씬 작습니다. 행의 10%가 필터에 맞는 조건에서 네이티브 엔진은 12.3ms에 recall 1.000을 기록했고, iterative scan을 쓴 HNSW는 최고 0.920 recall에 5.9ms였습니다. 이 수치는 독립 검증되지 않았습니다. 선택적 원격 엔진을 쓰면 SQL 변경 없이 검색을 Pinecone 관리형 서비스로 넘길 수 있습니다. 대안으로 VectorChord, Databricks Lakebase, Tiger Data의 pg_vectorsearch가 언급되었습니다."
+        },
+        {
+          "category": "Agents",
+          "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
+          "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+          "source": "Simon Willison",
+          "summary": "Simon Willison이 Lenny's Podcast에 다시 출연해 코딩 에이전트가 보편화된 1년간 소프트웨어 엔지니어링이 어떻게 바뀌었는지 이야기했습니다. 코드를 직접 타이핑하는 능력만 사라지고 나머지 엔지니어링 책임은 그대로 남는다는 것이 요지입니다.",
+          "detail": "11월 16일 녹화된 이 에피소드에서 Willison은 무엇을 만들 가치가 있는지 판단하는 일, 트레이드오프, 성능, 보안 같은 엔지니어링 책임은 여전히 남고 \"앉아서 코드를 타이핑하는 능력\"만 사라지고 있다고 말합니다. 그는 자신의 엔지니어링 역량 덕분에 에이전트를 빠르게 다룰 수 있으며, 비전문가가 다른 사람이 쓸 만한 좋은 소프트웨어를 만드는 모습은 상상하기 어렵다고 덧붙입니다. 다룬 주제로는 \"기본 해자(default moat)가 사라졌다\", \"일이 쉬워지는 것이 아니라 빨라질 뿐이다\", \"이제 일은 관리다\", 프롬프트 인젝션을 \"일어나지 않은 챌린저 참사\"로 보는 시각, 이미 진행 중이라는 재귀적 자기개선, 에이전트에게는 주체성이 없다는 점 등이 있습니다. 이전 예측도 점검했는데, \"엔지니어의 50%가 코드의 95%를 AI로 작성한다\"는 예측은 자신이 관찰할 수 있는 범위에서는 이미 사실이라고 평가했습니다. 중견 엔지니어가 가장 곤란해질 것이라는 예측에 대해서는 확신하지 못하며 오히려 주니어가 더 큰 영향을 받을 수 있다고 봅니다. 2027년 전망은 속도를 중심으로 제시했습니다."
+        }
+      ]
+    },
+    {
       "date": "2026-11-29",
       "summary": "Anthropic이 PR 리뷰·수정·정책 기반 승인을 맡는 Claude Ship을 내놓았고, Google은 MaxText에 컨텍스트 병렬화를 더해 TPU에서 1,400만 토큰 학습을 가능하게 했습니다. 에이전트 쪽에서는 Pydantic AI v2.77.0이 대화 저장소와 히스토리 압축 기능을 추가하면서 많은 호환성 변경을 담았습니다. 아키텍처 분야에서는 AWS가 IAM 역할 기반 중앙 워크포스 접근인 Account Access Manager를, Microsoft가 독립 서비스로 분리된 Azure AI Gateway GA를 발표했습니다.",
       "highlights": [
