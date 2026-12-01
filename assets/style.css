@@ -123,6 +123,7 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.2px;
 }
 .brand:hover { text-decoration: none; }
+.brand-h1 { font: inherit; } /* the site name is the page's h1; it keeps the brand look */
 .logo { flex: none; }
 .logo-ink { fill: var(--ink); }
 .logo-paper { fill: var(--bg); }
@@ -237,6 +238,7 @@ h1, h2, h3 { margin: 0; }
   letter-spacing: -0.25px;
 }
 .section-note { font-size: 12px; line-height: 16px; color: var(--ink-2); }
+.news-updated { display: none; }
 .section-intro { margin: 12px 0 0; color: var(--ink-2); font-size: 13px; line-height: 20px; }
 
 /* digest header */
@@ -249,7 +251,7 @@ h1, h2, h3 { margin: 0; }
   gap: 4px 16px;
   margin-bottom: 16px;
 }
-.digest-titlebar h1 {
+.digest-titlebar h2 {
   font-family: var(--font-display);
   font-size: 36px;
   line-height: 44px;
@@ -528,7 +530,8 @@ h1, h2, h3 { margin: 0; }
   :root { --topbar-h: 44px; } /* height of .mnav, the bar that sticks on phones */
   .topbar { position: static; }
   .topbar-inner { padding: 0 16px; }
-  .topbar-updated, .topbar-sep { display: none; }
+  .topbar-updated, .topbar-sep { display: none; } /* the time moves to the news note */
+  .news-updated { display: inline; }
 
   .mnav {
     position: sticky;
@@ -562,7 +565,7 @@ h1, h2, h3 { margin: 0; }
 
   .dateline { margin-bottom: 6px; font-weight: 600; color: var(--ink); }
   .digest-titlebar { justify-content: flex-start; gap: 4px 12px; margin-bottom: 12px; }
-  .digest-titlebar h1 { font-size: 28px; line-height: 36px; letter-spacing: -0.25px; }
+  .digest-titlebar h2 { font-size: 28px; line-height: 36px; letter-spacing: -0.25px; }
   .digest-summary { margin-bottom: 24px; font-size: 14px; line-height: 22px; }
   .entry-row { gap: 12px; }
   .entry-lead { padding: 20px 0; }
