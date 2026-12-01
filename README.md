@@ -22,8 +22,8 @@ scripts/test_security.py              보안 공지 파서·병합 단위 테스
 scripts/test_retry.py                 피드 요청 재시도(5xx·429·네트워크 오류)·gzip 해제 단위 테스트
 scripts/select_digest.py              다이제스트 선별의 결정론 단계: 후보 창·제외 규칙·tier (candidates), 상한·순서 검사 (check)
 scripts/test_select_digest.py         선별 규칙 단위 테스트 (news.json 실제 제목)
+scripts/test_reclassify.py            DataScience → AI·Agents 재분류(reclassify) 단위 테스트
 .github/workflows/deploy.yml          매시간 뉴스 재생성 + 배포
-.github/workflows/promote-digest.yml  다이제스트 루틴 산출물을 main 으로 승격
 ```
 
 ## 검색 · 소스 페이지
@@ -80,13 +80,20 @@ Actions**가 배치 역할을 한다. Pages Source는 "GitHub Actions"이고,
 
 ## 데일리 다이제스트
 
-매일 09:00 KST에 클라우드 루틴이 최근 뉴스에서 카테고리별 하이라이트를 골라
+매일 09:39 KST에 로컬 맥의 예약 작업이 최근 뉴스에서 카테고리별 하이라이트를 골라
 `data/digest.json`(오늘) · `data/archive.json`(보관) · `data/digest-status.json`
-(실행 heartbeat)을 만든다. 이 루틴은 예약 실행 시 main에 직접 push할 자격이 없어
-결과를 매번 새 `claude/*` 브랜치에 남기는데, GitHub Pages는 main만 배포한다. 그래서
-`promote-digest.yml` 이 그 브랜치의 산출물을 main으로 승격하고 배포를 트리거한다.
-heartbeat는 항상 승격되므로 루틴이 멈추면 사이트 상단의 "마지막 실행 시각"이
-오래된 채로 남아 바로 눈에 띈다.
+(실행 heartbeat)을 만들고 main에 직접 push한다. 그 push가 `deploy.yml`을 트리거해 바로 배포된다.
+
+12:27 KST에는 claude.ai 클라우드 루틴이 백업으로 돈다. 그날 다이제스트가 이미 있으면 같은 날
+가드에 걸려 heartbeat만 남기므로, 맥이 잠들어 있었거나 로컬 작업이 실패한 날에만 실제로 만든다.
+클라우드 샌드박스는 여러 사이트의 본문을 읽지 못해 그날의 `detail`이 로컬보다 짧다.
+
+선별에서 제목만으로 판단할 수 있는 부분(후보 기간, 퀴즈·링크 모음·패치 릴리스 같은 제외 규칙,
+tier, 하루 10건·카테고리당 3건 상한)은 `scripts/select_digest.py`의 `candidates`·`check`가 맡고,
+같은 tier 안에서 무엇을 고를지와 `summary`·`detail` 작성은 모델이 한다. 규칙 원문은 `CLAUDE.md`에 있다.
+
+heartbeat는 실행마다 갱신되므로 루틴이 멈추면 사이트의 "마지막 실행" 시각이 오래된 채로 남아
+바로 눈에 띈다.
 
 ## 로컬에서 미리보기
 
