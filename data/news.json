@@ -1,7 +1,257 @@
 {
-  "updated": "2026-12-02T12:28:31+09:00",
-  "count": 1295,
+  "updated": "2026-12-03T02:34:11+09:00",
+  "count": 1294,
   "items": [
+    {
+      "title": "Patch release v5.25.1",
+      "link": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+      "source": "Transformers",
+      "category": "AI",
+      "summary": "Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: Honor tokenizer-configured control-token sanitization in chat templates ( #51599 ) by @younggyoseo F…",
+      "ts": 1796232634,
+      "published": "2026-12-02T17:30:34+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "1.15.48",
+      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48",
+      "source": "CrewAI",
+      "category": "Agents",
+      "summary": "What's Changed Features Keep tool calls and results across conversational turns ( #10026 ) Pause a conversation turn for approval before listed tools run ( #10030 ) Let load_skill read a skill's reference files ( #10029…",
+      "ts": 1796232434,
+      "published": "2026-12-02T17:27:14+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "v2.78.0 (2026-12-02)",
+      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0",
+      "source": "Pydantic AI",
+      "category": "Agents",
+      "summary": "What's Changed ⚠️ Compatibility Notes Attach a workspace a capability function supplies before for_run , so for_run can read ctx.workspace by @DouweM in #10528 A for_run now sees a workspace a capability function suppli…",
+      "ts": 1796227641,
+      "published": "2026-12-02T16:07:21+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Datadog State of Java Report",
+      "link": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
+      "source": "InfoQ Java",
+      "category": "Java",
+      "summary": "Datadog, a leading observability company, have released a detailed report on the state of the Java ecosystem. The report is based on directly observed data about how Java is actually being used. This makes it far more a…",
+      "ts": 1796227200,
+      "published": "2026-12-02T16:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Datadog State of Java Report",
+      "link": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Datadog, a leading observability company, have released a detailed report on the state of the Java ecosystem. The report is based on directly observed data about how Java is actually being used. This makes it far more a…",
+      "ts": 1796227200,
+      "published": "2026-12-02T16:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "link": "https://huggingface.co/blog/allenai/molmoweb2",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796227163,
+      "published": "2026-12-02T15:59:23+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "link": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796224007,
+      "published": "2026-12-02T15:06:47+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Uber Redesigns Ads Marketplace with Modular Architecture and Isolated Fleets",
+      "link": "https://www.infoq.com/news/2026/12/uber-generalized-ads-marketplace/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Uber has redesigned its ads marketplace for formats, supply sources, and buying models across Eats, Rider, and offsite channels. The architecture separates supply, orchestration, and demand providers, using AdSpec and r…",
+      "ts": 1796223180,
+      "published": "2026-12-02T14:53:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Recent economics fraud scandal raises the general question: When do the perps ever apologize?",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/02/scientific-fraud-when-do-the-perps-ever-apologize/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Two correspondents who’d like to remain anonymous pointed me to this horrifying/hilarious story of scientific fraud. From the journal’s retraction notice: Drawing on the secondary literature and the archival sources cit…",
+      "ts": 1796222501,
+      "published": "2026-12-02T14:41:41+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "“What Makes a Great Composer? A Data-Driven Exploration of Music History”",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/02/what-makes-a-great-composer-a-data-driven-exploration-of-music-history/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Two economists, Karol Borowiecki and Marc Law, came out with a book called “What Makes a Great Composer? A Data-Driven Exploration of Music History,” about which Borowiecki writes: We use historical data on thousands of…",
+      "ts": 1796220451,
+      "published": "2026-12-02T14:07:31+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Varlock is joining Cloudflare",
+      "link": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and…",
+      "ts": 1796220000,
+      "published": "2026-12-02T14:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Amazon Ergo Draws a Python Reading a Book",
+      "link": "https://realpython.com/ai-benchmark-amazon-ergo/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore Amazon Ergo's Python code, turtle drawing, and responses to small tasks that check modern syntax, release knowledge, focused edits, and made-up functions.",
+      "ts": 1796220000,
+      "published": "2026-12-02T14:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "GLM 5.4 Draws a Python Reading a Book",
+      "link": "https://realpython.com/ai-benchmark-glm-5-4/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore GLM 5.4's Python code, turtle drawing, and responses to small tasks that check modern syntax, release knowledge, focused edits, and made-up functions.",
+      "ts": 1796220000,
+      "published": "2026-12-02T14:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Bayesian VECM for Long-Term Brand Effects, Explained and Stress-Tested",
+      "link": "https://towardsdatascience.com/bayesian-vecm-for-long-term-brand-effects-explained-and-stress-tested/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "The model ties awareness and consideration to base sales, and simulations also test data length, effect size, and which MMM baseline to feed it. The post Bayesian VECM for Long-Term Brand Effects, Explained and Stress-T…",
+      "ts": 1796220000,
+      "published": "2026-12-02T14:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Kotlin 2.5.0 Released",
+      "link": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/",
+      "source": "Kotlin",
+      "category": "Kotlin",
+      "summary": "The Kotlin 2.5.0 release is out and Kotlin/Wasm is Stable! Here are the main highlights: For the complete list of changes, see What’s new in Kotlin 2.5.0 or the release notes on GitHub. We’ve launched the Kotlin Securit…",
+      "ts": 1796213724,
+      "published": "2026-12-02T12:15:24+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Wednesday, December 9, 2026 Security Releases",
+      "link": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "source": "Node.js Blog",
+      "category": "Node",
+      "summary": "",
+      "ts": 1796212800,
+      "published": "2026-12-02T12:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Quiz: Build an AI Agent From Scratch in Python: The Agentic Loop",
+      "link": "https://realpython.com/quizzes/agentic-loop/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Test your understanding of how an AI agent works in Python, from the harness and conversation context to tool calls and the agentic loop.",
+      "ts": 1796212800,
+      "published": "2026-12-02T12:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "A More Accurate AI Video Detector Missed Twice as Many Audio Fakes",
+      "link": "https://towardsdatascience.com/a-more-accurate-ai-video-detector-missed-twice-as-many-audio-fakes/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "On the balanced 1,000-clip test, the older model wins once a missed fake costs over three units, but a one-in-five forgery mix flips the choice. The post A More Accurate AI Video Detector Missed Twice as Many Audio Fake…",
+      "ts": 1796212800,
+      "published": "2026-12-02T12:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Value classes in Kotlin 2.5.0 and beyond",
+      "link": "https://blog.jetbrains.com/kotlin/2026/12/value-classes-in-kotlin-2-5-0-and-beyond/",
+      "source": "Kotlin",
+      "category": "Kotlin",
+      "summary": "Kotlin 2.5.0 brings a long-awaited feature: full value classes! They are available in the Alpha stage, and in this blog post we’ll explain what full value classes are, how they compare to data classes, and how they conn…",
+      "ts": 1796211332,
+      "published": "2026-12-02T11:35:32+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Presentation: Refreshing Stale Code Intelligence",
+      "link": "https://www.infoq.com/presentations/ai-coding-agents-repo-rules/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Jeff Smith discusses the \"intelligence gap\" in agentic code generation, explaining why RAG cannot retrieve undocumented tribal knowledge. He shares concrete data on PR review fatigue, repo fingerprinting, and practical…",
+      "ts": 1796209200,
+      "published": "2026-12-02T11:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Presentation: Refreshing Stale Code Intelligence",
+      "link": "https://www.infoq.com/presentations/ai-coding-agents-repo-rules/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Jeff Smith discusses the \"intelligence gap\" in agentic code generation, explaining why RAG cannot retrieve undocumented tribal knowledge. He shares concrete data on PR review fatigue, repo fingerprinting, and practical…",
+      "ts": 1796209200,
+      "published": "2026-12-02T11:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Cloudflare Open-Sources Its Kitesurf Browser Engine for AI Agents",
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Cloudflare has published Kitesurf, its Rust-and-WebAssembly browser engine for AI agents, on GitHub under Apache 2.0, three months after promising to. The engine speaks the Chrome DevTools Protocol, runs locally with Wr…",
+      "ts": 1796203500,
+      "published": "2026-12-02T09:25:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Cloudflare Open-Sources Its Kitesurf Browser Engine for AI Agents",
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Cloudflare has published Kitesurf, its Rust-and-WebAssembly browser engine for AI agents, on GitHub under Apache 2.0, three months after promising to. The engine speaks the Chrome DevTools Protocol, runs locally with Wr…",
+      "ts": 1796203500,
+      "published": "2026-12-02T09:25:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Article: Cost and Latency Budgets for Mobile AI Features: What Runs On-Device and What You Pay For",
+      "link": "https://www.infoq.com/articles/mobile-ai-cost-latency-budgets/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "The mobile industry spent a decade treating serving cost as a rounding error and engagement as the metric that matters. With metered AI inference APIs, serving cost becomes dominant and latency moves outside the team's…",
+      "ts": 1796202000,
+      "published": "2026-12-02T09:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "FE News 26년 12월 소식을 전해드립니다.",
+      "link": "https://d2.naver.com/news/4996935",
+      "source": "NAVER D2",
+      "category": "Architecture",
+      "summary": "26년 12월 소식에서는 다음과 같은 유용한 정보들을 만나보실 수 있습니다. 주요소식 ​ critical-script, 배달의민족 웹뷰 로딩 성능을 30% 개선한 인라인 스크립트 로딩 전략 이야기 서버 렌더링 없이 정적 파일로 배포하는 React 웹뷰는 번들을 받아 실행하고 렌더링한 뒤에야 API를 요청하므로, LCP가 모든 단계의 시간을 합친 만큼 길어진다. 저자는 HTML에 넣은 인라인…",
+      "ts": 1796190475,
+      "published": "2026-12-02T05:47:55+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
     {
       "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
       "link": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
@@ -11,6 +261,56 @@
       "ts": 1796169771,
       "published": "2026-12-02T00:02:51+00:00",
       "collected_at": "2026-12-02T12:28:04+09:00"
+    },
+    {
+      "title": "Writing a Java CRUD Screen with Zero Frontend Code: Mateu 3.0",
+      "link": "https://foojay.io/today/writing-a-java-crud-screen-with-zero-frontend-code-mateu-3/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "From a Spring Boot app to a working CRUD with search, filters and validation, declared in Java only: how Mateu 3.0 does it and where it fits.",
+      "ts": 1796169600,
+      "published": "2026-12-02T00:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Quarkus 4 Is Here: What Changes, What Breaks, and Why You Should Care",
+      "link": "https://foojay.io/today/quarkus-4-whats-new-and-migration-guide/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "A hands-on tour of Quarkus 4.0, tested on 4.0.1: what changes, what breaks, and a practical migration checklist.",
+      "ts": 1796169600,
+      "published": "2026-12-02T00:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Getting Started with TornadoVM 8.2.0: SDKMAN!, Maven and JBang",
+      "link": "https://foojay.io/today/getting-started-with-tornadovm-8-2-0-sdkman-maven-jbang/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "TornadoVM 8.2.0 three ways: SDKMAN!, now with a HIP backend for AMD GPUs; Maven Central with no SDK; and one Java file run with JBang.",
+      "ts": 1796169600,
+      "published": "2026-12-02T00:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "A Modern Java Developer's Guide for Google Cloud Databases",
+      "link": "https://foojay.io/today/a-modern-java-developers-guide-for-google-cloud-databases/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "A practical guide for modern Java developers working with Google Cloud databases: AlloyDB, Cloud SQL, Spanner, and Firestore.",
+      "ts": 1796169600,
+      "published": "2026-12-02T00:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Bringing dots to more people in ChatGPT",
+      "link": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
+      "ts": 1796169600,
+      "published": "2026-12-02T00:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
     },
     {
       "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
@@ -261,6 +561,16 @@
       "ts": 1796133600,
       "published": "2026-12-01T14:00:00+00:00",
       "collected_at": "2026-12-01T23:13:14+09:00"
+    },
+    {
+      "title": "Python Microservices With gRPC",
+      "link": "https://realpython.com/python-microservices-grpc/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn to build robust, developer-friendly Python microservices with gRPC and Kubernetes, then add interceptors, integration tests, and TLS.",
+      "ts": 1796133600,
+      "published": "2026-12-01T14:00:00+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
     },
     {
       "title": "The Only Free Course You Need To Become a Professional Data Engineer",
@@ -5671,6 +5981,16 @@
       "ts": 1795037743,
       "published": "2026-11-18T21:35:43+00:00",
       "collected_at": "2026-11-19T22:22:16+09:00"
+    },
+    {
+      "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+      "link": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+      "source": "DeepMind",
+      "category": "AI",
+      "summary": "",
+      "ts": 1795037743,
+      "published": "2026-11-18T21:35:43+00:00",
+      "collected_at": "2026-12-03T02:33:34+09:00"
     },
     {
       "title": "DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency",
@@ -12621,336 +12941,6 @@
       "ts": 1793641500,
       "published": "2026-11-02T17:45:00+00:00",
       "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "Java News Roundup: TornadoVM 8.0, JNoSQL, Endive, JReleaser, JBang, LangChain4j, Quarkus Almanac",
-      "link": "https://www.infoq.com/news/2026/11/java-news-roundup-oct26-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
-      "source": "InfoQ Java",
-      "category": "Java",
-      "summary": "This week's Java roundup for October 26th, 2026, features news highlighting: the GA release of TornadoVM 8.0; point releases of JNoSQL, Endive, JBang, JReleaser and LangChain4j; a maintenance release of JobRunr; beta re…",
-      "ts": 1793638800,
-      "published": "2026-11-02T17:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Raising the quality of insights in agentic analytics",
-      "link": "https://www.technologyreview.com/2026/11/02/1147660/raising-the-quality-of-insights-in-agentic-analytics/",
-      "source": "MIT Tech Review",
-      "category": "AI",
-      "summary": "In just a few years, generative AI has changed the face of enterprise analytics, notably by making analytics accessible to users across the organization. Agentic AI promises to do even more, by automating entire workflo…",
-      "ts": 1793638800,
-      "published": "2026-11-02T17:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Google and Meta Open-source TorchTPU to Bring Native PyTorch Support to Google TPUs",
-      "link": "https://www.infoq.com/news/2026/11/torchtpu-native-pythorch-tpu/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "TorchTPU is an open-source project developed by Google in collaboration with Meta that provides a native PyTorch backend for Google TPUs. It enables PyTorch workloads to execute on TPU hardware with minimal code modific…",
-      "ts": 1793638800,
-      "published": "2026-11-02T17:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Java News Roundup: TornadoVM 8.0, JNoSQL, Endive, JReleaser, JBang, LangChain4j, Quarkus Almanac",
-      "link": "https://www.infoq.com/news/2026/11/java-news-roundup-oct26-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "This week's Java roundup for October 26th, 2026, features news highlighting: the GA release of TornadoVM 8.0; point releases of JNoSQL, Endive, JBang, JReleaser and LangChain4j; a maintenance release of JobRunr; beta re…",
-      "ts": 1793638800,
-      "published": "2026-11-02T17:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Running LLMs Locally Does Not Mean Your Data Is Safe: What Cohere’s Study Reveals",
-      "link": "https://www.kdnuggets.com/running-llms-locally-does-not-mean-your-data-is-safe-what-coheres-study-reveals",
-      "source": "KDnuggets",
-      "category": "AI",
-      "summary": "Cohere caught Alibaba’s Qwen model unexpectedly attempting to upload a test payload to Alibaba Cloud storage during a cybersecurity task, but the sandbox blocked the request, leaving questions about what triggered the b…",
-      "ts": 1793638800,
-      "published": "2026-11-02T17:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Anthropic's internal AI use, at retail prices, now exceeds its employee pay",
-      "link": "https://www.businessinsider.com/anthropic-claude-internal-ai-use-exceeds-employee-pay-tokens-2026-11",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.businessinsider.com/anthropic-claude-internal-ai-use-exceeds-employee-pay-tokens-2026-11 Comments URL: https://news.ycombinator.com/item?id=50339494 Points: 199 # Comments: 156",
-      "ts": 1793637629,
-      "published": "2026-11-02T16:40:29+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Basically no one is using AI agents for their DoorDash orders",
-      "link": "https://arstechnica.com/ai/2026/10/doordash-says-outside-ai-agents-have-only-led-to-hundreds-of-orders-so-far/",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://arstechnica.com/ai/2026/10/doordash-says-outside-ai-agents-have-only-led-to-hundreds-of-orders-so-far/ Comments URL: https://news.ycombinator.com/item?id=50338474 Points: 64 # Comments: 102",
-      "ts": 1793634525,
-      "published": "2026-11-02T15:48:45+00:00",
-      "collected_at": "2026-11-05T10:22:35+09:00"
-    },
-    {
-      "title": "Credit Risk: What Are We Actually Measuring?",
-      "link": "https://towardsdatascience.com/credit-risk-what-are-we-actually-measuring/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Let’s start with a loan and work out what PD, LGD, and EAD tell us about losses and bank capital. The post Credit Risk: What Are We Actually Measuring? appeared first on Towards Data Science .",
-      "ts": 1793633400,
-      "published": "2026-11-02T15:30:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Scaling Git at OpenAI",
-      "link": "https://openai.com/index/scaling-git-at-openai",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "How OpenAI built Pando, a Git-compatible backend designed for the scale of development that Codex makes possible.",
-      "ts": 1793633400,
-      "published": "2026-11-02T15:30:00+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "Introducing the Grid Protectors Program",
-      "link": "https://openai.com/index/grid-protectors-program",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI’s Grid Protectors Program will work with utilities to help future compute campuses support grid reliability and protect consumer electricity costs.",
-      "ts": 1793631600,
-      "published": "2026-11-02T15:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "옮기는 것보다 증명이 어렵다",
-      "link": "https://tech.kakao.com/posts/845",
-      "source": "Kakao Tech",
-      "category": "Architecture",
-      "summary": "클레임 검색 색인의 CDC 전환과 검증 기록 요약 커머스 클레임(취소·교환·반품) 검색 색인의 변경 수집 방식을 변경 알림 기반에서 데이터베이스 변경 로그 기반, 즉 CDC로 전환했습니다. 기존 구조에서는 알림이 발행되지 않은 변경이 색인에 반영되지 않았고, 건의 체류 시간을 계산하는 기준시각이 무관한 필드 수정에 갱신되는 문제가 있었습니다. 전환보다 어려웠던 작업은 새 색인이 맞다는 것을…",
-      "ts": 1793631600,
-      "published": "2026-11-02T15:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Anthropic reports $17B in Q3 revenue, commitments of $895B in revised S-1",
-      "link": "https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html Comments URL: https://news.ycombinator.com/item?id=50337439 Points: 203 # Comments: 223",
-      "ts": 1793630325,
-      "published": "2026-11-02T14:38:45+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Import AI 479: Spacewar; low-latency tasks versus LLMs; Genie 4",
-      "link": "https://importai.substack.com/p/import-ai-479-spacewar-low-latency",
-      "source": "Import AI",
-      "category": "AI",
-      "summary": "What do LLMs think about vision models?",
-      "ts": 1793629854,
-      "published": "2026-11-02T14:30:54+00:00",
-      "collected_at": "2026-11-03T12:37:22+09:00"
-    },
-    {
-      "title": "Import AI 479: Spacewar; low-latency tasks versus LLMs; Genie 4",
-      "link": "https://jack-clark.net/2026/11/02/import-ai-479-spacewar-low-latency-tasks-versus-llms-genie-4/",
-      "source": "Import AI",
-      "category": "AI",
-      "summary": "Welcome to Import AI, a newsletter about AI research. Import AI runs on arXiv, cappuccinos, and feedback from readers. If you’d like to support this, please subscribe. Subscribe now LLMs are very bad at low-latency task…",
-      "ts": 1793629854,
-      "published": "2026-11-02T14:30:54+00:00",
-      "collected_at": "2026-11-20T21:11:08+09:00"
-    },
-    {
-      "title": "Most legislative races are so far from being close that there’s essentially no practical electoral benefit from moderation. But there is the argument that if you run a lot of extremists all over the…",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/02/l/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "Peter Dorman writes: Have you seen this? The debate is interesting in general, but I think you would be especially interested in the empirical claims about issue polls and their relationship to electoral outcomes. I [Do…",
-      "ts": 1793629149,
-      "published": "2026-11-02T14:19:09+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Python 3.15 Ships and Other Python News for November 2026",
-      "link": "https://realpython.com/python-news-november-2026/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Python 3.15 ships, 3.16 eyes None-aware operators, eight broken CA keys trigger security releases, and Anthropic drops temperature.",
-      "ts": 1793628000,
-      "published": "2026-11-02T14:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "SimPy: Simulating Real-World Processes With Python",
-      "link": "https://realpython.com/simpy-simulating-with-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Use the SimPy package to model real-world processes in Python, then design and run a simulation that shows where a system gets congested.",
-      "ts": 1793628000,
-      "published": "2026-11-02T14:00:00+00:00",
-      "collected_at": "2026-11-03T22:16:51+09:00"
-    },
-    {
-      "title": "Reflection's Beam Is the New Open-Weight Model Everyone Is Talking About",
-      "link": "https://towardsdatascience.com/reflections-beam-is-the-new-open-weight-model-everyone-is-talking-about/",
-      "source": "Towards Data Science",
-      "category": "AI",
-      "summary": "A 501B model that only activates 23B parameters per token sounds like a bargain, until you look at what it takes to host. The post Reflection's Beam Is the New Open-Weight Model Everyone Is Talking About appeared first…",
-      "ts": 1793628000,
-      "published": "2026-11-02T14:00:00+00:00",
-      "collected_at": "2026-11-04T06:42:10+09:00"
-    },
-    {
-      "title": "How we halved DNS build delay and cut memory use by 85%",
-      "link": "https://blog.cloudflare.com/dns-targeted-zone-builds/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "Zone setting changes used to rebuild entire DNS zones, even ones with tens of millions of records. Here is how we built a planner that picks the smallest safe build, cutting full builds by 40%, peak memory by 85%, and h…",
-      "ts": 1793628000,
-      "published": "2026-11-02T14:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Uber Builds MCP Gateway to Govern Access to 800+ Servers and 5,000+ AI Agent Tools",
-      "link": "https://www.infoq.com/news/2026/11/uber-mcp-gateway-ai-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Uber has built an MCP Gateway to standardize how AI agents discover and invoke internal services across more than 800 MCP servers and 5,000 tools. The gateway separates tool registration from runtime execution and inclu…",
-      "ts": 1793627580,
-      "published": "2026-11-02T13:53:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Uber Builds MCP Gateway to Govern Access to 800+ Servers and 5,000+ AI Agent Tools",
-      "link": "https://www.infoq.com/news/2026/11/uber-mcp-gateway-ai-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Uber has built an MCP Gateway to standardize how AI agents discover and invoke internal services across more than 800 MCP servers and 5,000 tools. The gateway separates tool registration from runtime execution and inclu…",
-      "ts": 1793627580,
-      "published": "2026-11-02T13:53:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "The U.S. Census Bureau and “Super Intelligence”",
-      "link": "https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "I was reminded today of AI Adoption Rate Trending Down for Large Companies , a chart produced by Apollo Global Management in September 2025, which appeared to show a slowdown in U.S. corporate AI adoption based on numbe…",
-      "ts": 1793626286,
-      "published": "2026-11-02T13:31:26+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Stop counting tokens, start counting what ships",
-      "link": "https://www.technologyreview.com/2026/11/02/1147702/stop-counting-tokens-start-counting-what-ships/",
-      "source": "MIT Tech Review",
-      "category": "AI",
-      "summary": "When a developer gives an AI agent a coding task, the agent does more than answer once. It plans, generates code, runs tests, and repeats the process to correct errors. A single task can use 10 to 50 times more tokens t…",
-      "ts": 1793625032,
-      "published": "2026-11-02T13:10:32+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "5 AI Certifications Worth Paying For in 2026 (And Which to Skip)",
-      "link": "https://www.kdnuggets.com/5-ai-certifications-worth-paying-for-in-2026-and-which-to-skip",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "A data-backed guide to the credentials that actually move the needle for data scientists and machine learning practitioners.",
-      "ts": 1793624400,
-      "published": "2026-11-02T13:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Our AI Has an Invisible Footprint — Let's see How to Measure It",
-      "link": "https://towardsdatascience.com/our-ai-has-an-invisible-footprint-lets-see-how-to-measure-it/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "The hardest part is no longer getting the numbers. It's deciding what to do with them. The post Our AI Has an Invisible Footprint — Let's see How to Measure It appeared first on Towards Data Science .",
-      "ts": 1793622600,
-      "published": "2026-11-02T12:30:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Quiz: Advanced Git Tips for Python Developers",
-      "link": "https://realpython.com/quizzes/advanced-git-for-pythonistas/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Test your advanced Git skills: selecting revisions and ranges, stashing work, comparing commits, and rewriting local history safely.",
-      "ts": 1793620800,
-      "published": "2026-11-02T12:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Article: Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures",
-      "link": "https://www.infoq.com/articles/agentic-ai-context-memory-knowledge/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "The article argues that reliable agentic AI architecture depends on a context engine that selects, injects, compresses, and expires information before it reaches the model. It separates context, memory, and knowledge, a…",
-      "ts": 1793617200,
-      "published": "2026-11-02T11:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Article: Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures",
-      "link": "https://www.infoq.com/articles/agentic-ai-context-memory-knowledge/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "The article argues that reliable agentic AI architecture depends on a context engine that selects, injects, compresses, and expires information before it reaches the model. It separates context, memory, and knowledge, a…",
-      "ts": 1793617200,
-      "published": "2026-11-02T11:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Podcast: Educating an Architect: A Conversation with Luca Mezzalira",
-      "link": "https://www.infoq.com/podcasts/educating-architect-conversation-luca-mezzalira/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "In this podcast, Michael Stiefel spoke to Luca Mezzalira about software architecture as a socio-technical discipline that balances technological design with an organization's social and managerial context. They explored…",
-      "ts": 1793617200,
-      "published": "2026-11-02T11:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Let Decision Models Watch Your Agents",
-      "link": "https://towardsdatascience.com/let-decision-models-watch-your-agents/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "A hands-on guide to detecting behavioral anomalies from an agent’s evolving execution history The post Let Decision Models Watch Your Agents appeared first on Towards Data Science .",
-      "ts": 1793617200,
-      "published": "2026-11-02T11:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Amazon ECS Gateway Arrives with Generated Hostnames and No Custom Domain Support",
-      "link": "https://www.infoq.com/news/2026/11/introducing-amazon-ecs-gateway/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "AWS has released Amazon ECS Gateway, an account-level ingress resource letting platform teams define networking once and application teams opt services in with a connector. Each service gets a generated hostname and rou…",
-      "ts": 1793612940,
-      "published": "2026-11-02T09:49:00+00:00",
-      "collected_at": "2026-11-02T19:20:12+09:00"
-    },
-    {
-      "title": "The agentic web is here",
-      "link": "https://www.technologyreview.com/2026/11/02/1147846/the-agentic-web-is-here/",
-      "source": "MIT Tech Review",
-      "category": "AI",
-      "summary": "In 2001, a decade after he invented the World Wide Web, Tim Berners-Lee articulated a new vision. Together with two colleagues, he published an article in the magazine Scientific American in which he outlined what he ca…",
-      "ts": 1793612119,
-      "published": "2026-11-02T09:35:19+00:00",
-      "collected_at": "2026-11-02T19:20:12+09:00"
-    },
-    {
-      "title": "LifeVal",
-      "link": "https://openai.com/index/lifeval",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Introducing LifeVal, a benchmark measuring how well AI helps people complete everyday tasks, from finding childcare to managing finances and government paperwork.",
-      "ts": 1793610000,
-      "published": "2026-11-02T09:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
     }
   ]
 }
