@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-02T06:28:08+09:00",
-  "count": 1296,
+  "updated": "2026-12-02T12:28:31+09:00",
+  "count": 1295,
   "items": [
+    {
+      "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+      "link": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "December 1, 2026 — Amazon, the open frontier lab?",
+      "ts": 1796169771,
+      "published": "2026-12-02T00:02:51+00:00",
+      "collected_at": "2026-12-02T12:28:04+09:00"
+    },
+    {
+      "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+      "link": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this Decem…",
+      "ts": 1796169541,
+      "published": "2026-12-01T23:59:01+00:00",
+      "collected_at": "2026-12-02T12:28:04+09:00"
+    },
+    {
+      "title": "datasette 1.0a46",
+      "link": "https://simonwillison.net/2026/Dec/1/datasette-2/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette 1.0a46 The big new feature in this alpha is large CSV imports, which I demonstrate in the first video in a new advent calendar series that I'm planning on running up to Christmas. Also in this release…",
+      "ts": 1796166490,
+      "published": "2026-12-01T23:08:10+00:00",
+      "collected_at": "2026-12-02T12:28:04+09:00"
+    },
+    {
+      "title": "Survey Statistics: linking people part 2",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/01/survey-statistics-linking-people-part-2/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Last week I said I’ve been reading about record linkage, specifically Gutman, Afendulis, and Zaslavsky (2013). They wanted to see how cost relates to cause of death, but cost y_A is in Medicare data A and cause of death…",
+      "ts": 1796165430,
+      "published": "2026-12-01T22:50:30+00:00",
+      "collected_at": "2026-12-02T12:28:04+09:00"
+    },
+    {
+      "title": "ty 1.0",
+      "link": "https://simonwillison.net/2026/Dec/1/ty/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "ty 1.0 Astral's fast type checker for Python has hit 1.0, and they now \"recommend it for production use\". ty is now the default and most widely-deployed type checker at OpenAI, providing coverage for many millions of li…",
+      "ts": 1796161989,
+      "published": "2026-12-01T21:53:09+00:00",
+      "collected_at": "2026-12-02T12:28:04+09:00"
+    },
     {
       "title": "AT Protocol: The Spaces Public Beta is Now Live",
       "link": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
@@ -21,6 +71,16 @@
       "ts": 1796156292,
       "published": "2026-12-01T20:18:12+00:00",
       "collected_at": "2026-12-02T06:27:13+09:00"
+    },
+    {
+      "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+      "link": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. If you can watch, see the annotated video on YouTube ( https://youtu.be/RxhG9Q…",
+      "ts": 1796156292,
+      "published": "2026-12-01T20:18:12+00:00",
+      "collected_at": "2026-12-02T12:28:04+09:00"
     },
     {
       "title": "AWS Strands Team Open Sources Factory Agents for Autonomously Driven Engineering Work",
@@ -711,6 +771,16 @@
       "ts": 1796053296,
       "published": "2026-11-30T15:41:36+00:00",
       "collected_at": "2026-12-01T11:29:49+09:00"
+    },
+    {
+      "title": "Cryptanalytic result from Anthropic: paper title leaked",
+      "link": "https://scottaaronson.blog/?p=10405",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "See also https://twitter.com/justalexoki/status/2127397764250456277 https://www.theguardian.com/technology/2026/nov/30/anthropic... Comments URL: https://news.ycombinator.com/item?id=50701252 Points: 556 # Comments: 772",
+      "ts": 1796053296,
+      "published": "2026-11-30T15:41:36+00:00",
+      "collected_at": "2026-12-02T12:28:04+09:00"
     },
     {
       "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
@@ -12881,86 +12951,6 @@
       "ts": 1793610000,
       "published": "2026-11-02T09:00:00+00:00",
       "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "Optimizing nanosecond operations: when the CPU cache matters",
-      "link": "https://foojay.io/today/optimizing-nanosecond-operations-when-the-cpu-cache-matters/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A check took 29 s. Removing it saved 24 s - the rest moved to a line we didn't touch. Why?",
-      "ts": 1793577600,
-      "published": "2026-11-02T00:00:00+00:00",
-      "collected_at": "2026-11-02T18:04:08+09:00"
-    },
-    {
-      "title": "Foojay Podcast #104: 53 CVEs, Two Emergency Releases: Why Java Security Holds Up with Simon Ritter",
-      "link": "https://foojay.io/today/foojay-podcast-104/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A record 53 CVEs and two out-of-cycle releases in one week. Simon Ritter explains what happened, why Java security holds up, and how to stay on top of patching.",
-      "ts": 1793577600,
-      "published": "2026-11-02T00:00:00+00:00",
-      "collected_at": "2026-11-02T18:04:08+09:00"
-    },
-    {
-      "title": "Building a GlassPaneBase Control in JavaFX",
-      "link": "https://foojay.io/today/building-a-glasspanebase-control-in-javafx/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "How to implement a reusable glassmorphism surface in JavaFX using the Control–Skin architecture.",
-      "ts": 1793577600,
-      "published": "2026-11-02T00:00:00+00:00",
-      "collected_at": "2026-11-02T18:04:08+09:00"
-    },
-    {
-      "title": "Featured Foojay Authors for November 2026: Geertjan Wielenga and Ricardo Mello",
-      "link": "https://foojay.io/today/featured-foojay-authors-for-november-2026/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Our Featured Authors for November are Geertjan Wielenga and Ricardo Mello. Here is what they write about, and where to start reading.",
-      "ts": 1793577600,
-      "published": "2026-11-02T00:00:00+00:00",
-      "collected_at": "2026-11-02T19:20:12+09:00"
-    },
-    {
-      "title": "Qodo builds context into AI code review with Codex",
-      "link": "https://openai.com/index/qodo-codex-plugin",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Qodo brings company knowledge and coding standards into Codex, helping developers catch P0 issues across repositories before opening a pull request.",
-      "ts": 1793577600,
-      "published": "2026-11-02T00:00:00+00:00",
-      "collected_at": "2026-11-03T05:05:41+09:00"
-    },
-    {
-      "title": "OpenAI appoints Dan Driscoll as Senior Counselor for National Security Modernization",
-      "link": "https://openai.com/index/dan-driscoll-joins-openai",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI appoints Dan Driscoll to advise on responsible AI for national security modernization, cyber resilience, and collaboration with U.S. allies.",
-      "ts": 1793577600,
-      "published": "2026-11-02T00:00:00+00:00",
-      "collected_at": "2026-11-03T11:48:28+09:00"
-    },
-    {
-      "title": "Make long-running agents faster with message threads",
-      "link": "https://claude.com/resources/articles/message-threads",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1793577600,
-      "published": "2026-11-02T00:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "If in doubt, delete the uv.lock file",
-      "link": "https://simonwillison.net/2026/Nov/1/delete-uv-lock-first/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "I've been getting the occasional confusing Python dependency error since switching over to Python 3.15 and the rule I'm having to remember is: If in doubt, delete the uv.lock file Most of my projects are libraries which…",
-      "ts": 1793575462,
-      "published": "2026-11-01T23:24:22+00:00",
-      "collected_at": "2026-11-02T10:22:00+09:00"
     }
   ]
 }
