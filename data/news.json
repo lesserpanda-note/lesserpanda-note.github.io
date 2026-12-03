@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-03T02:34:11+09:00",
-  "count": 1294,
+  "updated": "2026-12-03T09:52:24+09:00",
+  "count": 1287,
   "items": [
+    {
+      "title": "A Bootiful Podcast: Vaadin's Leif Åstrand and Marcus Hellberg",
+      "link": "https://spring.io/blog/2026/12/03/a-bootiful-podcast-vaadin",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "Hi, Spring fans! At Vaadin Create 2026 in Barcelona, this episode captures a fast-paced, highly energized conversation with Vaadin's Leif Åstrand and Marcus Hellberg about the future of software development in the age o…",
+      "ts": 1796256000,
+      "published": "2026-12-03T00:00:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
+      "title": "Datasette Charts: Datasette Advent Day 2",
+      "link": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Datasette Charts: Datasette Advent Day 2 Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist si…",
+      "ts": 1796255943,
+      "published": "2026-12-02T23:59:03+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
+      "title": "datasette 1.0a47",
+      "link": "https://simonwillison.net/2026/Dec/2/datasette/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046 . You can now re-ar…",
+      "ts": 1796242145,
+      "published": "2026-12-02T20:09:05+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
+      "title": "The demand for frontier intelligence",
+      "link": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+      "ts": 1796241600,
+      "published": "2026-12-02T20:00:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
+      "title": "How Leave a Nest’s CIO caught an outdated slide with his dot",
+      "link": "https://openai.com/business/customer-stories/leave-a-nest",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
+      "ts": 1796241600,
+      "published": "2026-12-02T20:00:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
+      "title": "How do you build securely when AI is writing more of the code?",
+      "link": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "source": "GitHub Security",
+      "category": "Architecture",
+      "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of t…",
+      "ts": 1796236234,
+      "published": "2026-12-02T18:30:34+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
+      "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
+      "link": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "AWS has made AWS Context generally available, a service that builds a shared context graph of how an organization’s data, terms, and rules relate so agents can query that map instead of relying only on hand-written prom…",
+      "ts": 1796235240,
+      "published": "2026-12-02T18:14:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
+      "title": "New Alerts UI, Repository Monitoring, and Alert Management Features",
+      "link": "https://socket.dev/blog/new-alerts-ui-and-alert-management?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "Explore Socket’s redesigned Alerts UI, multi-branch repository monitoring, and new tools for resolving findings, searching scans, and filtering security alerts.",
+      "ts": 1796234848,
+      "published": "2026-12-02T18:07:28+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
     {
       "title": "Patch release v5.25.1",
       "link": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
@@ -73,6 +153,16 @@
       "collected_at": "2026-12-03T02:33:34+09:00"
     },
     {
+      "title": "Can Your Model Admit When It’s Unsure? A Guide to Conformal Prediction",
+      "link": "https://www.kdnuggets.com/a-guide-to-conformal-prediction",
+      "source": "KDnuggets",
+      "category": "DataScience",
+      "summary": "A practical, distribution-free way to make any model report its own uncertainty.",
+      "ts": 1796223600,
+      "published": "2026-12-02T15:00:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
       "title": "Uber Redesigns Ads Marketplace with Modular Architecture and Isolated Fleets",
       "link": "https://www.infoq.com/news/2026/12/uber-generalized-ads-marketplace/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
       "source": "InfoQ Architecture",
@@ -141,6 +231,16 @@
       "ts": 1796220000,
       "published": "2026-12-02T14:00:00+00:00",
       "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "10 GitHub Repositories to Master SQL for Data Science",
+      "link": "https://www.kdnuggets.com/10-github-repositories-to-master-sql-for-data-science",
+      "source": "KDnuggets",
+      "category": "DataScience",
+      "summary": "Ten free GitHub repositories, arranged as a learning path, that take you from SQL interview practice and realistic sample data to window functions, query performance tuning, and production analytics with dbt.",
+      "ts": 1796216400,
+      "published": "2026-12-02T13:00:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
     },
     {
       "title": "Kotlin 2.5.0 Released",
@@ -253,6 +353,16 @@
       "collected_at": "2026-12-03T02:33:34+09:00"
     },
     {
+      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "link": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
+      "ts": 1796173500,
+      "published": "2026-12-02T01:05:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
+    },
+    {
       "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
       "link": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
       "source": "Latent Space",
@@ -311,6 +421,16 @@
       "ts": 1796169600,
       "published": "2026-12-02T00:00:00+00:00",
       "collected_at": "2026-12-03T02:33:34+09:00"
+    },
+    {
+      "title": "Voice Code Bench joins the Open ASR Leaderboard",
+      "link": "https://huggingface.co/blog/voice-code-bench",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796169600,
+      "published": "2026-12-02T00:00:00+00:00",
+      "collected_at": "2026-12-03T09:51:56+09:00"
     },
     {
       "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
@@ -12751,196 +12871,6 @@
       "ts": 1793668723,
       "published": "2026-11-03T01:18:43+00:00",
       "collected_at": "2026-11-03T11:48:28+09:00"
-    },
-    {
-      "title": "No Quote, No Claim: Making an LLM Show Its Sources in Java",
-      "link": "https://foojay.io/today/verified-match-explanations-spring-ai/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "My job portal asks Gemini why a job fits a candidate. Every claim must quote its source, and a few lines of plain Java drop any quote that can't be found.",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-03T19:35:23+09:00"
-    },
-    {
-      "title": "Context Is a Budget: What Changed in Our Team's Process When We Started Using AI Coding Agents",
-      "link": "https://foojay.io/today/context-is-a-budget-ai-coding-agents-team-process/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A practical, tool-agnostic workflow for specs, tests, review loops, worktrees, and team-owned configuration when coding agents join development.",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-03T19:35:23+09:00"
-    },
-    {
-      "title": "CheerpJ 5.0: Java 21/25 in the browser, full OpenJDK, and a new WasmGC engine",
-      "link": "https://foojay.io/today/cheerpj-5-java-21-25-in-the-browser/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "CheerpJ 5.0 brings Java 21 and 25, a complete OpenJDK build, and an experimental WasmGC execution engine to the browser.",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-03T19:35:23+09:00"
-    },
-    {
-      "title": "This Week in Spring - November 3rd, 2026",
-      "link": "https://spring.io/blog/2026/11/03/this-week-in-spring-november-3rd-2026",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Hi, Spring fans! Welcome to another installment of This Week in Spring ! It's Tuesday, and you know what that means? I'm thinking about production. Now, to be fair, I'm always thinking about production. But recently, I'…",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-03T19:35:23+09:00"
-    },
-    {
-      "title": "Transformers Model Integration Contracts",
-      "link": "https://huggingface.co/blog/transformers-mic",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-03T19:35:23+09:00"
-    },
-    {
-      "title": "New on Foojay: Television, Statistics, Java Conferences and Coming Soon",
-      "link": "https://foojay.io/today/new-on-foojay-television-statistics-conferences-coming-soon/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Four new pages on foojay.io: Java videos from YouTube, the numbers behind Foojay, a map of Java conferences and a peek at the articles that are coming.",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-03T22:16:51+09:00"
-    },
-    {
-      "title": "Announcing rustup 1.29.3",
-      "link": "https://blog.rust-lang.org/2026/11/03/Rustup-1.29.3/",
-      "source": "Rust Blog",
-      "category": "Rust",
-      "summary": "The rustup team has published a new point release of rustup, 1.29.3. Rustup is the recommended tool to install Rust , a programming language that empowers everyone to build reliable and efficient software. What's new in…",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-03T23:40:15+09:00"
-    },
-    {
-      "title": "CWE-bench v2: More coverage, quality, and transparency",
-      "link": "https://huggingface.co/blog/cwe-bench",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-04T03:16:31+09:00"
-    },
-    {
-      "title": "OpenAI appoints Jill Hazelbaker as Chief Corporate Affairs Officer",
-      "link": "https://openai.com/index/jill-hazelbaker-chief-corporate-affairs-officer",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Jill Hazelbaker will join OpenAI as Chief Corporate Affairs Officer, leading the company’s global communications and corporate positioning.",
-      "ts": 1793664000,
-      "published": "2026-11-03T00:00:00+00:00",
-      "collected_at": "2026-11-04T06:42:10+09:00"
-    },
-    {
-      "title": "llm 0.37",
-      "link": "https://simonwillison.net/2026/Nov/2/llm/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: llm 0.37 There's a lot of stuff in this new release of my LLM CLI tool and Python library, representing around two months of accumulated features and fixes. I added gpt-6.1-sol and gpt-6.1-terra , plus a new ll…",
-      "ts": 1793663370,
-      "published": "2026-11-02T23:49:30+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "Building AI for Lawyers - Jacob Lauritzen, CTO of Legora",
-      "link": "https://latent.space/p/building-ai-for-lawyers-jacob-lauritzen-cto-of-legora/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "Evals without traces, million-cell tabular reviews, and cracks in the billable hour as a business model",
-      "ts": 1793660462,
-      "published": "2026-11-02T23:01:02+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "Building Legal Agents When You Can't See the Data - Jacob Lauritzen, CTO of Legora",
-      "link": "https://latent.space/p/building_legal_agents_when_you_can_t_see_the_data_-_jacob_lauritzen_cto_of_legora/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "Legora can’t read a single trace of what its agent does for a lawyer. The data belongs to the law firm’s clients. How do you build and test an agent when you can’t see its work? Jacob Lauritzen is the CTO of Legora, one…",
-      "ts": 1793660043,
-      "published": "2026-11-02T22:54:03+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "Anthropic's growth just flattened",
-      "link": "https://www.regenerator1.com/p/anthropics-growth-just-flattened",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.regenerator1.com/p/anthropics-growth-just-flattened Comments URL: https://news.ycombinator.com/item?id=50344958 Points: 139 # Comments: 165",
-      "ts": 1793658800,
-      "published": "2026-11-02T22:33:20+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "The SEC Should Block Anthropic's IPO to Protect the Public",
-      "link": "https://www.techpolicy.press/the-sec-should-block-anthropics-ipo-to-protect-the-public/",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.techpolicy.press/the-sec-should-block-anthropics-ipo-to-protect-the-public/ Comments URL: https://news.ycombinator.com/item?id=50344919 Points: 139 # Comments: 83",
-      "ts": 1793658647,
-      "published": "2026-11-02T22:30:47+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "Science is not naturally aligned",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/02/science-is-not-naturally-aligned/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "This is Jessica. Last spring I wrote about how some AI for science rhetoric is unrealistically optimistic about how much faster science will progress now that LLM agents can tackle problems fairly independently. The vis…",
-      "ts": 1793657277,
-      "published": "2026-11-02T22:07:57+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "Anthropic reveals $900B AI spending commitments ahead of IPO",
-      "link": "https://www.ft.com/content/4d91dbab-6fe4-45ab-beee-d77e091cb37f",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.ft.com/content/4d91dbab-6fe4-45ab-beee-d77e091cb37f Comments URL: https://news.ycombinator.com/item?id=50342424 Points: 69 # Comments: 42",
-      "ts": 1793648197,
-      "published": "2026-11-02T19:36:37+00:00",
-      "collected_at": "2026-11-03T09:43:27+09:00"
-    },
-    {
-      "title": "Rewarding defenders with bigger bug bounties",
-      "link": "https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI is raising Security Bug Bounty rewards and introducing report quality, loyalty, and priority campaign bonuses for independent security researchers.",
-      "ts": 1793642400,
-      "published": "2026-11-02T18:00:00+00:00",
-      "collected_at": "2026-11-03T12:37:22+09:00"
-    },
-    {
-      "title": "Preparing our next security sprint to harden OpenAI",
-      "link": "https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI is preparing its next internal security sprint with Cathedral Systems to test and strengthen its defenses using AI.",
-      "ts": 1793642400,
-      "published": "2026-11-02T18:00:00+00:00",
-      "collected_at": "2026-11-03T12:37:22+09:00"
-    },
-    {
-      "title": "The latest AI news we announced in October 2026",
-      "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-october-2026/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Animated carousel of images from AI posts in October",
-      "ts": 1793641500,
-      "published": "2026-11-02T17:45:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
     }
   ]
 }
