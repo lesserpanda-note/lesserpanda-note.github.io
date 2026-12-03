@@ -1,62 +1,86 @@
 {
-  "updated": "2026-12-01T15:04:18Z",
-  "summary": "오늘은 JVM 운영에서 바로 부딪힐 변화가 중심입니다. Spring Boot 4.2로 올릴 때 깨지는 RabbitMQ 스타터와 Forwarded 헤더 변경, JDK 25 AOT 캐시가 CPU 기능 차이로 SIGILL을 내는 문제, JSON 라이브러리 교체 하나로 내보내기가 7배 느려진 DHIS2 사례를 다룹니다. Spring 팀은 가상 스레드용 스트리밍 라이브러리 stream-source를 내고 Spring AI와 MCP Java SDK의 기반으로 삼기로 했습니다. AI 쪽에서는 Anthropic 격자 암호 결과에 대한 전문가 그룹의 평가, Hugging Face의 하네스별 LoRA 어댑터, Claude 프로젝트의 Team·Enterprise 베타가 나왔습니다.",
+  "updated": "2026-12-03T00:51:29Z",
+  "summary": "오늘은 언어와 런타임의 큰 갱신이 겹쳤습니다. Kotlin 2.5.0이 Kotlin/Wasm을 Stable로 올리고 Java 28을 지원했으며, Astral의 ty가 1.0이 되어 OpenAI의 기본 Python 타입 검사기로 자리 잡았고, Quarkus 4는 Java 21을 최소 버전으로 올렸습니다. Node.js는 12월 9일 세 지원 라인에 HIGH 등급 보안 릴리스를 예고했고, Datadog 실측 보고서는 Java 서비스의 80%가 17 이상이며 p99 지연이 Java 8 대비 크게 줄었음을 보여 줍니다. AI 쪽에서는 Cloudflare의 에이전트용 브라우저 엔진 공개, AWS Strands의 자율 소프트웨어 팩토리, OpenAI와 AWS의 보안 모델 협력이 나왔고, GitHub은 비공개 취약점 신고가 8배 넘게 늘며 분류 적체가 커지고 있다고 밝혔습니다.",
   "highlights": [
     {
-      "category": "Java",
-      "title": "Spring Boot 4.2 Is Out. What Will Change If You Just Bump the Version?",
-      "link": "https://foojay.io/today/spring-boot-4-2/",
-      "source": "Foojay",
-      "summary": "11월 19일 나온 Spring Boot 4.2.0으로 버전만 올렸을 때 깨질 수 있는 지점을 Axelix 기술 리드가 공식 릴리스 노트를 바탕으로 정리했습니다. RabbitMQ 스타터 분리, RestTemplate 폐기, Forwarded 헤더 처리 변경이 핵심입니다.",
-      "detail": "가장 위험한 변경은 AMQP입니다. 4.2부터 spring-boot-starter-amqp는 Qpid ProtonJ2 기반 AMQP 1.0용이 되고, 기존 AMQP 0-9-1 RabbitMQ 연동은 spring-boot-starter-rabbitmq로 옮겨졌습니다. 스타터를 그대로 두면 RabbitTemplate 빈이 없어 기동에 실패할 수 있고, 자동 구성 클래스 패키지도 org.springframework.boot.amqp에서 org.springframework.boot.rabbitmq로 바뀌었습니다. Spring Framework 7.1에서 RestTemplate이 제거 예정으로 폐기된 데 이어 Boot도 RestTemplateBuilder·RestTemplateCustomizer·TestRestTemplate을 폐기했으며, 대안은 RestClient와 RestTestClient입니다. X-Forwarded-Prefix는 기본으로 무시되므로 프록시 뒤 서비스는 server.request.header.forwarded.use-prefix를 켜야 하고, 기존 server.forward-headers-strategy와 새 키를 함께 두면 기동 시 실패합니다. 그 밖에 중첩 JAR 탐색 최적화로 실행 JAR 기동이 빨라졌고, management.opentelemetry.otlp.endpoint로 OTLP 주소를 한 번에 지정할 수 있으며, Paketo 기본 빌더가 Ubuntu 26.04 기반으로 바뀌면서 Spring Cloud Bindings가 이미지 기동을 깨뜨릴 수 있다는 점도 짚었습니다."
+      "category": "Node",
+      "title": "Wednesday, December 9, 2026 Security Releases",
+      "link": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "source": "Node.js Blog",
+      "summary": "Node.js 프로젝트가 12월 9일(수)에 26.x·24.x·22.x 세 릴리스 라인의 보안 릴리스를 낸다고 예고했습니다. 가장 높은 심각도는 HIGH입니다.",
+      "detail": "Node.js 프로젝트가 2026년 12월 9일 수요일 또는 그 직후에 26.x, 24.x, 22.x 릴리스 라인의 새 버전을 내 보안 취약점을 고친다고 사전 공지했습니다. 세 라인 모두 이번에 고치는 가장 높은 심각도가 HIGH로 표시돼 있습니다. 취약점의 구체적인 내용과 CVE 번호는 아직 공개되지 않았고, 릴리스 당일에 함께 공개됩니다. 공지는 보안 릴리스가 나올 때 수명이 끝난(EOL) 버전은 항상 영향을 받는다고 강조합니다. 20.x 이하처럼 지원이 끝난 라인을 운영 중이라면 이번 릴리스로 고쳐지지 않으므로, 지원 중인 라인으로 옮길 계획이 필요합니다. 운영 측면에서는 12월 9일 전후로 세 라인의 패치 배포 창을 미리 잡아 두고, 컨테이너 베이스 이미지와 CI의 Node 버전 고정값을 바로 올릴 수 있게 준비해 두는 것이 좋습니다. 직전 보안 릴리스는 11월 11일이었으니 한 달 만에 다시 HIGH 등급 수정이 나오는 셈입니다. 이후 공지는 nodejs-sec 메일링 리스트로 받을 수 있습니다."
+    },
+    {
+      "category": "Kotlin",
+      "title": "Kotlin 2.5.0 Released",
+      "link": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/",
+      "source": "Kotlin",
+      "summary": "Kotlin 2.5.0이 나왔습니다. Kotlin/Wasm이 Stable이 됐고, 이름 기반 구조 분해와 반환값 미사용 검사기가 안정화됐으며, JVM에서 Java 28을 지원합니다.",
+      "detail": "Kotlin 2.5.0이 2026년 12월 2일 출시됐습니다. 가장 큰 소식은 Kotlin/Wasm의 Stable 승격입니다. 언어 쪽에서는 2.3~2.4에서 실험 기능이던 것들이 안정화됐습니다. 이름 기반 구조 분해가 only-syntax 모드로 기본값이 돼, 기존 val (x, y)는 위치 기반 그대로 두고 새 문법 (val x, val y)가 이름 기반으로 동작합니다. 반환값 미사용 검사기는 check 모드로 기본 활성화되고, 선택 매개변수의 버전별 오버로드를 만드는 @IntroducedAt 애너테이션과 개선된 컴파일 타임 상수도 안정화됐습니다. 실험 기능으로는 companion object 없이 타입 이름으로 접근하는 companion 확장·companion {} 블록(JVM에서 @JvmStatic 불필요), 여러 프로퍼티를 갖는 full value class(-Xfull-value-classes, Project Valhalla와 연결), 구조적 클래스 간 항상 false인 == 비교를 잡아내는 검사가 들어왔습니다. 표준 라이브러리에는 TAU 상수, onTrue()·onFalse()·ifOrNull(), 유니코드 CodePoint 값 클래스가 추가됐습니다. Kotlin/JVM은 Java 28을 지원하고, Kotlin/Native의 Swift export가 새 DSL과 함께 Beta가 됐으며, 멀티플랫폼 라이브러리 새 배포 형식과 Kotlin/JS es2020 타깃도 들어왔습니다."
+    },
+    {
+      "category": "Python",
+      "title": "ty 1.0",
+      "link": "https://astral.sh/blog/ty-1.0",
+      "source": "Astral",
+      "summary": "Astral이 Rust로 만든 Python 타입 검사기·언어 서버 ty의 1.0을 내고 프로덕션 사용을 권장했습니다. OpenAI에서는 기본 타입 검사기로 쓰이며 중앙값 24배 빨라졌다고 밝혔습니다.",
+      "detail": "Astral(uv·Ruff 개발사)이 ty 1.0을 발표했습니다. ty는 mypy·Pyright·Pyrefly를 대체하는 Rust 기반 타입 검사기이자 언어 서버로, 이제 모든 사용자에게 프로덕션 사용을 권장합니다. OpenAI에서 수백만 줄의 Python을 검사하는 기본 타입 검사기가 됐고, 이전 후 중앙값 24배 속도 향상과 최대 메모리 73% 감소를 얻었다고 합니다. 벤치마크에서는 생태계 프로젝트 18개 중 16개에서 가장 빨랐고, 기하평균으로 Pyrefly보다 1.46배, Zuban보다 3.56배 빨랐습니다. 편집기 증분 갱신은 Pyrefly보다 7.73배 빠릅니다. Python 타이핑 적합성 테스트에서 오탐 14건·미탐 13건으로, Beta 때(224건·405건)와 mypy(190건·109건)보다 크게 줄었습니다. 1.0에는 새 제네릭 솔버와 양방향 추론, Pydantic·Django·pytest·attrs 내장 지원, 선택형 반환 타입 추론, ty check --fix 자동 수정이 들어왔습니다. 기존 프로젝트 이전용으로 --add-ignore와 기준선 파일(--update-baseline)을 제공해 CI가 새 오류만 잡게 할 수 있습니다. 인기 PyPI 패키지 2만5천 개 조사에서 타입 검사기를 쓰는 저장소의 11.6%가 ty를 써 mypy·Pyright 다음 3위였습니다."
     },
     {
       "category": "Java",
-      "title": "SIGILL on Startup: How the JDK AOT Cache Crashed Axelix in Docker",
-      "link": "https://foojay.io/today/aot-cache-sigill/",
-      "source": "Foojay",
-      "summary": "JDK 25 AOT 캐시를 미리 만들어 넣은 Docker 이미지가 CPU 기능이 다른 머신에서 SIGILL로 죽는 문제를 Axelix 팀이 분석했습니다. 원인은 캐시에 저장되는 CPU 전용 어댑터 기계어였습니다.",
-      "detail": "Project Leyden의 AOT 캐시(JEP 483·514·515)는 클래스 메타데이터, 메서드 프로파일, 힙 객체와 함께 인터프리터와 JIT 코드를 잇는 i2c·c2i 어댑터 기계어를 저장합니다. JDK 25는 AOTAdapterCaching이 기본으로 켜져 있는데, 캐시 검증은 아키텍처(x64·aarch64)만 보고 같은 아키텍처 안의 CPU 기능은 확인하지 않습니다. 그래서 AVX-512가 있는 GitHub 러너나 SVE를 에뮬레이션하는 QEMU에서 만든 캐시가 AVX 없는 x86이나 Apple Silicon·Graviton2처럼 SVE 없는 ARM64에서 vzeroupper·ptrue 명령으로 SIGILL을 냈습니다. OpenJDK는 JDK-8388703에 따라 JDK 25.0.5에서 어댑터 캐싱을 기본으로 끄고, JDK 27에서는 JDK-8377507·JDK-8381975로 CPU 기능이 정확히 일치할 때만 캐시된 코드를 씁니다. Axelix는 -XX:+UnlockDiagnosticVMOptions -XX:-AOTAdapterCaching으로 캐시를 만들어 해결했고, 기동 중 로드된 클래스의 72%(15,201개 중 10,933개)가 여전히 캐시에서 나와 컨텍스트 리프레시까지의 시간이 약 7.3초에서 5.4초로 줄었습니다. 미리 빌드한 이미지에 AOT 캐시를 넣는다면 확인해야 할 사례입니다."
+      "title": "Datadog State of Java Report",
+      "link": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
+      "source": "InfoQ Java",
+      "summary": "Datadog이 고객 환경의 실측 데이터로 Java 생태계 보고서를 냈습니다. 서비스의 80%가 Java 17 이상이고, p99 지연은 Java 8의 230ms에서 Java 21의 64ms로 줄었습니다.",
+      "detail": "Datadog이 자사 고객의 실제 관측 데이터를 바탕으로 Java 생태계 현황 보고서를 냈고, InfoQ의 Ben Evans가 이를 정리했습니다. 자기 보고 설문이 아니라 실측 데이터라 신뢰도가 높지만, Datadog 고객에 한정된 표본 편향은 있습니다. 버전 분포는 Java 8 7%, 11 9%, 17 31%, 21 40%, 25 9%로, 서비스의 80%가 17 이상에서 돌고 Java 25가 Java 8보다 많습니다. Java 서비스의 80% 이상이 컨테이너에서 돌고, 최신 버전일수록 패치도 최신인 경향이 있습니다. p99 지연은 Java 8 230ms, 11 145ms, 17 83ms, 21 64ms로 줄었는데, 기사는 기본 GC가 Parallel에서 G1로 바뀌고 G1이 17에서 크게 개선된 것을 주된 원인으로 봅니다. JDK 공급사는 Amazon Corretto와 Eclipse Temurin이 전체의 3분의 2를 차지하고, 유료 지원은 Red Hat과 Oracle이 많습니다. GraalVM 네이티브 AOT 워크로드는 약 1%입니다. LLM 사용은 2025년 1월 대비 세 배로 늘었습니다. 프레임워크는 Spring(Boot 포함)이 75% 이상으로 압도적이고 2위는 Quarkus이며, Quarkus 서비스의 절반 이상이 하루 10만 건 이상의 요청을 처리합니다."
     },
     {
       "category": "Java",
-      "title": "One character at a time: a 7× regression in DHIS2",
-      "link": "https://foojay.io/today/one-character-at-a-time-a-7x-regression-in-dhis2/",
+      "title": "Quarkus 4 Is Here: What Changes, What Breaks, and Why You Should Care",
+      "link": "https://foojay.io/today/quarkus-4-whats-new-and-migration-guide/",
       "source": "Foojay",
-      "summary": "70여 개국 보건부가 쓰는 DHIS2의 dataValueSets JSON 내보내기가 2.43에서 2.42보다 7.3배 느려진 원인을 측정으로 추적한 글입니다. 새로 바꾼 JSON 라이브러리가 문자마다 동기화된 flush를 호출한 것이 원인이었습니다.",
-      "detail": "같은 데이터베이스와 같은 요청(값 973,730개)에서 JSON 내보내기는 3.25초에서 23.79초로, gzip을 켠 JSON은 4.29초에서 51.17초로 늘었지만 CSV는 3.77초에서 7.39초에 그쳤고 PostgreSQL 시간은 2.91초로 같았습니다. 값 하나당 비용은 JSON이 3.3µs에서 24.4µs, CSV가 3.9µs에서 7.6µs입니다. 저자는 CSV를 대조군으로, gzip을 진단 도구로 써서 DB·네트워크·JVM 설정을 배제했습니다. JFR 결과 샘플의 60%가 JsonAppender에 있었고, 2.43이 Jackson 대신 도입한 json-tree 1.8.1이 PrintStream.append(char)로 출력해 동기화와 flush가 문자마다, 내보내기 한 번에 약 2억 5천만 번 일어났습니다. 최신 json-tree로 빌드하면 gzip 손해가 27.4초에서 0.5초로 줄지만 2.43은 아직 옛 버전을 고정하고 있습니다. 저자는 분석을 Claude Code로 진행하되 잘못된 가지를 쳐내는 일은 사람이 맡았다고 적었고, 이웃 경로를 벤치마크 행렬에 넣고 이전 버전을 같은 하드웨어에서 측정할 수 있게 유지하라고 권합니다."
+      "summary": "Quarkus 4.0을 베타부터 4.0.1까지 직접 써 본 이전 가이드입니다. Java 21이 최소 버전이 되고, 별도 gRPC 서버(9000번 포트)가 없어지는 등 깨지는 변경을 정리합니다.",
+      "detail": "Quarkus 4.0(11월 18일 Core, 11월 25일 4.0.1 Platform)을 베타부터 써 본 저자가 바뀌는 점과 깨지는 점을 정리한 글입니다. 3.x는 3.40 LTS가 마지막 기능 릴리스이고, 3.33 LTS는 2027년 3월 말, 3.40 LTS는 9월 말까지 수정이 나옵니다. 첫 Quarkus 4 LTS는 2027년 3월 4.3으로 제안돼 있습니다. 가장 큰 변화는 Java 17 지원 종료로, Java 21이 최소이고 25가 권장입니다. 리플렉션 우회 없이 가상 스레드를 쓰기 위해서이며, quarkus.rest.blocking.signatures.execution.mode=virtual-thread 한 줄로 블로킹 엔드포인트를 가상 스레드에서 돌릴 수 있습니다. I/O 계층은 Vert.x 5와 Netty 4.2로 올라갔고 epoll·kqueue·io_uring 네이티브 전송을 고를 수 있습니다. quarkus-http3 확장으로 실험적 HTTP/3를 지원하지만, 추가하면 HTTP가 HTTPS로 리다이렉트돼 RestAssured 테스트가 PKIX 오류로 실패할 수 있습니다. gRPC는 별도 서버가 사라져 메인 HTTP 서버에서 돌고 9000번 포트가 없어지므로 클라이언트 설정을 바꿔야 합니다. 데이터 계층은 Jakarta Persistence 4.0을 구현한 Hibernate ORM 8(아직 CR)과 Jakarta Data 1.1로 올라갔고, StatelessSession.insert()가 식별자를 반환하지 않는 등 API 변경이 있습니다. 저자는 Java 21 업그레이드를 3.x에서 먼저 끝내라고 권합니다."
     },
     {
-      "category": "Spring",
-      "title": "Introducing Stream-Source: Virtual-Thread Friendly Data Streaming",
-      "link": "https://spring.io/blog/2026/12/01/stream-source-announcement",
-      "source": "Spring Blog",
-      "summary": "Spring 팀이 가상 스레드에 맞춘 풀(pull) 방식 데이터 스트리밍 라이브러리 stream-source 0.8.0을 공개했습니다. Spring AI 3.0과 MCP Java SDK가 2027년 5월 GA에서 이 라이브러리를 스트리밍 API의 기반으로 쓸 계획입니다.",
-      "detail": "Rossen Stoyanchev는 SSE, LLM 토큰, MCP 응답이 모두 스트림인데 Loom 기반 블로킹 스택에는 Reactive Streams에 해당하는 표준이 없다는 점을 배경으로 들었습니다. 핵심 계약인 Source는 try-with-resources 안에서 receiveNext()로 다음 항목을 기다리고 next()로 꺼내는 단순한 소비 루프를 제공합니다. Exchange는 BlockingQueue로 생산자와 소비자를 다른 스레드에 두고 속도 차이를 배압으로 처리하며, SourceTask는 생산자를 백그라운드 스레드에서 돌려 Exchange에 밀어 넣습니다. Spring에 의존하지 않는 Micrometer·Reactor 급의 저수준 라이브러리로 의존성은 JSpecify와 SLF4J뿐이고, Java 17이 기준이며 Java 21 이상에서는 가상 스레드를 기본으로 씁니다. 기존 코드와 잇기 위한 Reactive Streams 어댑터도 들어 있습니다. 내년 초 마일스톤을 거쳐 2027년 5월 1.0 GA를 목표로 하고, Spring Framework 7.2(2027년 11월)가 지원을 넣을 예정입니다. JDK에 '채널'이 제안되면 그에 맞추겠다고 밝혔고, Spring AI 쪽 후속 발표는 12월 3일로 예고됐습니다."
+      "category": "Architecture",
+      "title": "Private vulnerability reporting is reshaping open source security on GitHub",
+      "link": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+      "source": "GitHub Security",
+      "summary": "GitHub이 비공개 취약점 신고(PVR) 통계를 공개했습니다. 2026년 1~8월 신고가 85,520건으로 2025년 전체의 8.4배가 됐고, 분류 대기 적체가 40,440건으로 늘었습니다.",
+      "detail": "GitHub이 비공개 취약점 신고(PVR) 기능의 출시 이후 2026년 8월까지 집계를 공개했습니다. 2026년 1~8월 연구자들이 낸 신고는 85,520건으로 2025년 전체(10,147건)의 8.4배입니다. PVR을 켠 공개 저장소는 약 189만 개로, 1~8월에만 680,651개가 새로 켜 2025년 전체보다 40.2% 많았습니다. 별 1만 개 이상 저장소는 36.8%가 PVR을 켰습니다. 유지보수자는 같은 기간 21,323건을 수락하고 29,934건을 닫아 역대 어느 해보다 많이 처리했지만, 처리 비율은 접수 대비 59.9%로 2024~2025년 평균 73.4%보다 낮아졌습니다. 30일 안에 첫 조치를 받은 비율도 52.3%로 떨어졌습니다. 그 결과 분류 대기 신고는 2025년 말 6,256건(28.5%)에서 8월 말 40,440건(37.6%)으로 늘었습니다. 8월 한 달에만 18,071건이 들어왔고, 활동 신고자의 69.1%가 처음 등장한 계정이었으며 상위 10% 신고자가 63.3%를 냈습니다. PVR에서 나온 공개 권고는 모두 심각도와 영향 버전 메타데이터를 갖췄고 78.1%에 CVSS가 붙어 다른 권고보다 15.1%p 높습니다. 오픈소스 의존성을 쓰는 팀에는 권고 품질은 좋아졌지만 유지보수자 분류 지연이 커지고 있다는 신호입니다."
     },
     {
       "category": "AI",
-      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
-      "link": "https://cirg.org/statements/1/",
-      "source": "Hacker News",
-      "summary": "21명의 암호 전문가로 구성된 Cryptography Incident Review Group이 Anthropic의 격자 암호 연구 결과에 대한 첫 평가를 내고, 양자 내성 암호 전환을 계속하라고 권고했습니다.",
-      "detail": "Anthropic은 11월 16일 일부 전문가에게 결과를 공유했고, 가장 주목받은 주장은 Ring-LWE·Module-LWE 일부 문제를 양자 준다항 시간에 공격하는 알고리즘입니다. CIRG에 따르면 이 공격을 NIST 표준 ML-KEM·ML-DSA에 적용하면 기존 최선의 공격보다 훨씬 많은 연산이 필요해 실용적 위협이 아니며, 가장 작은 파라미터(ML-KEM-512·ML-DSA-44)에서도 2^1000 양자 연산을 크게 넘는 비용이 듭니다. 의미는 점근적인 데 있어 구조화 성분의 차수 n이 커질수록 보안이 예상보다 느리게 늘어난다는 것인데, ML-KEM·ML-DSA는 n=256을 고정하고 랭크 k를 늘려 보안 수준을 올립니다. 고전적 공격의 개선은 없었고 비구조화 격자의 이론적 기반은 오히려 강화됐습니다. 권고는 전환을 미루지 말 것, 각 응용이 감당할 수 있는 가장 높은 보안 수준을 고를 것, 서로 다른 수학적 기반을 섞는 하이브리드와 알고리즘을 빨리 바꿀 수 있는 설계를 갖출 것, NIST가 다양한 설계의 공개키 방식을 추가로 표준화할 것입니다. 공격이 가까운 시일 안에 개선될 가능성은 열어 두었습니다."
-    },
-    {
-      "category": "AI",
-      "title": "Hugging Face Introduces Harness Adapters to Specialize Open Models for Agent Runtimes",
-      "link": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "title": "Cloudflare Open-Sources Its Kitesurf Browser Engine for AI Agents",
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "source": "InfoQ AI/ML",
-      "summary": "Hugging Face가 특정 에이전트 하네스 안에서 강화학습으로 훈련한 소형 LoRA 어댑터, 즉 하네스 어댑터의 재현 가능한 레시피를 공개했습니다. Qwen3.8-27B의 Terminal-Bench 2.1 점수가 39%에서 55%로 올랐습니다.",
-      "detail": "베이스 모델은 고정하고 Pi·OpenCode·Hermes Agent 하네스별로 LoRA를 훈련했으며, 어댑터와 GGUF 빌드, 훈련 과제, safeagents 플러그인을 함께 공개했습니다. Pi 하네스에서 Terminal-Bench 2.1 pass@1은 39%에서 55%로 오르고 과제당 토큰은 약 2.9K에서 1.5K로 줄었으며, SWE-bench Pro 최난도 51문제는 39.2%에서 64.7%가 됐습니다. 주로 도구 호출을 줄이고 첫 시도에 성공한 덕분입니다. 에이전트 루프를 다시 구현하지 않고 실제 하네스를 돌리면서 하네스와 vLLM 사이 프록시가 기록한 토큰으로 TRL의 AsyncGRPOTrainer, OpenEnv, Harbor를 써서 훈련했고, 어댑터마다 B200 GPU 2장을 썼습니다. 랭크 32 LoRA 세 개를 이어 붙인 랭크 96 슈퍼 어댑터도 냈지만 하네스 하나만 쓴다면 전용 어댑터가 낫습니다(Pi의 SWE-bench Pro 64% 대 46%). Pi만 컨텍스트 압축을 기본으로 해 하네스 간 수치는 비교할 수 없고, AutomationBench 300개 과제에서는 베이스 모델과 비슷했습니다. Pi 제작자 Mario Zechner는 차이가 추론 누락이 아니라 자동 압축 때문이라고 정정했습니다."
+      "summary": "Cloudflare가 AI 에이전트용 브라우저 엔진 Kitesurf를 Apache 2.0으로 공개했습니다. Chromium 컨테이너 대신 Workers에서 돌고 Chrome DevTools Protocol을 노출합니다.",
+      "detail": "Cloudflare가 8월에 소개한 AI 에이전트용 브라우저 엔진 Kitesurf를 GitHub에 Apache 2.0 라이선스로 공개했습니다. Kitesurf는 Chromium 컨테이너가 아니라 Cloudflare Workers에서 돌며, 페이지마다 별도 Dynamic Worker에서 실행되고 Chrome DevTools Protocol(CDP)을 노출합니다. 저장소에는 Worker와 CDP 서버, 페이지 런타임과 DOM shim, 레이아웃·페인팅·JavaScript를 맡는 WebAssembly로 컴파일된 Rust 코어, 래스터라이저, 터미널 클라이언트가 들어 있습니다. HTML 파싱·DOM·레이아웃은 Blitz, CSS는 Stylo, JavaScript는 Boa 엔진, PDF 출력은 Krilla를 씁니다. 목표는 Chromium보다 적은 CPU와 메모리로 페이지를 띄우고 JavaScript를 실행하는 것입니다. 로컬에서는 Wrangler로 8787번 포트에 CDP 엔드포인트를 띄우면 수정 없는 Puppeteer가 바로 붙습니다. Cloudflare 배포에는 Workers Paid 플랜이 필요하고, 엔진에 인증이 없어 README가 앞단 인증 없이 배포하지 말라고 경고합니다. 여전히 개발 초기여서 동영상, WebGL, 실제 TLS 지문이 필요한 봇 챌린지, 장기 인증 세션은 지원하지 않습니다. 커뮤니티에서는 프로덕션 브라우저 작업과 분리해 실험하라는 의견과 Cloudflare 생태계 종속 우려가 나왔습니다."
     },
     {
-      "category": "Agents",
-      "title": "Claude projects are now in beta on Team and Enterprise plans",
-      "link": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
-      "source": "Claude Blog",
-      "summary": "새 Claude 프로젝트 경험이 Team·Enterprise 플랜에 베타로 열렸습니다. 프로젝트마다 코디네이터 채팅이 일을 스레드로 나눠 병렬로 실행합니다.",
-      "detail": "지금까지 프로젝트는 채팅과 파일, 지침을 묶는 폴더였고 채팅은 사용자가 직접 시작했습니다. 새 프로젝트에서는 코디네이터라는 메인 채팅에 일을 설명하면 Claude가 스레드를 만들어 병렬로 진행하고, 스레드는 프로젝트 지침을 이어받으며 클라우드 스레드는 프로젝트 메모리도 써서 노트북을 닫아도 계속 일합니다. 웹·데스크톱·모바일에서 동작하고 Chat과 Code 탭 모두에서 열리며, 저장소마다 스레드와 PR을 하나씩 만들어 새 린트 설정을 일괄 적용하는 식의 사용 예를 들었습니다. 기존 프로젝트는 클래식 프로젝트로 남고 업그레이드는 선택이며, 업그레이드하면 원본은 보관 처리됩니다. HIPAA 구성, Claude Code를 포함한 데이터 무보존, 고객 관리 암호화 키, Amazon Bedrock 같은 제3자 경유 조직은 쓸 수 없습니다. 적격 Team 조직은 Owner가 끄지 않으면 12월 9일부터 기본으로 켜지고 Enterprise는 Owner가 켜야 합니다. 단일 채팅보다 한도를 빨리 쓰며, Chat 탭에서 만든 프로젝트는 Cowork로, Code 탭에서 만든 것은 Claude Code로 과금됩니다."
+      "category": "AI",
+      "title": "AWS Strands Team Open Sources Factory Agents for Autonomously Driven Engineering Work",
+      "link": "https://www.infoq.com/news/2026/12/aws-strands-rust-preview/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "summary": "AWS Strands 팀이 이슈 분류·버그 재현·수정·PR 리뷰를 자율로 하는 소프트웨어 팩토리 참조 구조 Strands Factory를 공개했습니다.",
+      "detail": "AWS Strands 팀이 Strands Harness와 Harness SDK 위에 만든 소프트웨어 팩토리 참조 구조 Strands Factory를 오픈소스로 공개했습니다. 이슈 분류, 버그 재현, 수정 작성, PR 리뷰, 정기적인 코드베이스 정리 같은 일상 엔지니어링 작업을 자율 에이전트가 맡습니다. 고객 AWS 계정의 Amazon Bedrock AgentCore Runtime에 배포되고, GitHub 멘션·Actions, Slack, 웹 UI, CLI, ACP·MCP를 통한 편집기에서 호출할 수 있습니다. 세션은 이슈·PR·Slack 스레드 단위로 유지되고, 팀·개인 기억은 AgentCore Memory에 둡니다. Rust SDK 자체는 라이브러리라 Lambda 등 다른 곳에서도 돌릴 수 있다고 AWS 측이 답했습니다. 보안 설계는 자격 증명·세션·기억을 셸 없는 에이전트 런타임에 두고, 모델이 쓴 명령은 셸·git·영구 작업공간(40GiB 볼륨)이 있는 샌드박스에서만 실행하는 분리 구조이며, 샌드박스가 없으면 에이전트가 시작하지 않습니다. GitHub에서는 외부 기여자처럼 포크 기반 PR을 내고 병합 전 사람 승인을 받습니다. 고정 워크플로 그래프 없이 오케스트레이터가 서브에이전트의 역할과 모델 등급을 정하고, 리뷰어 서브에이전트는 새 컨텍스트에서 시작해 작성자 추론을 물려받지 않습니다. 끝나면 같은 도구를 쓰는 비평가가 주장을 다시 검증해 최대 세 번까지 되돌립니다. 아직 실험 단계입니다."
+    },
+    {
+      "category": "AI",
+      "title": "OpenAI and AWS expand partnership at re:Invent",
+      "link": "https://openai.com/index/openai-aws-reinvent-2026",
+      "source": "OpenAI",
+      "summary": "OpenAI가 re:Invent에서 AWS와의 협력을 넓혀 Amazon Bedrock에 사이버 보안 모델을 내고, 최대 2,500만 달러 크레딧과 공동 FDE 프로그램, 고객 데이터센터 배포를 발표했습니다.",
+      "detail": "OpenAI가 AWS re:Invent에서 협력 확대를 발표했습니다. Bedrock에 올라간 지 6개월이 안 됐지만 OpenAI 모델이 Bedrock의 어느 제공사보다 빠르게 성장했다고 밝혔습니다. 적격 AWS 고객은 Daybreak Red로 GPT-6 Cyber를, Daybreak Blue로 GPT-6 Sol·GPT-6 Luna를 써 애플리케이션의 악용 가능한 결함을 찾고 방어를 시험할 수 있고, GPT-6.2 Cyber도 곧 Bedrock에 들어옵니다. JPMorgan Chase가 이를 레드팀과 침투 테스트에 쓰고 있다고 소개했습니다. 필수 서비스 업종 고객에게는 OpenAI가 비용을 대는 AWS 크레딧을 최대 총 2,500만 달러, 고객당 5만 달러까지 주며 2027년 3월 31일에 만료됩니다. AWS Continuum의 취약점 발견을 Daybreak와 연결해, 고객 AWS 환경의 네트워크 경로와 권한을 근거로 실제 악용 가능한 취약점만 우선순위를 매기고 Codex로 패치를 시험할 수 있게 합니다. 또 AWS와 OpenAI가 고객 환경 안에 전진 배치 엔지니어(FDE)를 함께 투입하는 공동 엔지니어링 프로그램을 시작하고, AWS AI Factories를 통해 고객 데이터센터 안에서 Bedrock API로 OpenAI 모델을 돌려 프롬프트와 응답이 고객 보안 경계 밖으로 나가지 않게 합니다. Bedrock Managed Agents for OpenAI는 공개 프리뷰입니다."
+    },
+    {
+      "category": "DataScience",
+      "title": "Bayesian VECM for Long-Term Brand Effects, Explained and Stress-Tested",
+      "link": "https://towardsdatascience.com/bayesian-vecm-for-long-term-brand-effects-explained-and-stress-tested/",
+      "source": "Towards Data Science",
+      "summary": "브랜드 지표와 기본 매출을 공적분으로 묶는 베이지안 VECM으로 광고의 장기 효과를 측정하는 법을 설명하고, 데이터 길이·효과 크기·MMM 기준선별로 시뮬레이션해 한계를 시험한 글입니다.",
+      "detail": "마케팅 믹스 모델(MMM)은 광고 직후의 단기 효과만 잡아 브랜드 투자의 장기 효과를 놓칩니다. 브랜드 지출에 긴 adstock을 주는 흔한 우회는 매출의 추세를 흡수해, 실제 인과가 없어도 브랜드에 공을 돌립니다. 저자는 서로 무관한 5년치 랜덤워크 1,000쌍을 회귀하면 84%가 5% 수준에서 유의하게 나오는 허위 회귀 문제를 보여 줍니다. 대안은 Cain(2022)의 벡터 오차수정모형(VECM)입니다. 인지도→고려도→기본 매출의 퍼널을 공적분 관계로 묶어 수준 정보를 버리지 않으면서 어느 계열이 선행하는지와 캠페인의 반응 곡선을 추정합니다. 2부는 시뮬레이션 데이터로 현실 조건을 시험합니다. 5년치 데이터에서는 순위 검정이 두 공적분 관계를 약 85% 찾았지만 3년치에서는 3분의 1에서 5분의 2에 그쳤습니다. 효과가 클 때 5년 주간 데이터는 5년 수익률을 참값의 약 4분의 1 안으로 잡았지만, 3년 월간 데이터(36개 점)는 거의 0부터 참값의 두 배까지 퍼졌고, 효과를 반으로 줄일 때마다 구간이 약 두 배로 넓어졌습니다. 고전적 모형은 60주 데이터에서 90% 구간이 참값을 약 60%만 포함했습니다. 기본 매출은 총매출에서 MMM의 단기 기여를 뺀 값이 잘 맞았고, MMM의 평활 추세는 수익률을 과대평가했습니다. 모든 분석은 오픈소스 Python 패키지 bayesian_vecm으로 했습니다."
     }
   ]
 }
