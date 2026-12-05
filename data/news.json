@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-05T12:30:01+09:00",
-  "count": 1305,
+  "updated": "2026-12-05T21:12:45+09:00",
+  "count": 1309,
   "items": [
+    {
+      "title": "Google Open-Sources ABFS to Accelerate Development in Large Git Repositories",
+      "link": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Recently released on GitHub, Google ABFS (Another Build File Service) aims to accelerate development on large Git repositories by reducing checkout and build times. Originally developed to speed up Android builds, ABFS…",
+      "ts": 1796472000,
+      "published": "2026-12-05T12:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Quiz: Emacs: The Best Python Editor?",
+      "link": "https://realpython.com/quizzes/emacs-the-best-python-editor/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Test your knowledge of Emacs for Python, from buffers and the init file to running, debugging, and committing your code without leaving the editor.",
+      "ts": 1796472000,
+      "published": "2026-12-05T12:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "v2.7.0",
+      "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
+      "source": "MCP servers",
+      "category": "Agents",
+      "summary": "Packages Package Version Registry In this release @modelcontextprotocol/server-everything 2.4.1 npm published @modelcontextprotocol/server-filesystem 2.4.2 npm published @modelcontextprotocol/server-memory 2.2.3 npm pub…",
+      "ts": 1796461704,
+      "published": "2026-12-05T09:08:24+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Quoting Lawrence Lessig",
+      "link": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact…",
+      "ts": 1796451258,
+      "published": "2026-12-05T06:14:18+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Cloudflare Adopts QuePaxa, a Leaderless Consensus Algorithm",
+      "link": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Cloudflare has introduced QuePaxa, a novel consensus algorithm designed to maintain progress without relying on a stable leader. Unlike traditional leader-based approaches, QuePaxa allows nodes to make progress despite…",
+      "ts": 1796449320,
+      "published": "2026-12-05T05:42:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
     {
       "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
       "link": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
@@ -221,6 +271,96 @@
       "ts": 1796392800,
       "published": "2026-12-04T14:00:00+00:00",
       "collected_at": "2026-12-05T04:46:27+09:00"
+    },
+    {
+      "title": "Implementing Interfaces in Python: ABCs and Protocols",
+      "link": "https://realpython.com/python-interface/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to implement interfaces in Python using abstract base classes, Protocols, and duck typing, and enforce method contracts cleanly.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "A Guide to Excel Spreadsheets in Python With openpyxl",
+      "link": "https://realpython.com/openpyxl-excel-spreadsheets-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Read, write, and style Excel spreadsheets in Python with openpyxl, from extracting data and adding charts to converting workbooks with pandas.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Working With JSON Data in Python",
+      "link": "https://realpython.com/python-json/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Use the Python json module to convert, read, write, and validate JSON data for APIs, config files, and on-disk storage.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Modern Web Automation With Python and Selenium",
+      "link": "https://realpython.com/modern-web-automation-with-python-and-selenium/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Automate the browser with Python and Selenium: headless browsing, interacting with web elements, and the Page Object Model pattern.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Get Started With FastAPI",
+      "link": "https://realpython.com/get-started-with-fastapi/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "FastAPI is the first choice when creating APIs in Python. Explore FastAPI code examples and get the most frequent questions about FastAPI answered.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "A Practical Introduction to Web Scraping in Python",
+      "link": "https://realpython.com/python-web-scraping-practical-introduction/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Get started with Python web scraping: parse data from websites and interact with HTML forms using Beautiful Soup and MechanicalSoup.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Python Scope and the LEGB Rule: Resolving Names in Your Code",
+      "link": "https://realpython.com/python-scope-legb-rule/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Understanding Python's variable scope and the LEGB rule helps you avoid name collisions and unexpected behavior. Learn to manage scope and write better code.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Linked Lists in Python: An Introduction",
+      "link": "https://realpython.com/linked-lists-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn what linked lists are in Python, when to use them for queues, stacks, and graphs, and how to implement your own or use collections.deque.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Python List Comprehension: Tutorial With Examples",
+      "link": "https://realpython.com/list-comprehension-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn Python list comprehensions with clear examples. Create, filter, and transform lists using concise, readable one-line expressions.",
+      "ts": 1796392800,
+      "published": "2026-12-04T14:00:00+00:00",
+      "collected_at": "2026-12-05T21:12:13+09:00"
     },
     {
       "title": "5 Useful Python Scripts to Automate Your Local LLM Workflows with Ollama",
@@ -12951,106 +13091,6 @@
       "ts": 1793883600,
       "published": "2026-11-05T13:00:00+00:00",
       "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Notable V8 changes from Node.js 26 to 27 (Alpha)",
-      "link": "https://nodejs.org/en/blog/announcements/notable-v8-changes-from-node-js-26-to-27-alpha",
-      "source": "Node.js Blog",
-      "category": "Node",
-      "summary": "",
-      "ts": 1793880000,
-      "published": "2026-11-05T12:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Quiz: Beautiful Soup: Build a Web Scraper With Python",
-      "link": "https://realpython.com/quizzes/beautiful-soup-web-scraper-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "In this quiz, you'll test your understanding of web scraping using Python. By working through this quiz, you'll revisit how to inspect the HTML structure of a target site, decipher data encoded in URLs, and use Requests…",
-      "ts": 1793880000,
-      "published": "2026-11-05T12:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Quiz: Learn With Mentor AI: Getting More Out of Video Courses",
-      "link": "https://realpython.com/quizzes/learn-with-mentor-ai-video-courses/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Check how you use Mentor AI with Real Python video courses, from asking what the instructor said to quizzing yourself after a lesson.",
-      "ts": 1793880000,
-      "published": "2026-11-05T12:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Quiz: Python Plotting With Matplotlib (Guide)",
-      "link": "https://realpython.com/quizzes/python-matplotlib-guide/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Test your understanding of Python plotting with matplotlib, from Figure and Axes objects to subplots, pandas plotting, and styling.",
-      "ts": 1793880000,
-      "published": "2026-11-05T12:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Why a Tiny GPT Can Know Two Facts and Still Not Connect Them",
-      "link": "https://towardsdatascience.com/why-a-tiny-gpt-can-know-two-facts-and-still-not-connect-them/",
-      "source": "Towards Data Science",
-      "category": "AI",
-      "summary": "A tiny GPT memorized every fact I gave it, then couldn’t answer a single question that needed two of them. I tested the one-line fix from a recent paper, and it only half worked. The post Why a Tiny GPT Can Know Two Fac…",
-      "ts": 1793880000,
-      "published": "2026-11-05T12:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Presentation: Zero Trust Agent Systems that Pass Audits and Still Ship",
-      "link": "https://www.infoq.com/presentations/zero-trust-ai-agents-production-security/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Advait Patel shares a playbook for securing AI agent systems in production. He discusses moving defense boundaries from the prompt to the tool layer, enforcing scoped workload identities, and mitigating prompt injection…",
-      "ts": 1793876400,
-      "published": "2026-11-05T11:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Presentation: Zero Trust Agent Systems that Pass Audits and Still Ship",
-      "link": "https://www.infoq.com/presentations/zero-trust-ai-agents-production-security/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Advait Patel shares a playbook for securing AI agent systems in production. He discusses moving defense boundaries from the prompt to the tool layer, enforcing scoped workload identities, and mitigating prompt injection…",
-      "ts": 1793876400,
-      "published": "2026-11-05T11:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "GPT‑6 Cyber: Advancing the frontier of aligned cybersecurity agents",
-      "link": "https://openai.com/index/introducing-gpt-6-cyber",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Introducing GPT‑6 Cyber, OpenAI’s cybersecurity model for finding exploitable vulnerabilities and developing fixes, trained to stay within authorized scope.",
-      "ts": 1793869200,
-      "published": "2026-11-05T09:00:00+00:00",
-      "collected_at": "2026-11-06T08:27:13+09:00"
-    },
-    {
-      "title": "Merge builds product and business tools with OpenAI technology",
-      "link": "https://openai.com/index/merge-builds-with-openai",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Merge uses GPT-6 Astra, ChatGPT, and Codex to review product code and support marketing. Its teams also use AI to plan executive dinners and prepare sales updates.",
-      "ts": 1793865600,
-      "published": "2026-11-05T08:00:00+00:00",
-      "collected_at": "2026-11-06T08:27:13+09:00"
-    },
-    {
-      "title": "[AINews] It's Swapping Season",
-      "link": "https://latent.space/p/ainews-it-s-swapping-season/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "November 4, 2026 — OpenAI’s Linux kernel security work, Kimi K3.1 Pro’s open weights, and Ricursive’s Ripple-65B.",
-      "ts": 1793859849,
-      "published": "2026-11-05T06:24:09+00:00",
-      "collected_at": "2026-11-05T18:11:24+09:00"
     }
   ]
 }
