@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-05T04:46:54+09:00",
-  "count": 1312,
+  "updated": "2026-12-05T11:31:47+09:00",
+  "count": 1302,
   "items": [
+    {
+      "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+      "link": "https://simonwillison.net/2026/Dec/4/talk-python/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Talk Python: Hello Python 3.15, now we can use 3.11 I'm the guest on the latest episode of the Talk Python podcast with Michael Kennedy. We talked about a bunch of different topics - Datasette Lite and Datasette Agent ,…",
+      "ts": 1796428486,
+      "published": "2026-12-04T23:54:46+00:00",
+      "collected_at": "2026-12-05T11:31:09+09:00"
+    },
+    {
+      "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+      "link": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyod…",
+      "ts": 1796427250,
+      "published": "2026-12-04T23:34:10+00:00",
+      "collected_at": "2026-12-05T11:31:09+09:00"
+    },
+    {
+      "title": "1.15.50",
+      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.50",
+      "source": "CrewAI",
+      "category": "Agents",
+      "summary": "What's Changed Features Add approval stand-in to specify reason for resumed call Bug Fixes Fix preservation of any-value schemas in strict anyof/oneof Fix preservation of legacy arxiv ID prefixes in downloads Require tr…",
+      "ts": 1796421840,
+      "published": "2026-12-04T22:04:00+00:00",
+      "collected_at": "2026-12-05T11:31:09+09:00"
+    },
+    {
+      "title": "v2.79.0 (2026-12-04)",
+      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0",
+      "source": "Pydantic AI",
+      "category": "Agents",
+      "summary": "What's Changed 🚀 Features Add FileSystem(max_media_bytes=) to set the largest image, PDF or video read_file returns as the file itself by @DouweM in #15475 Add ConvertFiles , a harness capability that converts images a…",
+      "ts": 1796420264,
+      "published": "2026-12-04T21:37:44+00:00",
+      "collected_at": "2026-12-05T11:31:09+09:00"
+    },
+    {
+      "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+      "link": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "What happens when code gets cheap, their approach to picking projects, keeping teams small, and pricing the work.",
+      "ts": 1796413736,
+      "published": "2026-12-04T19:48:56+00:00",
+      "collected_at": "2026-12-05T11:31:09+09:00"
+    },
     {
       "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
       "link": "https://latent.space/p/inside_ode_with_anthropic_s_1_5b_ai_services_bet_eddie_siegel_hugh_wimberly/",
@@ -351,6 +401,16 @@
       "ts": 1796342400,
       "published": "2026-12-04T00:00:00+00:00",
       "collected_at": "2026-12-05T04:46:27+09:00"
+    },
+    {
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "link": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "ts": 1796342400,
+      "published": "2026-12-04T00:00:00+00:00",
+      "collected_at": "2026-12-05T11:31:09+09:00"
     },
     {
       "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
@@ -12961,166 +13021,6 @@
       "ts": 1793859849,
       "published": "2026-11-05T06:24:09+00:00",
       "collected_at": "2026-11-05T18:11:24+09:00"
-    },
-    {
-      "title": "Setting a new standard for responsible AI infrastructure",
-      "link": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI introduces its National Community Compact and Compute Campus Policy Blueprint to protect local resources, create jobs, and guide responsible AI infrastructure development.",
-      "ts": 1793844000,
-      "published": "2026-11-05T02:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "CLAI2 bleeding",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/clai2-bleeding",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "Sdists rebuilt from main for /update on the CLAI bleeding channel. Not a release.",
-      "ts": 1793843202,
-      "published": "2026-11-05T01:46:42+00:00",
-      "collected_at": "2026-11-05T18:11:24+09:00"
-    },
-    {
-      "title": "Flipsnack grows product signups with conversion optimization",
-      "link": "https://openai.com/ads/customers/flipsnack",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Flipsnack focused its ChatGPT Ads campaigns on getting people to try its product, growing registrations while lowering the cost per signup.",
-      "ts": 1793839515,
-      "published": "2026-11-05T00:45:15+00:00",
-      "collected_at": "2026-11-06T09:42:34+09:00"
-    },
-    {
-      "title": "You'll need nerves of steel to work with AI agents",
-      "link": "https://orchidfiles.com/youll-need-nerves-of-steel-to-work-with-ai-agents/",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://orchidfiles.com/youll-need-nerves-of-steel-to-work-with-ai-agents/ Comments URL: https://news.ycombinator.com/item?id=50373149 Points: 57 # Comments: 82",
-      "ts": 1793836890,
-      "published": "2026-11-05T00:01:30+00:00",
-      "collected_at": "2026-11-06T14:48:04+09:00"
-    },
-    {
-      "title": "Streaming Large File Uploads in Java Without Killing Your Server",
-      "link": "https://foojay.io/today/streaming-large-file-uploads/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Spring's @RequestPart cannot stream multipart uploads — not even FilePart. The API that actually does, and the tests that prove it.",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-05T12:36:53+09:00"
-    },
-    {
-      "title": "Spring AI or LangChain4j? One App, Three Stacks, One Test",
-      "link": "https://foojay.io/today/spring-ai-langchain4j-three-stacks-one-test/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "The same small AI service in Spring AI, LangChain4j on Spring Boot and on Quarkus, held to one shared test. Where they differ, and where they do not.",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-05T12:36:53+09:00"
-    },
-    {
-      "title": "Java Patching at Incident Speed: Lessons from the eMudhra CA Compromise",
-      "link": "https://foojay.io/today/java-patching-at-incident-speed-lessons-from-the-emudhra-ca-compromise/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Browsers blocked the compromised eMudhra CA keys in hours. Learn why Java estates lag, and how security-only Java patching cuts testing and response time.",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-05T12:36:53+09:00"
-    },
-    {
-      "title": "Episode 74 “Ask the Architects at Devoxx” [AtA]",
-      "link": "https://inside.java/2026/11/05/podcast-074/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "Recent and upcoming Java features (e.g. value classes, withers, and lazy constants) make it easier to define, construct, copy, and access immutable data",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks.",
-      "link": "https://huggingface.co/blog/phonon-tts",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Spring Cloud 2026.0.0-RC2 (aka Paddington) Has Been Released",
-      "link": "https://spring.io/blog/2026/11/05/spring-cloud-2026-0-0-RC2-has-been-released",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the community, I am pleased to announce that the Release Candidate 2 (RC2) of the Spring Cloud 2026.0.0-RC2 Release Train is available today. The release can be found in the Spring milestone repository . Yo…",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "A Bootiful Podcast: Temporal.io's Cornelia Davis",
-      "link": "https://spring.io/blog/2026/11/05/a-bootiful-podcast-cornelia-davis",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Hi, Spring fans! In this nostalgic, wide-ranging conversation, I revisit my first podcast episode from 2018 with Cornelia Davis and catch up on her career across Pivotal, VMware, Weaveworks, Amazon, Kubernetes, and now…",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "Franklin Templeton uses OpenAI to support investment research",
-      "link": "https://openai.com/index/franklin-templeton",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Starting with equity research, Franklin Templeton is developing AI workflows to help portfolio managers compare research views and examine investment risks.",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "Episode 74 “Ask the Architects at Devoxx” [AtA]",
-      "link": "https://inside.java/podcast/74/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "Recent and upcoming Java features (e.g. value classes, withers, and lazy constants) make it easier to define, construct, copy, and access immutable data",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-16T18:13:10+09:00"
-    },
-    {
-      "title": "Introducing Personal Finance in Claude",
-      "link": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "More visibility and control over Claude Enterprise for security teams",
-      "link": "https://claude.com/resources/articles/claude-enterprise-security-updates",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1793836800,
-      "published": "2026-11-05T00:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "v2.3.0",
-      "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.3.0",
-      "source": "MCP servers",
-      "category": "Agents",
-      "summary": "Packages Package Version Registry In this release @modelcontextprotocol/server-everything 2.2.1 npm published @modelcontextprotocol/server-filesystem 2.2.0 npm published @modelcontextprotocol/server-memory 2.1.0 npm pub…",
-      "ts": 1793827721,
-      "published": "2026-11-04T21:28:41+00:00",
-      "collected_at": "2026-11-05T09:42:16+09:00"
     }
   ]
 }
