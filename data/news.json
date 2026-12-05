@@ -1,7 +1,107 @@
 {
-  "updated": "2026-12-05T21:12:45+09:00",
-  "count": 1309,
+  "updated": "2026-12-06T05:39:45+09:00",
+  "count": 1299,
   "items": [
+    {
+      "title": "Quoting Joint statement from OpenAI and Anthropic",
+      "link": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics…",
+      "ts": 1796494433,
+      "published": "2026-12-05T18:13:53+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "link": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://openai.com/index/joint-statement-recent-advances-cryptography/ Comments URL: https://news.ycombinator.com/item?id=50775658 Points: 87 # Comments: 3",
+      "ts": 1796491490,
+      "published": "2026-12-05T17:24:50+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "Why Softmax Classifiers Never Say \"None\" Until You Train on No-Answer Cases",
+      "link": "https://towardsdatascience.com/why-softmax-classifiers-never-say-none-until-you-train-on-no-answer-cases/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "An ablation on 7,537 cases shows a plain softmax with a threshold falls to 61% right decisions, while models trained on no-answer cases reach about 69%. The post Why Softmax Classifiers Never Say \"None\" Until You Train…",
+      "ts": 1796482800,
+      "published": "2026-12-05T15:00:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "Qe – Qwen3.8-Flash-Next wrote its own inference engine, 2x llama.cpp",
+      "link": "https://github.com/haschka/qe",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://github.com/haschka/qe Comments URL: https://news.ycombinator.com/item?id=50774037 Points: 16 # Comments: 4",
+      "ts": 1796481715,
+      "published": "2026-12-05T14:41:55+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "Fragments: December 5",
+      "link": "https://martinfowler.com/fragments/2026-12-05.html",
+      "source": "Martin Fowler",
+      "category": "Architecture",
+      "summary": "I’ve been on vacation for most of the last couple of weeks, enjoying exploring the gardens of Japan. While gazing at the colorful display of Japanese maples, I’ve monitored the growing saga about Jenson Huang and Nvidia…",
+      "ts": 1796481600,
+      "published": "2026-12-05T14:40:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "That Freakonomics prediction of “30 years of global cooling” . . . How’s that going?? And will they ever take the opportunity to learn from their error?",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/05/that-freakonomics-prediction-of-30-years-of-global-cooling-hows-that-going/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "The above graph (from this news article) reminded me of the Freakonomics post from 2009, entitled, “A Headline That Will Make Global-Warming Activists Apoplectic,” and continuing: The BBC is responsible. The article, by…",
+      "ts": 1796479449,
+      "published": "2026-12-05T14:04:09+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "MiniMax M4 Draws a Python Reading a Book",
+      "link": "https://realpython.com/ai-benchmark-minimax-m4/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore MiniMax M4's Python code, turtle drawing, and responses to small tasks that check modern syntax, release knowledge, focused edits, and made-up functions.",
+      "ts": 1796479200,
+      "published": "2026-12-05T14:00:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "OpenAI mcpfs: MCP Filesystem Tools",
+      "link": "https://github.com/openai/mcpfs",
+      "source": "Hacker News",
+      "category": "Agents",
+      "summary": "Article URL: https://github.com/openai/mcpfs Comments URL: https://news.ycombinator.com/item?id=50773105 Points: 92 # Comments: 48",
+      "ts": 1796475968,
+      "published": "2026-12-05T13:06:08+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "12 Python Libraries You Need to Try by Year End",
+      "link": "https://www.kdnuggets.com/12-python-libraries-you-need-to-try-by-year-end",
+      "source": "KDnuggets",
+      "category": "DataScience",
+      "summary": "Python libraries move fast, and the last three months were busy. If you want the new Python libraries worth your time before 2026 ends, this list covers 12 of them across data, AI agents, and developer tooling.",
+      "ts": 1796475600,
+      "published": "2026-12-05T13:00:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "Why Robust PCA Needs More Than Covariance: A 0.25° Error Flips the Line",
+      "link": "https://towardsdatascience.com/why-robust-pca-needs-more-than-covariance-a-025-error-flips-the-line/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "Using a 2026 arXiv paper on infinity-Wasserstein PCA, two sensor batches show mean absolute distance, not just variance, decides the worst-case fit. The post Why Robust PCA Needs More Than Covariance: A 0.25° Error Flip…",
+      "ts": 1796475600,
+      "published": "2026-12-05T13:00:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
     {
       "title": "Google Open-Sources ABFS to Accelerate Development in Large Git Repositories",
       "link": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
@@ -31,6 +131,16 @@
       "ts": 1796461704,
       "published": "2026-12-05T09:08:24+00:00",
       "collected_at": "2026-12-05T21:12:13+09:00"
+    },
+    {
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "link": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "ts": 1796461200,
+      "published": "2026-12-05T09:00:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
     },
     {
       "title": "Quoting Lawrence Lessig",
@@ -71,6 +181,26 @@
       "ts": 1796428800,
       "published": "2026-12-05T00:00:00+00:00",
       "collected_at": "2026-12-05T12:29:36+09:00"
+    },
+    {
+      "title": "Everything Great in JDK 28 - Inside Java Newscast #118",
+      "link": "https://inside.java/newscast/118/",
+      "source": "Inside Java",
+      "category": "Java",
+      "summary": "JDK entered ramp-down phase 1 a few days ago, which means its feature set is now frozen, so lets go over every major new addition",
+      "ts": 1796428800,
+      "published": "2026-12-05T00:00:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "Anthropic",
+      "category": "AI",
+      "summary": "We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to mo…",
+      "ts": 1796428800,
+      "published": "2026-12-05T00:00:00+00:00",
+      "collected_at": "2026-12-06T05:39:35+09:00"
     },
     {
       "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
@@ -12861,236 +12991,6 @@
       "ts": 1793916321,
       "published": "2026-11-05T22:05:21+00:00",
       "collected_at": "2026-11-06T09:42:34+09:00"
-    },
-    {
-      "title": "Inside GitHub’s new Git storage architecture",
-      "link": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
-      "source": "GitHub Engineering",
-      "category": "Architecture",
-      "summary": "GitHub's new Git storage architecture is built so thousands of agents can push to a single repository at once. Here's how it works. The post Inside GitHub’s new Git storage architecture appeared first on The GitHub Blog…",
-      "ts": 1793910201,
-      "published": "2026-11-05T20:23:21+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "Independent Assessment of AI R&D Acceleration at Anthropic in October 2026",
-      "link": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/ Comments URL: https://news.ycombinator.com/item?id=50383902 Points: 50 # Comments: 6",
-      "ts": 1793909779,
-      "published": "2026-11-05T20:16:19+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "Cult.fit builds operational muscle with Codex",
-      "link": "https://openai.com/index/cultfit-builds-with-codex",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Cult.fit is using Codex to help teams across functions build tools, move faster, and change how work gets done.",
-      "ts": 1793908800,
-      "published": "2026-11-05T20:00:00+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "New NVIDIA Cosmos 3 Open Models for Interactive World Simulation",
-      "link": "https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793907316,
-      "published": "2026-11-05T19:35:16+00:00",
-      "collected_at": "2026-11-06T08:27:13+09:00"
-    },
-    {
-      "title": "Quoting Paul Ford",
-      "link": "https://simonwillison.net/2026/Nov/5/paul-ford/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "The web browser is very, very, very powerful software for applications, and the cost of accessing that power is going down seemingly every day . — Paul Ford , The Web Is More Than Enough Tags: browsers , paul-ford , web…",
-      "ts": 1793900043,
-      "published": "2026-11-05T17:34:03+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
-      "link": "https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793898316,
-      "published": "2026-11-05T17:05:16+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Agents aren’t humans (but they kinda are)",
-      "link": "https://blog.cloudflare.com/trusted-agent-delegation/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "AI agents act for millions, but servers see intermediaries that strip user visibility. This post defines the problem space and introduces a collaborative approach to safely identifying, allowing, and managing this autom…",
-      "ts": 1793898184,
-      "published": "2026-11-05T17:03:04+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Australian universities are creating AI-native graduates",
-      "link": "https://openai.com/index/australian-universities-ai-native-graduates",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Australian universities are expanding access to ChatGPT and bringing AI into teaching and learning to prepare students for an AI-enabled workforce.",
-      "ts": 1793898000,
-      "published": "2026-11-05T17:00:00+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
-      "link": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Text \"Gemini Introducing Gemini Omni 1.2 Flash\" surroudned by images of a beehive, animals in conversation, a squid, and a woman walking down a street",
-      "ts": 1793898000,
-      "published": "2026-11-05T17:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "How to Report for 100+ Clients With One Semantic Model",
-      "link": "https://towardsdatascience.com/how-to-report-for-100-clients-with-one-semantic-model/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Configuration-driven reporting: one semantic model, one metric catalog, and a few lines of configuration per audience The post How to Report for 100+ Clients With One Semantic Model appeared first on Towards Data Scienc…",
-      "ts": 1793896200,
-      "published": "2026-11-05T16:30:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Google Cloud API Gateway Introduces Streaming Support for Real-Time and AI-Powered Applications",
-      "link": "https://www.infoq.com/news/2026/11/gcp-api-gateway-streaming/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Google has announced the public preview of streaming support for API Gateway, extending its traditional request-response model to support applications requiring real-time communication. According to Google, this is part…",
-      "ts": 1793894400,
-      "published": "2026-11-05T16:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Leapwork Play Reaches GA with Governance for Playwright Tests",
-      "link": "https://www.infoq.com/news/2026/11/leapwork-play-playwright/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Leapwork Play adds requirement traceability and approval workflows around portable Playwright tests. Full governance and audit capabilities require an enterprise package. By Mark Silvester",
-      "ts": 1793894160,
-      "published": "2026-11-05T15:56:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Web Scraping 7,000 Pages in 3 Minutes with Python and Olostep",
-      "link": "https://www.kdnuggets.com/web-scraping-7000-pages-in-3-minutes-with-python-and-olostep",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Scrape thousands of pages in a few minutes with the Olostep Batch API, download Markdown, and measure what actually finished.",
-      "ts": 1793890801,
-      "published": "2026-11-05T15:00:01+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "How We Built NASA's Zero-Shot Detector for Gas Leaks from Space",
-      "link": "https://towardsdatascience.com/how-we-built-nasas-zero-shot-detector-for-gas-leaks-from-space/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "We trained one model on methane. Without retraining, it also maps carbon monoxide, ammonia and nitrogen dioxide plumes, including the first automated CO detections from NASA’s EMIT. The post How We Built NASA's Zero-Sho…",
-      "ts": 1793890800,
-      "published": "2026-11-05T15:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "AI 에이전트를 위한 멀티모달 의사결정 모델 ‘Kanana-2-v-decide’ 오픈소스 공개",
-      "link": "https://tech.kakao.com/posts/846",
-      "source": "Kakao Tech",
-      "category": "Architecture",
-      "summary": "안녕하세요, 카카오 Applied AI Model팀의 Shawn(정성효), Michael(이주영)입니다. 고객 문의를 분류하고, 상품 사진을 확인하고, 에이전트가 다음 작업에 사용할 도구를 고르는 일. 서비스에는 긴 답변보다 명확한 판단이 필요한 순간이 많습니다. 특히 AI 에이전트는 하나의 요청을 처리하는 동안 이러한 판단을 여러 차례 반복합니다. Agentic AI 시대에 각 단계에서…",
-      "ts": 1793890800,
-      "published": "2026-11-05T15:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Could the 2026 election results lead to a decrease in political polarization?",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/05/could-the-2026-election-results-lead-to-a-decrease-in-political-polarization/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "I have some hope, for the following reasons: 1. The incoming Democrats in Congress include some centrists and some on the left. Mix them in with the ones who are already there, and we can expect divisions on general ide…",
-      "ts": 1793889697,
-      "published": "2026-11-05T14:41:37+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "The Data Product Platform Navigator",
-      "link": "https://martinfowler.com/articles/data-product-platform-nav.html",
-      "source": "Martin Fowler",
-      "category": "Architecture",
-      "summary": "Many organizations adopting data mesh and data products face a common challenge. They may be tasked with building a self-service platform for data products and data mesh from scratch, or they may have an existing platfo…",
-      "ts": 1793887860,
-      "published": "2026-11-05T14:11:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "MCP Explained",
-      "link": "https://mcp-explained.com/",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://mcp-explained.com/ Comments URL: https://news.ycombinator.com/item?id=50379249 Points: 156 # Comments: 77",
-      "ts": 1793887715,
-      "published": "2026-11-05T14:08:35+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Learn With Mentor AI: Getting More Out of Video Courses",
-      "link": "https://realpython.com/learn-with-mentor-ai-video-courses/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Use Mentor AI while you watch Real Python video courses. Ask what the instructor just said, chase side questions, and quiz yourself before the next lesson.",
-      "ts": 1793887200,
-      "published": "2026-11-05T14:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "Beautiful Soup: Build a Web Scraper With Python",
-      "link": "https://realpython.com/beautiful-soup-web-scraper-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Build a Python web scraper with Requests and Beautiful Soup. Learn to fetch a page's HTML and extract the specific data you're interested in.",
-      "ts": 1793887200,
-      "published": "2026-11-05T14:00:00+00:00",
-      "collected_at": "2026-11-06T22:57:28+09:00"
-    },
-    {
-      "title": "Polars vs pandas: What's the Difference?",
-      "link": "https://realpython.com/polars-vs-pandas/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Discover the key differences in Polars vs pandas to help you choose the right Python library for faster, more efficient data analysis.",
-      "ts": 1793887200,
-      "published": "2026-11-05T14:00:00+00:00",
-      "collected_at": "2026-11-06T22:57:28+09:00"
-    },
-    {
-      "title": "How GEO, WebMCP, and Bot Paywalls Are Building the AI-Native Internet",
-      "link": "https://towardsdatascience.com/how-geo-webmcp-and-bot-paywalls-are-building-the-ai-native-internet/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "The internet of the future will look much different than the one today. Businesses are already transitioning. The post How GEO, WebMCP, and Bot Paywalls Are Building the AI-Native Internet appeared first on Towards Data…",
-      "ts": 1793885400,
-      "published": "2026-11-05T13:30:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
-    },
-    {
-      "title": "What I Did with Hermes Agent, Ollama & Local Models",
-      "link": "https://www.kdnuggets.com/what-i-did-with-hermes-agent-ollama-local-models",
-      "source": "KDnuggets",
-      "category": "Agents",
-      "summary": "Build a local multi-agent travel planner with Hermes Agent and Ollama: a coordinator and three specialist agents that research destinations, suggest stays, and generate real Google Flights search links.",
-      "ts": 1793883600,
-      "published": "2026-11-05T13:00:00+00:00",
-      "collected_at": "2026-11-06T02:54:34+09:00"
     }
   ]
 }
