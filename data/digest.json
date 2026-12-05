@@ -1,86 +1,62 @@
 {
-  "updated": "2026-12-04T00:51:26Z",
-  "summary": "JVM 에이전트 프레임워크 지형이 바뀐 날입니다. Spring 팀이 Spring AI 3.0에 합칠 Spring AI Agent를 공개했고, JetBrains는 Koog의 신규 기능 개발을 멈추고 이를 후계로 지정했습니다. re:Invent에서는 Claude Managed Agents의 Bedrock 프리뷰, AWS AI Factories를 통한 Claude 온프레미스 실행, 에이전트용 컨텍스트 그래프 AWS Context 정식 출시가 함께 나와 에이전트를 기업 통제 안에서 돌리는 선택지가 넓어졌습니다. 보안 쪽에서는 주요 AI 랩과 하이퍼스케일러 아홉 곳이 포스트 양자 암호 이전 가속을 촉구했고, Cloudflare는 전환 완료 목표를 2027년으로 당겼습니다. 그 밖에 Gemini API의 캐시를 깨지 않는 대화 중 지시 변경, 당근의 istiod 전파 지연 개선 수치, HotSpot C2의 비가약 루프 처리 연구를 실었습니다.",
+  "updated": "2026-12-05T03:29:17Z",
+  "summary": "Qwen 팀이 1M 토큰 컨텍스트의 Apache-2.0 멀티모달 MoE 모델 Qwen4-35B-A3B를 공개했고, 주요 추론 스택이 첫날부터 지원합니다. AWS는 에이전트 도구 호출 정책을 형식 검증해 강제하는 Greenlight를 프리뷰로 내놓았고, Pydantic AI v2.79.0은 도구 행동 어노테이션과 백그라운드 도구 등 기본 동작을 바꾸는 변경을 담았습니다. 아키텍처에서는 Uber가 에이전트로 피처 플래그 16,000개와 코드 100만 줄을 정리한 방식과 Azure HorizonDB 정식 출시가 눈에 띕니다. Java에서는 FFM API로 io_uring을 직접 다뤄 fio 수준의 성능을 낸 사례가, Spring에서는 Spring Vault 4.1의 ManagedSecret API가 나왔습니다.",
   "highlights": [
     {
       "category": "Java",
-      "title": "Handling Irreducibility in a Just-in-Time Compiler",
-      "link": "https://inside.java/2026/12/03/irreducibility-in-jit/",
-      "source": "Inside Java",
-      "summary": "Oracle JVM 컴파일러 팀과 함께한 석사 연구가 HotSpot C2에서 비가약(irreducible) 제어 흐름을 노드 분할로 풀면 루프 최적화가 다시 살아난다는 결과를 내놓았습니다.",
-      "detail": "비가약 제어 흐름 그래프는 진입점이 여러 개인 순환을 가진 그래프로, 루프 헤더를 정할 수 없어 루프 언롤링 같은 최적화가 막힙니다. 현재 HotSpot은 비가약 흐름이 있는 메서드에 루프 최적화를 적용하지 않습니다. Java에는 goto가 없지만 바이트코드의 goto 명령, Kotlin의 일부 구문, 그리고 실행 중인 메서드를 컴파일 코드로 갈아타는 On-Stack Replacement(OSR)가 루프 안에 두 번째 진입점을 만들어 이런 그래프를 만듭니다. 연구는 AOT 컴파일러에서 쓰던 두 방법인 노드 분할(node splitting)과 디스패칭(dispatching)을 C2에 이식하고, 노드 분할은 바이트코드 파싱 중에 국소적·점진적으로 수행해 가약 프로그램에는 비용이 거의 들지 않게 했습니다. 비가약 흐름을 담은 합성 벤치마크 23개에서 노드 분할은 모든 경우에 실행 성능을 높였고, 약 60%가 5배 이상 빨라졌으며, 루프 전체를 최종 결과로 대체한 경우 최대 약 7,900배가 나왔습니다. 컴파일 시간도 대부분 기준선보다 나았습니다. 디스패칭은 루프 구조 정보를 가려 대개 루프 최적화 하나를 더 여는 데 그쳤습니다. 아직 JDK에 들어간 변경은 아니고 연구 결과입니다."
-    },
-    {
-      "category": "Kotlin",
-      "title": "What Spring AI Agent Means for Koog Users",
-      "link": "https://blog.jetbrains.com/kotlin/2026/12/what-spring-ai-agent-means-for-koog-users/",
-      "source": "Kotlin",
-      "summary": "JetBrains가 에이전트 프레임워크 Koog의 신규 기능 개발을 멈추고, 그 설계를 이어받은 Spring AI Agent를 후계로 지정했습니다.",
-      "detail": "JetBrains는 2025년 5월 공개한 Koog의 핵심 아이디어(타입 안전 그래프 워크플로)가 Spring 팀과 공동 설계한 Spring AI Agent로 이어진다고 발표했습니다. Koog는 앞으로 새 기능을 받지 않지만 v1은 Apache 2.0으로 Maven Central에 남고, 2026년 5월에 약속한 '안정 모듈은 최소 1년간 호환성을 깨지 않는다'는 약속도 유지됩니다. Koog를 프로덕션에서 쓰는 팀 대부분이 Spring 위에 있다는 것이 이유입니다. Spring 사용자는 Spring AI Agent가 정식판이 되는 2027년 5월 이후 이전하면 되고, JetBrains는 2027년 1분기에 이전을 자동화하는 에이전트 스킬을 내놓겠다고 했습니다. 다만 Spring AI Agent는 Koog의 이름만 바꾼 것이 아니라 새 라이브러리여서 에이전트 계층 일부를 다시 써야 합니다. 멀티모달, 구조화 출력, 프롬프트 캐싱, 채팅 메모리, MCP, OpenTelemetry는 이미 있지만 API가 다릅니다. 현재 실험 릴리스는 Java로 작성됐고 reified 타입 파라미터를 쓰는 Kotlin 확장과 그래프 에이전트용 Kotlin DSL을 제공합니다. Ktor 사용자에게는 LangChain4j·LangGraph4j·Google ADK를, KMP·Android 사용자에게는 서버 측 Spring AI Agent를 HTTP·MCP로 호출하거나 Android용 ADK를 쓰는 방안을 제시했고, KMP 직접 대체재는 아직 없다고 인정했습니다."
+      "title": "Java Isn't a Slow Language: Three Versions of an io_uring Read",
+      "link": "https://foojay.io/today/java-isnt-slow-three-versions-of-an-io-uring-read/",
+      "source": "Foojay",
+      "summary": "David Vlijmincx가 가상 스레드의 파일 I/O 피닝 문제를 FFM API로 io_uring 링을 직접 다루는 방식으로 풀어, Java 구현이 fio·Seastar와 같은 수준의 성능을 낸다는 것을 보였습니다.",
+      "detail": "블로킹 파일 읽기는 캐리어 스레드를 피닝합니다. 플랫폼 스레드 예산을 4개로 묶으면 FileChannel은 43,080 ops/s로 떨어지지만 io_uring 파사드는 452,193 ops/s를 유지했습니다. 두 번째 버전은 Panama로 liburing을 바인딩했지만 요청마다 C 호출을 한 번씩 하는 구조가 병목이었습니다(arena.allocate 4KiB 113ns 대 malloc 49ns). 세 번째 버전은 FFM API로 SQ·CQ 링과 SQE 배열을 직접 매핑해 64바이트 엔트리에 메모리 쓰기만으로 요청을 준비하고, 버퍼와 fd를 미리 등록한 뒤 io_uring_enter 한 번으로 배치를 제출합니다. 링 head/tail의 release/acquire 순서는 jcstress로 검증했습니다. 16코어·PCIe 4.0 NVMe·OpenJDK 26 환경에서 4KiB 랜덤 읽기 128 in-flight 기준 JUring 412k IOPS, fio 342k, Seastar 391k를 기록했고, 1MiB 순차 읽기는 4,720MiB/s였습니다. 연산당 CPU 사이클은 약 11,300으로 fio의 15,200보다 적었지만 p99 지연은 919µs로 fio(714µs)보다 높았습니다. 큐 깊이 1에서는 FileChannel과 비슷하므로 모든 읽기에 맞는 도구는 아닙니다. 저자는 오버헤드가 언어가 아니라 추상화 계층에서 왔다고 결론짓습니다. 라이브러리는 io.github.davidtos:juring:0.1.0으로 Maven Central에 공개되어 있습니다."
     },
     {
       "category": "Spring",
-      "title": "Introducing Spring AI Agent: Type-Safe Agentic Foundations for Java and Kotlin",
-      "link": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+      "title": "Managed Secrets with Spring Vault revisited",
+      "link": "https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited",
       "source": "Spring Blog",
-      "summary": "Spring 팀이 Spring AI 2.1 위에서 동작하는 타입 안전 에이전트 프레임워크 Spring AI Agent를 실험 프로젝트로 공개했고, 2027년 5월 Spring AI 3.0에 합칠 계획입니다.",
-      "detail": "Spring AI Agent는 spring-projects-experimental/spring-ai-agent에서 몇 달간 인큐베이팅한 뒤 2027년 5월 출시 예정인 Spring AI 3.0에 합쳐집니다. JetBrains와 협업해 Koog의 설계를 이어받았습니다. 핵심은 입력·출력 타입을 record나 data class로 받는 Agent<I, O> 추상화로, 동기 result()·비동기 run()과 중단 지점에서 재개하는 resumeResult()·resumeRun()을 제공합니다. ChatClientAgent는 기존 ChatClient를 에이전트로 감싸고, 반대로 AgentTools.asToolCallback()으로 에이전트를 도구로 쓸 수 있습니다. Spring 프로젝트 중 처음으로 stream-source 라이브러리를 써서, Reactor 없이 Source<T>를 루프로 읽는 가상 스레드 친화적 스트리밍을 제공하며, Java 17에서는 플랫폼 스레드 풀로 대체합니다. Spring AI 3.0은 모든 API를 이 모델로 바꿔 Reactor 필수 의존을 없애고 Java 25+에서 Spring MVC·RestClient와 가상 스레드를 권장할 계획입니다. ModelGraphAgent는 모델·도구 호출·가드레일·사람 승인 인터럽트를 타입이 맞는 그래프로 엮고, GraphAgent는 여러 서브에이전트를 병렬 실행해 SelectionPolicy(first·all·atLeast 등)로 결과를 고릅니다. 내구성은 세션 메모리 압축용 SessionFeature와 노드·도구 라운드마다 체크포인트를 남겨 장애나 사람 입력 대기 뒤 재개하는 CheckpointFeature로 제공되며, A2A 프로토콜도 지원합니다."
-    },
-    {
-      "category": "Agents",
-      "title": "Claude Managed Agents for Amazon Bedrock is now available in public preview",
-      "link": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
-      "source": "Claude Blog",
-      "summary": "Claude Managed Agents가 Amazon Bedrock에서 공개 프리뷰로 나와, AWS가 운영하는 에이전트 루프를 기존 IAM·CloudTrail 통제 아래에서 쓸 수 있게 됐습니다.",
-      "detail": "Claude Managed Agents는 장시간 실행되는 에이전트를 위한 하니스·보안 통제·인프라를 묶은 API 모음이고, 이번에 AWS가 직접 운영하는 형태로 Bedrock에 들어왔습니다. 프롬프트·출력·에이전트 메모리·세션 기록은 AWS 안에 머물고, 에이전트가 코드를 실행하는 도구와 환경은 고객의 AWS 계정에 남습니다. 도구는 고객 계정의 AgentCore Runtime 샌드박스에서 세션당 컨테이너 하나로 돌고, S3 버킷 파일을 마운트하며, MCP 도구와 사내 시스템은 자격 증명을 보관하고 IAM 역할을 적용하는 AgentCore Gateway를 거쳐 호출합니다. 저장 시 암호화, IAM 정책, CloudTrail 감사 로그가 기본 포함됩니다. 초기 고객 사례로 Nomura Research Institute는 인터넷이 차단된 VPC에서 사람 승인이 낀 비동기 워크플로가 하룻밤 대기 후 정상 재개됐다고 했고, Ripple은 며칠 만에 릴리스·배포 후 리뷰 에이전트를 정기 실행하게 됐으며, Above Security는 기존 에이전트를 옮겨 같은 정확도를 모델 비용 41% 절감으로 맞췄다고 밝혔습니다. Anthropic이 운영하는 Claude Platform on AWS와는 별개의 배포 선택지입니다."
-    },
-    {
-      "category": "Agents",
-      "title": "Run Claude on premises via AWS AI Factories",
-      "link": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
-      "source": "Claude Blog",
-      "summary": "Claude를 고객 자체 데이터센터에서 AWS가 구축·운영하는 AWS AI Factories를 통해 온프레미스로 실행할 수 있게 됐습니다. Claude가 온프레미스로 제공되는 것은 처음입니다.",
-      "detail": "AWS AI Factories는 고객이 데이터센터 공간·전력·냉각을 제공하고 AWS가 전용 인프라를 구축·운영하는 방식이며, AWS 리전과 같은 보안·운영 기준을 적용합니다. Claude는 그 안의 Amazon Bedrock으로 서비스되고 추론이 전부 고객 데이터센터에서 이뤄져 입력과 출력이 온프레미스에 남습니다. Claude Opus·Sonnet·Haiku를 쓸 수 있고 Fable 모델 제공 여부는 지역마다 다르며, 새 모델은 AWS 리전에 출시될 때 같은 Bedrock API로 함께 들어옵니다. 운영 인력의 국적과 보안 등급은 고객과 AWS가 함께 정합니다. 데이터 저장 위치 규제가 엄격한 금융(튀르키예 Akbank), 기밀 유지 의무가 있는 법률(브라질 Forlex), 칩 설계 IP, 국가 사이버 방어 같은 업무가 대상입니다. 함께 발표된 Enterprise Frontier Safeguards(공개 베타)는 무보존(ZDR)과 호환되는 오용 탐지로, 고객이 통제하는 저장소의 데이터를 분석하며 AI Factories에서도 제공됩니다. 승인된 지역에서만 계약할 수 있습니다."
+      "summary": "Spring Vault 4.1이 비밀 선언과 이를 쓰는 코드를 한곳에 묶는 ManagedSecret API를 도입했고, Spring 블로그가 이를 이용한 자격 증명 순환 패턴을 소개했습니다.",
+      "detail": "ManagedSecret.rotating(path, consumer)로 순환되는 비밀을 선언하면 Vault가 비밀을 생성하거나 순환할 때 콜백을 호출하며, 실패 처리용 에러 컨슈머도 받을 수 있습니다. 함께 추가된 UsernamePassword 헬퍼는 동적 자격 증명 엔진용으로 getUsername()과 CharSequence 형태의 getPassword(), from(SecretAccessor) 팩토리를 제공하고, secrets.as(UsernamePassword::from).applyTo(...) 같은 플루언트 사용이 가능합니다. ManagedSecret 인스턴스는 @Bean으로 선언하는 것을 권장합니다. 동적 역할은 Vault가 리스를 갱신하는 로그인을 만들고, 정적 역할은 기존 사용자의 비밀번호를 순환하므로 리스가 없어 폴링 등 별도 갱신이 필요합니다. 주의할 점으로, spring.config.import: vault:// 같은 Config Data 임포트는 SecretLeaseContainer로 먼저 비밀을 가져오고 ManagedSecret 빈은 그 뒤에 등록되므로 최초 전달을 받지 못하고 순환·에러 이벤트만 받습니다. HikariCP 예제는 MXBean으로 사용자명과 비밀번호를 바꾼 뒤 softEvictConnections()로 새 연결이 새 자격 증명을 쓰게 합니다. 글은 대부분의 커넥션 풀이 자격 증명 갱신을 지원하지 않는 점이 가장 어렵다고 지적하며, Vault PKI 기반 관리형 인증서를 다루는 후속 편을 예고합니다."
     },
     {
       "category": "AI",
-      "title": "Joint statement on transition to post-quantum cryptography",
-      "link": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
-      "source": "Anthropic",
-      "summary": "Amazon·Anthropic·Apple·Cloudflare·Google·Meta·Microsoft·OpenAI·Oracle 아홉 곳이 미국 정부의 포스트 양자 암호(PQC) 이전 권고를 지지하는 공동 성명을 냈습니다.",
-      "detail": "성명은 조직들이 NIST 포스트 양자 암호 표준 알고리즘으로 옮겨 가고 그 이전을 최대한 서둘러야 한다는 미국 정부 지침을 강하게 지지하며, 인터넷 전반에서 이 전환을 구현하도록 조직과 정부를 돕겠다는 두 문장으로 이뤄져 있습니다. 프런티어 AI 랩과 하이퍼스케일러가 한 목소리로 일정을 앞당기라고 요구한 것이 핵심입니다. 같은 날 Cloudflare는 NSA·CISA·국가사이버국장실(ONCD)의 공동 성명이 새로운 발견이 현재 쓰이는 일부 암호의 보안에 영향을 준다고 밝혔다고 전하며 자사 전환 목표를 2029년에서 2027년으로 당겼습니다. RSA·타원곡선 기반 인증서, TLS, SSH, JWT 서명을 쓰는 백엔드라면 키 교환뿐 아니라 인증 쪽 이전 계획까지 점검할 시점입니다."
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "link": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face",
+      "summary": "Alibaba Qwen 팀이 1M 토큰 컨텍스트를 지원하는 Apache-2.0 라이선스의 멀티모달 MoE 모델 Qwen4-35B-A3B를 공개했고, Hugging Face가 주요 추론 스택의 day-0 지원을 발표했습니다.",
+      "detail": "Qwen4-35B-A3B는 주 파라미터 약 35B 중 토큰당 약 3.8B가 활성화되며, 레이어별 n-gram 임베딩(PLE) 약 20.5B를 더하면 총 약 56B입니다(Hub 모델 카드는 57B로 표기합니다). 256개 라우팅 전문가 중 토큰당 8개와 공유 전문가 1개를 쓰고, 텍스트 디코더는 Gated DeltaNet 3층과 Qwen Sparse Attention 1층을 반복하는 구조입니다. 텍스트·이미지·비디오를 입력받아 텍스트를 출력하며 컨텍스트는 1M 토큰입니다. 추론 강도는 xhigh/high/low/off로 조절하며 기본값은 high입니다. 글은 훨씬 큰 Qwen3.8-Flash-Next와 대등하거나 일부 앞선다고 설명하지만 본문에 구체적인 점수는 없습니다. 체크포인트는 BF16, FP8, oMLX, GGUF(Q4_K_M·Q6_K·Q8_0)로 제공되고 GGUF·oMLX용 MTP 드래프터도 있습니다. Transformers, llama.cpp, vLLM, SGLang, MLX, TRL이 첫날부터 지원하며 SageMaker AI, Google Cloud, Inference Endpoints, Dell Enterprise Hub에서도 쓸 수 있습니다. vLLM 단일 H200 기준 단일 요청 약 330 tok/s, 동시 64요청 약 2,660 tok/s를 보고했습니다. 같은 날 Transformers v5.26.0도 Qwen4 지원을 추가했습니다."
     },
     {
       "category": "AI",
-      "title": "Introducing mid-conversation instructions in the Gemini API",
-      "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-      "source": "Google AI",
-      "summary": "Gemini API의 Interactions API에 대화 중간에 시스템 지시와 도구 목록을 바꾸면서도 프롬프트 캐시를 유지하는 system_input 단계가 프리뷰로 추가됐습니다.",
-      "detail": "지금까지는 대화 도중 시스템 지시나 도구를 바꾸면 프롬프트 캐시가 무효화돼 전체 이력을 다시 처리해야 했고, 이를 피하려 사용자 메시지에 지시를 넣으면 권한이 약하고 사용자가 흉내 낼 수 있었습니다. 이제 previous_interaction_id로 이전 턴을 잇고 input 배열에서 user_input 바로 앞에 system_input 단계를 넣으면, 최상위 system_instruction과 같은 권한을 가지며 사용자 메시지보다 우선합니다. system_input은 현재 턴 경계에 덧붙여지므로 앞선 토큰이 그대로여서 캐시가 재사용됩니다. 한 번 넣은 system_input은 세션 끝까지 유효하고, 주제가 다른 규칙은 함께 적용되며 충돌하면 가장 최근 지시를 따릅니다. 턴당 system_input은 하나이고 텍스트와 도구 변경을 함께 담을 수 있습니다. 도구는 최상위 tools 목록을 고정한 채 added_tools·removed_tools로 바꾸도록 권장하며, 현재는 함수 도구만 지원하고 MCP 서버 도구는 지원하지 않습니다. interactions.get()으로 조회하면 system_input이 user_input·model_output과 순서대로 남아 에이전트 추적·감사에 쓸 수 있습니다."
-    },
-    {
-      "category": "AI",
-      "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
-      "link": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "title": "AWS Introduces Greenlight to Draft and Formally Verify Policies for AI Agents",
+      "link": "https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "source": "InfoQ AI/ML",
-      "summary": "AWS가 조직의 데이터·용어·규칙 관계를 그래프로 만들어 에이전트가 MCP로 조회하게 하는 AWS Context를 정식 출시했습니다.",
-      "detail": "AWS Context는 데이터와 문서를 원래 위치에서 연결해 비즈니스 용어·계산식·정책을 그래프로 매핑하고, 에이전트가 MCP 도구로 검색하게 합니다. Bedrock AgentCore, AWS Quick, Strands, Claude Code, Kiro로 만든 에이전트가 쓸 수 있고, 결과는 호출자의 IAM 권한을 따르며 답마다 출처를 추적할 수 있습니다. Aurora·RDS·DynamoDB·Athena 등 대상 AWS 서비스의 그래프 생성·저장은 추가 비용이 없습니다. 데이터 사전·쿼리 예시·검색 지침을 더할 수 있고, 사람 검토가 낀 큐레이션 정책이 그래프 반영 여부를 정하며 평가 테스트로 컨텍스트 품질을 검사합니다. 아마존 내부판은 1년 넘게 900만 개 이상의 노드로 하루 수백만 쿼리를 처리했고, 내부 시험에서 에이전트가 올바른 대시보드를 찾는 비율이 40% 올랐습니다. BBVA는 신청자 부도 위험 평가 정답률이 원시 데이터 54%에서 89%, 보정 후 최대 97%로 올랐다고 밝혔습니다. 온톨로지 가져오기는 프리뷰이고 Snowflake·Databricks 카탈로그도 연결되며, 저장소를 다루는 코딩 에이전트용 Context for code는 내년 초 예정입니다. 버지니아 북부·오리건·아일랜드 리전에서 제공됩니다."
+      "summary": "AWS가 문서와 실행 기록에서 에이전트 도구 호출 정책을 초안으로 만들고 자동 추론으로 형식 검증한 뒤 에이전트 바깥에서 강제하는 Greenlight를 프리뷰로 공개했습니다.",
+      "detail": "Greenlight는 절차서, 규정, 기록된 트레이스에서 LLM으로 정책을 초안하고 공백·충돌·위험한 접근 조합을 표시하며, 사람이 정책 세트를 승인하기 전에는 아무것도 적용하지 않습니다. 초안 규칙은 IAM Access Analyzer와 같은 계열의 자동 추론으로 형식 논리로 옮겨지고, 솔버가 세션 안의 모든 호출 순서를 탐색해 규칙 위반 경로를 찾습니다. 각 검사는 Verified, Not verified, Inconclusive 중 하나를 반환합니다. 정책 언어는 Cedar에 같은 세션의 이전 호출에 대한 시간 조건을 더한 오픈소스 Dogwood입니다. 강제는 AgentCore Gateway나 Strands Box에서 이뤄져 Greenlight 서비스가 내려가도 에이전트는 계속 동작하며, 게이트웨이는 log-only 모드로 시작할 수 있습니다. Kiro power와 Claude Code·Codex 플러그인으로 제공됩니다. 한계로는 도구 입력을 타입의 임의 값으로 취급하고 IAM이나 디렉터리를 읽지 않으며, 시간 정책은 보통 24시간만 되돌아봅니다. 외부 테스트에서는 환불 샘플의 $500 상한은 검증됐지만 같은 주문의 두 번째 환불은 막지 못했습니다. 가격과 지원 리전은 기사에 나오지 않습니다."
+    },
+    {
+      "category": "Agents",
+      "title": "v2.79.0 (2026-12-04)",
+      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0",
+      "source": "Pydantic AI",
+      "summary": "Pydantic AI v2.79.0이 Timers, DynamicOutput, BackgroundTools 등 새 capability와 도구 행동 어노테이션을 추가했고, 기본 동작이 바뀌는 호환성 변경도 함께 담았습니다.",
+      "detail": "ToolDefinition에 read_only, destructive, idempotent, open_world, long_running 같은 ToolAnnotations 행동 정보가 추가됐고, BackgroundTools는 long_running=True 도구를 기본으로 백그라운드에서 실행합니다. 런타임에 출력 스키마를 정의하는 DynamicOutput, 지연 깨우기 Timers, 모델별 지시문 ModelInstructions, 컨텍스트 창 비율을 넘으면 압축을 요청하는 CompactionThreshold, 첫 호출 시 지연 연결하는 MCPToolset(tools=)가 들어왔습니다. 관측성 측면에서는 chat 스팬에 gen_ai.response.time_to_first_chunk가 추가됐습니다. Temporal·Prefect·DBOS 등 durable 실행 경로에서 재시도·재생 관련 버그가 대거 수정됐고, Bedrock 자격 증명 갱신 실패는 ModelConnectionError로 올라와 FallbackModel이 폴백할 수 있게 됐습니다. 호환성 변경으로 Harness capability 생성자가 keyword-only가 됐고, Coder에서 DetectLoops와 WrapUpAtLimits가 기본 활성화되며, SummarizingCompaction은 더 이상 도구 결과를 500자로 자르지 않습니다. 함께 배포되는 CLI Pax는 .clai/ 경로를 .pax/로, CLAI_* 환경 변수를 PAX_*로 옮겼고 기본 권한 모드를 auto로 바꿨으며 PlanMode와 /fork를 추가했습니다."
     },
     {
       "category": "Architecture",
-      "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-      "link": "https://blog.cloudflare.com/project-quantum-leap/",
-      "source": "Cloudflare",
-      "summary": "Cloudflare가 전 제품과 내부 인프라의 포스트 양자 전환 완료 목표를 2029년에서 2027년으로 2년 앞당기고 분기별 일정을 공개했습니다.",
-      "detail": "Cloudflare는 AI가 가속한 연구와 NSA·CISA·ONCD의 공동 성명을 이유로 RSA·타원곡선에 의존하는 모든 시스템의 전환을 2년 당긴다고 밝혔습니다. 현재 브라우저발 연결의 73%가 포스트 양자 암호화돼 있지만 인증서는 여전히 고전 암호입니다. 지금 기록해 뒀다가 나중에 해독하는 공격 때문에 암호화를 먼저 바꿨고, 인증은 깨질 날 전에만 바꾸면 된다고 봤지만 AI 가속 연구가 그 여유를 줄였다는 설명입니다. 일정은 2026년 말 내부 CA 등 핵심 구성 요소 지원, 2027년 1분기 포스트 양자 Merkle Tree Certificate(MTC) 발급 준비, 2027년 2분기 내부·고객용 인터페이스의 포스트 양자 JWT와 암호화·인증 TLS·SSH 지원, 2027년 말 전 제품 완전 전환과 주요 벤더에 대한 PQC 의무화입니다. MTC는 올해 Chrome과 파일럿을 마쳤습니다. 고객 쪽에서는 방문자-Cloudflare 구간이 2022년부터 기본 PQ 암호화이고, 오리진 구간은 사설 CA로 PQ 인증까지 지원하며, 준비 안 된 오리진은 Cloudflare Tunnel로 감쌀 수 있습니다."
+      "title": "Uber Autoclean Removes 1 Million Lines of Stale Code and 16,000 Feature Flags",
+      "link": "https://www.infoq.com/news/2026/12/uber-autoclean-flag-cleanup/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "summary": "Uber의 에이전트 기반 정리 시스템 AutoClean이 모노레포에서 오래된 피처 플래그 16,000개 이상과 코드 100만 줄 이상을 제거했습니다.",
+      "detail": "AutoClean은 피처 플래그 관리 시스템과 연결해 제거해도 안전한 플래그를 고르고, 정리 에이전트가 MCP로 Uber의 구조적 코드 변환 엔진 PolyglotPiranha를 호출해 플래그를 고정값으로 바꾼 뒤 그 값을 호출자, 파라미터, 조건문까지 추적합니다. 불리언·조건 단순화는 결정적 도구가, 전파 판단은 AI가 맡습니다. 변경은 CI를 진실의 원천으로 삼아 검증되며, 실패하면 결정적 수정부터 시도한 뒤 에이전트 수정으로 넘어갑니다. 수정기는 범위가 제한돼 테스트 수정기는 테스트 파일만 고칠 수 있으므로 검증 대상 동작을 바꿔 테스트를 통과시키는 일을 막습니다. CI를 통과한 변경은 CodeCourt라는 검증 계층에서 추가 코드 없음, 의미 보존, 의도 이탈 없음, 에이전트 흔적 없음을 각각 독립 리뷰어가 확인하고 하나라도 실패하면 폐기됩니다. 모든 검사를 통과한 변경만 소유 팀에 전달되어 최종 판단을 받습니다. 기사에는 성공률, 비용, 시도 한도 같은 지표는 공개되지 않았고 누적 수치만 나옵니다. 요점은 CI 통과만으로 충분하다고 보지 않고 의도와 범위를 따로 검증한다는 점입니다."
     },
     {
       "category": "Architecture",
-      "title": "From Deployment-Time 503s to Faster Istio xDS Updates",
-      "link": "https://medium.com/daangn/from-deployment-time-503s-to-faster-istio-xds-updates-6270d4afe060?source=rss----4505f82a2dbd---4",
-      "source": "Daangn Tech",
-      "summary": "당근 SRE 팀이 배포 중 503의 원인을 istiod 설정 전파 지연에서 찾아, 메트릭 수집용 headless Service를 메시에서 숨기는 것만으로 istiod CPU를 82코어에서 5.4코어로 줄였습니다.",
-      "detail": "롤아웃과 Karpenter 노드 드레인 때 호출 측 Envoy가 UF·URX로 503을 냈는데, 애플리케이션은 종료 시작 후 6~7초에 내려가는 반면 istiod의 프록시별 설정 전송 시간(pilot_proxy_convergence_time) p99는 약 9~10초였습니다. 한가할 때도 p50 0.6초·p99 4.5초였고 로그에는 full=true 푸시가 반복됐습니다. 원인은 둘이었습니다. 자체 사이드카 컨트롤러가 불필요한 푸시를 일으켰고, Istio 1.28.2는 메시에 보이는 HTTP 전용 headless Service의 파드 주소가 바뀌면 DNS 캡처를 끈 환경에서도 full push를 요청했습니다. Prometheus 스크레이프 전용이고 30일간 메시 트래픽이 없던 Service에 networking.istio.io/exportTo: \"~\" 어노테이션 하나를 붙여 프록시가 보지 않게 했습니다. 그 결과 istiod 한 대의 full push가 8,630회에서 78회로, 프록시당 평균 전송 시간이 1,051ms에서 10ms로, 1초 넘는 전송 비율이 40.4%에서 0.065%로 줄었습니다. istiod 12대 합산 CPU는 82코어에서 5.4코어가 됐고, 5초 넘는 xDS 전송은 백만 건당 약 7,400건에서 3건으로 줄어 99% 이상이 100ms 안에 끝났습니다. 비슷한 부하의 5분 창 비교에서도 평균 전송 시간이 1,227ms에서 17ms로 줄었습니다."
+      "title": "Azure HorizonDB Reaches General Availability with Vector Search and AI Functions Inside PostgreSQ",
+      "link": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "summary": "Microsoft가 컴퓨트와 스토리지를 분리한 PostgreSQL 호환 데이터베이스 Azure HorizonDB를 13개 리전에서 정식 출시했습니다.",
+      "detail": "HorizonDB는 database-as-a-log 설계로 컴퓨트는 WAL만 쓰고 스토리지 노드가 데이터 페이지를 재구성해 쓰기 경로에서 체크포인트 I/O를 없앱니다. 클러스터당 writer 1개와 데이터 사본 하나를 공유하는 reader 최대 15개로 구성되며, vCore당 메모리 8GB와 로컬 NVMe 캐시 32GB를 갖습니다. 데이터베이스는 최대 128TB이고 백업 보존은 최대 35일입니다. Microsoft는 HammerDB TPROC-C에서 자체 운영 PostgreSQL 대비 최대 8배 OLTP 성능, 밀리초 미만 커밋 지연, 5초 미만 페일오버를 주장합니다. pgvector와 DiskANN 벡터 검색, pg_textsearch BM25, Apache AGE 그래프 쿼리를 지원하고 ai.embed(), ai.generate(), ai.rank() SQL 함수로 Foundry 엔드포인트를 호출합니다. 제약으로는 메이저 버전 인플레이스 업그레이드 불가, 내장 PgBouncer 없음, VNet 주입 미지원, 교차 리전 reader 없음, CMK와 geo 중복 백업 동시 사용 불가가 있습니다. 리전 단위 서비스이므로 리전 간 active-active를 전제한 설계에는 맞지 않는다는 지적이 있습니다. 서버리스 변형 Fabric HorizonDB는 퍼블릭 프리뷰이며, Microsoft는 이를 Aurora와 AlloyDB의 경쟁 제품으로 위치시킵니다."
     }
   ]
 }
