@@ -1,7 +1,177 @@
 {
-  "updated": "2026-12-06T21:09:13+09:00",
-  "count": 1282,
+  "updated": "2026-12-07T05:41:34+09:00",
+  "count": 1277,
   "items": [
+    {
+      "title": "AWS re:Invent 2026: AI Agents, Infrastructure and Databases Among the Highlights",
+      "link": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "The 2026 edition of AWS re:Invent took place in Las Vegas from November 30 to December 4. Artificial intelligence featured prominently in the announcements, with AWS introducing new foundation models, previewing service…",
+      "ts": 1796587620,
+      "published": "2026-12-06T20:07:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "AWS re:Invent 2026: AI Agents, Infrastructure and Databases Among the Highlights",
+      "link": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "The 2026 edition of AWS re:Invent took place in Las Vegas from November 30 to December 4. Artificial intelligence featured prominently in the announcements, with AWS introducing new foundation models, previewing service…",
+      "ts": 1796587620,
+      "published": "2026-12-06T20:07:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Datadog Open-Sources PG Proxy to Unify PostgreSQL Pooling and Routing",
+      "link": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Datadog has open-sourced PG Proxy, a PostgreSQL proxy and transaction-level connection pooler in Go. This tool enables platform teams to manage connection pooling, routing, and destinations in one unified solution, rath…",
+      "ts": 1796580600,
+      "published": "2026-12-06T18:10:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Co-Locate LLM Inference and Training on Shared GPUs with NVIDIA MPS",
+      "link": "https://towardsdatascience.com/co-locate-llm-inference-and-training-on-shared-gpus-with-nvidia-mps/",
+      "source": "Towards Data Science",
+      "category": "AI",
+      "summary": "Memory caps and client priorities let Qwen3.8-27B run beside a ViT training job on four L40S GPUs: 1.8× slower first tokens, 12.9% less training throughput. The post Co-Locate LLM Inference and Training on Shared GPUs w…",
+      "ts": 1796569200,
+      "published": "2026-12-06T15:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "“What Makes a Great Composer? A Data-Driven Exploration of Music History”",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/06/what-makes-a-great-composer-a-data-driven-exploration-of-music-history/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Two economists, Karol Borowiecki and Marc Law, came out with a book called “What Makes a Great Composer? A Data-Driven Exploration of Music History,” about which Borowiecki writes: We use historical data on thousands of…",
+      "ts": 1796566051,
+      "published": "2026-12-06T14:07:31+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "The Ultimate List of Python YouTube Channels",
+      "link": "https://realpython.com/python-youtube-channels/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Find the best Python YouTube channels for tutorials, talks, and conference recordings, from beginner-friendly walkthroughs to expert talks.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Common Python Data Structures (Guide)",
+      "link": "https://realpython.com/python-data-structures/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore Python data structures in the standard library, from dicts and arrays to sets, stacks, and queues, and learn which one fits your use case.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Using ggplot in Python: Visualizing Data With plotnine",
+      "link": "https://realpython.com/ggplot-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to use ggplot in Python with plotnine. Combine the elements of a grammar of graphics to build concise, consistent data visualizations.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Interacting With Python",
+      "link": "https://realpython.com/interacting-with-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore the ways of interacting with Python: the REPL for quick tests, running scripts from a file, IDEs, and Jupyter Notebooks.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Python Timer Functions: Three Ways to Monitor Your Code",
+      "link": "https://realpython.com/python-timer/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Use Python timer functions to measure how quickly your code runs, and build timers with classes, context managers, and decorators.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Thinking Recursively in Python",
+      "link": "https://realpython.com/python-thinking-recursively/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Get comfortable thinking recursively in Python by mastering recursive functions, recursive data structures, and when recursion fits.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "The Factory Method Pattern and Its Implementation in Python",
+      "link": "https://realpython.com/factory-method-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Use the Python factory pattern to decouple object creation from your code. Learn Factory Method's components, when to use it, and how to refactor.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Variables in Python: Usage and Best Practices",
+      "link": "https://realpython.com/python-variables/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore Python variables from creation to best practices, covering naming conventions, dynamic typing, scope, and type hints with examples.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Fourier Transforms With scipy.fft: Python Signal Processing",
+      "link": "https://realpython.com/python-scipy-fft/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to use Python's scipy.fft module to apply the Fourier transform, view a signal's frequency spectrum, and filter out unwanted noise.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Pythonic Data Cleaning With pandas and NumPy",
+      "link": "https://realpython.com/python-data-cleaning-numpy-pandas/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Get started with pandas data cleaning: handle missing values, tidy messy columns, and reshape real datasets with pandas and NumPy.",
+      "ts": 1796565600,
+      "published": "2026-12-06T14:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "A Practitioner's Guide to 6 Enterprise AI Architecture Patterns",
+      "link": "https://towardsdatascience.com/a-practitioners-guide-to-6-enterprise-ai-architecture-patterns/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "Built for platform teams moving past POCs: how LiteLLM failover, MCP tool catalogs, and OPA Rego rules keep agents portable and auditable. The post A Practitioner's Guide to 6 Enterprise AI Architecture Patterns appeare…",
+      "ts": 1796562000,
+      "published": "2026-12-06T13:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
+    {
+      "title": "Quiz: Python Histogram Plotting: NumPy, Matplotlib, pandas & Seaborn",
+      "link": "https://realpython.com/quizzes/python-histograms/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Check your understanding of Python histograms, from frequency tables and NumPy bins to plots with Matplotlib, pandas, and Seaborn.",
+      "ts": 1796558400,
+      "published": "2026-12-06T12:00:00+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
+    },
     {
       "title": "Top 100 Papers of 2026 — NeurIPS 2026 Preview with alphaXiv",
       "link": "https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv/",
@@ -11,6 +181,16 @@
       "ts": 1796535421,
       "published": "2026-12-06T05:37:01+00:00",
       "collected_at": "2026-12-06T21:08:55+09:00"
+    },
+    {
+      "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+      "link": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year ( https://www.youtube.com/watch?v=T0mZJjl_dsA ), we talked with the alphaXiv team about finding good pape…",
+      "ts": 1796535421,
+      "published": "2026-12-06T05:37:01+00:00",
+      "collected_at": "2026-12-07T05:40:59+09:00"
     },
     {
       "title": "Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local",
@@ -12591,236 +12771,6 @@
       "ts": 1794017886,
       "published": "2026-11-07T02:18:06+00:00",
       "collected_at": "2026-11-07T15:54:12+09:00"
-    },
-    {
-      "title": "Free Certified Patch for Critical Rails Active Storage Vulnerability",
-      "link": "https://socket.dev/blog/rails-active-storage-patch?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Socket has released a free Certified Patch for a critical Rails Active Storage vulnerability, giving developers time to upgrade to a secure Rails version.",
-      "ts": 1793997646,
-      "published": "2026-11-06T20:40:46+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Free AI and Data Courses with 365 Data Science: 100% Unlimited Access until Nov 20",
-      "link": "https://www.kdnuggets.com/2026/10/365careers/free-ai-and-data-courses-with-365-data-science-100-unlimited-access-until-nov-20",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Get unlimited free access to 365 Data Science’s complete AI and data learning platform, including 134 courses, hands-on projects, and certifications, through November 20.",
-      "ts": 1793988034,
-      "published": "2026-11-06T18:00:34+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Perplexity launches AI agents for work",
-      "link": "https://www.perplexity.ai/en-GB/hub/blog/teammates-are-agents-for-complex-ongoing-work",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://www.perplexity.ai/en-GB/hub/blog/teammates-are-agents-for-complex-ongoing-work Comments URL: https://news.ycombinator.com/item?id=50395866 Points: 52 # Comments: 37",
-      "ts": 1793987981,
-      "published": "2026-11-06T17:59:41+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Anthropic IPO valuation talks drop to $1.3T",
-      "link": "https://epyhia.com/anthropic-ipo-valuation-talks-drop-to-1-3-trillion-as-major-investors",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://epyhia.com/anthropic-ipo-valuation-talks-drop-to-1-3-trillion-as-major-investors Comments URL: https://news.ycombinator.com/item?id=50395318 Points: 92 # Comments: 1",
-      "ts": 1793985675,
-      "published": "2026-11-06T17:21:15+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Quoting Nilay Patel",
-      "link": "https://simonwillison.net/2026/Nov/6/nilay-patel/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "The products aren't good enough to sell people on the costs. You cannot tell people that you have to listen to the whine of a data center in their backyard for AI overviews and some of the most hilarious deep fake slop…",
-      "ts": 1793985192,
-      "published": "2026-11-06T17:13:12+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Shai-Hulud Descendant Surfaces in Malicious Ruby Gem That Steals Credentials and Poisons AI Tools",
-      "link": "https://socket.dev/blog/shai-hulud-descendant-malicious-ruby-gem?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "A malicious Ruby gem runs a credential-stealing worm during installation, poisons AI coding tools, and can wipe files when a stolen GitHub token is revoked.",
-      "ts": 1793985071,
-      "published": "2026-11-06T17:11:11+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Anthropic IPO buyers see valuation as low as $1.1T",
-      "link": "https://www.bloomberg.com/news/articles/2026-11-06/anthropic-ipo-valuation-expectations-pressured-after-ai-rout",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "https://epyhia.com/anthropic-ipo-valuation-talks-drop-to-1-3... Comments URL: https://news.ycombinator.com/item?id=50394906 Points: 86 # Comments: 219",
-      "ts": 1793984076,
-      "published": "2026-11-06T16:54:36+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "vscode-typescript/v1.0.2",
-      "link": "https://github.com/microsoft/TypeScript/releases/tag/vscode-typescript%2Fv1.0.2",
-      "source": "TypeScript Releases",
-      "category": "TypeScript",
-      "summary": "Bundles TypeScript 7.0.2 from commit b37cbdc .",
-      "ts": 1793983423,
-      "published": "2026-11-06T16:43:43+00:00",
-      "collected_at": "2026-12-06T11:25:41+09:00"
-    },
-    {
-      "title": "How to Measure AI Adoption, Performance, and ROI With 12 KPIs",
-      "link": "https://towardsdatascience.com/how-to-measure-ai-adoption-performance-and-roi-with-12-kpis/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Includes a worked example with 50 users and $110,000 in first-year cost, plus baselines, targets, and ownership rules for every AI initiative. The post How to Measure AI Adoption, Performance, and ROI With 12 KPIs appea…",
-      "ts": 1793982600,
-      "published": "2026-11-06T16:30:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Patch release v5.22.2",
-      "link": "https://github.com/huggingface/transformers/releases/tag/v5.22.2",
-      "source": "Transformers",
-      "category": "AI",
-      "summary": "Patch release v5.22.2 Some in between patch for security and distributed fixes. See the included commits 🤗 [Distributed] Set device_id only for NCCL ( #50281 ) by @michaelbenayoun and @3outeille Harden our Jinja sandbox…",
-      "ts": 1793979807,
-      "published": "2026-11-06T15:43:27+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Controlling Biology - Fabian Theis, Helmholtz Munich",
-      "link": "https://latent.space/p/controlling-biology-fabian-theis-helmholtz-munich/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "As systems biology efforts heat up to map biology at higher resolution, greater breadth and more modalities, Fabian Theis is pushing the frontier from mapping to predicting to controlling biology",
-      "ts": 1793977853,
-      "published": "2026-11-06T15:10:53+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "How to Give Your AI Agent Memory",
-      "link": "https://www.kdnuggets.com/how-to-give-your-ai-agent-memory",
-      "source": "KDnuggets",
-      "category": "Agents",
-      "summary": "Learn how to give AI agents long-term memory using the OpenAI Agents SDK, Mem0, and MCP to remember preferences, context, and important information across sessions.",
-      "ts": 1793977200,
-      "published": "2026-11-06T15:00:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "How to Manage Python Environments with uv Instead of venv and pip",
-      "link": "https://towardsdatascience.com/how-to-manage-python-environments-with-uv-instead-of-venv-and-pip/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "A side-by-side walkthrough of venv plus pip and uv init, uv add, uv run, and uv sync, with a lockfile that recreates the project on another machine. The post How to Manage Python Environments with uv Instead of venv and…",
-      "ts": 1793977200,
-      "published": "2026-11-06T15:00:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Constructing a latent-variable model to fit measurement data: A Stan story, part 1",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/06/constructing-a-latent-variable-model-to-fit-measurement-data-a-stan-story/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "This simulation is a little different than what came before. For my earlier post I simulated hypothetical future data from the beauty-and-sex-ratio study. For my new post I’m simulating data from a hypothetical strong r…",
-      "ts": 1793975945,
-      "published": "2026-11-06T14:39:05+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Yelp Combines Native and Server-Driven UI for Its AI Assistant",
-      "link": "https://www.infoq.com/news/2026/11/yelp-assistant-hybrid-ui/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Yelp combines native mobile controls with server-driven conversation rendering in its AI Assistant using the CHAOS framework. The architecture separates view configuration from conversation data, supports backend-driven…",
-      "ts": 1793975100,
-      "published": "2026-11-06T14:25:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "ToyBlocks: A controlled world for robot learning and evaluation",
-      "link": "https://huggingface.co/blog/allenai/toyblocks",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793973648,
-      "published": "2026-11-06T14:00:48+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "A Fake Claude Code Extension Tried to Open a Backdoor to Your PC",
-      "link": "https://realpython.com/ai-news-weekly-2026-11-06/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Real Python's weekly AI news for October 31–November 6, 2026, explained in plain language: A Rigged AI Add-On, an AI Bug Hunter, and Siri Opens Up.",
-      "ts": 1793973600,
-      "published": "2026-11-06T14:00:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Introduction to Python SQL Libraries",
-      "link": "https://realpython.com/python-sql-libraries/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Connect to SQLite, MySQL, and PostgreSQL databases with Python SQL libraries, then run common queries from a single Python application.",
-      "ts": 1793973600,
-      "published": "2026-11-06T14:00:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Regular Expressions: Regexes in Python (Part 1)",
-      "link": "https://realpython.com/regex-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Learn regex matching in Python with re.search(), and use metacharacters, groups, lookarounds, and flags to find complex patterns in strings.",
-      "ts": 1793973600,
-      "published": "2026-11-06T14:00:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "Regular Expressions: Regexes in Python (Part 2)",
-      "link": "https://realpython.com/regex-python-part-2/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Explore more regex tools in Python, including the re module's search, substitution, and utility functions, compiled regexes, and match objects.",
-      "ts": 1793973600,
-      "published": "2026-11-06T14:00:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "The post-quantum future of web privacy",
-      "link": "https://blog.cloudflare.com/vole-mole/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "Cryptographic protocols like Privacy Pass help keep web sites safe from abuse while keeping their users private. This post looks at the quantum threat to these protocols, and some new post-quantum cryptography that may…",
-      "ts": 1793973600,
-      "published": "2026-11-06T14:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Build Your First Multi-Tool AI Agent with Ollama and Python",
-      "link": "https://towardsdatascience.com/build-your-first-multi-tool-ai-agent-with-ollama-and-python/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "AI Agents for Beginners, Part 2: The agent picks between three database tools, uses each result to choose its next call, and stops at an eight-turn circuit-breaker if it gets stuck. The post Build Your First Multi-Tool…",
-      "ts": 1793971800,
-      "published": "2026-11-06T13:30:00+00:00",
-      "collected_at": "2026-11-06T22:57:28+09:00"
-    },
-    {
-      "title": "Top 7 Python Libraries for Time Series Analysis and Modeling",
-      "link": "https://www.kdnuggets.com/top-7-python-libraries-for-time-series-analysis-and-modeling",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Working with time series data? These Python libraries cover everything from classical forecasting to deep learning and anomaly detection.",
-      "ts": 1793970000,
-      "published": "2026-11-06T13:00:00+00:00",
-      "collected_at": "2026-11-06T22:57:28+09:00"
     }
   ]
 }
