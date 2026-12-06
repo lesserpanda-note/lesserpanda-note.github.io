@@ -1,7 +1,37 @@
 {
-  "updated": "2026-12-06T05:39:45+09:00",
-  "count": 1299,
+  "updated": "2026-12-06T09:51:57+09:00",
+  "count": 1292,
   "items": [
+    {
+      "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "link": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite da…",
+      "ts": 1796515054,
+      "published": "2026-12-05T23:57:34+00:00",
+      "collected_at": "2026-12-06T09:51:20+09:00"
+    },
+    {
+      "title": "datasette-llm 0.2a0",
+      "link": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM . datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the st…",
+      "ts": 1796512372,
+      "published": "2026-12-05T23:12:52+00:00",
+      "collected_at": "2026-12-06T09:51:20+09:00"
+    },
+    {
+      "title": "Multiverse update",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/05/multiverse-update/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Scott Cunningham points to this post by Jeffrey Clemens and Jonathan Meer on The Minimum Wage and the Garden of Forking Paths. Scott writes: One of the things that they do in this paper that I wanted methodologically to…",
+      "ts": 1796506942,
+      "published": "2026-12-05T21:42:22+00:00",
+      "collected_at": "2026-12-06T09:51:20+09:00"
+    },
     {
       "title": "Quoting Joint statement from OpenAI and Anthropic",
       "link": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
@@ -12891,106 +12921,6 @@
       "ts": 1793940002,
       "published": "2026-11-06T04:40:02+00:00",
       "collected_at": "2026-11-06T14:48:04+09:00"
-    },
-    {
-      "title": "Major Investors Are Skeptical Anthropic IPO Can Achieve $1.5T Valuation",
-      "link": "https://www.wsj.com/finance/major-investors-are-skeptical-anthropic-ipo-can-achieve-1-5-trillion-valuation-ca965d8b’",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.wsj.com/finance/major-investors-are-skeptical-anthropic-ipo-can-achieve-1-5-trillion-valuation-ca965d8b’ Comments URL: https://news.ycombinator.com/item?id=50386597 Points: 67 # Comments: 60",
-      "ts": 1793925071,
-      "published": "2026-11-06T00:31:11+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "The tests passed. The feature had never worked.",
-      "link": "https://foojay.io/today/the-tests-passed-the-feature-had-never-worked/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "With an AI assistant, the test, the example and the docs may all come from the process that wrote the feature. Two ways to check.",
-      "ts": 1793923200,
-      "published": "2026-11-06T00:00:00+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "jip: Clone a Java Project. Run It. Done.",
-      "link": "https://foojay.io/today/jip/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A lightweight, pip-inspired dependency manager and runner that makes exploring GitHub Java projects simple, without the usual Maven or Gradle hassle.",
-      "ts": 1793923200,
-      "published": "2026-11-06T00:00:00+00:00",
-      "collected_at": "2026-11-06T12:37:24+09:00"
-    },
-    {
-      "title": "Spring Boot 4.2.0-RC2 available now",
-      "link": "https://spring.io/blog/2026/11/06/spring-boot-4-2-0-RC2-available-now",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the team and everyone who has contributed, I'm happy to announce that Spring Boot 4.2.0-RC2 has been released and is now available from Maven Central. This release includes 99 enhancements, documentation im…",
-      "ts": 1793923200,
-      "published": "2026-11-06T00:00:00+00:00",
-      "collected_at": "2026-11-06T22:57:28+09:00"
-    },
-    {
-      "title": "Egyptian and Nigerian English join the Open ASR Leaderboard",
-      "link": "https://huggingface.co/blog/open-asr-leaderboard-liva",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1793923200,
-      "published": "2026-11-06T00:00:00+00:00",
-      "collected_at": "2026-11-06T22:57:28+09:00"
-    },
-    {
-      "title": "Measuring how AI agents handle everyday wet-lab science",
-      "link": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI introduces BioBasicsBench, a 100-task benchmark measuring how well AI agents interpret raw experimental data and handle everyday wet-lab science.",
-      "ts": 1793923200,
-      "published": "2026-11-06T00:00:00+00:00",
-      "collected_at": "2026-11-07T05:21:29+09:00"
-    },
-    {
-      "title": "The components of agent memory",
-      "link": "https://www.anthropic.com/research/components-of-agent-memory",
-      "source": "Anthropic Engineering",
-      "category": "Agents",
-      "summary": "For Claude to learn from experience, it has to decide what’s worth remembering before it knows what’s next. Here’s how “dreaming” helps it organize memory and correct mistakes.",
-      "ts": 1793923200,
-      "published": "2026-11-06T00:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "vscode-typescript/v1.0.2",
-      "link": "https://github.com/microsoft/TypeScript/releases/tag/vscode-typescript%2Fv1.0.2",
-      "source": "TypeScript Releases",
-      "category": "TypeScript",
-      "summary": "vscode-typescript 1.0.2",
-      "ts": 1793919917,
-      "published": "2026-11-05T23:05:17+00:00",
-      "collected_at": "2026-11-06T08:27:13+09:00"
-    },
-    {
-      "title": "Claude Code sends your email address to websites",
-      "link": "https://github.com/anthropics/claude-code/issues/107757",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://github.com/anthropics/claude-code/issues/107757 Comments URL: https://news.ycombinator.com/item?id=50385272 Points: 803 # Comments: 271",
-      "ts": 1793917035,
-      "published": "2026-11-05T22:17:15+00:00",
-      "collected_at": "2026-11-06T14:48:04+09:00"
-    },
-    {
-      "title": "The Kotlin Multiplatform Contest Is Open: Win a Trip to KotlinConf",
-      "link": "https://blog.jetbrains.com/kotlin/2026/11/kotlin-multiplatform-contest-2027/",
-      "source": "Kotlin",
-      "category": "Kotlin",
-      "summary": "The Kotlin Multiplatform Contest is back! Students and recent graduates, turn your idea into a cross-platform project with Kotlin Multiplatform (KMP). The authors of the top three projects will each win a trip to Kotlin…",
-      "ts": 1793916321,
-      "published": "2026-11-05T22:05:21+00:00",
-      "collected_at": "2026-11-06T09:42:34+09:00"
     }
   ]
 }
