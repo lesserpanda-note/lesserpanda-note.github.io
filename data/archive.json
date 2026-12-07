@@ -1,6 +1,68 @@
 {
   "digests": [
     {
+      "date": "2026-12-06",
+      "summary": "Anthropic과 OpenAI가 미공개 모델 시험 중 널리 쓰이는 암호의 수학적 약점을 찾아 정부에 보고하고 자사 양자내성암호 전환을 2027년 상반기로 앞당겼다고 공동 발표했습니다. 에이전트 쪽에서는 MCP 레퍼런스 서버 v2.7.0이 mcp-server-git의 임의 명령 실행을 포함한 보안 권고 32건을 고쳤고, OpenAI는 MCP 서버를 파일시스템으로 마운트하는 mcpfs를 공개했습니다. JDK 28은 기능이 동결돼 구조적 동시성 정식화와 값 클래스 프리뷰가 확정됐습니다. 아키텍처에서는 Cloudflare의 리더 없는 합의 알고리즘 QuePaxa 채택과 Android 체크아웃을 36분에서 8초로 줄인 Google ABFS가 실제 수치와 함께 소개됐습니다.",
+      "highlights": [
+        {
+          "category": "Java",
+          "title": "Everything Great in JDK 28 - Inside Java Newscast #118",
+          "link": "https://inside.java/newscast/118/",
+          "source": "Inside Java",
+          "summary": "JDK 28이 램프다운 1단계에 들어가 기능 목록이 확정됐고, Inside Java Newscast #118이 들어간 JEP 전체를 정리했습니다.",
+          "detail": "JDK 28은 며칠 전 램프다운 1단계(Rampdown Phase One)에 들어가 기능 세트가 동결됐습니다. 쇼 노트 기준으로 정식(final)이 되는 것은 PEM 인코딩 API(JEP 542)와 구조적 동시성(JEP 543)이고, 가비지 컬렉션 쪽에서는 ZGC 적응형 힙 크기 조정(JEP 546)과 ZGC 힙 할당 개선(JEP 545), JEP 535가 들어갑니다. Project Leyden 계열로는 AOT 코드 컴파일(JEP 544)이 포함돼 시작 시간과 워밍업 단축이 한 단계 더 나아갑니다. 프리뷰로는 Valhalla의 값 클래스(JEP 401), 엄격한 필드 초기화(JEP 539), 지연 상수(Lazy Constants, JEP 547)가 들어가고, 인큐베이터로는 간단한 JSON API(JEP 540)와 Vector API(JEP 548)가 실립니다. 원시 타입 패턴 매칭 JEP 541은 철회됐다고 쇼 노트가 따로 적고 있습니다. 백엔드 관점에서는 구조적 동시성이 정식이 되면서 가상 스레드 기반 동시 작업을 프리뷰 플래그 없이 쓸 수 있게 되고, 값 클래스가 프리뷰로 처음 일반 빌드에 들어온다는 점이 가장 큰 변화입니다. 현재 JDK 28 EA 빌드로 각 기능을 미리 시험할 수 있습니다."
+        },
+        {
+          "category": "Agents",
+          "title": "v2.7.0",
+          "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0",
+          "source": "MCP servers",
+          "summary": "MCP 레퍼런스 서버 모음 v2.7.0이 보안 권고 32건(치명 5, 높음 11)을 한꺼번에 고쳤고, 특히 mcp-server-git의 임의 명령 실행 취약점이 몰려 있습니다.",
+          "detail": "modelcontextprotocol/servers v2.7.0은 보안 권고 32건(치명 5, 높음 11, 중간 9, 낮음 7)을 수정한 릴리스이며, 이전 버전은 모두 영향을 받는다고 명시합니다. 대부분은 mcp-server-git 2026.12.5에 몰려 있습니다. 치명 5건은 저장소가 정의한 gpg.program이 git_merge·git_branch에서 실행되는 문제(GHSA-3r4g-w7c3-fqrx), git_add가 서브모듈 필터 명령을 실행하는 문제, harden_repo가 core.worktree를 무시해 저장소 정의 필터가 실행되는 문제 등으로, 신뢰하지 않는 저장소를 열기만 해도 명령이 실행될 수 있는 종류입니다. 높음 등급에는 심볼릭 링크·하드링크로 --repository 경계를 벗어나 파일을 읽거나 쓰는 문제와 Git 2.54+의 설정 기반 훅이 git_status에서 실행되는 문제가 있습니다. server-filesystem 2.4.2는 대소문자 구분 없는 Linux 마운트와 move_file·중간 심볼릭 링크를 통한 --read-only-dir 우회를 고쳤고, mcp-server-fetch는 작은 페이지로 OOM을 일으키는 변환 문제와 robots.txt 관련 메모리 폭증을 고쳤습니다. memory 2.2.3, everything 2.4.1도 각각 심볼릭 링크 유출과 메모리 DoS를 수정했습니다. 에이전트에 git·filesystem 서버를 붙여 쓰고 있다면 바로 올려야 하는 릴리스입니다."
+        },
+        {
+          "category": "Agents",
+          "title": "OpenAI mcpfs: MCP Filesystem Tools",
+          "link": "https://github.com/openai/mcpfs",
+          "source": "Hacker News",
+          "summary": "OpenAI가 MCP 서버를 읽기 전용 파일시스템으로 마운트해 리소스·스킬은 일반 파일로, 도구는 셸 명령으로 쓰게 하는 mcpfs를 Apache-2.0으로 공개했습니다.",
+          "detail": "mcpfs는 하나 이상의 MCP 서버를 읽기 전용 파일시스템으로 노출하는 Rust 도구입니다. 로컬에서는 Linux FUSE로 마운트하고, VM 게스트에는 vhost-user virtio-fs로 제공합니다. 마운트하면 resources/, skills/, tools/ 디렉터리가 생기고, 리소스와 SKILL.md는 cat 같은 유닉스 도구로 읽으며, 각 도구는 --help와 이름 붙은 옵션 또는 JSON 입력을 받는 셸 명령으로 실행됩니다. 예를 들어 OpenAI 문서 MCP 서버를 /tmp/openai-docs에 마운트한 뒤 tools/search_openai_docs --query로 검색할 수 있습니다. 여러 서버를 --server NAME URI로 한 마운트에 묶을 수 있고, 같은 이름의 도구가 겹치면 tools/docs:search처럼 서버 접두어를 붙여 구분합니다. Streamable HTTP와 stdio 서버를 모두 지원하고, 베어러 토큰은 MCPFS_BEARER_TOKEN 환경 변수로 넘기며 http://로 넘기면 평문 전송된다고 경고합니다. 크레이트는 mcpfs-vfs(세션·네임스페이스·캐시), mcpfs-fusefs, mcpfs-virtiofs, mcpfs-ioctl로 나뉩니다. OpenAI는 개발자 데모이며 프로덕션 준비가 되지 않았다고 밝히고, 마운트 즉시 카탈로그를 처리하므로 신뢰하는 서버에만 쓰라고 권합니다. 샌드박스 VM 안의 에이전트가 MCP를 파일과 명령으로 다루게 하는 접근이라는 점에서 눈여겨볼 만합니다."
+        },
+        {
+          "category": "AI",
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "source": "Anthropic",
+          "summary": "Anthropic과 OpenAI가 미공개 모델을 시험하던 중 인터넷을 보호하는 일부 암호의 수학적 약점을 각각 발견해 미국 정부에 보고했다고 공동 발표했습니다.",
+          "detail": "두 회사는 최근 몇 달간 미공개 모델을 시험하던 연구자들이 인터넷을 보호하는 일부 암호에서 약점을 따로따로 찾아냈다고 밝혔습니다. 약점은 기반 수학 자체에 있으며 원래부터 존재했던 것이고, NIST의 양자내성암호(PQC) 표준에는 영향이 없으며 일반 대중에 대한 즉각적 위협은 아니라고 설명합니다. 발견 즉시 미국 정부에 보고해 공개 범위와 시점을 협의해 왔고, 정부는 12월 2일 발표에서 이 발견을 언급했습니다. 두 회사는 PQC로의 전환을 앞당기라는 정부의 요구를 지지하며, PQC 표준은 다른 수학 원리에 기반해 같은 약점을 공유하지 않는다고 말합니다. 이번 약점은 Anthropic이 최근 낸 격자 암호 논문과는 관계없다고도 밝혔습니다. 자사 시스템의 PQC 이전 일정은 몇 년 뒤에서 2027년 상반기로 앞당겼고, 핵심 시스템은 그보다 먼저 끝낸다고 합니다. 발견 방법과 정확한 시점은 공개하지 않고, 결과 접근을 제한했으며, 가장 강력한 모델의 보안과 상용·내부 모델이 널리 쓰이는 암호에 대한 새 공격 개발을 돕지 못하게 하는 안전장치를 강화했다고 덧붙였습니다. 서비스 운영자라면 NSA가 제시한 PQC 전환 단계를 자기 일정에 반영할 근거가 생긴 셈입니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Cloudflare Adopts QuePaxa, a Leaderless Consensus Algorithm",
+          "link": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "summary": "Cloudflare가 실험적 분산 합의 서비스 Meerkat에 안정적인 리더 없이도 진행하는 합의 알고리즘 QuePaxa를 채택했습니다.",
+          "detail": "대부분의 합의 시스템은 Raft, Multi-Paxos, Viewstamped Replication처럼 검증된 리더 기반 알고리즘을 쓰지만, Cloudflare는 이런 알고리즘이 연결성과 지연이 출렁이는 광역 네트워크에서 고전한다고 보고 QuePaxa를 골랐습니다. QuePaxa는 라운드마다 네 단계를 거치며, 제안자들이 현재 제안을 모든 기록자(recorder)에게 보내고 과반 응답을 받으면 다음 단계로 넘어갑니다. 가장 우선순위가 높은 제안을 채택·전파한 뒤 결정할 만큼 합의가 모였는지 확인하고, 결정이 안 나면 가장 좋은 제안을 다음 라운드로 넘깁니다. 어느 노드든 제안할 수 있고, 짧게 설정할 수 있는 타임아웃 뒤에 다른 노드가 리더 장애 감지를 기다리지 않고 바로 이어받습니다. Cloudflare 연구진은 거의 모든 대륙에 걸친 서버로 Meerkat을 평가했을 때 리더가 죽거나 끊기거나 느려져도 요청 처리가 계속됐고 완전히 멈춘 적이 한 번도 없었다고 밝혔습니다. 한 엔지니어는 장애 판단이 틀렸을 때 가용성 대신 처리량을 잃는다는 점, 즉 1 RTT에서 3 RTT로 느려질 뿐 멈추지 않는다는 점이 핵심이라고 평했습니다. 지역 간 조정이 필요한 시스템에서 리더 선출 지연이 장애로 번지는 문제를 다르게 푸는 사례입니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Google Open-Sources ABFS to Accelerate Development in Large Git Repositories",
+          "link": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "summary": "Google이 대형 Git 저장소의 체크아웃·빌드 시간을 줄이는 ABFS(Another Build File Service)를 오픈소스로 공개했습니다. Android에서 체크아웃이 약 36분에서 8초 미만으로 줄었습니다.",
+          "detail": "ABFS는 원래 Android 빌드를 빠르게 하려고 만든 도구이며, 지금은 Bazel과 Chromium으로 넓히고 있습니다. Google에 따르면 Android 코드베이스에서 체크아웃은 약 36분에서 8초 미만으로, 전체 빌드는 약 80분에서 2분 남짓으로 줄었습니다. 핵심은 커스텀 Linux 커널 모듈인 CASFS로, 거대한 로컬 체크아웃 대신 가상 콘텐츠 주소 파일시스템을 마운트하고 빌드가 실제로 건드리는 파일만 필요할 때 스트리밍합니다. CASFS는 Git SHA 해시를 확장 속성으로 노출하고 Git 객체 모델을 그대로 구현하므로, 디렉터리를 체크아웃할 때 메타데이터만 받고 내용은 접근 시점에 받으며 기존 repo 명령도 그대로 동작합니다. 빌드 재사용은 Ninja-go의 2단계 콘텐츠 주소 캐시가 맡습니다. 1단계는 빌드 명령·환경·선언된 입력을 해시해 재사용 후보를 찾고, 2단계는 원래 빌드가 실제로 읽은 파일(CASFS가 탭으로 기록한 patch)이 현재 상태와 같은지 확인한 뒤에만 캐시를 쓰고, 다르면 다시 빌드해 클린 빌드와 같은 결과를 보장합니다. 지연 로딩과 로컬 캐시 중복 제거 덕분에 한 머신에 여러 Android 작업 공간을 동시에 마운트할 수 있어 병렬 코딩 에이전트 워크플로에도 맞습니다. 다만 부분 클론이나 commit-graph를 이미 쓰는 저장소에서는 이득이 더 작을 수 있다는 반론도 소개됐습니다."
+        },
+        {
+          "category": "DataScience",
+          "title": "Why Softmax Classifiers Never Say \"None\" Until You Train on No-Answer Cases",
+          "link": "https://towardsdatascience.com/why-softmax-classifiers-never-say-none-until-you-train-on-no-answer-cases/",
+          "source": "Towards Data Science",
+          "summary": "소프트맥스 분류기가 '해당 없음'을 말하지 못하는 구조적 이유를 짚고, 7,537건 실험에서 임계값만 둔 소프트맥스(61%)보다 무응답 사례로 학습한 모델(약 69%)이 더 정확하다는 결과를 보였습니다.",
+          "detail": "텍스트와 짧은 선택지 목록을 받아 하나를 고르는 결정 모델은 정답이 목록에 없을 때도 무언가를 고르기 쉽습니다. 소프트맥스는 확률을 주어진 선택지에만 나눠 주므로, 은행 의도 '송금·잔액·청구서 납부' 목록에 '내일 6시 30분 알람'을 넣어도 각 선택지가 약 1/3씩 받습니다. 최고 확률에 임계값을 두는 방법은 모두 나쁠 때 각 선택지가 1/n을 받으므로 적절한 임계값이 목록 길이에 따라 달라집니다. 에너지 기반 모델로 보면 더 근본적인 문제가 있습니다. 같은 입력의 모든 에너지에 같은 상수를 더해도 소프트맥스와 학습 손실이 변하지 않아, 모델은 에너지 0이 무슨 뜻인지 배우지 못하고 '최저 에너지가 기준보다 높으면 거절' 같은 규칙은 학습이 제약하지 않은 값에 기대게 됩니다. 저자의 ZeroPoint는 에너지가 항상 0으로 고정된 빈 답을 추가하고, 각 선택지에 0 이상의 깊이 a를 주어 가중치를 e^(a/T)−1로 계산합니다. 여기서 −1 덕분에 깊이 0인 선택지는 확률을 전혀 받지 못하고, 기권이 같은 소프트맥스의 평범한 결과가 됩니다. 7,537건 절제 실험에서 임계값을 둔 일반 소프트맥스는 올바른 결정이 61%에 그쳤고 무응답 사례로 학습한 모델은 약 69%였습니다. ZeroPoint는 Apache 2.0으로 공개됐고 89MB 크기에 CPU에서 약 40ms로 동작합니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-05",
       "summary": "Qwen 팀이 1M 토큰 컨텍스트의 Apache-2.0 멀티모달 MoE 모델 Qwen4-35B-A3B를 공개했고, 주요 추론 스택이 첫날부터 지원합니다. AWS는 에이전트 도구 호출 정책을 형식 검증해 강제하는 Greenlight를 프리뷰로 내놓았고, Pydantic AI v2.79.0은 도구 행동 어노테이션과 백그라운드 도구 등 기본 동작을 바꾸는 변경을 담았습니다. 아키텍처에서는 Uber가 에이전트로 피처 플래그 16,000개와 코드 100만 줄을 정리한 방식과 Azure HorizonDB 정식 출시가 눈에 띕니다. Java에서는 FFM API로 io_uring을 직접 다뤄 fio 수준의 성능을 낸 사례가, Spring에서는 Spring Vault 4.1의 ManagedSecret API가 나왔습니다.",
       "highlights": [
