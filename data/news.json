@@ -1,7 +1,127 @@
 {
-  "updated": "2026-12-07T11:40:06+09:00",
-  "count": 1279,
+  "updated": "2026-12-07T22:45:44+09:00",
+  "count": 1286,
   "items": [
+    {
+      "title": "Automating Schema Evolution: Adding, Dropping, and Renaming Columns Without Breaking Pipelines",
+      "link": "https://www.kdnuggets.com/automating-schema-evolution-adding-dropping-and-renaming-columns-without-breaking-pipelines",
+      "source": "KDnuggets",
+      "category": "DataScience",
+      "summary": "Learn how Apache Iceberg handles adding, dropping, renaming, and widening columns across Apache Spark and BigQuery on Google Cloud, and how to build a schema gate that applies safe changes and blocks breaking ones.",
+      "ts": 1796648400,
+      "published": "2026-12-07T13:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "Quiz: Get Started With Meta Muse in Python: Spark and Glimmer",
+      "link": "https://realpython.com/quizzes/meta-muse-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Check your grasp of calling Muse Spark from Python, from reasoning tokens and images to tool calls, typed output, and the open Muse Glimmer.",
+      "ts": 1796644800,
+      "published": "2026-12-07T12:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "Graph Memory for Coding Agents, Explained With a Claude Code Plugin",
+      "link": "https://towardsdatascience.com/graph-memory-for-coding-agents-explained-with-a-claude-code-plugin/",
+      "source": "Towards Data Science",
+      "category": "Agents",
+      "summary": "Hooks push file- and command-specific knowledge into context, a Haiku judge retires stale items. The post Graph Memory for Coding Agents, Explained With a Claude Code Plugin appeared first on Towards Data Science .",
+      "ts": 1796644800,
+      "published": "2026-12-07T12:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
+      "link": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
+      "source": "MIT Tech Review",
+      "category": "AI",
+      "summary": "Each time I speak to OpenAI’s chief scientist, Jakub Pachocki, he sounds more worried about the future than he did the time before. “The scenario I am most concerned about is that we will enter an arms race on AI,” he t…",
+      "ts": 1796642468,
+      "published": "2026-12-07T11:21:08+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "Podcast: Object Capabilities for AI Agents: Preventing Credential Leaks in Agentic Runtimes",
+      "link": "https://www.infoq.com/podcasts/preventing-credential-leaks-agentic-runtimes/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "In this podcast episode, Ariadne Conill and Kavitha Daula from Edera detail how object capability-based bounded authority (OCAP) simplifies isolation by attaching authority directly to transferable capability objects ra…",
+      "ts": 1796641200,
+      "published": "2026-12-07T11:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
+      "link": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "AWS has relaunched Amplify as one service bundling web hosting, managed PostgreSQL, authentication, and a PostgREST-compatible Data API on flat monthly plans. Built for developers and coding agents, it adds per-branch d…",
+      "ts": 1796629860,
+      "published": "2026-12-07T07:51:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
+      "link": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "AWS has relaunched Amplify as one service bundling web hosting, managed PostgreSQL, authentication, and a PostgREST-compatible Data API on flat monthly plans. Built for developers and coding agents, it adds per-branch d…",
+      "ts": 1796629860,
+      "published": "2026-12-07T07:51:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "LLM UI Smells & How to Avoid Them",
+      "link": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design…",
+      "ts": 1796621598,
+      "published": "2026-12-07T05:33:18+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "Zero-boilerplate PrimeFaces infinite scroll with cursor pagination, JPA and Flow Logix",
+      "link": "https://foojay.io/today/zero-boilerplate-infinite-scroll/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Add infinite scrolling to a JPA-backed PrimeFaces table with one injected field, then enable cursor pagination with a small configuration.",
+      "ts": 1796601600,
+      "published": "2026-12-07T00:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "Your Java App Is Full of Zombies",
+      "link": "https://foojay.io/today/your-java-app-is-full-of-zombies/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Most of the code your Java app ships never runs. Zombie4J, a free Java agent, finds the dead JARs and the CVEs whose vulnerable code actually ran.",
+      "ts": 1796601600,
+      "published": "2026-12-07T00:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "Java Version Support Calendar: End-of-Support Dates for Java 8, 11, 17, 21 and 25 by Vendor",
+      "link": "https://foojay.io/today/java-version-support-calendar-end-of-life-dates/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "End-of-support dates for Java 8, 11, 17, 21 and 25 from Temurin, Corretto, Microsoft, Red Hat, Azul and Oracle, and commands to find which build you run.",
+      "ts": 1796601600,
+      "published": "2026-12-07T00:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "CommandBox Docker Images v4: Smaller Images, Faster Startups, Java 21",
+      "link": "https://foojay.io/today/commandbox-docker-v4-smaller-faster-java-21/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "A preview of CommandBox Docker Images v4, with Java 21 across all bases, FHS-aligned paths, non-root runtime conventions, a BoxLang-backed CLI, smaller images, and faster container startup.",
+      "ts": 1796601600,
+      "published": "2026-12-07T00:00:00+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
+    },
     {
       "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
       "link": "https://twitter.com/game00dev/status/2129709935953076495",
@@ -291,6 +411,16 @@
       "ts": 1796491490,
       "published": "2026-12-05T17:24:50+00:00",
       "collected_at": "2026-12-06T05:39:35+09:00"
+    },
+    {
+      "title": "Nepotism at Anthropic",
+      "link": "https://www.reddit.com/r/Anthropic/comments/1y10bxa/nepotism_at_anthropic/",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://www.reddit.com/r/Anthropic/comments/1y10bxa/nepotism_at_anthropic/ Comments URL: https://news.ycombinator.com/item?id=50774350 Points: 51 # Comments: 18",
+      "ts": 1796483766,
+      "published": "2026-12-05T15:16:06+00:00",
+      "collected_at": "2026-12-07T22:44:59+09:00"
     },
     {
       "title": "Why Softmax Classifiers Never Say \"None\" Until You Train on No-Answer Cases",
@@ -12731,66 +12861,6 @@
       "ts": 1794060000,
       "published": "2026-11-07T14:00:00+00:00",
       "collected_at": "2026-11-08T03:31:36+09:00"
-    },
-    {
-      "title": "How to Prioritize Product Feedback by Revenue at Risk",
-      "link": "https://towardsdatascience.com/how-to-prioritize-product-feedback-by-revenue-at-risk/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Bellwether joins support tickets, store reviews, sales calls, and NPS to CRM accounts, then stress-tests the ranking on 6,693 synthetic signals. The post How to Prioritize Product Feedback by Revenue at Risk appeared fi…",
-      "ts": 1794056400,
-      "published": "2026-11-07T13:00:00+00:00",
-      "collected_at": "2026-11-07T22:48:31+09:00"
-    },
-    {
-      "title": "Quiz: Managing Multiple Python Versions With pyenv",
-      "link": "https://realpython.com/quizzes/intro-to-pyenv/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Test your knowledge of pyenv with this quiz and see how well you can manage multiple Python versions, virtual environments, and dependencies.",
-      "ts": 1794052800,
-      "published": "2026-11-07T12:00:00+00:00",
-      "collected_at": "2026-11-07T22:48:31+09:00"
-    },
-    {
-      "title": "How Grab Improved Mobile App Stability by Safely Handling Surge in AI-Generated Code Changes",
-      "link": "https://www.infoq.com/news/2026/11/grab-ai-generated-code-safety/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "The growing adoption of AI coding assistants has accelerated development and increased the volume of code changes per release, bringing more opportunities for defects and crashes, says Grab. To address these challenges,…",
-      "ts": 1794049200,
-      "published": "2026-11-07T11:00:00+00:00",
-      "collected_at": "2026-11-07T22:48:31+09:00"
-    },
-    {
-      "title": "Ask HN: How do you manage your AI agents' context across clients and projects?",
-      "link": "https://news.ycombinator.com/item?id=50403153",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Hi Guys, like many of you I work with AI agents every day and across several clients. The major time cost for me is to re-explaining context and past decisions, client rules, that we already do. To finish every tools as…",
-      "ts": 1794045708,
-      "published": "2026-11-07T10:01:48+00:00",
-      "collected_at": "2026-11-09T16:44:46+09:00"
-    },
-    {
-      "title": "Open Source pg_vectorsearch Brings More Scalable Vector Search to PostgreSQL",
-      "link": "https://www.infoq.com/news/2026/11/postgresql-vector-search/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Tiger Data has released pg_vectorsearch, an open source PostgreSQL extension for vector similarity search, currently in alpha. Its PRISM index uses data partitioning and compression instead of the graph-based approach u…",
-      "ts": 1794044940,
-      "published": "2026-11-07T09:49:00+00:00",
-      "collected_at": "2026-11-07T22:48:31+09:00"
-    },
-    {
-      "title": "[AINews] Anthropic IPO: Whither Now?",
-      "link": "https://latent.space/p/ainews-anthropic-ipo-whither-now/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "November 6, 2026 — ARC Prize tests Inkling 2 Small, and Thinking Machines explains how it caught early checkpoints bypassing guardrails.",
-      "ts": 1794020693,
-      "published": "2026-11-07T03:04:53+00:00",
-      "collected_at": "2026-11-07T15:54:12+09:00"
     }
   ]
 }
