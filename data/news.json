@@ -1,7 +1,67 @@
 {
-  "updated": "2026-12-07T22:45:44+09:00",
-  "count": 1286,
+  "updated": "2026-12-08T00:12:34+09:00",
+  "count": 1288,
   "items": [
+    {
+      "title": "OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate",
+      "link": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "OpenAI details ChatGPT Ads, combining a custom LLM orchestrator, semantic retrieval, and a separate auction service to select ads based on conversational context. The architecture separates advertising from response gen…",
+      "ts": 1796653860,
+      "published": "2026-12-07T14:31:00+00:00",
+      "collected_at": "2026-12-08T00:12:25+09:00"
+    },
+    {
+      "title": "OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate",
+      "link": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "OpenAI details ChatGPT Ads, combining a custom LLM orchestrator, semantic retrieval, and a separate auction service to select ads based on conversational context. The architecture separates advertising from response gen…",
+      "ts": 1796653860,
+      "published": "2026-12-07T14:31:00+00:00",
+      "collected_at": "2026-12-08T00:12:25+09:00"
+    },
+    {
+      "title": "Thank you.",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/07/thank-you/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "The other day, some of my former students threw a conference for my 60th birthday (kind of belated; it takes awhile to schedule these things so I was well into my 62nd year when it happened). It was wonderful. Thanks, ……",
+      "ts": 1796652913,
+      "published": "2026-12-07T14:15:13+00:00",
+      "collected_at": "2026-12-08T00:12:25+09:00"
+    },
+    {
+      "title": "Qwen4 35B A3B Draws a Python Reading a Book",
+      "link": "https://realpython.com/ai-benchmark-qwen4-35b-a3b/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore Qwen4 35B A3B's Python code, turtle drawing, and responses to small tasks that check modern syntax, release knowledge, focused edits, and made-up functions.",
+      "ts": 1796652000,
+      "published": "2026-12-07T14:00:00+00:00",
+      "collected_at": "2026-12-08T00:12:25+09:00"
+    },
+    {
+      "title": "Python Gets a ?? Operator and Other Python News for December 2026",
+      "link": "https://realpython.com/python-news-december-2026/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Python 3.16 gets a ?? operator, CPython's JIT loses its PEP, the community remembers Tim Peters, and a hijacked AI package hits PyPI.",
+      "ts": 1796652000,
+      "published": "2026-12-07T14:00:00+00:00",
+      "collected_at": "2026-12-08T00:12:25+09:00"
+    },
+    {
+      "title": "pip vs. Poetry vs. uv, Tested: uv Wins Cached Installs at 6.89 Seconds",
+      "link": "https://towardsdatascience.com/pip-vs-poetry-vs-uv-tested-uv-wins-cached-installs-at-689-seconds/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "Five runs on Windows 11 with Python 3.12 timed cold installs, cached installs, and lockfile syncs for a NumPy, Pandas, and JupyterLab project. The post pip vs. Poetry vs. uv, Tested: uv Wins Cached Installs at 6.89 Seco…",
+      "ts": 1796652000,
+      "published": "2026-12-07T14:00:00+00:00",
+      "collected_at": "2026-12-08T00:12:25+09:00"
+    },
     {
       "title": "Automating Schema Evolution: Adding, Dropping, and Renaming Columns Without Breaking Pipelines",
       "link": "https://www.kdnuggets.com/automating-schema-evolution-adding-dropping-and-renaming-columns-without-breaking-pipelines",
@@ -31,6 +91,16 @@
       "ts": 1796644800,
       "published": "2026-12-07T12:00:00+00:00",
       "collected_at": "2026-12-07T22:44:59+09:00"
+    },
+    {
+      "title": "Quiz: Python Type Checking",
+      "link": "https://realpython.com/quizzes/python-type-checking/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "In this quiz, you'll test your understanding of Python type checking. You'll revisit concepts such as type annotations, type hints, adding static types to code, running a static type checker, and enforcing types at runt…",
+      "ts": 1796644800,
+      "published": "2026-12-07T12:00:00+00:00",
+      "collected_at": "2026-12-08T00:12:25+09:00"
     },
     {
       "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
@@ -12811,56 +12881,6 @@
       "ts": 1794080064,
       "published": "2026-11-07T19:34:24+00:00",
       "collected_at": "2026-11-09T16:44:46+09:00"
-    },
-    {
-      "title": "Timestral, t0, Tabby, and Morpheus-2.0 Compared on GIFT-Eval",
-      "link": "https://towardsdatascience.com/timestral-t0-tabby-and-morpheus-20-compared-on-gift-eval/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "All four time-series foundation models scale, patch, and predict quantiles; the real split is how series share information. The post Timestral, t0, Tabby, and Morpheus-2.0 Compared on GIFT-Eval appeared first on Towards…",
-      "ts": 1794063600,
-      "published": "2026-11-07T15:00:00+00:00",
-      "collected_at": "2026-11-08T03:31:36+09:00"
-    },
-    {
-      "title": "2026 compared to other dramatic midterm election reversals of the past half-century",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/07/2026-compared-to-other-dramatic-midterm-election-reversals-of-the-past-half-century/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "As I said a few days ago, you don’t need me anymore to do your fancy post-election data analyses. So instead I can offer speculation (Could the 2026 election results lead to a decrease in political polarization?) and me…",
-      "ts": 1794063181,
-      "published": "2026-11-07T14:53:01+00:00",
-      "collected_at": "2026-11-08T03:31:36+09:00"
-    },
-    {
-      "title": "Managing Multiple Python Versions With pyenv",
-      "link": "https://realpython.com/intro-to-pyenv/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Learn how to use pyenv to manage multiple Python versions, prevent conflicts, and keep your projects compatible and development smooth.",
-      "ts": 1794060000,
-      "published": "2026-11-07T14:00:00+00:00",
-      "collected_at": "2026-11-08T03:31:36+09:00"
-    },
-    {
-      "title": "Thonny: The Beginner-Friendly Python Editor",
-      "link": "https://realpython.com/python-thonny/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Learn how to use Thonny, the free Python IDE built for beginners, to write, run, and debug your code with its step-by-step debugger.",
-      "ts": 1794060000,
-      "published": "2026-11-07T14:00:00+00:00",
-      "collected_at": "2026-11-08T03:31:36+09:00"
-    },
-    {
-      "title": "Absolute vs Relative Imports in Python",
-      "link": "https://realpython.com/absolute-vs-relative-python-imports/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Compare Python relative imports with absolute imports, weigh the pros and cons of each, and learn best practices for writing clean import statements.",
-      "ts": 1794060000,
-      "published": "2026-11-07T14:00:00+00:00",
-      "collected_at": "2026-11-08T03:31:36+09:00"
     }
   ]
 }
