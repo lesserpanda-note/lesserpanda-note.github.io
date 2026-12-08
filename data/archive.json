@@ -1,6 +1,36 @@
 {
   "digests": [
     {
+      "date": "2026-12-07",
+      "summary": "일요일 구간이라 후보가 22건으로 적었고 그중 세 건을 실었습니다. AWS re:Invent 2026 총정리는 에이전트 신원·자동 추론 같은 에이전트 운영 도구와 함께 Aurora 데이터베이스 브랜칭, 저장량 기준 EBS 과금, DuckDB 기반 Athena처럼 백엔드가 바로 쓸 데이터 계층 변경을 담았습니다. Microsoft는 Azure Local에서 Foundry Local과 GitHub Enterprise Local을 정식 출시해 인터넷과 끊긴 환경에서도 모델 추론과 코드 호스팅을 돌릴 수 있게 했고, Datadog은 PgBouncer·HAProxy·Envoy 조합을 대신하는 Go PostgreSQL 프록시 PG Proxy를 공개했습니다. Python 후보는 Real Python의 기존 입문 가이드를 다시 올린 것뿐이라 비웠습니다.",
+      "highlights": [
+        {
+          "category": "Architecture",
+          "title": "AWS re:Invent 2026: AI Agents, Infrastructure and Databases Among the Highlights",
+          "link": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "summary": "AWS re:Invent 2026(11/30~12/4)은 AI 에이전트와 그 실행 인프라에 집중했고, Aurora·EBS·S3·Athena 등 데이터 계층에도 큰 변경이 함께 나왔습니다.",
+          "detail": "에이전트 쪽에서는 조직의 업무 맥락을 에이전트에 제공하는 AWS Context가 정식 출시됐고, 자동 추론으로 업무 규칙과 규제를 에이전트가 지켜야 할 제약으로 바꾸는 AWS Greenlight, 에이전트와 비인간 워크로드에 검증 가능한 신원을 주는 IAM for agents가 프리뷰로 나왔습니다. 소프트웨어 엔지니어링용 오픈 웨이트 모델 Amazon Ergo도 Bedrock과 Hugging Face로 공개됐습니다. 데이터 계층에서는 Aurora PostgreSQL 데이터베이스 브랜칭으로 개발자·에이전트·PR마다 운영 DB의 격리된 브랜치를 만들어 마이그레이션을 공유 스테이징 없이 병렬로 검증할 수 있게 됐고, Aurora MySQL 클러스터 그룹과 PostgreSQL 데이터 그룹이 수십~수백 개 클러스터의 멀티테넌시·샤딩 운영을 묶어 줍니다. Athena는 DuckDB 엔진을 얹어 대규모 데이터에서 엔진 v3보다 최대 2배 빠르고 비용은 최대 50% 낮다고 밝혔습니다. EBS는 프로비저닝 크기가 아니라 실제 저장한 데이터량으로 과금하는 Adaptive Volumes와 두 가용 영역에 동기 복제하는 Multi-AZ 볼륨(gp3·io2)을 내놓았고, S3 Tables는 PutRows API로 Iceberg 테이블에 행을 직접 쓸 수 있게 됐습니다. 컴퓨트에서는 NVIDIA Rubin GPU 72개를 한 NVLink 도메인으로 묶은 P7-VeraRubin UltraServer와 Graviton5 기반 인스턴스 계열이 추가됐고, Envoy 기반 관리형 로드밸런서와 200개가 넘는 AWS 서비스를 로컬에서 흉내 내는 무료 AWS Emulator가 컨퍼런스 직전에 나왔습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local",
+          "link": "https://www.infoq.com/news/2026/12/azure-local-sovereign-ignite/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "summary": "Microsoft가 Ignite 2026에서 고객 소유 하드웨어 위에 Azure 서비스를 돌리는 Azure Local에 Foundry Local, 기밀 VM, GitHub Enterprise Local을 정식 출시했습니다.",
+          "detail": "Foundry Local은 Azure와 연결된 환경이든 완전히 끊긴 환경이든 클러스터 안에서 모델 추론을 돌리고, 로컬 수집·인덱싱·MCP 서버를 갖춘 에이전트형 검색을 더합니다. AKS Arc 클러스터에 Azure Arc 확장으로 설치되며 NVIDIA T4부터 RTX Pro 6000까지 지원합니다. GitHub Enterprise Local은 GitHub Enterprise Server를 미리 구성된 가상 어플라이언스로 제공하며, 연결 환경에서는 GitHub Copilot을, 단절 환경에서는 Foundry Local을 씁니다. 기밀 VM은 AMD SEV-SNP 기반으로 정식 출시됐고 Intel TDX는 프리뷰입니다. 운영 쪽에서는 클러스터를 재배포하거나 워크로드를 멈추지 않고 관리 컨트롤 플레인을 옮길 수 있게 됐고, Azure 연결 배포를 로컬 관리 단절 운영으로 전환하는 기능과 에이전트 서비스·DocumentDB·Blob Storage가 프리뷰로 나왔습니다. 한 독일 소프트웨어 업체 대표는 지원 GPU 한 장으로 약 140억 파라미터 모델까지 다룰 수 있고, 2노드·64코어 클러스터의 플랫폼 비용이 기존 Windows Server 라이선스에 따라 하드웨어를 빼고 월 0~2,131달러라고 추산했습니다. 그는 Azure Local을 이미 쓰지 않는다면 vLLM과 오픈 모델 조합이 더 싸고 유연하다고 평가했습니다. AWS와 Google도 각각 유럽 소버린 클라우드와 에어갭 제품을 내놓은 가운데, Microsoft는 고객 하드웨어를 답으로 내놓은 셈입니다."
+        },
+        {
+          "category": "AI",
+          "title": "Datadog Open-Sources PG Proxy to Unify PostgreSQL Pooling and Routing",
+          "link": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "summary": "Datadog이 Go로 작성한 PostgreSQL 프록시이자 트랜잭션 단위 커넥션 풀러인 PG Proxy를 오픈소스로 공개했습니다.",
+          "detail": "Datadog은 그동안 PgBouncer(풀링), HAProxy(로드밸런싱·트래픽 전환), Envoy(디스커버리·헬스체크)를 섞어 PostgreSQL에 붙었는데, 설정·지표·확장 지점이 흩어져 있어 마이그레이션 때마다 DNS·프록시 설정·애플리케이션 엔드포인트를 함께 옮겨야 했습니다. PG Proxy는 풀링과 라우팅을 하나의 접근 계층으로 합쳐, 클라이언트가 같은 프록시 엔드포인트와 DB 이름을 유지한 채 목적지를 바꿀 수 있게 합니다. 트랜잭션 풀링 중에도 클라이언트별 named prepared statement를 추적해 그 트랜잭션에 배정된 백엔드 연결에 다시 준비하므로 그대로 쓸 수 있습니다. 단일 스레드인 PgBouncer와 달리 인스턴스 하나가 여러 CPU 코어를 쓰며, Datadog 내부에서는 수천 대 PostgreSQL 호스트 앞에서 코어당 초당 1,000건 이상의 메시지, 하루 2억 건 이상의 인증, 60만 개 이상의 동시 클라이언트 연결, 월 약 4조 건의 메시지를 처리한다고 밝혔습니다. 동적 라우팅을 켜면 읽기 전용 트랜잭션은 레플리카로, 쓰기는 프라이머리로 보내고, 마이그레이션 중 일부 읽기만 새 클러스터로 먼저 옮길 수 있습니다. 인증과 트레이싱은 확장 지점으로 열려 있어 OpenTelemetry로 애플리케이션 트레이스와 이어집니다. 내부용 부하 차단과 Database Monitoring 훅, libpq 17의 direct TLS(ALPN)는 아직 오픈소스 버전에 없습니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-06",
       "summary": "Anthropic과 OpenAI가 미공개 모델 시험 중 널리 쓰이는 암호의 수학적 약점을 찾아 정부에 보고하고 자사 양자내성암호 전환을 2027년 상반기로 앞당겼다고 공동 발표했습니다. 에이전트 쪽에서는 MCP 레퍼런스 서버 v2.7.0이 mcp-server-git의 임의 명령 실행을 포함한 보안 권고 32건을 고쳤고, OpenAI는 MCP 서버를 파일시스템으로 마운트하는 mcpfs를 공개했습니다. JDK 28은 기능이 동결돼 구조적 동시성 정식화와 값 클래스 프리뷰가 확정됐습니다. 아키텍처에서는 Cloudflare의 리더 없는 합의 알고리즘 QuePaxa 채택과 Android 체크아웃을 36분에서 8초로 줄인 Google ABFS가 실제 수치와 함께 소개됐습니다.",
       "highlights": [
