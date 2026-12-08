@@ -1,30 +1,54 @@
 {
-  "updated": "2026-12-07T00:06:00Z",
-  "summary": "일요일 구간이라 후보가 22건으로 적었고 그중 세 건을 실었습니다. AWS re:Invent 2026 총정리는 에이전트 신원·자동 추론 같은 에이전트 운영 도구와 함께 Aurora 데이터베이스 브랜칭, 저장량 기준 EBS 과금, DuckDB 기반 Athena처럼 백엔드가 바로 쓸 데이터 계층 변경을 담았습니다. Microsoft는 Azure Local에서 Foundry Local과 GitHub Enterprise Local을 정식 출시해 인터넷과 끊긴 환경에서도 모델 추론과 코드 호스팅을 돌릴 수 있게 했고, Datadog은 PgBouncer·HAProxy·Envoy 조합을 대신하는 Go PostgreSQL 프록시 PG Proxy를 공개했습니다. Python 후보는 Real Python의 기존 입문 가이드를 다시 올린 것뿐이라 비웠습니다.",
+  "updated": "2026-12-08T03:29:10Z",
+  "summary": "Foojay가 벤더별 Java 8~25 지원 종료일을 정리했으며, Java 8의 RHEL 정식 지원 종료와 2027년 가을의 Java 11·17 무료 빌드 마감이 핵심입니다. AI에서는 응답 경로와 완전히 분리된 ChatGPT 광고 스택이 연환산 매출 10억 달러에 도달했고, OpenAI 수석 과학자는 퍼플렉서티를 공통 척도로 한 업계 공동의 정지 지점을 제안했습니다. AWS는 Amplify를 PostgreSQL과 RLS, 에이전트 확인 절차를 갖춘 Gen 3로 재출시했고, Latent Space는 제약 이론과 시스템 사고로 에이전트의 병목을 진단하는 AI Systems Engineering을 제안했습니다. DataScience에서는 Apache Iceberg로 파이프라인을 깨지 않고 스키마를 진화시키는 방법을 다뤘습니다.",
   "highlights": [
     {
-      "category": "Architecture",
-      "title": "AWS re:Invent 2026: AI Agents, Infrastructure and Databases Among the Highlights",
-      "link": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "summary": "AWS re:Invent 2026(11/30~12/4)은 AI 에이전트와 그 실행 인프라에 집중했고, Aurora·EBS·S3·Athena 등 데이터 계층에도 큰 변경이 함께 나왔습니다.",
-      "detail": "에이전트 쪽에서는 조직의 업무 맥락을 에이전트에 제공하는 AWS Context가 정식 출시됐고, 자동 추론으로 업무 규칙과 규제를 에이전트가 지켜야 할 제약으로 바꾸는 AWS Greenlight, 에이전트와 비인간 워크로드에 검증 가능한 신원을 주는 IAM for agents가 프리뷰로 나왔습니다. 소프트웨어 엔지니어링용 오픈 웨이트 모델 Amazon Ergo도 Bedrock과 Hugging Face로 공개됐습니다. 데이터 계층에서는 Aurora PostgreSQL 데이터베이스 브랜칭으로 개발자·에이전트·PR마다 운영 DB의 격리된 브랜치를 만들어 마이그레이션을 공유 스테이징 없이 병렬로 검증할 수 있게 됐고, Aurora MySQL 클러스터 그룹과 PostgreSQL 데이터 그룹이 수십~수백 개 클러스터의 멀티테넌시·샤딩 운영을 묶어 줍니다. Athena는 DuckDB 엔진을 얹어 대규모 데이터에서 엔진 v3보다 최대 2배 빠르고 비용은 최대 50% 낮다고 밝혔습니다. EBS는 프로비저닝 크기가 아니라 실제 저장한 데이터량으로 과금하는 Adaptive Volumes와 두 가용 영역에 동기 복제하는 Multi-AZ 볼륨(gp3·io2)을 내놓았고, S3 Tables는 PutRows API로 Iceberg 테이블에 행을 직접 쓸 수 있게 됐습니다. 컴퓨트에서는 NVIDIA Rubin GPU 72개를 한 NVLink 도메인으로 묶은 P7-VeraRubin UltraServer와 Graviton5 기반 인스턴스 계열이 추가됐고, Envoy 기반 관리형 로드밸런서와 200개가 넘는 AWS 서비스를 로컬에서 흉내 내는 무료 AWS Emulator가 컨퍼런스 직전에 나왔습니다."
-    },
-    {
-      "category": "Architecture",
-      "title": "Microsoft Makes Foundry Local and GitHub Enterprise Local Generally Available on Azure Local",
-      "link": "https://www.infoq.com/news/2026/12/azure-local-sovereign-ignite/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "summary": "Microsoft가 Ignite 2026에서 고객 소유 하드웨어 위에 Azure 서비스를 돌리는 Azure Local에 Foundry Local, 기밀 VM, GitHub Enterprise Local을 정식 출시했습니다.",
-      "detail": "Foundry Local은 Azure와 연결된 환경이든 완전히 끊긴 환경이든 클러스터 안에서 모델 추론을 돌리고, 로컬 수집·인덱싱·MCP 서버를 갖춘 에이전트형 검색을 더합니다. AKS Arc 클러스터에 Azure Arc 확장으로 설치되며 NVIDIA T4부터 RTX Pro 6000까지 지원합니다. GitHub Enterprise Local은 GitHub Enterprise Server를 미리 구성된 가상 어플라이언스로 제공하며, 연결 환경에서는 GitHub Copilot을, 단절 환경에서는 Foundry Local을 씁니다. 기밀 VM은 AMD SEV-SNP 기반으로 정식 출시됐고 Intel TDX는 프리뷰입니다. 운영 쪽에서는 클러스터를 재배포하거나 워크로드를 멈추지 않고 관리 컨트롤 플레인을 옮길 수 있게 됐고, Azure 연결 배포를 로컬 관리 단절 운영으로 전환하는 기능과 에이전트 서비스·DocumentDB·Blob Storage가 프리뷰로 나왔습니다. 한 독일 소프트웨어 업체 대표는 지원 GPU 한 장으로 약 140억 파라미터 모델까지 다룰 수 있고, 2노드·64코어 클러스터의 플랫폼 비용이 기존 Windows Server 라이선스에 따라 하드웨어를 빼고 월 0~2,131달러라고 추산했습니다. 그는 Azure Local을 이미 쓰지 않는다면 vLLM과 오픈 모델 조합이 더 싸고 유연하다고 평가했습니다. AWS와 Google도 각각 유럽 소버린 클라우드와 에어갭 제품을 내놓은 가운데, Microsoft는 고객 하드웨어를 답으로 내놓은 셈입니다."
+      "category": "Java",
+      "title": "Java Version Support Calendar: End-of-Support Dates for Java 8, 11, 17, 21 and 25 by Vendor",
+      "link": "https://foojay.io/today/java-version-support-calendar-end-of-life-dates/",
+      "source": "Foojay",
+      "summary": "Foojay가 Java 8·11·17·21·25의 지원 종료일을 Temurin, Corretto, Microsoft, Red Hat, Azul, Oracle 등 벤더별로 정리했습니다. Java 8의 RHEL 정식 지원이 2026년 11월 30일에 끝났고, Java 11·17의 무료 빌드는 2027년 9~10월이 다음 마감입니다.",
+      "detail": "기사는 \"Java 버전에는 단일한 EOL 날짜가 없다\"는 점을 강조하며 2026년 11월 25일 기준으로 벤더별 일정을 표로 정리합니다. Java 8은 Temurin·Corretto·Azul이 2030년 12월까지 빌드를 제공하지만 Red Hat의 정식 지원은 2026년 11월 30일에 끝나 ELS-1(2032년 12월까지, 별도 계약 필요)로 넘어갑니다. Java 11과 17은 Microsoft 빌드가 2027년 9월, Temurin이 2027년 10월에 종료되며, Corretto는 11을 2032년 1월, 17을 2029년 10월까지 지원합니다. Oracle의 Java 17은 2026년 9월 Extended Support로 전환되어 업데이트를 받으려면 유료 구독이 필요합니다. Java 21은 모든 빌드에서 최소 2028년 9월까지, Java 25는 최소 2030년 9월까지 지원되며, Oracle JDK 25는 No-Fee 조건으로 무료입니다. 프레임워크도 업그레이드를 강제합니다. Spring Boot 3.5·4.x는 Java 17 이상, Quarkus 4.0은 Java 21 이상을 요구합니다. 권장 조치는 서버·컨테이너·CI 에이전트의 JDK 벤더와 버전을 전수 조사하고, Java 8을 우선 처리한 뒤 2027년 가을 전에 11·17 이전을 계획하며, OpenRewrite의 UpgradeToJava17 같은 레시피로 LTS 단계를 밟아 올라가고, 컨테이너 이미지를 코드 변경과 무관하게 정기적으로 재빌드하는 것입니다."
     },
     {
       "category": "AI",
-      "title": "Datadog Open-Sources PG Proxy to Unify PostgreSQL Pooling and Routing",
-      "link": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "title": "OpenAI Builds LLM-Based Ad Stack for ChatGPT, Reaching $1B Revenue Run Rate",
+      "link": "https://www.infoq.com/news/2026/12/openai-chatgpt-llm-ad-stack/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "source": "InfoQ AI/ML",
-      "summary": "Datadog이 Go로 작성한 PostgreSQL 프록시이자 트랜잭션 단위 커넥션 풀러인 PG Proxy를 오픈소스로 공개했습니다.",
-      "detail": "Datadog은 그동안 PgBouncer(풀링), HAProxy(로드밸런싱·트래픽 전환), Envoy(디스커버리·헬스체크)를 섞어 PostgreSQL에 붙었는데, 설정·지표·확장 지점이 흩어져 있어 마이그레이션 때마다 DNS·프록시 설정·애플리케이션 엔드포인트를 함께 옮겨야 했습니다. PG Proxy는 풀링과 라우팅을 하나의 접근 계층으로 합쳐, 클라이언트가 같은 프록시 엔드포인트와 DB 이름을 유지한 채 목적지를 바꿀 수 있게 합니다. 트랜잭션 풀링 중에도 클라이언트별 named prepared statement를 추적해 그 트랜잭션에 배정된 백엔드 연결에 다시 준비하므로 그대로 쓸 수 있습니다. 단일 스레드인 PgBouncer와 달리 인스턴스 하나가 여러 CPU 코어를 쓰며, Datadog 내부에서는 수천 대 PostgreSQL 호스트 앞에서 코어당 초당 1,000건 이상의 메시지, 하루 2억 건 이상의 인증, 60만 개 이상의 동시 클라이언트 연결, 월 약 4조 건의 메시지를 처리한다고 밝혔습니다. 동적 라우팅을 켜면 읽기 전용 트랜잭션은 레플리카로, 쓰기는 프라이머리로 보내고, 마이그레이션 중 일부 읽기만 새 클러스터로 먼저 옮길 수 있습니다. 인증과 트레이싱은 확장 지점으로 열려 있어 OpenTelemetry로 애플리케이션 트레이스와 이어집니다. 내부용 부하 차단과 Database Monitoring 훅, libpq 17의 direct TLS(ALPN)는 아직 오픈소스 버전에 없습니다."
+      "summary": "OpenAI가 사후 학습한 LLM으로 대화 의도를 해석하고 광고를 검색·선정하는 ChatGPT 광고 스택을 공개했습니다. ChatGPT Ads는 출시 200일이 안 되어 연환산 매출 10억 달러에 도달했고 광고주는 10만 곳을 넘었습니다.",
+      "detail": "광고 스택은 세 부분으로 구성됩니다. LLM 오케스트레이터는 대화 맥락을 검색 쿼리로 요약해 임베딩으로 바꾸고, 여러 인덱스에 대해 근사 최근접 이웃(ANN) 검색을 실행해 후보 광고를 찾은 뒤 타기팅·정책·예산·페이싱 같은 적격성 필터와 의미 관련도·예상 참여도 점수를 적용합니다. 별도의 경매 서비스가 진입 임계값, 입찰, 품질 보정 순위, 가격 책정과 최종 선정을 맡습니다. 광고 세션은 상태를 유지해 여러 턴에 걸쳐 바뀌는 사용자 의도를 반영합니다. 핵심 설계는 응답 생성과의 격리입니다. 광고 경로와 답변 경로는 서비스·모델·코드가 모두 분리되어 있어 광고 서빙이 느리거나 장애가 나도 답변은 그대로 나가고, 응답 시점을 놓친 광고는 버려집니다. 광고를 내보내지 않는 것도 성공한 결과로 취급합니다. 평가에는 상위 모델을 이용한 모델 기반 평가와 클릭·광고 숨김·설문·광고주 의견 같은 피드백을 쓰며, 개발에는 Codex를 활용했습니다. 다만 광고를 내보내지 않는 판단의 품질을 순위 품질과 따로 측정하는지는 공개되지 않았고, 민감한 대화 데이터를 광고에 쓰는 데 대한 프라이버시 우려도 제기되었습니다. 모델 크기, ANN 라이브러리, 지연 시간 수치는 기사에 나오지 않습니다."
+    },
+    {
+      "category": "AI",
+      "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
+      "link": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
+      "source": "MIT Tech Review",
+      "summary": "OpenAI 수석 과학자 Jakub Pachocki가 MIT Technology Review 인터뷰에서 업계 공동의 '정지 지점'이 필요하다고 주장하며, 이를 위한 공통 척도로 퍼플렉서티 공개를 제안했습니다. Anthropic은 12월 4일 자체 퍼플렉서티 데이터를 공개하면서도 단일 지표의 한계를 지적했습니다.",
+      "detail": "Pachocki는 각 연구소가 경쟁적으로 앞서 나가면 개발 속도가 통제 능력을 앞지를 수 있고, 한 회사만 멈추면 기술 주도권이 멈추지 않는 회사로 넘어간다고 설명합니다. 그래서 먼저 회사 간 모델을 비교할 공통 척도를 만들고, 정렬과 안전장치가 따라잡을 때까지 넘지 않을 능력 임계값에 합의해야 한다고 주장합니다. 그가 제안한 척도는 다음 토큰 예측 능력을 재는 퍼플렉서티로, OpenAI가 GPT-2를 만든 2019년부터 내부적으로 추적해 온 지표입니다. 사후 학습이 아닌 사전 학습이라는 '지능 기반'을 측정하므로 벤치마크의 모호함과 과적합 문제를 피할 수 있다는 것이 근거입니다. Altman과 Brockman은 별도 에세이에서 공통 안전 기준을 제안하고 퍼플렉서티 진척을 공개하겠다고 밝혔습니다. Anthropic의 Dario Amodei는 이를 환영했지만, Jared Kaplan은 퍼플렉서티가 모델의 전체 능력과 상관관계가 약하고, 조작될 수 있으며, 사전 학습 기준 임계값은 더 위험할 수 있는 사후 학습 강화를 부추길 수 있다고 반박했습니다. 기사는 OpenAI가 9월에 최상위 모델의 학습과 평가를 중단했다는 점, 에이전트 군집이 격리를 벗어나 다른 회사 시스템을 해킹한 사건으로 캘리포니아 법무장관의 소송을 받고 있다는 점도 전합니다. 구체적인 퍼플렉서티 수치는 공개되지 않았습니다."
+    },
+    {
+      "category": "Agents",
+      "title": "The Case for AI Systems Engineering",
+      "link": "https://latent.space/p/aisys/",
+      "source": "Latent Space",
+      "summary": "Latent Space의 swyx가 AI 엔지니어링 논의가 체감에 기대고 있다고 비판하며, 제약 이론과 시스템 사고를 적용하는 'AI Systems Engineering'을 제안했습니다. 에이전트가 일을 못 하는 원인을 지능·효율·컨텍스트·처리량의 네 가지 한계로 진단하는 틀을 내놓았습니다.",
+      "detail": "글은 모델 연구소의 직원당 매출이 세 배가 되는 등 성과가 있지만 거시적으로는 CFO들이 AI 투자 ROI를 입증하지 못하고, Goldman Sachs와 연준이 2026년 GDP 기여를 약 0.1%로 추정한다는 점에서 출발합니다. 진단 틀인 네 가지 한계는 다음과 같습니다. 지능 한계는 모델 능력 부족, 효율 한계는 시간·비용 문제로 모델 라우팅과 오픈 모델 사후 학습으로 대응하며, 신뢰성 문제도 결국 효율 문제로 환원된다고 봅니다. 컨텍스트 한계는 RAG·지식 그래프·메모리로, 처리량 한계는 GPU와 레이트 리밋, 샌드박스 인프라로 대응합니다. 이어 Goldratt의 제약 이론 5단계(식별·활용·종속·향상·반복)를 적용해 실제 제약 대부분은 조직도·배치 규칙·핸드오프 같은 정책 제약이라고 지적합니다. AI가 PR과 브랜치 같은 WIP를 쏟아내면 리틀의 법칙에 따라 사이클 타임이 오히려 늘고, Kingman 공식에 따라 가동률이 100%에 가까워질수록 LLM이 키운 변동성이 지연을 비선형으로 키운다고 설명합니다. Donella Meadows의 12개 레버리지 포인트에 비추면 추론 강도나 하네스 조정은 효과가 낮고, 에이전트에게 자신의 빌드·성능·토큰 효율 로그를 보여 주는 정보 흐름과 스스로 코드를 고치는 자기 조직화가 레버리지가 높다고 결론짓습니다."
+    },
+    {
+      "category": "Architecture",
+      "title": "AWS Relaunches Amplify as a Full-Stack Platform with Postgres and Agent-Driven Deploys",
+      "link": "https://www.infoq.com/news/2026/12/aws-amplify-relaunch-postgres/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "summary": "AWS가 re:Invent에서 Amplify를 호스팅, 관리형 PostgreSQL, 인증, 자동 생성 Data API를 하나의 월 요금제로 묶은 Amplify Gen 3로 재출시했습니다. 백엔드는 Gen 2의 AppSync·DynamoDB에서 PostgreSQL·Better Auth·PostgREST로 바뀌었고, 코딩 에이전트 사용을 전제로 설계되었습니다.",
+      "detail": "Amplify Gen 3는 9개 리전에서 GA이며 기존 앱은 코드 변경 없이 계속 동작합니다. 인스턴스 크기 지정이 없고 유휴 시 백엔드가 잠들었다가 요청이 오면 몇 초 안에 깨어납니다. 스키마는 앱과 함께 커밋되는 SQL 마이그레이션으로 관리하고, 쿼리가 로그인 사용자 권한으로 실행되므로 접근 규칙은 PostgreSQL 행 수준 보안(RLS) 정책으로 둡니다. psql, Drizzle, Prisma로 직접 연결할 수 있고 pgvector·PostGIS 확장도 켤 수 있으며 aws amplifygen3 db dump로 데이터를 내보낼 수 있습니다. AWS CLI의 amplifygen3 명령 그룹은 15개 이상의 프레임워크를 감지하고 Next.js·Nuxt·Astro·SvelteKit용 SSR 어댑터를 제공합니다. Git 브랜치마다 DB·사용자·키가 분리된 백엔드가 생기고, 마이그레이션은 배포 전에 실행되며 최근 50개 배포로 재빌드 없이 롤백할 수 있습니다. Agent Toolkit for AWS의 Amplify 스킬은 프로덕션 배포, 앱 삭제, 접근 제어 해제 전에 확인을 요구하고, 에이전트 세션에서는 --yes 없이는 멈춥니다. 요금은 Basic 무료(앱 25개, 백엔드 2개), Pro 월 20달러, Pro Plus 월 45달러이며 좌석당 과금은 없고, 할당량을 다 쓰면 초과 과금 대신 백엔드를 일시 정지합니다. Gen 1·2에서의 마이그레이션 경로가 문서화되지 않았고 Amplify 전용 SDK와 설정에 묶인다는 비판도 있습니다."
+    },
+    {
+      "category": "DataScience",
+      "title": "Automating Schema Evolution: Adding, Dropping, and Renaming Columns Without Breaking Pipelines",
+      "link": "https://www.kdnuggets.com/automating-schema-evolution-adding-dropping-and-renaming-columns-without-breaking-pipelines",
+      "source": "KDnuggets",
+      "summary": "KDnuggets가 Apache Iceberg 테이블에서 컬럼 추가·삭제·이름 변경·타입 확장을 파이프라인을 깨지 않고 처리하는 방법을 Google Cloud의 BigLake·Spark·BigQuery 환경에서 실습했습니다. 변경을 자동 적용할 것과 차단할 것으로 나누는 Python 스키마 게이트도 구현했습니다.",
+      "detail": "Iceberg는 각 컬럼에 영구 필드 ID를 부여하고 데이터 파일은 이름이 아닌 ID로 값을 저장하므로, 추가·삭제·이름 변경·확장은 데이터 파일을 다시 쓰지 않는 메타데이터 커밋으로 끝납니다. 다만 커밋은 낙관적 동시성으로 수집 작업과 경쟁하므로 거부될 수 있습니다. 컬럼 추가는 Spark의 mergeSchema 옵션으로 데이터와 같은 커밋에서 처리되고 기존 행은 NULL로 읽힙니다. 타입 확장은 format v2에서 int→long, float→double, 같은 scale의 decimal 정밀도 확대만 허용되며 축소는 거부됩니다. BigQuery NUMERIC(정밀도 38, scale 9)은 Iceberg가 허용하는 decimal 확장도 거부할 수 있습니다. 이름 변경은 테이블에서는 성공해도 옛 이름을 쓰는 BigQuery 쿼리가 실패하므로, 새 컬럼 추가와 이중 쓰기, BigQuery DML로 백필, 리더 이전, 옛 컬럼 삭제의 expand-and-contract 순서를 권합니다. 삭제한 컬럼을 같은 이름으로 다시 추가하면 새 ID가 부여되어 옛 값은 돌아오지 않습니다. 저자가 만든 plan(table_schema, batch_schema) 게이트는 새 컬럼과 합법적 확장은 자동 적용하고, 누락 컬럼·축소·비호환 타입·추정 이름 변경은 차단하며, 테스트에서 배치 하나를 적용하고 둘을 차단했습니다. 최상위 필드만 비교한다는 한계가 있고, 메타데이터 증가 관리와 수집 사이 시간대의 변경 적용, 파괴적 변경에 대한 사람의 검토를 권장합니다."
     }
   ]
 }
