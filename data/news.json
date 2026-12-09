@@ -1,7 +1,267 @@
 {
-  "updated": "2026-12-09T00:39:37+09:00",
-  "count": 1333,
+  "updated": "2026-12-09T10:55:52+09:00",
+  "count": 1351,
   "items": [
+    {
+      "title": "v2.80.0 (2026-12-08)",
+      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+      "source": "Pydantic AI",
+      "category": "Agents",
+      "summary": "Security GHSA-7rc6-jpf2-2wcw (CVE-2026-148141, high): a page that PlaywrightBrowser or CDPBrowser opens could make the browser reach loopback, private-network and link-local addresses that the egress policy refuses, and…",
+      "ts": 1796780077,
+      "published": "2026-12-09T01:34:37+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "v1.107.12 (2026-12-08)",
+      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.12",
+      "source": "Pydantic AI",
+      "category": "Agents",
+      "summary": "Full Changelog : v1.107.11...v1.107.12",
+      "ts": 1796774975,
+      "published": "2026-12-09T00:09:35+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "You Don't Need Python to Add AI to Your Java App",
+      "link": "https://foojay.io/today/you-dont-need-python-for-ai-in-java/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Everyone seems to reach for Python the moment AI comes up. After building semantic search, LLM explanations and an evaluation pipeline in a plain Spring Boot app, I think most Java teams can build AI features without ad…",
+      "ts": 1796774400,
+      "published": "2026-12-09T00:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "When the Producer Is Gone: Designing Key Recovery for Asynchronous Java File Exchange",
+      "link": "https://foojay.io/today/when-the-producer-is-gone/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "How CANIS separates encrypted file storage from key custody so asynchronous Java consumers can recover files after the producer exits.",
+      "ts": 1796774400,
+      "published": "2026-12-09T00:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Verifying Local AI-Generated Java Security Fixes with Regression Tests",
+      "link": "https://foojay.io/today/verifying-java-security-fixes-with-local-ai/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Verify local AI-generated Java security fixes with JUnit and Maven. See how Hushavyr, Ollama, and offline Docker fit into the workflow.",
+      "ts": 1796774400,
+      "published": "2026-12-09T00:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "MongoDB Extension for Hibernate ORM Is Now GA: What Java Developers Should Know",
+      "link": "https://foojay.io/today/mongodb-extension-for-hibernate-orm-is-now-ga/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "The MongoDB Extension for Hibernate ORM is now GA. See how JOIN support, optimistic locking, and HQL queries bring familiar Hibernate concepts to MongoDB.",
+      "ts": 1796774400,
+      "published": "2026-12-09T00:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "The Datasette JSON API (Datasette Advent Day 8)",
+      "link": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "The Datasette JSON API (Datasette Advent Day 8) A video introduction to the Datasette 1.0 alpha JSON API , for both reading and modifying data. Data modifications require API keys, so I demonstrate the new interface for…",
+      "ts": 1796774308,
+      "published": "2026-12-08T23:58:28+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "1.15.51",
+      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.51",
+      "source": "CrewAI",
+      "category": "Agents",
+      "summary": "What's Changed Features Add paginated read-only sqlite state history. Bug Fixes Fix usage of provider-qualified catalog windows for OpenAI-compatible providers. Fix separation of arxiv results with the rule. Fix handlin…",
+      "ts": 1796769576,
+      "published": "2026-12-08T22:39:36+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Earshot: speech to text that stays on your device",
+      "link": "https://simonwillison.net/2026/Dec/8/earshot/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too bi…",
+      "ts": 1796769480,
+      "published": "2026-12-08T22:38:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Survey Statistics: linking people part 3",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/08/survey-statistics-linking-people-part-3/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Last week we read about record linkage between Medicare and death certificate data: Gutman, Afendulis, and Zaslavsky (2013). In the comments, Andrew reminded me that Chapter 1 of Bayesian Data Analysis talks about Tom B…",
+      "ts": 1796765264,
+      "published": "2026-12-08T21:27:44+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text",
+      "link": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Google DeepMind released the Gemini Decisions API, which answers up to 1,000 yes/no, choice, and score questions per request about a shared multimodal input, returning calibrated probabilities. Google reports 150–250 ms…",
+      "ts": 1796762940,
+      "published": "2026-12-08T20:49:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Secure your repository in two minutes with gh secure",
+      "link": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
+      "source": "GitHub Security",
+      "category": "Architecture",
+      "summary": "Meet gh secure, a free command line extension that turns on the core security settings for a public repository in one pass. The post Secure your repository in two minutes with gh secure appeared first on The GitHub Blog…",
+      "ts": 1796760386,
+      "published": "2026-12-08T20:06:26+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+      "link": "https://huggingface.co/blog/allenai/specter3",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796760381,
+      "published": "2026-12-08T20:06:21+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Quoting Anthropic",
+      "link": "https://simonwillison.net/2026/Dec/8/anthropic/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on. — Anthropic , Updates to…",
+      "ts": 1796757445,
+      "published": "2026-12-08T19:17:25+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Making sites using Cloudflare easier to find",
+      "link": "https://blog.cloudflare.com/ai-discovery/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare.",
+      "ts": 1796756768,
+      "published": "2026-12-08T19:06:08+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Google Extends AI Studio to Support Full-Stack, Firebase-Powered Android Apps",
+      "link": "https://www.infoq.com/news/2026/12/google-ai-studio-full-stack-apps/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Google has enhanced its browser-based Android development environment, Google AI Studio, to enable generating production-ready Kotlin Android apps featuring data persistence, user authentication, and AI capabilities. Ba…",
+      "ts": 1796756400,
+      "published": "2026-12-08T19:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Google DeepMind Open-Sources CellGemma for Predicting Cell Responses",
+      "link": "https://www.infoq.com/news/2026/12/cellgemma-google-deepmind/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Google DeepMind has open-sourced CellGemma, a biological foundation model that predicts how a cell's gene expression changes after a drug, gene edit, immune signal, or clinical treatment. The weights ship under Apache 2…",
+      "ts": 1796755620,
+      "published": "2026-12-08T18:47:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+      "link": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380 Comments URL: https://news.ycombinator.com/item?id=50812001 Points: 546 # Comments: 285",
+      "ts": 1796753367,
+      "published": "2026-12-08T18:09:27+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "link": "https://openai.com/index/vulnerability-response-with-ai",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+      "ts": 1796752800,
+      "published": "2026-12-08T18:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "link": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
+      "ts": 1796749200,
+      "published": "2026-12-08T17:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+      "link": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
+      "ts": 1796749200,
+      "published": "2026-12-08T17:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+      "link": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+      "source": "MIT Tech Review",
+      "category": "AI",
+      "summary": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the h…",
+      "ts": 1796749200,
+      "published": "2026-12-08T17:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "[release-branch.go1.27] go1.27.5",
+      "link": "https://github.com/golang/go/releases/tag/go1.27.5",
+      "source": "Go Releases",
+      "category": "Go",
+      "summary": "Change-Id: Ieabcbbfe761c68968dbd5470fdc45dc8f5b109be Reviewed-on: https://go-review.googlesource.com/c/go/+/870431 Reviewed-by: Michael Pratt mpratt@google.com Auto-Submit: Gopher Robot gobot@golang.org TryBot-Bypass: G…",
+      "ts": 1796748224,
+      "published": "2026-12-08T16:43:44+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "[release-branch.go1.26] go1.26.12",
+      "link": "https://github.com/golang/go/releases/tag/go1.26.12",
+      "source": "Go Releases",
+      "category": "Go",
+      "summary": "Change-Id: I7d668b51635056a8fe43b068aa42900bbe464b1f Reviewed-on: https://go-review.googlesource.com/c/go/+/870430 TryBot-Bypass: Gopher Robot gobot@golang.org Reviewed-by: Michael Pratt mpratt@google.com Reviewed-by: D…",
+      "ts": 1796748220,
+      "published": "2026-12-08T16:43:40+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
+      "link": "https://latent.space/p/apify/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much money should you give it when the whole point of running the…",
+      "ts": 1796745600,
+      "published": "2026-12-08T16:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Anthropic makes first payment in record £1.1B settlement",
+      "link": "https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://www.independent.co.uk/bulletin/news/harry-potter-bloomsbury-anthropic-lawsuit-b3098686.html Comments URL: https://news.ycombinator.com/item?id=50809692 Points: 143 # Comments: 98",
+      "ts": 1796744063,
+      "published": "2026-12-08T15:34:23+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
     {
       "title": "Ideas that were developed surprisingly late: Adding “comics with speech balloons” and “scatterplots” to the list.",
       "link": "https://statmodeling.stat.columbia.edu/2026/12/08/ideas-that-were-developed-surprisingly-late-adding-comics-with-speech-balloons-and-scatterplots-to-the-list/",
@@ -41,6 +301,16 @@
       "ts": 1796742000,
       "published": "2026-12-08T15:00:00+00:00",
       "collected_at": "2026-12-09T00:39:16+09:00"
+    },
+    {
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "link": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "source": "DeepMind",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796739638,
+      "published": "2026-12-08T14:20:38+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
     },
     {
       "title": "Interactive Data Visualization in Python With Bokeh",
@@ -213,6 +483,26 @@
       "collected_at": "2026-12-09T00:39:16+09:00"
     },
     {
+      "title": "Unhobbling agent harnesses",
+      "link": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "source": "claude.dev",
+      "category": "Agents",
+      "summary": "Common anti-patterns to avoid.",
+      "ts": 1796731200,
+      "published": "2026-12-08T12:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
+      "title": "Our PRs doubled every 45 days. Here's how code review kept up.",
+      "link": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "source": "claude.dev",
+      "category": "Agents",
+      "summary": "How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.",
+      "ts": 1796731200,
+      "published": "2026-12-08T12:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
+    },
+    {
       "title": "Article Series: Engineering on Shifting Ground: Building Dependable AI Systems",
       "link": "https://www.infoq.com/articles/engineering-shifting-ground-article-series/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "source": "InfoQ AI/ML",
@@ -261,6 +551,16 @@
       "ts": 1796721240,
       "published": "2026-12-08T09:14:00+00:00",
       "collected_at": "2026-12-09T00:39:16+09:00"
+    },
+    {
+      "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "link": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+      "ts": 1796716800,
+      "published": "2026-12-08T08:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
     },
     {
       "title": "Millennium expands access to OpenAI models and expertise",
@@ -371,6 +671,16 @@
       "ts": 1796688000,
       "published": "2026-12-08T00:00:00+00:00",
       "collected_at": "2026-12-09T00:39:16+09:00"
+    },
+    {
+      "title": "Python 3.15.3 and 3.14.11 are out",
+      "link": "https://blog.python.org/2026/12/python-3153-31411/",
+      "source": "Python Insider",
+      "category": "Python",
+      "summary": "Get yer bug fixes",
+      "ts": 1796688000,
+      "published": "2026-12-08T00:00:00+00:00",
+      "collected_at": "2026-12-09T10:55:39+09:00"
     },
     {
       "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
@@ -13201,136 +13511,6 @@
       "ts": 1794198305,
       "published": "2026-11-09T04:25:05+00:00",
       "collected_at": "2026-11-09T16:44:46+09:00"
-    },
-    {
-      "title": "1.15.39",
-      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.39",
-      "source": "CrewAI",
-      "category": "Agents",
-      "summary": "What's Changed Documentation Document the apps_not_connected error on /kickoff and /status Contributors João Moura (@joaomdmoura)",
-      "ts": 1794186434,
-      "published": "2026-11-09T01:07:14+00:00",
-      "collected_at": "2026-11-09T16:44:46+09:00"
-    },
-    {
-      "title": "A Valhalla Ticker in One int",
-      "link": "https://inside.java/2026/11/09/inside-java-ticker-value-class/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "Learn how to pack a short ticker symbol into one int with a value class implementing CharSequence and Comparable.",
-      "ts": 1794182400,
-      "published": "2026-11-09T00:00:00+00:00",
-      "collected_at": "2026-11-09T16:44:46+09:00"
-    },
-    {
-      "title": "Spring AI 2.1.0-RC2 Available Now",
-      "link": "https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the Spring AI team and everyone who has contributed, I'm happy to announce that Spring AI 2.1.0-RC2 has been released and is now available from Maven Central! Release notes | Upgrade notes | Reference docum…",
-      "ts": 1794182400,
-      "published": "2026-11-09T00:00:00+00:00",
-      "collected_at": "2026-11-09T16:44:46+09:00"
-    },
-    {
-      "title": "Cloud-Agnostic Java Microservices with Halyx: One Jar on AWS, Azure and Google Cloud",
-      "link": "https://foojay.io/today/cloud-agnostic-microservices-with-halyx/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Build a Java microservice once and deploy it to AWS, Azure or Google Cloud by configuration, with no cloud SDK in your code.",
-      "ts": 1794182400,
-      "published": "2026-11-09T00:00:00+00:00",
-      "collected_at": "2026-11-09T22:21:54+09:00"
-    },
-    {
-      "title": "Beyond mvn install: Maven Practices That Pay Off",
-      "link": "https://foojay.io/today/beyond-mvn-install-maven-practices/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Fail fast, pin every version, let profiles switch themselves and get an SBOM for free: practical Maven techniques from POMs in daily use.",
-      "ts": 1794182400,
-      "published": "2026-11-09T00:00:00+00:00",
-      "collected_at": "2026-11-09T22:21:54+09:00"
-    },
-    {
-      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
-      "link": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "source": "Anthropic",
-      "category": "AI",
-      "summary": "Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
-      "ts": 1794182400,
-      "published": "2026-11-09T00:00:00+00:00",
-      "collected_at": "2026-11-10T09:51:35+09:00"
-    },
-    {
-      "title": "How VistaPrint helps small businesses get the word out",
-      "link": "https://openai.com/ads/customers/vistaprint",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Small business owners preparing for a launch or an event often know what they want to accomplish before they know what to print. VistaPrint uses ChatGPT Ads to show how products like signs and branded merchandise can he…",
-      "ts": 1794182400,
-      "published": "2026-11-09T00:00:00+00:00",
-      "collected_at": "2026-11-18T06:35:28+09:00"
-    },
-    {
-      "title": "JPMorganChase expands Claude Code to more employees across the firm",
-      "link": "https://claude.com/resources/articles/jpmorganchase-expands-claude-code",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1794182400,
-      "published": "2026-11-09T00:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "parse_number() as a SQLite extension: C vs Rust",
-      "link": "https://simonwillison.net/2026/Nov/8/sqlite-parse-number-c-vs-rust/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Research: parse_number() as a SQLite extension: C vs Rust I was out walking the dog when I got curious about how easy/difficult it would be to write a SQLite C extension that adds a parse_number() function for turning s…",
-      "ts": 1794176760,
-      "published": "2026-11-08T22:26:00+00:00",
-      "collected_at": "2026-11-09T09:44:19+09:00"
-    },
-    {
-      "title": "How Stanford Teaches AI-Native Engineering — Mihail Eric, Monaco",
-      "link": "https://latent.space/p/cs146s/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "What happens when students can one-shot last year’s homework? Inside CS146S and the engineering team at Monaco.",
-      "ts": 1794174104,
-      "published": "2026-11-08T21:41:44+00:00",
-      "collected_at": "2026-11-09T09:44:19+09:00"
-    },
-    {
-      "title": "[One Million AI Engineer Special] How Stanford Teaches AI-Native Engineering — Mihail Eric, Monaco",
-      "link": "https://latent.space/p/one_million_ai_engineer_special_how_stanford_teaches_ai-native_engineering_mihail_eric_monaco/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "What do you assign when a coding agent can finish last year’s homework in one prompt? In the second run of Stanford’s CS146S, Mihail Eric brought open-source maintainers into the course. Students have to learn an unfami…",
-      "ts": 1794173009,
-      "published": "2026-11-08T21:23:29+00:00",
-      "collected_at": "2026-11-09T09:44:19+09:00"
-    },
-    {
-      "title": "1.15.38",
-      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.38",
-      "source": "CrewAI",
-      "category": "Agents",
-      "summary": "What's Changed Features Make gpt-6-luna crewAI's default model everywhere Read spreadsheet URLs in an agent's input with tools over every row Tag eval usage spans with target and a per-evaluation id Add --no-open to cre…",
-      "ts": 1794166770,
-      "published": "2026-11-08T19:39:30+00:00",
-      "collected_at": "2026-11-09T05:59:03+09:00"
-    },
-    {
-      "title": "Goldman Sachs Is Pulling Claude Code from Its Bankers and Traders",
-      "link": "https://www.thestateofai.com/news/goldman-sachs-claude-code-traders-bankers",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://www.thestateofai.com/news/goldman-sachs-claude-code-traders-bankers Comments URL: https://news.ycombinator.com/item?id=50415628 Points: 342 # Comments: 220",
-      "ts": 1794161767,
-      "published": "2026-11-08T18:16:07+00:00",
-      "collected_at": "2026-11-09T05:59:03+09:00"
     }
   ]
 }
