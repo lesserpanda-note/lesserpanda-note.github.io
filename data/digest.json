@@ -1,70 +1,78 @@
 {
-  "updated": "2026-12-09T03:29:37Z",
-  "summary": "JDK 28에서 primitive pattern 프리뷰가 제거되고, JEP 546으로 ZGC가 힙 크기를 스스로 조정하는 옵션이 추가됩니다. Go 1.27.5·1.26.12는 net/http·mime·encoding/json 보안 수정을 담았고, Pydantic AI v2.80.0은 High 등급 CVE를 포함한 보안 권고 4건을 수정했습니다. AI에서는 Amazon의 1.1T 오픈 웨이트 모델 Ergo, 밀리초 단위 결정 전용 Gemini Decisions API, OpenAI의 Codex 기반 성능 회귀 자동화 시스템이 나왔습니다. 아키텍처에서는 AWS API Gateway가 MCP·A2A 엔드포인트까지 찾아내는 API Portal을 출시했습니다.",
+  "updated": "2026-12-10T03:29:20Z",
+  "summary": "오늘은 Node.js가 26.x·24.x·22.x LTS 라인에 걸쳐 High 4건을 포함한 최대 17건의 CVE를 고치는 보안 릴리스를 냈으므로 즉시 업그레이드가 필요합니다. Spring AI는 에이전트 제어 흐름을 타입 지정 그래프로 표현하는 실험적 API ModelGraphAgent를 공개했습니다. 에이전트 분야에서는 에이전트별 식별자와 범위 제한 권한을 위한 OAuth 기반 표준 Workload Authorization Grant 제안과 Claude Tag 정식 출시가 있었습니다. 또한 Uber의 스킬 블라인드 평가 방법과 PayPal의 360만 건 규모 MCP 게이트웨이 사례가 실제 수치와 함께 소개되었습니다.",
   "highlights": [
     {
-      "category": "Java",
-      "title": "JDK 28: Discontinued Primitive Pattern Preview - Quality Outreach Heads-up",
-      "link": "https://inside.java/2026/12/08/quality-heads-up/",
-      "source": "Inside Java",
-      "summary": "JDK 28에서 JDK 23부터 프리뷰였던 primitive pattern 기능이 정식화되지 않고 제거됩니다. 이 기능을 쓰던 코드는 JDK 28 EA build 27부터 컴파일되지 않습니다.",
-      "detail": "Inside Java의 Quality Outreach 공지에 따르면 JEP 455로 JDK 23에서 시작된 primitive pattern 프리뷰가 JDK 28에서 중단되며, 12월 4일 공개된 JDK 28 EA build 27부터 해당 기능이 빠졌습니다. `x instanceof float f`나 switch의 `case int value when ...` 같은 코드는 더 이상 컴파일되지 않으므로 리팩터링해야 합니다. 프리뷰 기능을 쓴 바이트코드는 같은 feature 버전에서만 실행되는데, build 26 이하로 컴파일한 산출물이 build 27에서 동작하는 것처럼 보여도 불안정하므로 프로젝트 전체를 깨끗하게 다시 빌드해야 합니다. 반면 JDK 21에서 정식화된 record pattern 안의 primitive 타입(예: `case Point(long x, _) when x > 0`)은 컴포넌트 타입과 일치하면 프리뷰 없이 계속 사용할 수 있습니다. 중단 이유는 primitive pattern이 무손실 primitive 변환 검사에 묶여 있는데, Project Valhalla가 unsigned 정수 같은 primitive 유사 타입과 변환의 통합을 검토 중이어서 Project Amber가 현재 변환 의미론에 고정된 기능을 확정하지 않기로 했기 때문입니다. Valhalla가 진전되면 재개될 수 있으며, 중첩 패턴에서 상수를 매칭하는 constant pattern이 곧 프리뷰에 들어갈 수 있다고 합니다."
+      "category": "Spring",
+      "title": "Inside ModelGraphAgent: your agent as a graph",
+      "link": "https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent",
+      "source": "Spring Blog",
+      "summary": "Spring AI 팀이 에이전트의 내부 제어 흐름을 타입이 지정된 그래프로 표현하는 실험적 API인 ModelGraphAgent를 소개했습니다. Spring AI 3.0을 겨냥한 spring-ai-agent 프로젝트의 일부이며 API는 아직 피드백을 받는 단계입니다.",
+      "detail": "ModelGraphAgent는 모델과 도구를 소유하고, 모든 모델 호출과 도구 실행을 그래프가 결정하는 단일 모델 에이전트입니다. 핵심 타입은 도메인 입력을 받아 도메인 출력을 돌려주는 Agent<I, O>, 노드와 간선으로 이뤄진 Graph<I, O>·Node<I, O>, 모델 없이 여러 에이전트를 워크플로로 엮는 GraphAgent입니다. 모델-도구 루프는 nodeSendInput, nodeExecuteTool, nodeSendToolResult로 구성된 미리 만든 그래프 ToolCallLoop로 제공됩니다. 간선에 타입이 있어 잘못된 연결은 컴파일 시점에 실패하며, 조건부 간선은 추가된 순서대로 검사됩니다. 순환은 허용되지만 기본 100회의 노드 실행 예산으로 제한됩니다. AgentNodes.subgraph·subAgent·parallel·interrupt로 서브그래프, 별도 모델을 가진 서브에이전트, 병렬 분기를 구성하며, parallel은 Java 21 이상에서 가상 스레드로 실행되고 SelectionPolicy로 전부·첫 성공·타임아웃 쿼럼을 고릅니다. CheckpointFeature는 노드마다 상태를 저장해 같은 run ID로 크래시 복구를 지원합니다. interrupt로 실행을 멈추면 호출자는 InteractionRequiredException을 받고, resumeResult(runId, answer)로 이미 끝난 모델 호출을 다시 하지 않고 이어서 실행합니다. 재개 시 간선 조건이 다시 평가되므로 조건은 이전 노드 출력의 순수 함수여야 한다고 글은 강조합니다."
     },
     {
-      "category": "Java",
-      "title": "JEP 546 Lets ZGC Size Its Own Heap in JDK 28, Behind an Opt-In Flag",
-      "link": "https://www.infoq.com/news/2026/12/jep-546-jdk-28/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
-      "source": "InfoQ Java",
-      "summary": "JDK 28에 통합된 JEP 546은 `-XX:+ZAdaptiveHeapSizing` 플래그로 ZGC가 GC CPU 사용량을 기준으로 힙 크기를 스스로 조정하게 합니다. 기본값은 꺼져 있습니다.",
-      "detail": "기존 ZGC는 세대 크기·GC 스레드 수·tenuring 임계값을 자동 조정하고 기본 300초 지연 후 미사용 메모리를 OS에 반환했지만, 최대 힙은 정적 설정이었습니다. 힙이 작으면 수집이 잦아 CPU를 더 쓰고, 크면 옆 워크로드의 메모리를 빼앗습니다. `-XX:SoftMaxHeapSize`는 최대 힙까지 넘을 수 있는 소프트 한도일 뿐입니다. JEP 546을 켜면 기본 최대 힙이 물리 메모리의 25%가 아니라 작은 예약분을 뺀 100%가 되고, ZGC는 GC CPU 사용량을 감시해 목표 강도를 유지하도록 힙을 조정합니다. 목표는 `-XX:ZGCIntensity`(기본 5)로 정하며, 낮추면 GC CPU를 덜 쓰는 대신 메모리를 더 씁니다. 강도 값과 실제 CPU 사용의 관계는 명세되지 않았고 바뀔 수 있습니다. 기존 힙 크기 옵션은 그대로 동작합니다. 동반 JEP 545(ZGC 시작·워밍업 개선)가 보고한 시작 38%, 워밍업 90% 개선은 2MB 초기 힙을 전제로 하며 이 플래그가 필요합니다. 기사는 JDK 28 EA에서 RSS와 GC CPU를 현재 설정과 비교해 보고, Kubernetes에서는 상한이 커지는 만큼 메모리 limit을 먼저 검증하라고 권고합니다."
+      "category": "Node",
+      "title": "Node.js 26.15.0 (LTS)",
+      "link": "https://nodejs.org/en/blog/release/v26.15.0",
+      "source": "Node.js Blog",
+      "summary": "Node.js 26.15.0(LTS 'Lithium')이 2026-12-09에 보안 릴리스로 나왔습니다. High 4건을 포함해 CVE 17건을 수정합니다.",
+      "detail": "이번 보안 릴리스는 High 4건, Medium 12건, Low 1건의 CVE를 고칩니다. High 등급은 CVE-2026-143941(http2: 진행 중인 읽기 동안 FileHandle 유지), CVE-2026-143942(tls: 재협상 시 authorized 초기화), CVE-2026-143943(tls: 대괄호 IPv6 서버 식별자 처리), CVE-2026-143948(crypto: 공개 PEM 파싱 시 프롬프트 방지)입니다. Medium 등급은 대부분 TLS 세션 재개와 신뢰 저장소 처리에 집중되어 있으며, PSK 서버의 재개 비활성화, 빈 CA 목록 처리, 인증서 없는 컨텍스트의 CRL 적용, SNI 바인딩 강화(SEMVER-MINOR), 검증된 클라이언트 세션만 재개 등이 포함됩니다. 이 밖에 http2 GOAWAY 이후 종료 감지와 DATA 메모리 보존, fs 단일 왕복 읽기·쓰기 강화(CVE-2026-143946), 워커로 서버를 넘길 때 blockList 유지, 파싱 불가 프록시 URL의 자격 증명 마스킹, 파괴된 소켓으로의 디스패치 중단이 있습니다. Low 1건은 권한 모델의 힙 스냅샷 경로 검사입니다. 의존성은 OpenSSL 3.5.10, undici 8.14.1, llhttp 9.5.0, zstd 1.6.0, simdjson 5.3.0 등으로 올라갔고, 권한 모델의 멀티스레드 지원도 함께 들어갔습니다."
     },
     {
-      "category": "Go",
-      "title": "[release-branch.go1.27] go1.27.5",
-      "link": "https://github.com/golang/go/releases/tag/go1.27.5",
-      "source": "Go Releases",
-      "summary": "Go 1.27.5와 1.26.12가 2026-12-08에 함께 공개됐으며, encoding/json, mime, mime/multipart, net/http 패키지의 보안 수정을 포함합니다.",
-      "detail": "Go 공식 릴리스 이력에 따르면 go1.27.5는 `encoding/json`, `encoding/json/v2`, `mime`, `mime/multipart`, `net/http` 패키지의 보안 수정과 함께 cgo, go 명령, 컴파일러, 런타임, `crypto/fips140`, `crypto/tls`, `encoding/json`, `net`, `net/http`, `time` 패키지의 버그 수정을 담고 있습니다. 같은 날 나온 go1.26.12는 `mime`, `mime/multipart`, `net/http`의 보안 수정과 `crypto/aes`, `crypto/fips140`, `crypto/tls`, `testing`, `time` 등의 버그 수정을 포함합니다. HTTP 서버와 multipart 업로드 처리, JSON 디코딩은 백엔드 서비스의 외부 입력 경로에 해당하므로 두 지원 라인 모두 빠르게 업그레이드하는 것이 좋습니다. 세부 이슈는 Go 1.27.5와 1.26.12 milestone에서 확인할 수 있습니다."
+      "category": "Node",
+      "title": "Node.js 24.24.0 (LTS)",
+      "link": "https://nodejs.org/en/blog/release/v24.24.0",
+      "source": "Node.js Blog",
+      "summary": "Node.js 24.24.0(LTS 'Krypton')이 같은 날 보안 릴리스로 나왔습니다. 26.x와 같은 계열의 CVE 16건을 수정합니다.",
+      "detail": "24.x 라인에서는 High 4건, Medium 11건, Low 1건, 총 16건의 CVE가 수정됩니다. High 등급은 26.15.0과 동일하게 http2 FileHandle 수명(CVE-2026-143941), TLS 재협상 시 authorized 초기화(CVE-2026-143942), 대괄호 IPv6 서버 식별자(CVE-2026-143943), 공개 PEM 파싱 시 프롬프트(CVE-2026-143948)입니다. 26.x와 달리 fs 단일 왕복 읽기·쓰기 강화(CVE-2026-143946)는 이 라인의 목록에 없습니다. SEMVER-MINOR로 표시된 변경은 SNI 바인딩으로 외부 세션을 강화하는 CVE-2026-143947 수정 하나입니다. 보안 외 변경으로 스트림 파괴 시 지연된 RST_STREAM 전송, 재사용 소켓에서 플러시 전 대기 데이터 재확인이 들어갔습니다. 의존성은 OpenSSL 3.5.10, undici 7.30.4, llhttp 9.5.0, corepack 0.37.0, zstd 1.6.0 등으로 갱신되었습니다. 보안 릴리스이므로 24.x 사용자는 업그레이드가 권장됩니다."
     },
     {
-      "category": "AI",
-      "title": "Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model",
-      "link": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "summary": "Amazon이 1.1조 파라미터 MoE 구조의 오픈 웨이트 에이전트 추론 모델 Ergo를 공개했습니다. Hugging Face에서 가중치를 받을 수 있고 Bedrock과 OpenRouter에서도 제공됩니다.",
-      "detail": "Ergo는 총 1.1T 파라미터, 토큰당 약 55B 활성 파라미터의 mixture-of-experts 모델이며 컨텍스트 1M 토큰, 최대 출력 128k 토큰을 지원합니다. Amazon은 Trainium3 추론 칩과 함께 공동 설계했고, 인프라를 AWS 위에서 11개월 만에 처음부터 구축했으며 작은 모델에서 외삽한 스케일링 법칙이 성능을 거의 정확히 예측했다고 밝혔습니다. 코딩 벤치마크 7개에서 다른 미국 오픈 웨이트 모델을, 4개에서 모든 오픈 웨이트 모델을 앞섰고 FrontierSWE v2에서 오픈 웨이트 1위라고 주장하지만 개별 점수는 공개되지 않았습니다. Kimi K3.1 Pro보다 50% 빠르고 비용은 약 10% 낮다는 주장도 독립 검증은 없습니다. 라이선스는 자체 라이선스로 무료 실행·파인튜닝·수정·재배포를 허용하지만, 거부 동작을 해제하도록 가중치를 수정하는 것은 금지해 진정한 오픈 웨이트가 아니라는 지적도 있습니다. Bedrock에서는 US Geo와 Global Cross-Region 추론으로만 제공되고, Trainium3SR 기반 제한 프리뷰 Turbo 모드는 약 5배 속도를 낸다고 합니다. Claude Code, Codex CLI, Kiro, OpenCode에서 사용할 수 있습니다."
-    },
-    {
-      "category": "AI",
-      "title": "Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text",
-      "link": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "summary": "Google DeepMind가 텍스트를 생성하지 않고 한 번의 forward pass로 최대 1,000개의 예/아니오·선택·점수 질문에 보정된 확률로 답하는 Gemini Decisions API를 공개했습니다.",
-      "detail": "모델은 `gemini-decision-1`이며 텍스트·이미지·오디오·비디오·PDF가 섞인 공유 입력에 대해 질문 유형별로 확률(yes/no), 2~255개 선택지별 확률(choice), 루브릭 가중 평균(score)을 반환합니다. 도구 선택, 모델 라우팅, 정책 검사, 컨텍스트 평가 같은 한정된 결정이 대상입니다. Google 측정으로 중앙값 종단 지연은 150~250ms, 모델 연산은 50~100ms이며 질문 수가 1개에서 100개로 늘어도 지연이 거의 같습니다. 가격은 입력 100만 토큰당 $0.10이고 출력 과금이 없으며 공유 입력은 한 번만 청구됩니다. 컨텍스트는 256K 토큰까지이고 context caching, Batch API, 대화 이력·tool call 블록은 지원하지 않으며 질문끼리는 서로의 답을 볼 수 없습니다. 초기 테스트에서는 어느 선택지에도 맞지 않는 입력도 0.64~0.84 신뢰도로 한 선택지에 배정됐으므로, 별도 yes/no 범위 검사(같은 입력에 0.01~0.07)나 'other' 선택지, 보정된 임계값이 권장됩니다. Gemini Notebook은 라우팅에 써서 지연을 최대 40% 줄였습니다. OpenAI도 10월에 GPT-6 Luna 기반 Decisions API를 냈습니다."
+      "category": "Node",
+      "title": "Node.js 22.24.0 (LTS)",
+      "link": "https://nodejs.org/en/blog/release/v22.24.0",
+      "source": "Node.js Blog",
+      "summary": "Node.js 22.24.0(LTS 'Jod')도 보안 릴리스로 나와 CVE 15건을 수정합니다.",
+      "detail": "22.x 라인의 이번 릴리스는 High 4건, Medium 10건, Low 1건, 총 15건의 CVE를 고칩니다. High 4건은 26.x·24.x와 같은 CVE-2026-143941, 143942, 143943, 143948이며, Medium에는 TLS 세션 재개·SNI 바인딩·CA 목록·CRL 처리, http2 GOAWAY와 DATA 메모리, 프록시 URL 자격 증명 마스킹, https 요청별 신원 검사 재사용 방지, 파괴된 소켓 디스패치 중단이 포함됩니다. Low 1건은 권한 모델의 힙 스냅샷 경로 검사(CVE-2026-123873)입니다. 의존성은 OpenSSL 3.5.10, undici 6.29.2, llhttp 9.5.0, corepack 0.37.0, minimatch 10.2.6, zstd 1.6.0 등으로 갱신되었습니다. 아직 22.x에 머무는 서비스도 이번 릴리스로 올려야 합니다."
     },
     {
       "category": "AI",
-      "title": "OpenAI Builds AI-Powered Performance Factory to Keep ChatGPT Running Fast",
-      "link": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "title": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "link": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/",
+      "source": "MIT Tech Review",
+      "summary": "MIT Technology Review가 2025년 4월 공개된 AI 2027 보고서의 예측이 현재 어디까지 맞았는지 점검했습니다. 모델 능력과 컴퓨트 관련 예측은 대체로 맞았지만 사회·경제적 예측은 빗나갔다는 평가입니다.",
+      "detail": "AI 2027은 전 OpenAI 연구자 Daniel Kokotajlo가 이끄는 AI Futures Project가 가상의 미국 연구소 OpenBrain과 중국 경쟁자 DeepCent를 내세워 쓴 서사형 예측입니다. Kokotajlo는 프로젝트가 '대체로 궤도 위'에 있고 핵심 능력은 일정보다 앞서 있다고 말합니다. 선도 연구소 매출, 전 세계 AI 전력 사용, 데이터센터 투자, 해킹·코딩 능력이 예측과 대체로 일치했고, METR은 Anthropic의 모델 개선 속도가 2024~2025년의 약 두 배라고 추정해 약 5개월 앞선 것으로 봅니다. 보고서는 2026년 OpenBrain 매출을 350억 달러로 예측했는데 Anthropic이 10월에 거의 도달했습니다. 반면 주식시장 30% 상승, 워싱턴의 1만 명 규모 반AI 시위, 생산성 향상은 나타나지 않았습니다. 66개 가설을 추적하는 Johannes Haus는 진척도를 약 70%로 봤으며, 예측된 속도에는 AI 개발에서 사람이 빠져야 한다고 지적합니다. Forecasting Research Institute 전문가 패널은 2027년 말까지 자동화된 AI R&D의 '빠른 해'가 올 확률을 26%로 봅니다."
+    },
+    {
+      "category": "AI",
+      "title": "How Uber Tests Whether Agent Skills Improve Results",
+      "link": "https://www.infoq.com/news/2026/12/uber-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "source": "InfoQ AI/ML",
-      "summary": "OpenAI가 Codex 에이전트로 ChatGPT 성능 회귀를 탐지·원인 분석·수정 제안·배포 후 검증까지 처리하는 Performance Factory를 구축했습니다. 약 3개월간 1,700건 이상의 조사를 수행했습니다.",
-      "detail": "약 3개월 동안 1,700건 이상의 조사를 추적해 600건 이상의 근본 원인을 찾았고, 수동 검토한 원인 제안 100건 중 70%가 정확했으며 나머지 30%는 보완이 필요하거나 인과를 충분히 입증하지 못했습니다. 시스템은 태스크 서비스, 준비된 태스크를 에이전트에 배정하는 dispatch loop, 저장소와 메트릭·로그·트레이스·CPU 프로파일·메모리 스냅샷에 접근하는 클라우드 Codex 실행 환경, 코드 리뷰·CI·배포를 기다리는 동안 태스크를 멈췄다가 재개하는 이벤트 구독의 네 요소로 구성됩니다. 워크플로는 설정 파일과 Markdown 지침으로 상태·전이·사람 개입 단계를 정의하고, 에이전트는 범위가 제한된 서비스 ID로 동작합니다. 팀의 기법은 perf-forensics라는 재사용 skill로 정리됐습니다. 배포 후 별도 검증 에이전트가 기준선 복귀를 확인하고 실패하면 조사 단계로 되돌립니다. 그럴듯하지만 인과가 입증되지 않은 진단을 막기 위해 별도 Codex 세션이 진단과 수정안을 반박하는 adversarial review를 수행하며, PR 병합과 배포 결정은 여전히 엔지니어가 내립니다. 에이전트 지침과 모델은 과거 운영 장애에 대해 평가됩니다."
+      "summary": "Uber가 에이전트 스킬이 실제로 결과를 개선하는지 스킬 유무를 블라인드로 비교하는 방식으로 검증하고 있습니다. 데이터 웨어하우스 질의 스킬은 비교의 87%에서 이겼습니다.",
+      "detail": "Uber는 같은 프롬프트를 격리된 환경에서 스킬이 있을 때와 없을 때로 실행하고, 어느 쪽이 스킬을 썼는지 모르는 판정자가 더 나은 출력을 고릅니다. 모델이 계속 바뀌기 때문에 스킬 지시문 일부를 제거하는 어블레이션 테스트로 스킬이 여전히 도움이 되는지 확인하며, 좋은 답이 절차 준수를 보장하지 않으므로 에이전트가 어떤 스킬과 도구를 어떤 순서로 호출했는지도 검사합니다. 로컬 경로·캐시 문서·OS 의존 도구 문제를 드러내기 위해 평가는 작성자 노트북이 아닌 곳에서 돌립니다. 데이터 웨어하우스 질의 스킬의 경우 스킬 없는 실행은 도구 호출이 13% 많고, 도구 오류가 6배, 소요 시간이 31% 길었습니다. 사내 카탈로그에는 5,000개 이상의 스킬이 있고 약 100개가 전사 상시 활성 계층에 있습니다. 팀 스킬은 동료 승인 1회와 CI 검사로 게시되지만 핵심 스킬은 플랫폼 팀이 검토합니다. 내부 CLI aifx는 회사·팀·저장소·작업 디렉터리·사용자·로컬의 6개 계층 설정을 병합해 Claude Code, Codex, OpenCode 형식으로 써 주며, OpenTelemetry로 스킬 버전과 비용·지연·오류를 추적합니다."
     },
     {
       "category": "Agents",
-      "title": "v2.80.0 (2026-12-08)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
-      "source": "Pydantic AI",
-      "summary": "Pydantic AI v2.80.0이 High 등급 CVE-2026-148141을 포함한 보안 권고 4건을 수정했습니다. 브라우저 도구의 egress 정책 우회와 서버 측 자격 증명 노출 문제가 포함됩니다.",
-      "detail": "가장 심각한 GHSA-7rc6-jpf2-2wcw(CVE-2026-148141, High)는 `PlaywrightBrowser`나 `CDPBrowser`가 연 페이지가 egress 정책이 막은 loopback·사설망·link-local 주소에 접근하고 대부분 응답까지 읽을 수 있던 문제로, 리다이렉트·worker 트래픽·speculation rules 등이 경로였습니다. `pydantic-ai-harness` 0.24.0~0.79.0이 영향을 받으며 0.80.0에서 수정됐지만 권고는 수정이 다루지 않는 경로를 명시하고 네트워크 수준 완화를 권장합니다. GHSA-h696-j8vf-685g(CVE-2026-148142, Medium)는 capability hook(`before_tool_execute` 등)이나 `WrapperToolset`에서 MCP App 도구 인자에 추가한 서버 측 자격 증명이 `VercelAIAdapter`·`AGUIAdapter`를 통해 최종 사용자 프런트엔드로 전송되던 문제입니다(2.57.0~2.79.0). 나머지 두 건은 `CodeMode`와 deferred tool 결과를 통한 로컬망 URL 요청·`s3://` 객체 읽기, 그리고 클라이언트가 제출한 provider 스토리지 파일 URL이 `sanitize_messages`를 통과해 애플리케이션 자격 증명으로 읽히던 문제입니다. 1.x 라인은 1.107.12에서 수정됐습니다. 기능으로는 `max_tool_concurrency`, `ModelFallback(passes=N)`, `AdaptiveReasoning`, `InContextCompaction`이 추가됐고 `KeenableSearch(num_results=)`가 `max_results`로 바뀌는 등 호환성 변경도 있습니다."
+      "title": "Claude Tag is now generally available in Slack",
+      "link": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack",
+      "source": "Claude Blog",
+      "summary": "Anthropic의 Slack 기반 에이전트 Claude Tag가 6월 베타 이후 정식 출시되었습니다. 개인 커넥터, 그룹 DM, Slack Connect 채널 지원과 엔터프라이즈 관리 기능이 추가되었습니다.",
+      "detail": "Claude Tag는 스레드에서 @Claude를 태그하거나 채널을 모니터링하게 해 분류·조사·작업 완료를 맡기는 Slack 에이전트입니다. GA에서는 사용자가 자기 요청에 개인 커넥터를 연결하고 그룹 DM에 Claude를 추가할 수 있으며, 관리자는 Slack Connect 채널에서 활성화할 수 있습니다. 엔터프라이즈 관리자에게는 위임 관리와 Claude Tag API(베타)가 제공됩니다. 매주 100여 개국 2만 개 이상의 조직이 사용하며, 장애 조사의 약 5분의 4는 아무도 태그하지 않은 상태에서 시작되고 알림에는 보통 1분 안에 응답합니다. Carvana는 한 채널의 알림 양이 56% 줄었다고 밝혔습니다. Claude는 외부 시스템 접근 없이 시작하고 관리자가 채널별로 커넥터를 공유하며, 멤버 커넥터로 한 작업은 그 멤버 이름으로 기록됩니다. Anthropic 호스팅 세션은 샌드박스에서 실행되고 관리자 자격 증명은 그 안에 들어가지 않습니다. Team·Enterprise 플랜에서 좌석당 요금 없이 사용량 기반으로 과금되며, 제로 데이터 보존·CMEK·HIPAA 구성 조직에서는 사용할 수 없습니다."
+    },
+    {
+      "category": "Agents",
+      "title": "Workload Authorization Grant: an open standard for secure agent access",
+      "link": "https://claude.com/resources/articles/workload-authorization-grant",
+      "source": "Claude Blog",
+      "summary": "Anthropic, Okta, OpenAI, Ping Identity, Defakto 엔지니어들이 AI 에이전트가 자체 식별자와 범위가 제한된 권한으로 도구에 접근하게 하는 OAuth 기반 표준 Workload Authorization Grant(WAG)를 IETF 인터넷 드래프트로 제안했습니다.",
+      "detail": "현재 에이전트는 API 키나 서비스 계정을 공유하는 경우가 많아, 시스템이 어떤 에이전트가 호출했는지 구분하지 못하고 필요 이상의 권한이 주어지며 한 에이전트의 접근을 끊으려면 모두가 쓰는 키를 교체해야 합니다. WAG에서는 Claude Managed Agents나 Claude Tag 같은 에이전트 플랫폼이 각 에이전트에 수명이 짧은 고유 자격 증명을 발급합니다. 에이전트는 이를 대상 시스템의 인가 서버에 제시하고, 서버는 신뢰하는 플랫폼에서 발급된 것인지 확인한 뒤 해당 에이전트 권한으로 제한된 액세스 토큰을 돌려줍니다. 그래서 에이전트별로 추적과 개별 회수가 가능합니다. 에이전트와 MCP 서버 사이에 ID 공급자를 둘 수 있어, MCP 서버는 모든 에이전트 플랫폼이 아니라 ID 공급자 하나만 신뢰하면 됩니다. 아직 완성된 표준이 아닌 IETF 인터넷 드래프트 단계입니다. Claude Tag에서는 퍼블릭 베타, Claude Managed Agents에서는 호스팅·셀프호스팅 모두 프라이빗 베타로 제공됩니다. Datadog과 PostHog가 MCP 서버에서 지원하고 Okta가 지원을 구축 중이며, CVS Health가 내부 MCP 서버 연결에 사용하고 있습니다."
     },
     {
       "category": "Architecture",
-      "title": "Amazon API Gateway Adds API Portal to Discover APIs and AI Endpoints",
-      "link": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "title": "PayPal MCP Gateway Handles 3.6M Tool Calls Across Nearly 200 Servers",
+      "link": "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
       "source": "InfoQ Architecture",
-      "summary": "AWS가 API Gateway, ALB, CloudFront 뒤의 API와 MCP·A2A·LLM 엔드포인트를 조직 전체에서 자동 인벤토리화하는 API Portal을 출시했습니다. API·AI 보안용 AWS WAF 관리형 규칙 그룹도 함께 GA가 됐습니다.",
-      "detail": "API Portal은 에이전트나 로그 전달, 트래픽 우회 없이 AWS 쪽 트래픽 로그와 서비스 구성 기록을 읽어 단일 계정 또는 AWS Organization 전체의 엔드포인트를 host·path·HTTP method 단위로 나열합니다. 엔드포인트는 'shadow API'로 시작해 팀이 managed API로 승격하며, 트래픽·구성 변경이 없는 zombie API, 소유 계정이 조직을 떠난 orphaned API, 인증·throttling·WAF가 빠진 posture gap을 표시합니다. 32개 리전에서 제공되고 2025년 11월에 나온 API Gateway Portals를 흡수해 Cognito 접근 제어와 'Try it' 페이지를 갖춘 문서 포털도 제공합니다. WAF의 API Security 규칙 그룹은 BOLA, 토큰 변조·credential stuffing, 미문서 경로 정찰을 막고, AI Security 그룹은 요청을 LLM·MCP·A2A로 분류해 헤더의 프로토콜 버전으로 메시지를 검증하며 Bedrock Guardrails를 호출할 수 있습니다(7개 리전). 한계로는 API Gateway 탐색이 REST API만 지원하고, ALB·CloudFront 탐색은 트래픽 기반이라 호출되지 않는 엔드포인트는 보이지 않으며, method·path마다 별도 API로 과금되고 탐색에 최대 24시간이 걸립니다. 탐색 비용은 리전당 월 최소 $40(400개까지), 추가 API당 $0.10입니다."
+      "summary": "PayPal이 약 200개의 MCP 서버와 3,318개의 도구를 하나의 엔터프라이즈 MCP 게이트웨이로 묶어 360만 건 이상의 도구 호출을 처리하고 있습니다. 팀은 요청 전달보다 신원·인가·온보딩에 대부분의 시간이 들었다고 밝혔습니다.",
+      "detail": "PayPal의 게이트웨이는 직원, 내부 에이전트, 승인된 외부 클라이언트가 서버마다 따로 설정하지 않고 한 번만 연결하도록 연결·신원·인가·도구 탐색을 중앙화합니다. 직원은 엔터프라이즈 SSO로 로그인하고 에이전트에는 더 좁은 범위의 접근 정책이 적용됩니다. 중앙 IAM 역할과 인증 SDK가 서버 단위와 개별 도구 단위 권한을 모두 강제하며, 권한은 최초 로그인 때만이 아니라 탐색 시점과 실행 직전에 다시 검사합니다. 이는 MCP 인가 사양과 맞춘 설계입니다. 수천 개의 도구 스키마로 모델 컨텍스트가 부풀지 않도록 게이트웨이는 호출자가 쓸 수 있는 도구를 의미 검색하는 tool_search와 인가를 재확인한 뒤 실행하는 execute_tool 두 개의 메타 도구만 노출합니다. 서버는 Docker 이미지로 패키징하거나 API 계약과 플랫폼 어댑터로 기존 서비스를 노출하며, 등록 시 소스·의존성 검사, 배포 검증, 오해를 부르거나 숨겨진 내용이 있는 도구 메타데이터 검사를 거치고 민감한 서버는 수동 검토를 추가로 받습니다. 비교 사례로 Uber의 MCP 게이트웨이는 800개 이상의 서버와 5,000개 도구를 지원합니다."
     }
   ]
 }

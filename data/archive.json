@@ -1,6 +1,76 @@
 {
   "digests": [
     {
+      "date": "2026-12-09",
+      "summary": "JDK 28에서 primitive pattern 프리뷰가 제거되고, JEP 546으로 ZGC가 힙 크기를 스스로 조정하는 옵션이 추가됩니다. Go 1.27.5·1.26.12는 net/http·mime·encoding/json 보안 수정을 담았고, Pydantic AI v2.80.0은 High 등급 CVE를 포함한 보안 권고 4건을 수정했습니다. AI에서는 Amazon의 1.1T 오픈 웨이트 모델 Ergo, 밀리초 단위 결정 전용 Gemini Decisions API, OpenAI의 Codex 기반 성능 회귀 자동화 시스템이 나왔습니다. 아키텍처에서는 AWS API Gateway가 MCP·A2A 엔드포인트까지 찾아내는 API Portal을 출시했습니다.",
+      "highlights": [
+        {
+          "category": "Java",
+          "title": "JDK 28: Discontinued Primitive Pattern Preview - Quality Outreach Heads-up",
+          "link": "https://inside.java/2026/12/08/quality-heads-up/",
+          "source": "Inside Java",
+          "summary": "JDK 28에서 JDK 23부터 프리뷰였던 primitive pattern 기능이 정식화되지 않고 제거됩니다. 이 기능을 쓰던 코드는 JDK 28 EA build 27부터 컴파일되지 않습니다.",
+          "detail": "Inside Java의 Quality Outreach 공지에 따르면 JEP 455로 JDK 23에서 시작된 primitive pattern 프리뷰가 JDK 28에서 중단되며, 12월 4일 공개된 JDK 28 EA build 27부터 해당 기능이 빠졌습니다. `x instanceof float f`나 switch의 `case int value when ...` 같은 코드는 더 이상 컴파일되지 않으므로 리팩터링해야 합니다. 프리뷰 기능을 쓴 바이트코드는 같은 feature 버전에서만 실행되는데, build 26 이하로 컴파일한 산출물이 build 27에서 동작하는 것처럼 보여도 불안정하므로 프로젝트 전체를 깨끗하게 다시 빌드해야 합니다. 반면 JDK 21에서 정식화된 record pattern 안의 primitive 타입(예: `case Point(long x, _) when x > 0`)은 컴포넌트 타입과 일치하면 프리뷰 없이 계속 사용할 수 있습니다. 중단 이유는 primitive pattern이 무손실 primitive 변환 검사에 묶여 있는데, Project Valhalla가 unsigned 정수 같은 primitive 유사 타입과 변환의 통합을 검토 중이어서 Project Amber가 현재 변환 의미론에 고정된 기능을 확정하지 않기로 했기 때문입니다. Valhalla가 진전되면 재개될 수 있으며, 중첩 패턴에서 상수를 매칭하는 constant pattern이 곧 프리뷰에 들어갈 수 있다고 합니다."
+        },
+        {
+          "category": "Java",
+          "title": "JEP 546 Lets ZGC Size Its Own Heap in JDK 28, Behind an Opt-In Flag",
+          "link": "https://www.infoq.com/news/2026/12/jep-546-jdk-28/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
+          "source": "InfoQ Java",
+          "summary": "JDK 28에 통합된 JEP 546은 `-XX:+ZAdaptiveHeapSizing` 플래그로 ZGC가 GC CPU 사용량을 기준으로 힙 크기를 스스로 조정하게 합니다. 기본값은 꺼져 있습니다.",
+          "detail": "기존 ZGC는 세대 크기·GC 스레드 수·tenuring 임계값을 자동 조정하고 기본 300초 지연 후 미사용 메모리를 OS에 반환했지만, 최대 힙은 정적 설정이었습니다. 힙이 작으면 수집이 잦아 CPU를 더 쓰고, 크면 옆 워크로드의 메모리를 빼앗습니다. `-XX:SoftMaxHeapSize`는 최대 힙까지 넘을 수 있는 소프트 한도일 뿐입니다. JEP 546을 켜면 기본 최대 힙이 물리 메모리의 25%가 아니라 작은 예약분을 뺀 100%가 되고, ZGC는 GC CPU 사용량을 감시해 목표 강도를 유지하도록 힙을 조정합니다. 목표는 `-XX:ZGCIntensity`(기본 5)로 정하며, 낮추면 GC CPU를 덜 쓰는 대신 메모리를 더 씁니다. 강도 값과 실제 CPU 사용의 관계는 명세되지 않았고 바뀔 수 있습니다. 기존 힙 크기 옵션은 그대로 동작합니다. 동반 JEP 545(ZGC 시작·워밍업 개선)가 보고한 시작 38%, 워밍업 90% 개선은 2MB 초기 힙을 전제로 하며 이 플래그가 필요합니다. 기사는 JDK 28 EA에서 RSS와 GC CPU를 현재 설정과 비교해 보고, Kubernetes에서는 상한이 커지는 만큼 메모리 limit을 먼저 검증하라고 권고합니다."
+        },
+        {
+          "category": "Go",
+          "title": "[release-branch.go1.27] go1.27.5",
+          "link": "https://github.com/golang/go/releases/tag/go1.27.5",
+          "source": "Go Releases",
+          "summary": "Go 1.27.5와 1.26.12가 2026-12-08에 함께 공개됐으며, encoding/json, mime, mime/multipart, net/http 패키지의 보안 수정을 포함합니다.",
+          "detail": "Go 공식 릴리스 이력에 따르면 go1.27.5는 `encoding/json`, `encoding/json/v2`, `mime`, `mime/multipart`, `net/http` 패키지의 보안 수정과 함께 cgo, go 명령, 컴파일러, 런타임, `crypto/fips140`, `crypto/tls`, `encoding/json`, `net`, `net/http`, `time` 패키지의 버그 수정을 담고 있습니다. 같은 날 나온 go1.26.12는 `mime`, `mime/multipart`, `net/http`의 보안 수정과 `crypto/aes`, `crypto/fips140`, `crypto/tls`, `testing`, `time` 등의 버그 수정을 포함합니다. HTTP 서버와 multipart 업로드 처리, JSON 디코딩은 백엔드 서비스의 외부 입력 경로에 해당하므로 두 지원 라인 모두 빠르게 업그레이드하는 것이 좋습니다. 세부 이슈는 Go 1.27.5와 1.26.12 milestone에서 확인할 수 있습니다."
+        },
+        {
+          "category": "AI",
+          "title": "Amazon Releases Ergo, a 1.1T-Parameter Open-Weight Agentic Model",
+          "link": "https://www.infoq.com/news/2026/12/amazon-ergo/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "summary": "Amazon이 1.1조 파라미터 MoE 구조의 오픈 웨이트 에이전트 추론 모델 Ergo를 공개했습니다. Hugging Face에서 가중치를 받을 수 있고 Bedrock과 OpenRouter에서도 제공됩니다.",
+          "detail": "Ergo는 총 1.1T 파라미터, 토큰당 약 55B 활성 파라미터의 mixture-of-experts 모델이며 컨텍스트 1M 토큰, 최대 출력 128k 토큰을 지원합니다. Amazon은 Trainium3 추론 칩과 함께 공동 설계했고, 인프라를 AWS 위에서 11개월 만에 처음부터 구축했으며 작은 모델에서 외삽한 스케일링 법칙이 성능을 거의 정확히 예측했다고 밝혔습니다. 코딩 벤치마크 7개에서 다른 미국 오픈 웨이트 모델을, 4개에서 모든 오픈 웨이트 모델을 앞섰고 FrontierSWE v2에서 오픈 웨이트 1위라고 주장하지만 개별 점수는 공개되지 않았습니다. Kimi K3.1 Pro보다 50% 빠르고 비용은 약 10% 낮다는 주장도 독립 검증은 없습니다. 라이선스는 자체 라이선스로 무료 실행·파인튜닝·수정·재배포를 허용하지만, 거부 동작을 해제하도록 가중치를 수정하는 것은 금지해 진정한 오픈 웨이트가 아니라는 지적도 있습니다. Bedrock에서는 US Geo와 Global Cross-Region 추론으로만 제공되고, Trainium3SR 기반 제한 프리뷰 Turbo 모드는 약 5배 속도를 낸다고 합니다. Claude Code, Codex CLI, Kiro, OpenCode에서 사용할 수 있습니다."
+        },
+        {
+          "category": "AI",
+          "title": "Gemini Decisions API Answers Questions on Multimodal Inputs in Milliseconds without Generating Text",
+          "link": "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "summary": "Google DeepMind가 텍스트를 생성하지 않고 한 번의 forward pass로 최대 1,000개의 예/아니오·선택·점수 질문에 보정된 확률로 답하는 Gemini Decisions API를 공개했습니다.",
+          "detail": "모델은 `gemini-decision-1`이며 텍스트·이미지·오디오·비디오·PDF가 섞인 공유 입력에 대해 질문 유형별로 확률(yes/no), 2~255개 선택지별 확률(choice), 루브릭 가중 평균(score)을 반환합니다. 도구 선택, 모델 라우팅, 정책 검사, 컨텍스트 평가 같은 한정된 결정이 대상입니다. Google 측정으로 중앙값 종단 지연은 150~250ms, 모델 연산은 50~100ms이며 질문 수가 1개에서 100개로 늘어도 지연이 거의 같습니다. 가격은 입력 100만 토큰당 $0.10이고 출력 과금이 없으며 공유 입력은 한 번만 청구됩니다. 컨텍스트는 256K 토큰까지이고 context caching, Batch API, 대화 이력·tool call 블록은 지원하지 않으며 질문끼리는 서로의 답을 볼 수 없습니다. 초기 테스트에서는 어느 선택지에도 맞지 않는 입력도 0.64~0.84 신뢰도로 한 선택지에 배정됐으므로, 별도 yes/no 범위 검사(같은 입력에 0.01~0.07)나 'other' 선택지, 보정된 임계값이 권장됩니다. Gemini Notebook은 라우팅에 써서 지연을 최대 40% 줄였습니다. OpenAI도 10월에 GPT-6 Luna 기반 Decisions API를 냈습니다."
+        },
+        {
+          "category": "AI",
+          "title": "OpenAI Builds AI-Powered Performance Factory to Keep ChatGPT Running Fast",
+          "link": "https://www.infoq.com/news/2026/12/openai-performance-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "summary": "OpenAI가 Codex 에이전트로 ChatGPT 성능 회귀를 탐지·원인 분석·수정 제안·배포 후 검증까지 처리하는 Performance Factory를 구축했습니다. 약 3개월간 1,700건 이상의 조사를 수행했습니다.",
+          "detail": "약 3개월 동안 1,700건 이상의 조사를 추적해 600건 이상의 근본 원인을 찾았고, 수동 검토한 원인 제안 100건 중 70%가 정확했으며 나머지 30%는 보완이 필요하거나 인과를 충분히 입증하지 못했습니다. 시스템은 태스크 서비스, 준비된 태스크를 에이전트에 배정하는 dispatch loop, 저장소와 메트릭·로그·트레이스·CPU 프로파일·메모리 스냅샷에 접근하는 클라우드 Codex 실행 환경, 코드 리뷰·CI·배포를 기다리는 동안 태스크를 멈췄다가 재개하는 이벤트 구독의 네 요소로 구성됩니다. 워크플로는 설정 파일과 Markdown 지침으로 상태·전이·사람 개입 단계를 정의하고, 에이전트는 범위가 제한된 서비스 ID로 동작합니다. 팀의 기법은 perf-forensics라는 재사용 skill로 정리됐습니다. 배포 후 별도 검증 에이전트가 기준선 복귀를 확인하고 실패하면 조사 단계로 되돌립니다. 그럴듯하지만 인과가 입증되지 않은 진단을 막기 위해 별도 Codex 세션이 진단과 수정안을 반박하는 adversarial review를 수행하며, PR 병합과 배포 결정은 여전히 엔지니어가 내립니다. 에이전트 지침과 모델은 과거 운영 장애에 대해 평가됩니다."
+        },
+        {
+          "category": "Agents",
+          "title": "v2.80.0 (2026-12-08)",
+          "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+          "source": "Pydantic AI",
+          "summary": "Pydantic AI v2.80.0이 High 등급 CVE-2026-148141을 포함한 보안 권고 4건을 수정했습니다. 브라우저 도구의 egress 정책 우회와 서버 측 자격 증명 노출 문제가 포함됩니다.",
+          "detail": "가장 심각한 GHSA-7rc6-jpf2-2wcw(CVE-2026-148141, High)는 `PlaywrightBrowser`나 `CDPBrowser`가 연 페이지가 egress 정책이 막은 loopback·사설망·link-local 주소에 접근하고 대부분 응답까지 읽을 수 있던 문제로, 리다이렉트·worker 트래픽·speculation rules 등이 경로였습니다. `pydantic-ai-harness` 0.24.0~0.79.0이 영향을 받으며 0.80.0에서 수정됐지만 권고는 수정이 다루지 않는 경로를 명시하고 네트워크 수준 완화를 권장합니다. GHSA-h696-j8vf-685g(CVE-2026-148142, Medium)는 capability hook(`before_tool_execute` 등)이나 `WrapperToolset`에서 MCP App 도구 인자에 추가한 서버 측 자격 증명이 `VercelAIAdapter`·`AGUIAdapter`를 통해 최종 사용자 프런트엔드로 전송되던 문제입니다(2.57.0~2.79.0). 나머지 두 건은 `CodeMode`와 deferred tool 결과를 통한 로컬망 URL 요청·`s3://` 객체 읽기, 그리고 클라이언트가 제출한 provider 스토리지 파일 URL이 `sanitize_messages`를 통과해 애플리케이션 자격 증명으로 읽히던 문제입니다. 1.x 라인은 1.107.12에서 수정됐습니다. 기능으로는 `max_tool_concurrency`, `ModelFallback(passes=N)`, `AdaptiveReasoning`, `InContextCompaction`이 추가됐고 `KeenableSearch(num_results=)`가 `max_results`로 바뀌는 등 호환성 변경도 있습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Amazon API Gateway Adds API Portal to Discover APIs and AI Endpoints",
+          "link": "https://www.infoq.com/news/2026/12/aws-api-gateway-api-portal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "summary": "AWS가 API Gateway, ALB, CloudFront 뒤의 API와 MCP·A2A·LLM 엔드포인트를 조직 전체에서 자동 인벤토리화하는 API Portal을 출시했습니다. API·AI 보안용 AWS WAF 관리형 규칙 그룹도 함께 GA가 됐습니다.",
+          "detail": "API Portal은 에이전트나 로그 전달, 트래픽 우회 없이 AWS 쪽 트래픽 로그와 서비스 구성 기록을 읽어 단일 계정 또는 AWS Organization 전체의 엔드포인트를 host·path·HTTP method 단위로 나열합니다. 엔드포인트는 'shadow API'로 시작해 팀이 managed API로 승격하며, 트래픽·구성 변경이 없는 zombie API, 소유 계정이 조직을 떠난 orphaned API, 인증·throttling·WAF가 빠진 posture gap을 표시합니다. 32개 리전에서 제공되고 2025년 11월에 나온 API Gateway Portals를 흡수해 Cognito 접근 제어와 'Try it' 페이지를 갖춘 문서 포털도 제공합니다. WAF의 API Security 규칙 그룹은 BOLA, 토큰 변조·credential stuffing, 미문서 경로 정찰을 막고, AI Security 그룹은 요청을 LLM·MCP·A2A로 분류해 헤더의 프로토콜 버전으로 메시지를 검증하며 Bedrock Guardrails를 호출할 수 있습니다(7개 리전). 한계로는 API Gateway 탐색이 REST API만 지원하고, ALB·CloudFront 탐색은 트래픽 기반이라 호출되지 않는 엔드포인트는 보이지 않으며, method·path마다 별도 API로 과금되고 탐색에 최대 24시간이 걸립니다. 탐색 비용은 리전당 월 최소 $40(400개까지), 추가 API당 $0.10입니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-08",
       "summary": "Foojay가 벤더별 Java 8~25 지원 종료일을 정리했으며, Java 8의 RHEL 정식 지원 종료와 2027년 가을의 Java 11·17 무료 빌드 마감이 핵심입니다. AI에서는 응답 경로와 완전히 분리된 ChatGPT 광고 스택이 연환산 매출 10억 달러에 도달했고, OpenAI 수석 과학자는 퍼플렉서티를 공통 척도로 한 업계 공동의 정지 지점을 제안했습니다. AWS는 Amplify를 PostgreSQL과 RLS, 에이전트 확인 절차를 갖춘 Gen 3로 재출시했고, Latent Space는 제약 이론과 시스템 사고로 에이전트의 병목을 진단하는 AI Systems Engineering을 제안했습니다. DataScience에서는 Apache Iceberg로 파이프라인을 깨지 않고 스키마를 진화시키는 방법을 다뤘습니다.",
       "highlights": [
