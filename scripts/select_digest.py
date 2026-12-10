@@ -9,9 +9,11 @@ script and keep the rest for the model:
   they are a Node security release).
 - tier(): the priority band inside a category — 0 security advisory, 1 new major
   release, 2 everything else. Which item to take inside a band is the model's call.
-- check(): the caps (10 in total, 3 per category), no excluded item, and, in a
-  category with more eligible candidates than its cap, no lower band taken while a
-  higher one was left out.
+- same_release(): one release shipped on several lines at once — Node 26/24/22 LTS,
+  Go 1.27.x and 1.26.x — which the digest carries as one highlight, not one per line.
+- check(): the caps (10 in total, 3 per category), no excluded item, at most one
+  highlight per release across lines, and, in a category with more eligible candidates
+  than its cap, no lower band taken while a higher one was left out.
 
 Every decision reads only news.json fields (title, source, category, summary, published),
 because the cloud routine cannot open article bodies. The one outside input is the dates
@@ -58,6 +60,12 @@ SECURITY_FEEDS = frozenset({"Spring Security", "Node.js Security"})
 # itself that afternoon (2026-11-11: 00:00Z advisory, 16:45Z releases).
 NODE_ADVISORY_WINDOW = timedelta(days=1)
 
+# Feeds that ship one release on several lines at once, and the title of one line's
+# release. The lines go out together (2026-12-09: Node 26.15.0, 24.24.0 and 22.24.0 at
+# 08:57Z; 2026-11-11: 16:44Z and 16:45Z), so items this close are one release. The
+# titles are in LINE_RELEASE_TITLES below the regexes.
+RELEASE_LINE_WINDOW = timedelta(hours=6)
+
 # A late-published item older than this is a backfill from a newly added feed, not news.
 PUBLISHED_WINDOW = timedelta(days=7)
 # Reasons the routine may give for leaving a higher-tier candidate out (M1 gate decision).
@@ -80,6 +88,10 @@ _SECURITY_WORDS_RE = re.compile(r"\b(?:CVE|security|vulnerabilit(?:y|ies))\b", r
 _CVE_RE = re.compile(r"\bCVE-\d{4}-\d+", re.I)
 _SECURITY_RELEASE_RE = re.compile(r"\bsecurity releases?\b", re.I)
 _NODE_RELEASE_RE = re.compile(r"^Node\.js v?\d+\.\d+\.\d+")
+LINE_RELEASE_TITLES = {
+    "Node.js Blog": _NODE_RELEASE_RE,
+    "Go Releases": re.compile(r"^\[release-branch\.go\d+\.\d+\] go\d+\.\d+"),
+}
 
 # A version token: 5.0.0, v2.75.0, 2026.0.0, 1.0. The optional suffix marks a
 # prerelease in the spellings the feeds use: -alpha.0, -RC2, .CR1, .Beta4, " alpha 2",
@@ -160,6 +172,18 @@ def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = 
         if not _SECURITY_WORDS_RE.search(f"{title} {item.get('summary', '')}"):
             return "patch_bump"
     return None
+
+
+def same_release(a: dict, b: dict) -> bool:
+    """True when two different items are the same release shipped on two lines."""
+    if a["link"] == b["link"] or a.get("source") != b.get("source"):
+        return False
+    title_re = LINE_RELEASE_TITLES.get(a.get("source"))
+    if title_re is None or not (a.get("published") and b.get("published")):
+        return False
+    if not (title_re.match(a.get("title", "")) and title_re.match(b.get("title", ""))):
+        return False
+    return abs(_parse_time(a["published"]) - _parse_time(b["published"])) <= RELEASE_LINE_WINDOW
 
 
 def tier(item: dict, node_security_advisories: Collection[datetime] = ()) -> int:
@@ -257,6 +281,18 @@ def check(highlights: list[dict], candidates: list[dict],
         if reason:
             violations.append(f"{h['link']}: excluded item ({reason}) — {h['title']}")
 
+    judged = [by_link.get(h["link"], h) for h in highlights]
+    reported: set[str] = set()
+    for i, a in enumerate(judged):
+        lines = [a] + [b for b in judged[i + 1:] if same_release(a, b)]
+        if len(lines) > 1 and a["link"] not in reported:
+            reported.update(x["link"] for x in lines)
+            violations.append(
+                f"{a.get('source')}: {len(lines)} highlights are one release across lines — "
+                + ", ".join(x["title"] for x in lines)
+                + "; carry one and cover the other lines in its detail"
+            )
+
     # Tier order binds a category whose eligible candidates outnumber its cap, whether
     # the day filled the category or stopped short of it (the total cap can do that).
     picked = {h["link"] for h in highlights}
@@ -272,9 +308,11 @@ def check(highlights: list[dict], candidates: list[dict],
             tier(by_link.get(h["link"], h), node_security_advisories)
             for h in highlights if h["category"] == category
         )
+        # Carrying one line of a release covers its other lines: they are not left out.
+        carried = [c for c in eligible if c["link"] in picked]
         left_out: list[tuple[int, dict]] = []
         for c in eligible:
-            if c["link"] in picked:
+            if c["link"] in picked or any(same_release(c, p) for p in carried):
                 continue
             c_tier = tier(c, node_security_advisories)
             if c_tier < lowest:
@@ -327,6 +365,10 @@ def cmd_candidates(args: argparse.Namespace) -> int:
             by_category.setdefault(it["category"], []).append({**entry, "tier": tier(it, advisories)})
     for entries in by_category.values():
         entries.sort(key=lambda e: e["tier"])
+        for e in entries:
+            lines = [o["link"] for o in entries if same_release(e, o)]
+            if lines:
+                e["same_release"] = lines
     out = {
         "since": since.isoformat(),
         "until": args.until.isoformat() if args.until else None,
