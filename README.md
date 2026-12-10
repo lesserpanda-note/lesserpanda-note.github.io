@@ -23,6 +23,8 @@ scripts/test_retry.py                 피드 요청 재시도(5xx·429·네트�
 scripts/select_digest.py              다이제스트 선별의 결정론 단계: 후보 창·제외 규칙·tier (candidates), 상한·순서 검사 (check)
 scripts/test_select_digest.py         선별 규칙 단위 테스트 (news.json 실제 제목)
 scripts/test_reclassify.py            DataScience → AI·Agents 재분류(reclassify) 단위 테스트
+scripts/build_digest_mail.py          digest.json → 다이제스트 메일(제목·HTML·텍스트, 카테고리 필터)
+scripts/test_build_digest_mail.py     다이제스트 메일 단위 테스트
 .github/workflows/deploy.yml          매시간 뉴스 재생성 + 배포
 ```
 
@@ -89,6 +91,11 @@ Actions**가 배치 역할을 한다. Pages Source는 "GitHub Actions"이고,
 가드에 걸려 heartbeat만 남기므로, 클라우드 실행이 실패한 날에만 실제로 만든다.
 2026-12-08~10 클라우드 다이제스트의 `detail`은 평균 600~700자로 브라우저를 쓰는 로컬과
 차이가 없어 이 순서로 바꿨다(그 전에는 로컬 09:39가 1차, 클라우드 12:27이 백업).
+
+클라우드 루틴은 새 다이제스트를 push한 뒤 `scripts/build_digest_mail.py`로 요약형 메일
+(카테고리별 기사마다 한국어 한 줄 + 원문 링크)을 만들어 Gmail 커넥터로 보낸다. 받는 사람과
+카테고리는 루틴 지시문에만 있다 — repo가 공개라 메일 주소를 여기 두지 않는다. heartbeat만
+남긴 날과 고른 카테고리에 기사가 없는 날에는 보내지 않는다. 로컬 백업은 메일을 보내지 않는다.
 
 선별에서 제목만으로 판단할 수 있는 부분(후보 기간, 퀴즈·링크 모음·패치 릴리스 같은 제외 규칙,
 tier, 하루 10건·카테고리당 3건 상한)은 `scripts/select_digest.py`의 `candidates`·`check`가 맡고,
