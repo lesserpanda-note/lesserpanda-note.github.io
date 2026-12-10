@@ -1,7 +1,107 @@
 {
-  "updated": "2026-12-11T01:07:48+09:00",
-  "count": 1362,
+  "updated": "2026-12-11T07:11:34+09:00",
+  "count": 1359,
   "items": [
+    {
+      "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
+      "link": "https://latent.space/p/lovable/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax to ask Lovable cofounder and CTO Fa…",
+      "ts": 1796939510,
+      "published": "2026-12-10T21:51:50+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "LinkedIn Runs Self-Managed Kubernetes Across 500,000 Bare-Metal Servers",
+      "link": "https://www.infoq.com/news/2026/12/linkedin-kubernetes-bare-metal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "LinkedIn has described its self-managed Kubernetes platform across more than 500,000 bare-metal servers. Its workload-aware maintenance protocol coordinates node disruption with application availability. By Mark Silvest…",
+      "ts": 1796933400,
+      "published": "2026-12-10T20:10:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "The Open Data Behind Nemotron Models",
+      "link": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796930109,
+      "published": "2026-12-10T19:15:09+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta",
+      "link": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+      "source": "Meta Engineering",
+      "category": "Architecture",
+      "summary": "As part of our ongoing commitment to enhancing privacy across our products and services, we use Oblivious HTTP (OHTTP) for select features in WhatsApp and Messenger. OHTTP is used to separate a user’s identity from the…",
+      "ts": 1796925632,
+      "published": "2026-12-10T18:00:32+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses",
+      "link": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Anthropic has released \"Unhobbling Agent Harnesses,\". It argues that agent harnesses should eliminate the structure needed by older Claude models, as frontier models can now check their work and handle longer tasks. The…",
+      "ts": 1796925540,
+      "published": "2026-12-10T17:59:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "Accurate, robust transcription for real-world audio",
+      "link": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "source": "DeepMind",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796922400,
+      "published": "2026-12-10T17:06:40+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "What 490k people told Anthropic they want from AI",
+      "link": "https://institute.anthropic.com/your-thoughts-on-ai/",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://institute.anthropic.com/your-thoughts-on-ai/ Comments URL: https://news.ycombinator.com/item?id=50840859 Points: 86 # Comments: 132",
+      "ts": 1796922263,
+      "published": "2026-12-10T17:04:23+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "New updates to SynthID Detector",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
+      "ts": 1796922000,
+      "published": "2026-12-10T17:00:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "Playground is expanding to more countries and languages around the world.",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Google Playground expands to 30+ new countries and 40+ languages. Build and share browser games without writing code. See what's new.",
+      "ts": 1796922000,
+      "published": "2026-12-10T17:00:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
+      "title": "Search Live adds new visual responses for your voice conversations.",
+      "link": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Google Search Live now delivers visual responses to support voice conversations. Get the details.",
+      "ts": 1796922000,
+      "published": "2026-12-10T17:00:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
     {
       "title": "Our work with the Farm Bureau to support U.S. farmers",
       "link": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
@@ -173,6 +273,16 @@
       "collected_at": "2026-12-10T21:45:28+09:00"
     },
     {
+      "title": "Additional privacy information for Australian users",
+      "link": "https://openai.com/policies/au-privacy-information",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+      "ts": 1796904000,
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
+    },
+    {
       "title": "Messaging in Microservices: A Beginner’s Guide to Apache Kafka",
       "link": "https://blog.jetbrains.com/kotlin/2026/12/messaging-in-microservices-a-beginner-s-guide-to-apache-kafka/",
       "source": "Kotlin",
@@ -221,6 +331,16 @@
       "ts": 1796891340,
       "published": "2026-12-10T08:29:00+00:00",
       "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Reconstructing molecular structures with AI",
+      "link": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.",
+      "ts": 1796889600,
+      "published": "2026-12-10T08:00:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
     },
     {
       "title": "Quoting Claude Model 4",
@@ -381,6 +501,16 @@
       "ts": 1796860800,
       "published": "2026-12-10T00:00:00+00:00",
       "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Accelerating Color’s beta development with open models",
+      "link": "https://huggingface.co/blog/color-speech",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-11T07:10:50+09:00"
     },
     {
       "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
@@ -13461,166 +13591,6 @@
       "ts": 1794349076,
       "published": "2026-11-10T22:17:56+00:00",
       "collected_at": "2026-11-11T19:30:50+09:00"
-    },
-    {
-      "title": "Survey Statistics: Sampling from a Bayesian Menu",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/10/survey-statistics-sampling-from-a-bayesian-menu/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "A week ago Andrew wrote about Alan Zaslavsky, who recently passed. Alan’s obituary has information about an upcoming celebration of life. Andrew highlighted Alan’s work on the census. In Sampling from a Bayesian Menu, A…",
-      "ts": 1794344439,
-      "published": "2026-11-10T21:00:39+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "llm-gemini 0.36",
-      "link": "https://simonwillison.net/2026/Nov/10/llm-gemini/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: llm-gemini 0.36 Gemini 4 Carbon was announced two weeks ago for \"a subset of cyber defenders\", but today it's available to everyone else . This is Google's best ever Gemini, priced at $2/million input and $10/m…",
-      "ts": 1794341384,
-      "published": "2026-11-10T20:09:44+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Designing for Agents — Zeno Rocha, Resend",
-      "link": "https://latent.space/p/resend/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "Where does answer engine optimization (AEO) end and agent experience begin? Inside Resend, from the docs that help Claude Code pick an email API to the tools it uses to send.",
-      "ts": 1794341117,
-      "published": "2026-11-10T20:05:17+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Cloudflare Makes Basin Serverless Analytics Generally Available",
-      "link": "https://www.infoq.com/news/2026/11/cloudflare-basin-analytics/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Cloudflare has announced the general availability of Basin, a serverless analytics platform built on Apache Iceberg and R2 Object Storage. The managed service supports open data formats and integrates with tools such as…",
-      "ts": 1794338040,
-      "published": "2026-11-10T19:14:00+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Cloudflare Makes Basin Serverless Analytics Generally Available",
-      "link": "https://www.infoq.com/news/2026/11/cloudflare-basin-analytics/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Cloudflare has announced the general availability of Basin, a serverless analytics platform built on Apache Iceberg and R2 Object Storage. The managed service supports open data formats and integrates with tools such as…",
-      "ts": 1794338040,
-      "published": "2026-11-10T19:14:00+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Gemini Intelligence: New features, on more devices",
-      "link": "https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "A man speaks into a phone. Text on the screen reads 'Gemini Intelligence'",
-      "ts": 1794337200,
-      "published": "2026-11-10T19:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "NaiveAI Promises 2,100 Tokens per Second. How Well Does It Code?",
-      "link": "https://latent.space/p/naiveai/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "NaiveAI could potentially top Artificial Analysis’s speed rankings. Our hands-on test suggests its coding quality holds up against DeepSeek.",
-      "ts": 1794336992,
-      "published": "2026-11-10T18:56:32+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "How to Use AI for Enterprise BI",
-      "link": "https://www.kdnuggets.com/2026/11/lansa/how-to-use-ai-for-enterprise-bi",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Learn how AI can make enterprise business intelligence more accessible, automate reporting, uncover insights faster, and improve decision-making with the right governance.",
-      "ts": 1794333630,
-      "published": "2026-11-10T18:00:30+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Google Finds that Technical Debt Can Derail Coding Agents Through \"Agent Distraction\"",
-      "link": "https://www.infoq.com/news/2026/11/google-agent-distraction/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "In a recent article, Google senior staff software engineer Sam Saccone and senior staff data scientist Madhuri Garikapati highlighted the cost of agent distraction, where AI coding agents get derailed by stale technical…",
-      "ts": 1794333600,
-      "published": "2026-11-10T18:00:00+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Git security vulnerabilities announced",
-      "link": "https://github.blog/open-source/git/git-security-vulnerabilities-announced-7/",
-      "source": "GitHub Security",
-      "category": "Architecture",
-      "summary": "Git is releasing updates addressing six security vulnerabilities affecting clones, reference handling, merges, binary patches, and imports. Here is what users need to know. The post Git security vulnerabilities announce…",
-      "ts": 1794333600,
-      "published": "2026-11-10T18:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Your Algorithm: Giving People More Ways to Personalize Facebook Recommendations",
-      "link": "https://engineering.fb.com/2026/11/10/ml-applications/your-algorithm-giving-people-more-ways-to-personalize-facebook-recommendations/",
-      "source": "Meta Engineering",
-      "category": "Architecture",
-      "summary": "Your algorithm is a suite of AI-powered tools that makes Facebook recommendations more transparent and steerable, with a single editable view of the interests that shape Feed and Reels. We’re sharing how Your algorithm…",
-      "ts": 1794330049,
-      "published": "2026-11-10T17:00:49+00:00",
-      "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "How We Built TLX: A Hardware-Native GPU Compiler for Production ML at Scale",
-      "link": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
-      "source": "Meta Engineering",
-      "category": "Architecture",
-      "summary": "Triton Low-Level Extensions (TLX), is an extension to Triton that helps engineers optimize GPU performance while preserving Triton’s productive programming model. TLX introduces explicit warp-group and cluster-level orc…",
-      "ts": 1794329971,
-      "published": "2026-11-10T16:59:31+00:00",
-      "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "[release-branch.go1.27] go1.27.4",
-      "link": "https://github.com/golang/go/releases/tag/go1.27.4",
-      "source": "Go Releases",
-      "category": "Go",
-      "summary": "Change-Id: Ida742520c659821a11ea3ede01983feb265dec69 Reviewed-on: https://go-review.googlesource.com/c/go/+/861709 Auto-Submit: Gopher Robot gobot@golang.org Reviewed-by: Cherry Mui cherryyz@google.com Reviewed-by: Dmit…",
-      "ts": 1794329243,
-      "published": "2026-11-10T16:47:23+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "[release-branch.go1.26] go1.26.11",
-      "link": "https://github.com/golang/go/releases/tag/go1.26.11",
-      "source": "Go Releases",
-      "category": "Go",
-      "summary": "Change-Id: I3107dafa25ba509879475843bd2ce7286dc16ab9 Reviewed-on: https://go-review.googlesource.com/c/go/+/861708 Auto-Submit: Gopher Robot gobot@golang.org Reviewed-by: Cherry Mui cherryyz@google.com Reviewed-by: Dmit…",
-      "ts": 1794329236,
-      "published": "2026-11-10T16:47:16+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Scikit-Learn Matched or Beat Jev's Calibration on BANKING77",
-      "link": "https://towardsdatascience.com/scikit-learn-matched-or-beat-jevs-calibration-on-banking77/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Jev needs no training and at most three examples per intent; the open rebuild needs labels. Both still fall into the none-of-the-above trap. The post Scikit-Learn Matched or Beat Jev's Calibration on BANKING77 appeared…",
-      "ts": 1794328200,
-      "published": "2026-11-10T16:30:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Constructing a latent-variable model to fit measurement data: A Stan story, part 2",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/10/constructing-a-latent-variable-model-to-fit-measurement-data-a-stan-story-part-2/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "Following up on our post from the other day, we were trying to come up with parameters for the following measurement-error model: – People have latent a distribution of attractiveness: latent_attractiveness ~ normal(0,…",
-      "ts": 1794327068,
-      "published": "2026-11-10T16:11:08+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
     }
   ]
 }
