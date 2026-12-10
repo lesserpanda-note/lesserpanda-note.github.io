@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Unit tests for the digest mail in build_digest_mail.py.
+
+Run: python scripts/test_build_digest_mail.py   (plain asserts, no pytest dependency)
+
+The highlights are synthetic but shaped like data/digest.json: the mail only reads
+category, title, link, summary and the optional headline.
+"""
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location("build_digest_mail", Path(__file__).with_name("build_digest_mail.py"))
+_mail = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mail)
+build = _mail.build
+one_line = _mail.one_line
+date_label = _mail.date_label
+
+
+def hl(category: str, title: str, summary: str = "요약입니다. 둘째 문장입니다.", headline: str = "") -> dict:
+    h = {"category": category, "title": title, "link": f"https://example.test/{title}", "summary": summary}
+    if headline:
+        h["headline"] = headline
+    return h
+
+
+DIGEST = {
+    "updated": "2026-12-10T03:29:20Z",  # 12:29 KST, Thursday
+    "summary": "",
+    "highlights": [
+        hl("Agents", "Claude Tag GA", headline="Claude Tag, Slack에서 정식 출시"),
+        hl("Node", "Node.js v26.15.0 (Current)", summary="Node.js 26.15.0이 나왔습니다. 보안 수정입니다."),
+        hl("Spring", "ModelGraphAgent <beta> & more"),
+        hl("AI", "Report check"),
+    ],
+}
+
+
+def cases() -> list[tuple[str, bool]]:
+    all_cats = build(DIGEST)
+    picked = build(DIGEST, ["AI", "Agents"])
+    none = build(DIGEST, ["Rust"])
+    html_all = all_cats["html"]
+    return [
+        ("date label is KST with weekday", date_label("2026-12-10T03:29:20Z") == "12월 10일 (목)"),
+        ("date label crosses midnight into KST", date_label("2026-12-10T16:00:00Z") == "12월 11일 (금)"),
+        ("headline wins over summary", one_line(DIGEST["highlights"][0]) == "Claude Tag, Slack에서 정식 출시"),
+        ("no headline: summary's first sentence", one_line(DIGEST["highlights"][1]) == "Node.js 26.15.0이 나왔습니다."),
+        ("one sentence with no break stays whole", one_line(hl("AI", "x", summary="한 문장입니다.")) == "한 문장입니다."),
+        ("all categories by default", all_cats["count"] == 4),
+        ("subject carries date and count", all_cats["subject"] == "[lesserpanda-note] 12월 10일 (목) 다이제스트 · 4건"),
+        ("categories follow CLAUDE.md order, not digest order",
+         html_all.index("● Spring") < html_all.index("● Node") < html_all.index("● AI") < html_all.index("● Agents")),
+        ("filter keeps only chosen categories", picked["count"] == 2 and "● Node" not in picked["html"]),
+        ("footer counts the left-out highlights", "다른 카테고리 2건" in picked["html"] and "다른 카테고리 2건" in picked["text"]),
+        ("footer without others has no count", "다른 카테고리" not in html_all),
+        ("nothing in chosen categories: count 0", none["count"] == 0),
+        ("titles are HTML-escaped", "ModelGraphAgent &lt;beta&gt; &amp; more" in html_all and "<beta>" not in html_all),
+        ("text version keeps the raw title and link",
+         "ModelGraphAgent <beta> & more" in all_cats["text"] and "https://example.test/Report check" in all_cats["text"]),
+        ("text footer links the site", _mail.SITE_URL in all_cats["text"]),
+    ]
+
+
+def main() -> int:
+    results = cases()
+    failed = [label for label, ok in results if not ok]
+    for label in failed:
+        print(f"FAIL  {label}")
+    if failed:
+        print(f"{len(failed)} of {len(results)} build_digest_mail cases failed")
+        return 1
+    print(f"all {len(results)} build_digest_mail cases passed")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Build the digest mail from data/digest.json.
+
+The cloud routine runs this after it pushes a new digest and sends the result through
+its Gmail connector. The mail is the short form: one Korean line per highlight under a
+category heading, the original title as the link, and the long `detail` left to the site.
+
+  python scripts/build_digest_mail.py [--digest FILE] [--categories AI,Agents,...]
+
+Prints {"subject", "html", "text", "count"} as JSON. `count` is the number of highlights
+in the chosen categories; at 0 there is nothing to send. The recipient never appears
+here: the repo is public, so the address lives only in the routine's prompt.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+SITE_URL = "https://lesserpanda-note.github.io/"
+KST = timezone(timedelta(hours=9))
+WEEKDAYS = "월화수목금토일"
+
+# CLAUDE.md order, with the site's colors from assets/style.css (.cat-*).
+CATEGORY_COLORS = {
+    "Java": "#e76f00", "Kotlin": "#6a2ee8", "Spring": "#6db33f", "Node": "#3d7a2f",
+    "Go": "#0098bd", "Rust": "#c0392b", "TypeScript": "#1d4ed8", "AI": "#7c3aed",
+    "Agents": "#0d9488", "Architecture": "#64748b", "Python": "#3776ab", "DataScience": "#06b6d4",
+}
+CATEGORIES = list(CATEGORY_COLORS)
+
+# A 합쇼체 sentence ends in 다. — the first one is the fallback line when there is no headline.
+_FIRST_SENTENCE = re.compile(r"^(.+?다\.)(?:\s|$)", re.S)
+
+
+def one_line(h: dict) -> str:
+    """The highlight's short Korean line: its headline, else the summary's first sentence."""
+    headline = (h.get("headline") or "").strip()
+    if headline:
+        return headline
+    summary = (h.get("summary") or "").strip()
+    m = _FIRST_SENTENCE.match(summary)
+    return m.group(1) if m else summary
+
+
+def date_label(updated: str) -> str:
+    """'2026-12-10T03:29:20Z' -> '12월 10일 (목)' in KST."""
+    t = datetime.fromisoformat(updated.replace("Z", "+00:00")).astimezone(KST)
+    return f"{t.month}월 {t.day}일 ({WEEKDAYS[t.weekday()]})"
+
+
+def build(digest: dict, categories: list[str] | None = None) -> dict:
+    wanted = set(categories or CATEGORIES)
+    highlights = digest.get("highlights", [])
+    groups = {c: [h for h in highlights if h.get("category") == c] for c in CATEGORIES if c in wanted}
+    groups = {c: hs for c, hs in groups.items() if hs}
+    count = sum(len(hs) for hs in groups.values())
+    others = len(highlights) - count
+    day = date_label(digest["updated"])
+    subject = f"[lesserpanda-note] {day} 다이제스트 · {count}건"
+    lead = " · ".join(groups) + f" · {count}건"
+    footer = "자세한 설명은 사이트에서 볼 수 있습니다." if not others else \
+        f"자세한 설명과 다른 카테고리 {others}건은 사이트에서 볼 수 있습니다."
+
+    e = html.escape
+    sections = []
+    text_lines = [f"{day} 다이제스트", lead, ""]
+    for cat, hs in groups.items():
+        rows = "".join(
+            '<tr><td style="padding:0 0 14px">'
+            f'<div style="font-size:15px;line-height:1.6;color:#151922">{e(one_line(h))}</div>'
+            f'<a href="{e(h["link"])}" style="font-size:13px;color:#3155E7;text-decoration:none">{e(h["title"])} ↗</a>'
+            "</td></tr>"
+            for h in hs)
+        sections.append(
+            '<tr><td style="padding:18px 0 4px;border-top:1px solid #DFE2EF">'
+            f'<div style="font-size:12px;font-weight:700;color:{CATEGORY_COLORS[cat]};letter-spacing:.3px;margin-bottom:10px">● {e(cat)}</div>'
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{rows}</table>'
+            "</td></tr>")
+        text_lines.append(f"● {cat}")
+        for h in hs:
+            text_lines += [f"- {one_line(h)}", f"  {h['title']}", f"  {h['link']}"]
+        text_lines.append("")
+    text_lines.append(footer.replace("사이트", f"사이트({SITE_URL})"))
+
+    body = (
+        '<div style="background:#F7F8FA;padding:20px 12px;font-family:-apple-system,BlinkMacSystemFont,'
+        "'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all\">"
+        '<table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#ffffff;'
+        'border:1px solid #DFE2EF;border-radius:8px" cellpadding="0" cellspacing="0"><tr><td style="padding:24px 24px 8px">'
+        '<div style="font-size:12px;color:#434751">lesserpanda-note</div>'
+        f'<div style="margin:4px 0 2px;font-size:20px;font-weight:700;color:#151922">{e(day)} 다이제스트</div>'
+        f'<div style="font-size:13px;color:#434751;margin-bottom:12px">{e(lead)}</div>'
+        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{"".join(sections)}</table>'
+        '<div style="padding:14px 0 10px;border-top:1px solid #DFE2EF;font-size:12px;line-height:1.6;color:#434751">'
+        + e(footer).replace("사이트", f'<a href="{SITE_URL}" style="color:#3155E7">사이트</a>')
+        + "</div></td></tr></table></div>")
+    return {"subject": subject, "html": body, "text": "\n".join(text_lines), "count": count}
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Build the digest mail from data/digest.json.")
+    p.add_argument("--digest", type=Path, default=Path(__file__).resolve().parent.parent / "data" / "digest.json")
+    p.add_argument("--categories", help="comma-separated; default: all twelve")
+    args = p.parse_args()
+    categories = None
+    if args.categories:
+        categories = [c.strip() for c in args.categories.split(",") if c.strip()]
+        unknown = [c for c in categories if c not in CATEGORY_COLORS]
+        if unknown:
+            p.error(f"unknown categories: {', '.join(unknown)}")
+    digest = json.loads(args.digest.read_text(encoding="utf-8"))
+    json.dump(build(digest, categories), sys.stdout, ensure_ascii=False)
+    print()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
