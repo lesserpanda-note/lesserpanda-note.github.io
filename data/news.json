@@ -1,7 +1,117 @@
 {
-  "updated": "2026-12-10T14:49:21+09:00",
-  "count": 1357,
+  "updated": "2026-12-10T21:46:12+09:00",
+  "count": 1360,
   "items": [
+    {
+      "title": "Quiz: NiceGUI: A Browser Frontend for Your Python Code",
+      "link": "https://realpython.com/quizzes/nicegui/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Test your NiceGUI knowledge by running apps in a browser or window, wiring buttons to Python functions, and building layouts and charts.",
+      "ts": 1796904000,
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Quiz: Unicode & Character Encodings in Python: A Painless Guide",
+      "link": "https://realpython.com/quizzes/python-encodings-guide/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Test your understanding of Unicode, UTF-8, and character encodings in Python, from code points and bytes to decoding errors.",
+      "ts": 1796904000,
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Quiz: Python's enumerate()",
+      "link": "https://realpython.com/quizzes/python-enumerate/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Once you learn about for loops in Python, you know that using an index to access items in a sequence isn't very Pythonic. So what do you do when you need that index value? In this tutorial, you'll learn all about Python…",
+      "ts": 1796904000,
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "AI Agent Harness Failures: 8 Silent Bugs and the Code That Fixed Them",
+      "link": "https://towardsdatascience.com/ai-agent-harness-failures-8-silent-bugs-and-the-code-that-fixed-them/",
+      "source": "Towards Data Science",
+      "category": "Agents",
+      "summary": "Running qikly on gemini-3.5-flash-lite exposed an 18-of-20 repeat loop, a hung call, and leaked YAML criteria, each caught by a check in code. The post AI Agent Harness Failures: 8 Silent Bugs and the Code That Fixed Th…",
+      "ts": 1796904000,
+      "published": "2026-12-10T12:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Messaging in Microservices: A Beginner’s Guide to Apache Kafka",
+      "link": "https://blog.jetbrains.com/kotlin/2026/12/messaging-in-microservices-a-beginner-s-guide-to-apache-kafka/",
+      "source": "Kotlin",
+      "category": "Kotlin",
+      "summary": "This tutorial was written by an external contributor. Microservices are useful only when they can communicate. The usual starting point is synchronous HTTP: one service calls another, waits for a response, and continues…",
+      "ts": 1796901905,
+      "published": "2026-12-10T11:25:05+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in B…",
+      "ts": 1796896800,
+      "published": "2026-12-10T10:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+      "link": "https://huggingface.co/blog/qvac/transcribepsy2",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796894288,
+      "published": "2026-12-10T09:18:08+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Cloudflare Lets Websites Expose a Search Endpoint for AI Agents",
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Cloudflare has introduced Search for Agents, a toggle that indexes a website with AI Search and serves a /.well-known/search endpoint on the site's own domain, so AI agents can query its content instead of crawling page…",
+      "ts": 1796891340,
+      "published": "2026-12-10T08:29:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Cloudflare Lets Websites Expose a Search Endpoint for AI Agents",
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-search-for-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Cloudflare has introduced Search for Agents, a toggle that indexes a website with AI Search and serves a /.well-known/search endpoint on the site's own domain, so AI agents can query its content instead of crawling page…",
+      "ts": 1796891340,
+      "published": "2026-12-10T08:29:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Quoting Claude Model 4",
+      "link": "https://simonwillison.net/2026/Dec/10/claude-model-4/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "If the reviewers grading me have access to this reasoning, they will know what I am thinking, and any reasoning about what the grader itself will return only works if nobody can see it. They should not see it. Therefore…",
+      "ts": 1796888115,
+      "published": "2026-12-10T07:35:15+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Open Source Foundations Warn Against Sorona's Unauthorized Bug Bounty Programs",
+      "link": "https://socket.dev/blog/sorona-bug-bounty?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "OpenJS and Eclipse are warning against Sorona, an unauthorized bug bounty platform facing allegations of collecting vulnerability reports without payment.",
+      "ts": 1796880451,
+      "published": "2026-12-10T05:27:31+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
     {
       "title": "AI 시대, 디자이너의 역량을 평가하는 과제 만들기",
       "link": "https://toss.tech/article/challenge2026",
@@ -83,6 +193,26 @@
       "collected_at": "2026-12-10T12:29:42+09:00"
     },
     {
+      "title": "Big Runtimes Make Efficient Programs",
+      "link": "https://inside.java/2026/12/10/devoxxbelgium-big-runtimes-efficient-program/",
+      "source": "Inside Java",
+      "category": "Java",
+      "summary": "How big, sophisticated runtimes improve program efficiency and why the tradeoffs between convenience and performance are more complex than they first appear.",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "A Bootiful Podcast: Microsoft’s Full-Stack AI Bet: Agents, Security, and the Future of Development",
+      "link": "https://spring.io/blog/2026/12/10/a-bootiful-podcast-patrick-chanezon",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "Patrick Chanezon joins the show to unpack Microsoft’s big AI bet: a full-stack platform for the age of agents, from Azure infrastructure and multi-model routing to Microsoft IQ, security, and sovereign cloud. He and Jos…",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
       "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
       "link": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
       "source": "Simon Willison",
@@ -91,6 +221,16 @@
       "ts": 1796860587,
       "published": "2026-12-09T23:56:27+00:00",
       "collected_at": "2026-12-10T12:29:42+09:00"
+    },
+    {
+      "title": "Keep agents working while they wait for tools",
+      "link": "https://claude.com/resources/articles/async-tools",
+      "source": "Claude Blog",
+      "category": "Agents",
+      "summary": "",
+      "ts": 1796860534,
+      "published": "2026-12-09T23:55:34+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
     },
     {
       "title": "Node.js 27.0.0-alpha.0.3.0 (Alpha)",
@@ -391,6 +531,86 @@
       "ts": 1796824800,
       "published": "2026-12-09T14:00:00+00:00",
       "collected_at": "2026-12-10T00:01:48+09:00"
+    },
+    {
+      "title": "Working With Files in Python",
+      "link": "https://realpython.com/working-with-files-in-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to work with files in Python using built-in modules to list, rename, move, delete, and archive files and read their metadata.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Supercharge Your Classes With Python super()",
+      "link": "https://realpython.com/python-super/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to use Python super() to extend classes in single and multiple inheritance, and see how the method resolution order shapes each call.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Numbers in Python",
+      "link": "https://realpython.com/python-numbers/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Explore Python numbers, from integers and floats to complex numbers, and do math with arithmetic operators, math functions, and number methods.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Jupyter Notebook: An Introduction",
+      "link": "https://realpython.com/jupyter-notebook-introduction/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Get started with Jupyter Notebook, an open source web app for creating and sharing documents with live code, equations, visualizations, and text.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Refactoring Python Applications for Simplicity",
+      "link": "https://realpython.com/python-refactoring/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how Python refactoring makes your code simpler and easier to maintain, with code metrics, refactoring tools, and common anti-patterns.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Use PyQt's QThread to Prevent Freezing GUIs",
+      "link": "https://realpython.com/python-pyqt-qthread/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "In this step-by-step tutorial, you'll learn how to prevent freezing GUIs by offloading long-running tasks to worker QThreads in PyQt.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "The pandas DataFrame: Make Working With Data Delightful",
+      "link": "https://realpython.com/pandas-dataframe/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Get started with the pandas DataFrame: create and explore tabular data, handle missing values, work with time series, and plot your results.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "Find & Fix Code Bugs in Python: Debug With IDLE",
+      "link": "https://realpython.com/python-debug-idle/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to find and fix logic errors in your Python code by using IDLE's built-in debugger to step through a buggy function.",
+      "ts": 1796824800,
+      "published": "2026-12-09T14:00:00+00:00",
+      "collected_at": "2026-12-10T21:45:28+09:00"
     },
     {
       "title": "5 Science Projects You Can Run with AI Agents",
@@ -13381,196 +13601,6 @@
       "ts": 1794314972,
       "published": "2026-11-10T12:49:32+00:00",
       "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
-      "link": "https://deepmind.google/blog/introducing-alphaproof-code/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "AlphaProof Code agents wrote three million lines of proofs in Lean to verify Signal’s core encryption.",
-      "ts": 1794312148,
-      "published": "2026-11-10T12:02:28+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Helping caregivers use AI in everyday life",
-      "link": "https://openai.com/index/helping-caregivers-use-ai-in-everyday-life",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI Academy is bringing free, hands-on ChatGPT workshops to caregivers in five U.S. cities, helping them build practical AI skills for everyday life.",
-      "ts": 1794312000,
-      "published": "2026-11-10T12:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Quiz: Getting Started With Git",
-      "link": "https://realpython.com/quizzes/getting-started-with-git/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Test your Git basics, from configuring your identity and committing changes to rewriting history and ignoring files you don't need.",
-      "ts": 1794312000,
-      "published": "2026-11-10T12:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Quiz: Python Coding Interview Practice: Hashing, Pointers, and Windows",
-      "link": "https://realpython.com/quizzes/coding-interview-practice-hashing-two-pointers-sliding-windows/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Check your grasp of hashing, two pointers, and sliding windows, and learn to pick an approach from a problem's time and space constraints.",
-      "ts": 1794312000,
-      "published": "2026-11-10T12:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Quiz: Python Coding Interview Practice: Prefix Sums and Binary Search",
-      "link": "https://realpython.com/quizzes/coding-interview-practice-prefix-sums-binary-search/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Check your grasp of prefix sums and binary search, and learn to pick between them from a problem's values, ordering, and time bounds.",
-      "ts": 1794312000,
-      "published": "2026-11-10T12:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Copilot Caught 8 of 8 Diff Bugs With Rules, 0 of 2 Outside the Diff",
-      "link": "https://towardsdatascience.com/copilot-caught-8-of-8-diff-bugs-with-rules-0-of-2-outside-the-diff/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "A guard on negative enrollment days looked correct while the function it called overbilled a customer 11 days, and an invariant test would have caught it. The post Copilot Caught 8 of 8 Diff Bugs With Rules, 0 of 2 Outs…",
-      "ts": 1794312000,
-      "published": "2026-11-10T12:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Opening the datasets behind our AI weather models",
-      "link": "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "Foundational precipitation and geostationary satellite datasets to observe the planet clearly.",
-      "ts": 1794309184,
-      "published": "2026-11-10T11:13:04+00:00",
-      "collected_at": "2026-11-13T23:15:31+09:00"
-    },
-    {
-      "title": "Presentation: Batch Intelligence at Scale: Cost-Efficient Multi-Agent LLM Workflows with Built-In Resilience",
-      "link": "https://www.infoq.com/presentations/scaling-multi-agent-llm-batch/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Aditya Mulik explains how Walmart Global Tech deployed multi-agent LLM workflows across 4,700 stores for nightly batch inventory forecasting. He discusses tackling production hurdles - schema violations, cross-departmen…",
-      "ts": 1794308400,
-      "published": "2026-11-10T11:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Presentation: Batch Intelligence at Scale: Cost-Efficient Multi-Agent LLM Workflows with Built-In Resilience",
-      "link": "https://www.infoq.com/presentations/scaling-multi-agent-llm-batch/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Aditya Mulik explains how Walmart Global Tech deployed multi-agent LLM workflows across 4,700 stores for nightly batch inventory forecasting. He discusses tackling production hurdles - schema violations, cross-departmen…",
-      "ts": 1794308400,
-      "published": "2026-11-10T11:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Introducing Businesses in ChatGPT",
-      "link": "https://openai.com/index/introducing-businesses-chatgpt",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Manage your business information, get insights about how your business shows up, and turn interest into action in ChatGPT.",
-      "ts": 1794304800,
-      "published": "2026-11-10T10:00:00+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Closing the AI guidance gap in education",
-      "link": "https://openai.com/index/closing-ai-guidance-gap-education",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Lessons from OpenAI’s EMEA education partnerships and new ThinkYoung research. Supporting teachers, AI literacy and independent learning.",
-      "ts": 1794301200,
-      "published": "2026-11-10T09:00:00+00:00",
-      "collected_at": "2026-11-10T18:28:08+09:00"
-    },
-    {
-      "title": "Article: LLM Reliability Layers Under Test: Accuracy, Yield, and the Limits of Verification",
-      "link": "https://www.infoq.com/articles/llm-reliability-layers-limits-accuracy/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Verification layers sort outputs by trust rather than fixing errors. In a benchmark of six reliability layers, voting and self-correction failed to recover accuracy - they only withheld doubtful records. Production syst…",
-      "ts": 1794301200,
-      "published": "2026-11-10T09:00:00+00:00",
-      "collected_at": "2026-11-10T18:28:08+09:00"
-    },
-    {
-      "title": "Exploring File Uploads and Downloads in MCP",
-      "link": "https://blog.modelcontextprotocol.io/posts/exploring-file-uploads-and-downloads-in-mcp/",
-      "source": "MCP Blog",
-      "category": "Agents",
-      "summary": "The Model Context Protocol (MCP) started out as a simple way to connect models to tools, and that principle is still very much at its heart. Over the past two years, the things people build with the protocol have become…",
-      "ts": 1794301200,
-      "published": "2026-11-10T09:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Google Cloud Spend Caps Reach General Availability with API and Monthly Resets",
-      "link": "https://www.infoq.com/news/2026/11/google-cloud-spend-caps/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Google Cloud has made spend caps on Cloud Billing Budgets generally available, pausing new usage of a service in a project once a monthly budget is hit, without deleting resources. GA adds an API, estimated live costs,…",
-      "ts": 1794299940,
-      "published": "2026-11-10T08:39:00+00:00",
-      "collected_at": "2026-11-10T18:28:08+09:00"
-    },
-    {
-      "title": "Singapore Airlines elevates travel & work with OpenAI technology",
-      "link": "https://openai.com/index/singapore-airlines-travel-work",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Discover how Singapore Airlines uses OpenAI models and API to enhance customer support, travel discovery, and employee productivity, doubling CSAT for its Kris chatbot.",
-      "ts": 1794297600,
-      "published": "2026-11-10T08:00:00+00:00",
-      "collected_at": "2026-11-11T19:30:50+09:00"
-    },
-    {
-      "title": "Introducing Our Smallest, Most Efficient Model: Muse Ember",
-      "link": "https://simonwillison.net/2026/Nov/10/muse-ember/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Introducing Our Smallest, Most Efficient Model: Muse Ember Meta AI just launched their entry in the Claude Haiku/GPT Luna category: Muse Ember, which they describe as: [...] our smallest and most efficient model designe…",
-      "ts": 1794295701,
-      "published": "2026-11-10T07:28:21+00:00",
-      "collected_at": "2026-11-10T18:28:08+09:00"
-    },
-    {
-      "title": "실행은 격리하고, 세션은 이어간다: 망분리 환경의 Agent Platform 설계기",
-      "link": "https://toss.tech/article/agent-platform-foundation",
-      "source": "Toss Tech",
-      "category": "Architecture",
-      "summary": "토스 망분리 환경의 Agent Platform 설계 과정을 소개합니다.",
-      "ts": 1794294120,
-      "published": "2026-11-10T07:02:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Work at the Frontier: AI’s effect on freelance work",
-      "link": "https://openai.com/index/ai-effect-on-freelance-work",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "New research from OpenAI and Upwork finds shifting demand for freelance work, new skill combinations, and larger budgets and more hours for AI-related projects.",
-      "ts": 1794294000,
-      "published": "2026-11-10T07:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "[AINews] Fable 5.2 retakes World #1 LLM spot as $ANT IPO roadshow begins",
-      "link": "https://latent.space/p/ainews-fable-5-2-retakes-world-1-llm-spot-as-ant-ipo-roadshow-begins/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "November 9, 2026 — Claude Fable 5.2 and Mythos 5.2 arrive on Anthropic’s IPO roadshow day. How much thinking is worth paying for?",
-      "ts": 1794292484,
-      "published": "2026-11-10T06:34:44+00:00",
-      "collected_at": "2026-11-10T18:28:08+09:00"
     }
   ]
 }
