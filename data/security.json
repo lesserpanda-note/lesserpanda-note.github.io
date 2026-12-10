@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10T12:29:42+09:00",
-  "count": 150,
+  "updated": "2026-12-11T08:00:37+09:00",
+  "count": 156,
   "items": [
     {
       "ecosystem": "Node",
@@ -20,6 +20,78 @@
       "severity": "HIGH",
       "ids": [
         "CVE-2026-123885"
+      ]
+    },
+    {
+      "ecosystem": "Go",
+      "source": "Go Vulnerability DB",
+      "title": "GO-2026-7052: Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+      "link": "https://pkg.go.dev/vuln/GO-2026-7052",
+      "published": "2026-12-08T23:02:11Z",
+      "severity": null,
+      "ids": [
+        "GO-2026-7052",
+        "CVE-2026-97047"
+      ]
+    },
+    {
+      "ecosystem": "Go",
+      "source": "Go Vulnerability DB",
+      "title": "GO-2026-7051: Excessive CPU consumption in IDNA processing in net/http",
+      "link": "https://pkg.go.dev/vuln/GO-2026-7051",
+      "published": "2026-12-08T23:02:11Z",
+      "severity": null,
+      "ids": [
+        "GO-2026-7051",
+        "CVE-2026-97044"
+      ]
+    },
+    {
+      "ecosystem": "Go",
+      "source": "Go Vulnerability DB",
+      "title": "GO-2026-7049: HTTPS proxy HTTP/2 connection pooled under target authority in net/http",
+      "link": "https://pkg.go.dev/vuln/GO-2026-7049",
+      "published": "2026-12-08T23:02:11Z",
+      "severity": null,
+      "ids": [
+        "GO-2026-7049",
+        "CVE-2026-97053"
+      ]
+    },
+    {
+      "ecosystem": "Go",
+      "source": "Go Vulnerability DB",
+      "title": "GO-2026-7039: Small field names can pin large Content-Disposition headers in memory in mime/multipart",
+      "link": "https://pkg.go.dev/vuln/GO-2026-7039",
+      "published": "2026-12-08T23:02:11Z",
+      "severity": null,
+      "ids": [
+        "GO-2026-7039",
+        "CVE-2026-97049"
+      ]
+    },
+    {
+      "ecosystem": "Go",
+      "source": "Go Vulnerability DB",
+      "title": "GO-2026-7038: Excessive memory consumption from unused JSON errors in decoding in encoding/json",
+      "link": "https://pkg.go.dev/vuln/GO-2026-7038",
+      "published": "2026-12-08T23:02:11Z",
+      "severity": null,
+      "ids": [
+        "GO-2026-7038",
+        "CVE-2026-97050"
+      ]
+    },
+    {
+      "ecosystem": "Go",
+      "source": "Go Vulnerability DB",
+      "title": "GO-2026-7037: Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart",
+      "link": "https://pkg.go.dev/vuln/GO-2026-7037",
+      "published": "2026-12-08T23:02:11Z",
+      "severity": null,
+      "ids": [
+        "GO-2026-7037",
+        "CVE-2026-97048"
       ]
     },
     {
