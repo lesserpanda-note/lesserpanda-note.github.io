@@ -263,6 +263,24 @@ def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
     ]
 
 
+def release_line_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
+    """(label, highlights, candidates, expect_violation) — one release shipped on several lines"""
+    node = [_node_release(t, p) for t, p in [  # 2026-12-09, one security release on three lines
+        ("Node.js 26.15.0 (LTS)", "2026-12-09T08:57:27+00:00"),
+        ("Node.js 24.24.0 (LTS)", "2026-12-09T08:57:31+00:00"),
+        ("Node.js 22.24.0 (LTS)", "2026-12-09T08:57:40+00:00")]]
+    earlier = _node_release("Node.js 24.23.0 (LTS)", "2026-11-30T23:08:00+00:00")
+    go = [{**item("Go Releases", t, "Go"), "published": "2026-12-08T16:43:00+00:00"}
+          for t in ("[release-branch.go1.27] go1.27.5", "[release-branch.go1.26] go1.26.12")]
+    return [
+        ("three lines of one Node release fail", node, node, True),
+        ("one line of a Node release passes", node[:1], node, False),
+        ("Node releases nine days apart are two releases", [node[1], earlier], node + [earlier], False),
+        ("two lines of one Go release fail", go, go, True),
+        ("one line of a Go release passes", go[1:], go, False),
+    ]
+
+
 def skip_cases() -> list[tuple[str, list[dict], list[dict], dict[str, str], bool]]:
     """(label, highlights, candidates, skipped, expect_violation) — the M1 gate's skip list"""
     cves = [_spring_cve(n) for n in range(2)]
@@ -356,7 +374,9 @@ def main() -> int:
     article = node_day[-1:]
     for label, picks, advisories, expect_violation in [
         ("Node: the article over three security releases fails", article, NODE_ADVISORIES, True),
-        ("Node: the security releases first passes", node_day[:3], NODE_ADVISORIES, False),
+        ("Node: one release on three lines carried three times fails", node_day[:3], NODE_ADVISORIES, True),
+        ("Node: one line of the security release plus the article passes",
+         node_day[:1] + article, NODE_ADVISORIES, False),
         ("Node: without advisories the point releases are out and the article passes", article, [], False),
     ]:
         total += 1
@@ -376,6 +396,13 @@ def main() -> int:
     for label, highlights, candidates, feed, carried, expect_violation in feed_cases():
         total += 1
         got = check(highlights, candidates, feed_links=feed, carried_links=carried)
+        if bool(got) != expect_violation:
+            failed += 1
+            print(f"FAIL  check: {label} -> {got!r}")
+    for label, highlights, candidates, expect_violation in release_line_cases():
+        total += 1
+        got = check(highlights, candidates, node_security_advisories=[
+            datetime(2026, 12, 9, tzinfo=timezone.utc)])
         if bool(got) != expect_violation:
             failed += 1
             print(f"FAIL  check: {label} -> {got!r}")
