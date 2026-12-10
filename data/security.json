@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-10T00:01:48+09:00",
-  "count": 149,
+  "updated": "2026-12-10T12:29:42+09:00",
+  "count": 150,
   "items": [
     {
       "ecosystem": "Node",
@@ -10,6 +10,17 @@
       "published": "2026-12-09T00:00:00+00:00",
       "severity": null,
       "ids": []
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123885 - HIGH - CVE-2026-123885: live information startup mode is vulnerable for remote code execution",
+      "link": "https://spring.io/security/cve-2026-123885",
+      "published": "2026-12-09T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-123885"
+      ]
     },
     {
       "ecosystem": "Python",
