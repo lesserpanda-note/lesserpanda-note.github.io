@@ -55,5 +55,19 @@ sentence ends in `~습니다`, `~합니다` or `~입니다`. The plain declarati
 (`~다`, `~한다`, `~했다`, `~이다`) is not used. Article titles and quoted source
 text stay verbatim and are never restyled.
 
+Each highlight also carries a `headline`: one Korean line of at most 40 characters that
+names what happened ("Claude Tag, Slack에서 정식 출시", "Node.js 26.15.0 보안 릴리스, CVE 15건 수정").
+It is a title, not a sentence, so it takes no sentence ending and the 합쇼체 rule does not
+apply to it. The digest mail shows it in place of the summary; without one, the mail falls
+back to the summary's first sentence.
+
 This holds for both digest paths (the local 09:39 KST routine and the cloud
 backup) and for anything written back into `archive.json`.
+
+## Digest Mail
+
+After the cloud routine pushes a new digest, it runs `scripts/build_digest_mail.py` and sends
+the result through its Gmail connector. Recipients and their categories live only in the
+routine's prompt: the repo is public, so no mail address is written into it. A run that only
+writes a heartbeat sends nothing, and neither does one whose chosen categories have no
+highlight (`count` 0). The local backup does not send mail.
