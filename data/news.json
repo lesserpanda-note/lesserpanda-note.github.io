@@ -1,7 +1,137 @@
 {
-  "updated": "2026-12-10T21:46:12+09:00",
-  "count": 1360,
+  "updated": "2026-12-11T01:07:48+09:00",
+  "count": 1362,
   "items": [
+    {
+      "title": "Our work with the Farm Bureau to support U.S. farmers",
+      "link": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "A barn in a grass field",
+      "ts": 1796918400,
+      "published": "2026-12-10T16:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Training the next Olmo with Google Cloud TPUs",
+      "link": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796915152,
+      "published": "2026-12-10T15:05:52+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Investing in San Francisco",
+      "link": "https://openai.com/index/investing-in-san-francisco-housing",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
+      "ts": 1796914800,
+      "published": "2026-12-10T15:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Benchmarking Small Local LLMs for Text Classification with Scikit-Ollama",
+      "link": "https://www.kdnuggets.com/benchmarking-small-local-llms-for-text-classification-with-scikit-ollama",
+      "source": "KDnuggets",
+      "category": "AI",
+      "summary": "Learn how to benchmark three small local LLMs (Llama 3.2, Qwen 2.5, and Phi-3) with Scikit-Ollama on zero-shot and few-shot text classification, comparing accuracy, latency, and common failure modes.",
+      "ts": 1796914800,
+      "published": "2026-12-10T15:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "“Our troops with aching hearts were obliged to fire a part of the town as a punishment,” 2026 edition",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/10/our-troops-with-aching-hearts-were-obliged-to-fire-a-part-of-the-town-as-a-punishment-2026-edition/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "From today’s paper: U.S. Strikes Iran After Trump Vows to Retaliate for Downed Helicopter The U.S. military said Tuesday that it was striking Iran again at the direction of President Trump, who had accused the country o…",
+      "ts": 1796911496,
+      "published": "2026-12-10T14:04:56+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "link": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos.",
+      "ts": 1796911377,
+      "published": "2026-12-10T14:02:57+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Honoring human rights defenders",
+      "link": "https://openai.com/index/honoring-human-rights-defenders",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
+      "ts": 1796911200,
+      "published": "2026-12-10T14:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+      "link": "https://latent.space/p/decision-models-security/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "We ran tests on Gemini, Jev and Clef to see which decision model best blocks hijacked tool calls without getting in the way of legit ones.",
+      "ts": 1796911200,
+      "published": "2026-12-10T14:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "link": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls before they take effect.",
+      "ts": 1796911200,
+      "published": "2026-12-10T14:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "NiceGUI: A Browser Frontend for Your Python Code",
+      "link": "https://realpython.com/nicegui/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn NiceGUI, a Python GUI framework for browser and desktop apps. Wrap your scripts in forms, style the layout, and add tables and charts.",
+      "ts": 1796911200,
+      "published": "2026-12-10T14:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "I Measured Mumbai's Reclaimed Land From Space. Mangroves Grew 5.5× More",
+      "link": "https://towardsdatascience.com/i-measured-mumbais-reclaimed-land-from-space-mangroves-grew-55-more/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "Using Sentinel-2, four Landsat satellites, and MNDWI, a 36-year count finds about 150 hectares built on water, more than half of it the Coastal Road. The post I Measured Mumbai's Reclaimed Land From Space. Mangroves Gre…",
+      "ts": 1796911200,
+      "published": "2026-12-10T14:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "link": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "source": "DeepMind",
+      "category": "AI",
+      "summary": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+      "ts": 1796911165,
+      "published": "2026-12-10T13:59:25+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "7 Real-Time AI Models for Natural Voice Conversations",
+      "link": "https://www.kdnuggets.com/7-real-time-ai-models-for-natural-voice-conversations",
+      "source": "KDnuggets",
+      "category": "AI",
+      "summary": "Which speech-to-speech AI models offer the most natural conversations? We compare seven leading models on response speed, interruptions, task completion, and cost.",
+      "ts": 1796907600,
+      "published": "2026-12-10T13:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
     {
       "title": "Quiz: NiceGUI: A Browser Frontend for Your Python Code",
       "link": "https://realpython.com/quizzes/nicegui/",
@@ -211,6 +341,46 @@
       "ts": 1796860800,
       "published": "2026-12-10T00:00:00+00:00",
       "collected_at": "2026-12-10T21:45:28+09:00"
+    },
+    {
+      "title": "The New Payara Community Website Is Live! Plus - What's New In The December 2026 Release",
+      "link": "https://foojay.io/today/the-new-payara-community-website-is-live-december-2026-release/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "The new Payara Community website is live at payara.org, and the December release brings five security fixes to Payara Community and Azul Payara.",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Managed Certificates with Spring Vault",
+      "link": "https://spring.io/blog/2026/12/10/vault-managed-certificates",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "This is the second part of our two-part series on managed secrets and managed certificates, a topic that looked rather innocent when we started writing. This part covers managed certificates and how they lower overall c…",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Phonon TTS now speaks 15 languages",
+      "link": "https://huggingface.co/blog/phonon-15-languages",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
+    },
+    {
+      "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+      "link": "https://huggingface.co/blog/evaleval-eu-ai-office",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-11T01:07:27+09:00"
     },
     {
       "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
@@ -13451,156 +13621,6 @@
       "ts": 1794327068,
       "published": "2026-11-10T16:11:08+00:00",
       "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Gemini 4 Carbon is now available",
-      "link": "https://deepmind.google/blog/gemini-4-carbon-is-now-available/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "",
-      "ts": 1794326627,
-      "published": "2026-11-10T16:03:47+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Integrating LLM Translation into Your Scikit-Learn Pipelines with Scikit-LLM",
-      "link": "https://www.kdnuggets.com/integrating-llm-translation-into-your-scikit-learn-pipelines-with-scikit-llm",
-      "source": "KDnuggets",
-      "category": "AI",
-      "summary": "Learn, in a few easy steps, how to build a two-stage scikit-learn pipeline for multilingual text classification, guided by two pre-trained language models handled by Scikit-LLM for translation and zero-shot classificati…",
-      "ts": 1794322800,
-      "published": "2026-11-10T15:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "A Session-Start Hook Raised Claude Code Skill Firing From 15% to 62%",
-      "link": "https://towardsdatascience.com/a-session-start-hook-raised-claude-code-skill-firing-from-15-to-62/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "A software tester ran six testing skills on Haiku, Sonnet, and Opus; pushy descriptions added only 5 points, and near-miss requests never fired a skill. The post A Session-Start Hook Raised Claude Code Skill Firing From…",
-      "ts": 1794322800,
-      "published": "2026-11-10T15:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Fragments: November 10",
-      "link": "https://martinfowler.com/fragments/2026-11-10.html",
-      "source": "Martin Fowler",
-      "category": "Architecture",
-      "summary": "It’s that time of the year when the November Thoughtworks Technology Radar appears. Again my colleagues have taken a sweep of the technologies that our teams have used in the field, and pulled together a summary of what…",
-      "ts": 1794321000,
-      "published": "2026-11-10T14:30:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Long-horizon agents and durable execution",
-      "link": "https://martinfowler.com/articles/durable-execution-agents.html",
-      "source": "Martin Fowler",
-      "category": "Architecture",
-      "summary": "Long-horizon agents can automate complex tasks that take days or weeks to complete and involve multiple exchanges with people and external systems. Many things can go wrong during this time, including process crashes, n…",
-      "ts": 1794319800,
-      "published": "2026-11-10T14:10:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Python Coding Interview Practice: Prefix Sums and Binary Search",
-      "link": "https://realpython.com/courses/coding-interview-practice-prefix-sums-binary-search/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Practice prefix sums and binary search in Python through 14 coding interview exercises with tests, efficiency checks, hints, and code reviews.",
-      "ts": 1794319200,
-      "published": "2026-11-10T14:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Python Coding Interview Practice: Hashing, Pointers, and Windows",
-      "link": "https://realpython.com/courses/coding-interview-practice-hashing-two-pointers-sliding-windows/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Practice hashing, two pointers, and sliding windows in Python through 20 coding interview exercises with tests, hints, and guided code reviews.",
-      "ts": 1794319200,
-      "published": "2026-11-10T14:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Claude Fable 5.2 Draws a Python Reading a Book",
-      "link": "https://realpython.com/ai-benchmark-claude-fable-5-2/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Explore Claude Fable 5.2's Python code, turtle drawing, and responses to small tasks that check modern syntax, release knowledge, focused edits, and made-up functions.",
-      "ts": 1794319200,
-      "published": "2026-11-10T14:00:00+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
-    },
-    {
-      "title": "Gemini 4 Carbon Explained: Google's Model That Thinks Longer",
-      "link": "https://realpython.com/gemini-4-carbon/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Gemini 4 Carbon is Google's new reasoning model. Learn what it is, what it costs, and how to call it from Python with the google-genai SDK.",
-      "ts": 1794319200,
-      "published": "2026-11-10T14:00:00+00:00",
-      "collected_at": "2026-11-11T19:30:50+09:00"
-    },
-    {
-      "title": "Gemini 4 Carbon Draws a Python Reading a Book",
-      "link": "https://realpython.com/ai-benchmark-gemini-4-carbon/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Explore Gemini 4 Carbon's Python code, turtle drawing, and responses to small tasks that check modern syntax, release knowledge, focused edits, and made-up functions.",
-      "ts": 1794319200,
-      "published": "2026-11-10T14:00:00+00:00",
-      "collected_at": "2026-11-11T19:30:50+09:00"
-    },
-    {
-      "title": "We’re bringing Adobe’s creative and productivity tools closer to your everyday Google apps.",
-      "link": "https://blog.google/company-news/inside-google/company-announcements/adobe-google-partnership-integration/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Google and Adobe are integrating creative and productivity tools. Edit PDFs in Drive and use Adobe AI in Gemini. See what’s new in this partnership.",
-      "ts": 1794319200,
-      "published": "2026-11-10T14:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "How to Validate LLM Output in a DuckDB and dbt Pipeline",
-      "link": "https://towardsdatascience.com/how-to-validate-llm-output-in-a-duckdb-and-dbt-pipeline/",
-      "source": "Towards Data Science",
-      "category": "AI",
-      "summary": "A Gemini Flash-Lite step pulls skills, seniority, and Nigeria eligibility from 18 RemoteOK postings, with Python checks and dbt tests guarding every answer. The post How to Validate LLM Output in a DuckDB and dbt Pipeli…",
-      "ts": 1794317400,
-      "published": "2026-11-10T13:30:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "5 Techniques for Fine-Tuning LLMs Without Breaking the Bank",
-      "link": "https://www.kdnuggets.com/5-techniques-for-fine-tuning-llms-without-breaking-the-bank",
-      "source": "KDnuggets",
-      "category": "AI",
-      "summary": "Learn five practical ways to fine-tune LLMs on a budget, from LoRA and QLoRA to Unsloth, DPO, and right-sizing your GPU, with working code for each technique.",
-      "ts": 1794315600,
-      "published": "2026-11-10T13:00:00+00:00",
-      "collected_at": "2026-11-11T02:33:27+09:00"
-    },
-    {
-      "title": "Google Cloud launches Gemini for healthcare.",
-      "link": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-for-healthcare/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Google Cloud launches Gemini for healthcare to unify clinical data and automate workflows. Reduce administrative burnout. See how it works.",
-      "ts": 1794315600,
-      "published": "2026-11-10T13:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "Anthropic to Seek $1.3T Valuation in IPO",
-      "link": "https://www.wsj.com/finance/stocks/anthropic-to-seek-1-3-trillion-valuation-in-ipo-8337b669",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.wsj.com/finance/stocks/anthropic-to-seek-1-3-trillion-valuation-in-ipo-8337b669 Comments URL: https://news.ycombinator.com/item?id=50439616 Points: 59 # Comments: 82",
-      "ts": 1794314972,
-      "published": "2026-11-10T12:49:32+00:00",
-      "collected_at": "2026-11-11T07:59:08+09:00"
     }
   ]
 }
