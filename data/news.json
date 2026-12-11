@@ -1,7 +1,187 @@
 {
-  "updated": "2026-12-11T21:07:17+09:00",
-  "count": 1364,
+  "updated": "2026-12-12T07:05:52+09:00",
+  "count": 1358,
   "items": [
+    {
+      "title": "C++26 Draft Reopened Over Contracts Objections, Now Finalized Again",
+      "link": "https://www.infoq.com/news/2026/12/cpp-26-contracts-objections/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "For the first time in C++ history, the C++ 26 draft, finalized last March, lost the national-body ballot and was sent back to theISO committee for further review. Most objections were centered on Contracts, which former…",
+      "ts": 1797026400,
+      "published": "2026-12-11T22:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Introducing GPT‑6.3 Astra",
+      "link": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "ts": 1797015600,
+      "published": "2026-12-11T19:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "1.15.52",
+      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.52",
+      "source": "CrewAI",
+      "category": "Agents",
+      "summary": "What's Changed Features Add native async execution to JevDecisionTool Wire notebooks into rag data type discovery Graduate conversational agents and agent projects from experimental Add decision predicate guardrail Add…",
+      "ts": 1797015148,
+      "published": "2026-12-11T18:52:28+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "v2.81.0 (2026-12-11)",
+      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.81.0",
+      "source": "Pydantic AI",
+      "category": "Agents",
+      "summary": "What's Changed 🚀 Features Report tool exceptions to the model in Pax's stock agent with ReportToolErrors , and let harness ReportToolErrors pass WorkspaceUnavailableError through by @DouweM in #15012 Pax: publish the fu…",
+      "ts": 1797015062,
+      "published": "2026-12-11T18:51:02+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Why dim software factories are the way forward",
+      "link": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
+      "source": "MIT Tech Review",
+      "category": "AI",
+      "summary": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a…",
+      "ts": 1797013387,
+      "published": "2026-12-11T18:23:07+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+      "link": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+      "source": "Netflix TechBlog",
+      "category": "Architecture",
+      "summary": "How inference evolved from in-process execution to a unified service built on Triton and the Open Inference Protocol By Rajat Shah , Fan Yang , Daneo Zhang Historically, running a model at Netflix looked like a function…",
+      "ts": 1797008463,
+      "published": "2026-12-11T17:01:03+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Canva Adds Adaptive Backpressure to Queue Workers to Limit Dependency Overload",
+      "link": "https://www.infoq.com/news/2026/12/canva-worker-backpressure/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Canva introduced Worker Backpressure, which adjusts queue worker concurrency based on processing failures. Integrated into its shared queue library, it reduces pressure on unhealthy dependencies without an external coor…",
+      "ts": 1797005940,
+      "published": "2026-12-11T16:19:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Quarkus Releases Version 4.0 with Vert.x 5, Hibernate ORM 8, Quarkus Data, and More",
+      "link": "https://www.infoq.com/news/2026/12/quarkus-4-0/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
+      "source": "InfoQ Java",
+      "category": "Java",
+      "summary": "The Quarkus team has released Quarkus 4.0, the first major version since 2023. It raises the minimum Java version to 21, moves to Vert.x 5, Netty 4.2, Jackson 3, and Hibernate ORM 8, and introduces Quarkus Data, experim…",
+      "ts": 1797005340,
+      "published": "2026-12-11T16:09:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Quarkus Releases Version 4.0 with Vert.x 5, Hibernate ORM 8, Quarkus Data, and More",
+      "link": "https://www.infoq.com/news/2026/12/quarkus-4-0/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "The Quarkus team has released Quarkus 4.0, the first major version since 2023. It raises the minimum Java version to 21, moves to Vert.x 5, Netty 4.2, Jackson 3, and Hibernate ORM 8, and introduces Quarkus Data, experim…",
+      "ts": 1797005340,
+      "published": "2026-12-11T16:09:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "link": "https://blog.cloudflare.com/pq-your-domain/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting in March 2027. Here is how Cloudflare is protecting your do…",
+      "ts": 1797004781,
+      "published": "2026-12-11T15:59:41+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Patch release v5.27.1",
+      "link": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+      "source": "Transformers",
+      "category": "AI",
+      "summary": "Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: Keep the Inkling 2 Loop message gates' down_proj out of quantization ( #51740 ) by @qgallouedec Move I…",
+      "ts": 1797003557,
+      "published": "2026-12-11T15:39:17+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Can AI Pass a Data Science Interview but Fail the Actual Job?",
+      "link": "https://www.kdnuggets.com/can-ai-pass-a-data-science-interview-but-fail-the-actual-job",
+      "source": "KDnuggets",
+      "category": "DataScience",
+      "summary": "We tested how AI handles clear questions and ambiguous business requests.",
+      "ts": 1797001200,
+      "published": "2026-12-11T15:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Easing power grid congestion",
+      "link": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "source": "DeepMind",
+      "category": "AI",
+      "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+      "ts": 1797001174,
+      "published": "2026-12-11T14:59:34+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Why haven’t they settled the question of saltatory growth? Here’s some research that someone should do:",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/11/why-havent-they-settled-the-question-of-saltatory-growth/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Alyse S. writes: Thank you for posting about saltation in human height patterns. I don’t understand why this isn’t a confirmed and data-backed issue yet (and also, of course it isn’t). My daughter grew visibly this week…",
+      "ts": 1797000786,
+      "published": "2026-12-11T14:53:06+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "link": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’re open-sourcing it as a reference implementation and sharin…",
+      "ts": 1796997600,
+      "published": "2026-12-11T14:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Google's New AI Image Tool Can Edit One Object at a Time",
+      "link": "https://realpython.com/ai-news-weekly-2026-12-11/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Real Python's weekly AI news for December 5–11, 2026, explained in plain language: Precise Image Edits, a Booby-Trapped Add-On, and Crypto Cracks.",
+      "ts": 1796997600,
+      "published": "2026-12-11T14:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "DuckDB Scales vs. Athena v3 on 316 GB of TPC-DS Parquet, Tested",
+      "link": "https://towardsdatascience.com/duckdb-scales-vs-athena-v3-on-316-gb-of-tpc-ds-parquet-tested/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "A reproducible PowerShell harness compares the DuckDB-powered Athena preview with Athena v3 on a dedicated 16-DPU reservation across 1,837 Parquet files. The post DuckDB Scales vs. Athena v3 on 316 GB of TPC-DS Parquet,…",
+      "ts": 1796997600,
+      "published": "2026-12-11T14:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "See Inside an LLM: Visualize Mixture-of-Experts Routing with Python",
+      "link": "https://www.kdnuggets.com/see-inside-an-llm-visualize-mixture-of-experts-routing-with-python",
+      "source": "KDnuggets",
+      "category": "AI",
+      "summary": "Learn how to use Python, MoE Lightup, and OLMoE to explore interactive animations of token routing, expert activation, and batch processing inside large language models.",
+      "ts": 1796994000,
+      "published": "2026-12-11T13:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
     {
       "title": "GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security",
       "link": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
@@ -41,6 +221,16 @@
       "ts": 1796990400,
       "published": "2026-12-11T12:00:00+00:00",
       "collected_at": "2026-12-11T21:07:09+09:00"
+    },
+    {
+      "title": "Quiz: Linear Regression in Python",
+      "link": "https://realpython.com/quizzes/linear-regression-in-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "In this quiz, you'll test your knowledge of linear regression in Python. Linear regression is one of the fundamental statistical and machine learning techniques, and Python is a popular choice for machine learning.",
+      "ts": 1796990400,
+      "published": "2026-12-11T12:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
     },
     {
       "title": "Presentation: Not Just I/O: Using Async/Await for Computational Scheduling",
@@ -141,6 +331,36 @@
       "ts": 1796947200,
       "published": "2026-12-11T00:00:00+00:00",
       "collected_at": "2026-12-11T21:07:09+09:00"
+    },
+    {
+      "title": "Hibernate 8.0.0.CR3",
+      "link": "https://in.relation.to/2026/12/11/orm-80-cr3/",
+      "source": "Hibernate",
+      "category": "Java",
+      "summary": "Table of Contents Temporal entities and the audit log Graph-based action queue And more…​ Hibernate ORM 8.0.0.CR3 is the third candidate release of the 8.0 series. It is almost entirely bug fixes, concentrated in the ar…",
+      "ts": 1796947200,
+      "published": "2026-12-11T00:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "link": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+      "ts": 1796947200,
+      "published": "2026-12-11T00:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
+    },
+    {
+      "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+      "link": "https://huggingface.co/blog/training-swarms-part-2",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1796947200,
+      "published": "2026-12-11T00:00:00+00:00",
+      "collected_at": "2026-12-12T07:05:32+09:00"
     },
     {
       "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
@@ -13361,286 +13581,6 @@
       "ts": 1794435593,
       "published": "2026-11-11T22:19:53+00:00",
       "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "Gemini Decisions API",
-      "link": "https://simonwillison.net/2026/Nov/11/gemini-decisions-api/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Gemini Decisions API Google join Jev and OpenAI in the decision model category with \"Gemini Decision 1\". This new model API is almost identical to Jev: it supports the same three types of questions (yes/no, choice, and…",
-      "ts": 1794434605,
-      "published": "2026-11-11T22:03:25+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "United Airlines bans AI agents from booking flights on behalf of travelers",
-      "link": "https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/ Comments URL: https://news.ycombinator.com/item?id=50458900 Points: 342 # Comments: 325",
-      "ts": 1794432275,
-      "published": "2026-11-11T21:24:35+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "aws-emulator",
-      "link": "https://simonwillison.net/2026/Nov/11/aws-emulator/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "aws-emulator Finally, an official emulator from AWS to run tests against a local clone of their many different services without having to provision a paid API key to do so. It's written in Rust by a huge swarm of agents…",
-      "ts": 1794431910,
-      "published": "2026-11-11T21:18:30+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "Browse tools.simonwillison.net by tag",
-      "link": "https://simonwillison.net/2026/Nov/11/tools-tags/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Browse tools.simonwillison.net by tag I've been wanting a better way to browse my collection of vibe-coded tools (244 and counting) for a while. I had a few Fable 5.2 credits left over before my weekly reset so I set it…",
-      "ts": 1794422570,
-      "published": "2026-11-11T18:42:50+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "Where Does Abacus.AI’s Smaug Model Improve Performance the Most?",
-      "link": "https://www.kdnuggets.com/2026/11/abacus/where-does-abacus-ais-smaug-model-improve-performance-the-most",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Abacus.AI applied the same fine-tuning recipe to three very different open-weight models. The gains landed in completely different places & that tells you more than any single benchmark score.",
-      "ts": 1794420046,
-      "published": "2026-11-11T18:00:46+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Gemini Decisions API: Fast, calibrated multimodal decisions",
-      "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Meet the Gemini Decisions API, powered by our state-of-the-art model Gemini Decision for fast, calibrated multimodal decisions.",
-      "ts": 1794420000,
-      "published": "2026-11-11T18:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "Grok Build coding agent leaks oodles of confidential info",
-      "link": "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/ Comments URL: https://news.ycombinator.com/item?id=50456277 Points: 11 # Commen…",
-      "ts": 1794419603,
-      "published": "2026-11-11T17:53:23+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "llm 0.37.2",
-      "link": "https://simonwillison.net/2026/Nov/11/llm/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: llm 0.37.2 Fixes a security issue reported by Daniel de Araujo in GHSA-v9h7-jj4g-f862 and GHSA-r639-rr7r-x72w . LLM has a mechanism called extra-openai-models.yaml - now managed by the new-in-0.37 llm openai en…",
-      "ts": 1794417592,
-      "published": "2026-11-11T17:19:52+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "Launch HN: Pomerado (YC F26) – Turn any website into an MCP for agents",
-      "link": "https://news.ycombinator.com/item?id=50455811",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Hi HN, we’re Alan and Akshay from Pomerado ( https://pomerado.ai/ ). We connect your agents to any website by turning sites into deterministic, self-healing APIs in minutes, fully self-serve. Agents are no longer limite…",
-      "ts": 1794417116,
-      "published": "2026-11-11T17:11:56+00:00",
-      "collected_at": "2026-11-12T10:23:01+09:00"
-    },
-    {
-      "title": "Intelligent Delivery: Making Every Unit of Compute Serve Better Ads",
-      "link": "https://engineering.fb.com/2026/11/11/ml-applications/intelligent-delivery-serve-better-ads/",
-      "source": "Meta Engineering",
-      "category": "Architecture",
-      "summary": "Ads ranking models are growing toward LLM scale faster than the hardware to run them can keep up. An extra unit of compute has more impact on some ad requests, models, and chips than on others. The challenge is deciding…",
-      "ts": 1794416438,
-      "published": "2026-11-11T17:00:38+00:00",
-      "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "GitHub Makes Agentic Workflows Generally Available with Isolation and Budget Controls",
-      "link": "https://www.infoq.com/news/2026/11/github-agentic-workflows-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "GitHub Agentic Workflows is generally available, running coding agents in GitHub Actions with read-only defaults and separately scoped write jobs. Those protections do not cover direct write permissions or custom jobs,…",
-      "ts": 1794416400,
-      "published": "2026-11-11T17:00:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Node.js 26.13.1 (LTS)",
-      "link": "https://nodejs.org/en/blog/release/v26.13.1",
-      "source": "Node.js Blog",
-      "category": "Node",
-      "summary": "",
-      "ts": 1794415520,
-      "published": "2026-11-11T16:45:20+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Node.js 24.22.3 (LTS)",
-      "link": "https://nodejs.org/en/blog/release/v24.22.3",
-      "source": "Node.js Blog",
-      "category": "Node",
-      "summary": "",
-      "ts": 1794415511,
-      "published": "2026-11-11T16:45:11+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Node.js 22.23.5 (LTS)",
-      "link": "https://nodejs.org/en/blog/release/v22.23.5",
-      "source": "Node.js Blog",
-      "category": "Node",
-      "summary": "",
-      "ts": 1794415498,
-      "published": "2026-11-11T16:44:58+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "“Are You Sure?” Flipped Qwen2.5-1.5B’s Right Answer 2 Times in 3",
-      "link": "https://towardsdatascience.com/are-you-sure-flipped-qwen25-15bs-right-answer-2-times-in-3/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Three small open models, 150 MMLU questions each, five pushback styles: “That’s wrong” did more damage, and naming a wrong option was close to fatal. The post “Are You Sure?” Flipped Qwen2.5-1.5B’s Right Answer 2 Times…",
-      "ts": 1794414600,
-      "published": "2026-11-11T16:30:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Try Tabletop: Customizable, collaborative spaces for groups to plan, play and do more together.",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/google-labs/tabletop/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Tabletop is a new Google Labs experiment for group collaboration. Build interactive itineraries, polls, and brackets with your team. Join the waitlist.",
-      "ts": 1794412800,
-      "published": "2026-11-11T16:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "Tests as data: ensuring AI-generated code does what we want",
-      "link": "https://martinfowler.com/articles/tests-as-data.html",
-      "source": "Martin Fowler",
-      "category": "Architecture",
-      "summary": "Automated testing in the age of AI coding assistants is problematic: when AI agents write both production and test code, developers risk losing the assurance that automated tests protect against functional errors. Matte…",
-      "ts": 1794410220,
-      "published": "2026-11-11T15:17:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Anthropic's IPO roadshow video",
-      "link": "https://simonwillison.net/2026/Nov/11/anthropic-ipo-roadshow/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Anthropic's IPO roadshow video Anthropic kicked off their IPO roadshow yesterday, and their roadshow video has some previously unreleased information about how their business works. The section on \"Approach to compute\"…",
-      "ts": 1794409919,
-      "published": "2026-11-11T15:11:59+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
-      "link": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "Predicting how DNA sequences and their variations impact specific human cell types and disease.",
-      "ts": 1794409215,
-      "published": "2026-11-11T15:00:15+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "What Senior Data Science Job Postings Actually Ask for in 2026",
-      "link": "https://www.kdnuggets.com/what-senior-data-science-job-postings-actually-ask-for-in-2026",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "A data-backed breakdown of the skills, credentials, and capabilities that hiring managers are screening for in senior roles right now.",
-      "ts": 1794409200,
-      "published": "2026-11-11T15:00:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "AI Assistant vs. Copilot vs. Agent, and When to Use Each",
-      "link": "https://towardsdatascience.com/ai-assistant-vs-copilot-vs-agent-and-when-to-use-each/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "A palace-hotel wedding week shows where assistants, copilots, agents, and orchestration fit, and why Gartner expects 40%+ of agentic AI projects to be cancelled. The post AI Assistant vs. Copilot vs. Agent, and When to…",
-      "ts": 1794409200,
-      "published": "2026-11-11T15:00:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "JioHotstar Benchmarks Knowledge Bases for AI Coding Agents",
-      "link": "https://www.infoq.com/news/2026/11/jiohotstar-codingagent-retrieval/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "JioHotstar evaluated 6 approaches to code retrieval for AI coding agents using SWE, CodeScale Bench, and an internal question-answering harness. Structural search performed well on concrete tasks, while semantic retriev…",
-      "ts": 1794407280,
-      "published": "2026-11-11T14:28:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "JioHotstar Benchmarks Knowledge Bases for AI Coding Agents",
-      "link": "https://www.infoq.com/news/2026/11/jiohotstar-codingagent-retrieval/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "JioHotstar evaluated 6 approaches to code retrieval for AI coding agents using SWE, CodeScale Bench, and an internal question-answering harness. Structural search performed well on concrete tasks, while semantic retriev…",
-      "ts": 1794407280,
-      "published": "2026-11-11T14:28:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Choosing QuePaxa, an unusual consensus algorithm",
-      "link": "https://blog.cloudflare.com/choosing-quepaxa/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "Cloudflare is building an experimental consensus service using a never-before-deployed consensus algorithm, QuePaxa. In this post we explain how QuePaxa works and why we chose it.",
-      "ts": 1794407086,
-      "published": "2026-11-11T14:24:46+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "The challenge of truly probabilistic programming",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/11/the-challenge-of-truly-probabilistic-programming/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "Many years ago, Jouni and I wrote an unpublished paper called Fully Bayesian Computing: A fully Bayesian computing environment calls for the possibility of defining vector and array objects that may contain both random…",
-      "ts": 1794406592,
-      "published": "2026-11-11T14:16:32+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "Python HTTPX: Making HTTP Requests With HTTPX2",
-      "link": "https://realpython.com/python-httpx/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Learn how to use Python HTTPX (now HTTPX2) to make HTTP requests, send async calls, set safe timeouts, stream large downloads, and enable HTTP/2.",
-      "ts": 1794405600,
-      "published": "2026-11-11T14:00:00+00:00",
-      "collected_at": "2026-11-12T03:30:46+09:00"
-    },
-    {
-      "title": "How to Use Apple's fm CLI to Run On-Device LLMs From Python",
-      "link": "https://towardsdatascience.com/how-to-use-apples-fm-cli-to-run-on-device-llms-from-python/",
-      "source": "Towards Data Science",
-      "category": "AI",
-      "summary": "A Sate Padang vision test and a Malaysia capital question show why the free, private model needs grounding and validation before it leaves prototyping. The post How to Use Apple's fm CLI to Run On-Device LLMs From Pytho…",
-      "ts": 1794403800,
-      "published": "2026-11-11T13:30:00+00:00",
-      "collected_at": "2026-11-11T22:57:59+09:00"
-    },
-    {
-      "title": "9 Key LLM Inference Metrics Explained in 5 Minutes",
-      "link": "https://www.kdnuggets.com/9-key-llm-inference-metrics-explained-in-5-minutes",
-      "source": "KDnuggets",
-      "category": "AI",
-      "summary": "Learn how to measure LLM inference performance using key metrics and formulas for latency, token generation speed, and system load.",
-      "ts": 1794402000,
-      "published": "2026-11-11T13:00:00+00:00",
-      "collected_at": "2026-11-11T22:57:59+09:00"
     }
   ]
 }
