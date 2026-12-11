@@ -1,78 +1,69 @@
 {
-  "updated": "2026-12-10T22:10:30Z",
-  "summary": "Spring에서는 Spring Tools의 live information 모드가 JMX 원격 코드 실행에 노출되는 CVE-2026-123885가 공개되어 5.5.0/2.5.0으로 수정되었고, Spring Vault 4.1에는 인증서 자동 발급·갱신 API가 추가되었습니다. Anthropic은 Messages API의 비동기 도구를 정식 출시하고, 아티팩트 공유 페이지 Explore와 Claude Enterprise의 Microsoft Purview 레이블 차단을 발표했습니다. Hugging Face는 모델 옆에 OCI 이미지를 두는 Container Repos를 도입했습니다. Cloudflare의 4천만 Git 저장소 확장기와 Quarkus 4 HTTP/3 실측도 함께 다룹니다.",
+  "updated": "2026-12-11T22:05:13Z",
+  "summary": "Java에서는 TornadoVM 8.0.0이 자체 컴파일러로 Leyden AOT 캐시와 Native Image를 지원해 GPU Java 기동 시간을 절반으로 줄였습니다. AI에서는 Anthropic이 위험 평가 등급을 올리고 차기 모델 사전학습을 2027년 1월로 미뤘으며, GitLab 19.6은 MCP 도구 권한과 감사 로그를 도입했습니다. Agents에서는 패치 없이 공개된 orjson 취약점, Claude Duet의 정식 확대, MCP 레퍼런스 서버의 보안 수정을 다룹니다. Architecture에서는 LinkedIn의 50만 대 베어메탈 Kubernetes 운영 사례를 소개합니다.",
   "highlights": [
     {
       "category": "Java",
-      "title": "Putting HTTP/3 in Quarkus 4 to the Test",
-      "link": "https://foojay.io/today/putting-http3-in-quarkus-4-to-the-test/",
+      "title": "Fast Start-up for GPU Java: TornadoVM v8.0.0 with Project Leyden and GraalVM Native Image",
+      "link": "https://foojay.io/today/fast-start-up-for-gpu-java-tornadovm-leyden-graalvm-native-image/",
       "source": "Foojay",
-      "headline": "Quarkus 4.0.1 HTTP/3 실측, 손실 네트워크선 아직 불안",
-      "summary": "Quarkus 4.0.1의 실험적 quarkus-http3 확장을 HTTP/1.1·HTTP/2와 지연, 처리량, 헤더 압축 기준으로 비교한 실측 글입니다. 패킷 손실이 있는 네트워크에서는 아직 운영에 쓰기 어렵다는 결론입니다.",
-      "detail": "quarkus-http3 확장은 Quarkus 4.0.1에서 실험 단계이며 Vert.x 5.2.3, Netty 4.2.20, Rust 기반 quiche 위에서 동작합니다. 하나의 HTTPS 포트(기본 8443)로 TCP의 HTTP/1.1·HTTP/2와 UDP의 HTTP/3를 함께 서비스하고, TLS 1.3이 필수입니다. 설정은 quarkus.http3.enabled, quarkus.http3.alt-svc 등이며 REST 클라이언트는 quarkus.rest-client.<configKey>.http3=true로 켜고 TCP로 폴백하지 않습니다. 50ms RTT 콜드 연결에서 첫 바이트까지 세 프로토콜 모두 약 3.2 RTT(159ms)였고, 주소 검증을 NONE으로 끈 HTTP/3만 2.2 RTT(109ms)였습니다. 64타일 페이지 로드는 HTTP/1.1 718ms, HTTP/2 409ms, HTTP/3 418ms(NONE 372ms)였습니다. LAN 처리량은 HTTP/3가 약 10,381 req/s로 HTTP/2(8,318)보다 높았지만 WAN에서는 비슷했고, 손실 조건의 HTTP/3 실행은 모두 실패했습니다. Vert.x가 QPACK 동적 테이블을 끄기 때문에 헤더 절감률은 38.9%로 HTTP/2 HPACK의 97.9%에 크게 못 미칩니다. ALTSVC 프레임으로 HTTP/2 응답 헤더가 사라지는 버그(quarkusio/quarkus#58786), 타임아웃 시 요청이 끝나지 않는 HTTP/3 클라이언트, 유실된 end-of-stream 프레임을 재전송하지 않는 quiche 결함도 보고되었습니다."
-    },
-    {
-      "category": "Spring",
-      "title": "cve-2026-123885 - HIGH - CVE-2026-123885: live information startup mode is vulnerable for remote code execution",
-      "link": "https://spring.io/security/cve-2026-123885",
-      "source": "Spring Security",
-      "headline": "Spring Tools 라이브 정보 모드 JMX 원격 코드 실행 취약점",
-      "summary": "Spring Tools의 live information 모드로 Spring Boot 앱을 실행하면 JMX를 통한 원격 코드 실행에 노출되는 HIGH 등급 취약점 CVE-2026-123885가 공개되었습니다. Eclipse용 5.5.0과 VS Code·Cursor·Theia용 2.5.0에서 수정되었습니다.",
-      "detail": "2026년 12월 9일 공개된 CVE-2026-123885는 IDE에서 live information 모드를 켜고 Spring Boot 애플리케이션을 시작하면 실행 중인 애플리케이션이 JMX 기반 원격 코드 실행에 취약해지는 문제입니다. 영향 범위는 Eclipse, Visual Studio Code, Theia, Cursor의 live information 기능이며, 최근 추가된 Claude Code용 확장은 해당하지 않습니다. 영향 버전은 Spring Tools for Eclipse 5.4.1 이하, VS Code/Cursor/Theia용 2.4.1 이하이고, 지원이 끝난 버전 5 이전 전체도 포함됩니다. 수정 버전은 Eclipse 5.5.0, VS Code/Cursor/Theia 2.5.0이며 업그레이드 후 추가 조치는 필요 없습니다. 패치하지 못한 환경에서는 IDE에서 Spring Boot 앱을 실행할 때 live information을 꺼야 합니다. CVSS 3.1 벡터는 AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H입니다. 같은 날 나온 Spring Tools 5.5.0은 이 수정 외에도 Logical Structure 뷰의 의존성 요소·에이전트 변경 표시, Claude Code 플러그인 개선과 Codex·Copilot CLI·OpenCode 변형 지원, Eclipse 2026-12 기반 배포판을 담았고, 다음 5.6.0은 2027년 3월 중순 예정입니다."
-    },
-    {
-      "category": "Spring",
-      "title": "Managed Certificates with Spring Vault",
-      "link": "https://spring.io/blog/2026/12/10/vault-managed-certificates",
-      "source": "Spring Blog",
-      "headline": "Spring Vault 4.1, 인증서 발급·자동 갱신 API 추가",
-      "summary": "Spring Vault 4.1과 Spring Cloud Vault 5.1에 Vault PKI 인증서를 발급하고 만료 전에 자동 교체하는 ManagedCertificate API와 SSL 번들 설정이 추가되었습니다. PEM 처리나 keytool 없이 서버 인증서와 mTLS를 구성할 수 있습니다.",
-      "detail": "기존 Spring Vault는 VaultCertificateRequest와 pkiOperations.issueCertificate(...)로 CertificateBundle을 받아 KeyStore를 만드는 수준이었습니다. 새 ManagedCertificate는 인증서 요청, Vault 역할, 이를 사용하는 코드를 묶으며 서버·클라이언트 인증서용 issue(...)와 신뢰 앵커용 trust(...) 팩토리를 제공합니다. CertificateContainer가 인증서를 요청하고 갱신을 스케줄링합니다. Spring Cloud Vault는 이를 기반으로 Spring Boot SslBundleRegistry에 번들을 등록하는 레지스트라를 제공합니다. spring.cloud.vault.ssl.bundle.<name>에 role-name과 common-name을 지정하고 server.ssl.bundle에 그 이름을 넣으면 서버 인증서가 적용되며, spring.cloud.vault.ssl.trust-bundle.<name>은 issuer를 받아 spring.http.clients.ssl.bundle에서 참조할 수 있습니다. 시작 시 Vault가 역할로 인증서를 발급하고, spring.cloud.vault.ssl.lifecycle.expiry-threshold로 정한 시점에 만료 전 갱신합니다. mTLS에서는 client 역할 번들의 CA 체인을 신뢰 자료로 쓰고 서버는 server.ssl.client-auth: need를 설정하며, Spring Security X.509 지원이 클라이언트 인증서 CN을 사용자로 매핑합니다. 예제는 spring-cloud-vault-config-samples 저장소에 있습니다."
+      "headline": "TornadoVM 8.0.0, Leyden·Native Image 지원",
+      "summary": "TornadoVM v8.0.0이 내장 Graal 컴파일러를 자체 컴파일러 TC로 교체해 JVMCI 없이 Project Leyden AOT 캐시와 GraalVM Native Image를 지원합니다. 작은 CUDA 프로그램의 기동 시간이 약 0.6초에서 0.3초로 줄었습니다.",
+      "detail": "TornadoVM v8.0.0의 핵심 변화는 벤더링하던 Graal 컴파일러를 순수 Java로 작성한 자체 컴파일러 TC로 바꾼 것입니다. TC는 JVMCI가 필요 없으므로 애플리케이션을 Leyden AOT 캐시에서 시작하거나 Native Image 단일 실행 파일로 배포할 수 있습니다. 커널은 여전히 실행 시점에 실제 인자에 맞춰 특수화되며, 줄어드는 것은 기동 오버헤드입니다. 실행용 argfile은 JVMCI 플래그 약 75줄에서 십여 줄로 줄었습니다. RTX 4090에서 saxpy(2^20 float) 기준으로 JDK 21 argfile 실행은 652ms, AppCDS와 CUDA 백엔드만 로드하면 405ms였고, JDK 25·26·27-ea에 Leyden AOT 캐시를 쓰면 310·309·301ms였습니다. Native Image(GraalVM CE for JDK 25)는 324ms, 실행 파일 32MB, 빌드 약 16초·최대 2.5GB였습니다. TC의 커널 컴파일 시간은 JVM 약 30ms, Leyden 캐시 약 11ms, Native Image 1ms 미만입니다. 사용하지 않는 OpenCL 백엔드는 CUDA 실행에서 약 170ms를 소비했으며 -Dtornado.enabled.backends로 약 150ms를 줄일 수 있습니다. Leyden·Native Image는 jdk22plus SDK(JDK 25+)가 필요하고, jdk21 SDK는 FFM이 프리뷰라 AppCDS만 지원합니다. tornado --aotCache, tornado-native-image, tc emit 같은 도구가 추가됐으며, Native Image는 아직 JNI 기반 라이브러리(cuDNN 등)와 Windows를 지원하지 않습니다. 이후 8.1.0에서는 백엔드를 처음 필요할 때 생성해 플래그 없이도 같은 절감을 얻습니다."
     },
     {
       "category": "AI",
-      "title": "Anthropic announces Explore, a Claude artifacts app store",
-      "link": "https://claude.com/resources/articles/explore-artifacts",
-      "source": "Hacker News",
-      "headline": "Anthropic, Claude 아티팩트 공유 페이지 Explore 베타",
-      "summary": "Anthropic이 동료나 공개 크리에이터가 공유한 Claude 아티팩트를 찾아보고 복사해 고쳐 쓰는 Explore를 웹과 데스크톱에서 베타로 공개했습니다. Team은 기본으로 켜지고 Enterprise는 소유자가 켜야 합니다.",
-      "detail": "Explore는 대시보드나 가격 계산기처럼 Claude에게 설명해 만든 아티팩트를 조직 안에서, 또는 공개 페이지에서 찾아 쓰는 공간입니다. Team과 Enterprise 조직은 각자의 Explore 페이지를 가지며, Team은 기본 활성화, Enterprise는 소유자가 켤 때까지 비활성 상태입니다. HIPAA-ready 조직에는 아직 제공되지 않고, 공개 페이지와 공개 프로필은 EU·영국에서 이용할 수 없습니다. 사용자는 \"Make your own\"으로 개인 사본을 만든 뒤 Claude에게 수정을 요청하며, 사본에는 원본의 파일과 본인이 볼 수 있는 저장 데이터가 포함될 수 있습니다. 공유하려면 \"Show on Explore\"를 켜고, 관리자는 신입 사원용처럼 특정 아티팩트를 상단에 고정할 수 있습니다. Explore에는 이미 열람 권한이 있는 아티팩트만 표시됩니다. Ultra 사용자는 변경할 수 없는 사용자 이름을 받아 프로필을 공개할 수 있지만 Team·Enterprise 프로필은 공개할 수 없습니다. 공개 페이지는 로그인 없이 볼 수 있고 공개 페이지에서 만든 사본에는 저장 데이터가 빠집니다. 사례로 Klaviyo 팀이 올해 BFCM 추적 대시보드 등 7,000개 넘는 아티팩트를 만들었다고 소개했습니다."
+      "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "link": "https://www.anthropic.com/news/risk-report-updates",
+      "source": "Anthropic",
+      "headline": "Anthropic, 위험 평가 상향·차기 사전학습 연기",
+      "summary": "Anthropic이 8월 Risk Report를 갱신해 정렬 실패로 인한 재앙적 위험을 '매우 낮음'에서 '낮음'으로, AI R&D 위험을 '낮음'에서 '불확실'로 올렸습니다. 차기 프런티어 모델의 사전학습은 2027년 1월까지 연기됩니다.",
+      "detail": "Anthropic은 2026년 12월 10일 8월 Risk Report에 대한 두 가지 업데이트를 발표했습니다. 정렬 측면에서는 재앙적 오정렬 위험 등급을 '매우 낮음'에서 '낮음'으로 올렸습니다. 내부 사고나 관찰된 오정렬 행동 때문이 아니라, 현재 최고 모델인 'Model 7'의 역량이 크게 높아져 확신 있는 평가가 어려워졌기 때문이라고 설명합니다. AI R&D 측면에서는 위험을 '낮음'에서 '불확실'로 바꿨으며, 핵심 이유로 어떤 프런티어 개발사도 가장 정교한 공격자의 모델 가중치 탈취를 막을 만큼의 보안을 갖추지 못했다는 점을 들었습니다. AI R&D가 완전 자동화되지는 않았지만 모델이 프로덕션에 바로 쓸 수 있는 수준의 엔드투엔드 개선을 만든 사례가 있었다고 밝혔습니다. 완화책으로 차기 프런티어 모델의 사전학습을 보안·정렬 작업을 위해 2027년 1월까지 연기하고(추가 연기 가능), 새 프런티어 모델을 역량 연구에 쓰기 전 14일 대기 기간을 시험합니다. 향후 모델은 사전학습과 외부 배포 전에 위험 평가를 받으며, 더 강력한 학습·배포에는 Responsible Scaling Officer의 승인이 필요합니다. 최고 성능 모델의 학습·실행에는 고도로 제한된 컴퓨트 클러스터를 의무화했습니다. 다음 전체 Risk Report는 수개월 내 공개될 예정입니다."
     },
     {
       "category": "AI",
-      "title": "Hugging Face Introduces Container Repos to Host OCI Images Alongside Models",
-      "link": "https://www.infoq.com/news/2026/12/huggingface-container-repos/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "title": "GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security",
+      "link": "https://www.infoq.com/news/2026/12/gitlab-19-6-ai-governance/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "source": "InfoQ AI/ML",
-      "headline": "Hugging Face, 모델 옆에 OCI 이미지 저장소 도입",
-      "summary": "Hugging Face Hub에 Docker 등 OCI 컨테이너 이미지를 모델·데이터셋과 함께 호스팅하는 Container Repos가 추가되었습니다. Xet 백엔드의 청크 단위 중복 제거로 바뀐 부분만 전송하는 것이 특징입니다.",
-      "detail": "새 저장소 유형인 Container Repos는 cr.hf.co 레지스트리에서 제공되며 Hugging Face의 Xet 백엔드에 저장됩니다. 계정 또는 조직 설정에서 켜야 하며, 모델·데이터셋·Spaces와 같은 멤버, 역할, 공개 범위, User Access Token을 공유하고 조직의 Hub 저장 용량에 합산됩니다. Docker, Podman, containerd, Kubernetes, Helm, cosign, ORAS 등 모든 OCI 클라이언트로 push·pull할 수 있고 멀티 아키텍처 이미지와 서명·SBOM 같은 referrer도 지원합니다. GitHub Actions는 trusted publisher와 OIDC로 장기 토큰 없이 인증할 수 있습니다. 권장 클라이언트 hf containers(hf extensions install hf-containers)는 레이어를 비압축으로 저장해 변경된 청크만 올리며, 2GB 레이어에서 100MB 의존성만 바뀌면 docker push는 전체를 다시 올리지만 hf containers는 약 100MB만 전송할 수 있습니다. SGLang 이미지 pull은 hf containers로 66.5초, Docker Hub에서 121.2초였습니다. 대신 비압축 레이어는 docker push와 다이제스트가 달라지고 저장 용량을 더 쓰며, 다이제스트 고정이나 서명이 필요하면 --preserve-digests를 써야 합니다. 요구 사항은 containerd 이미지 스토어를 쓰는 Linux·macOS Docker입니다."
+      "headline": "GitLab 19.6, MCP 도구 권한·감사 로그 도입",
+      "summary": "GitLab 19.6이 Agentic Chat의 /goal 명령, 워크스페이스 서브에이전트 정식 출시, MCP 서버 감사 이벤트와 도구별 허용 정책을 추가했습니다.",
+      "detail": "InfoQ가 정리한 GitLab 19.6(11월 19일 릴리스)의 에이전트 개발 기능은 다음과 같습니다. Agentic Chat에 /goal 명령이 추가되어 에이전트가 장기 목표를 향해 커밋·푸시·머지 리퀘스트 생성까지 수행합니다. 린트나 테스트 분석처럼 위임된 작업을 자체 지침과 제한된 도구로 처리하는 워크스페이스 서브에이전트가 정식 출시됐습니다. 예약 자동화(베타)는 15분 간격부터 월 단위까지 워크플로를 실행하며, 각 실행은 범위가 제한된 역할의 전용 서비스 계정으로 동작합니다. Code Review Flow는 머지 리퀘스트를 승인하거나 변경을 요청할 수 있지만 필수 사람 승인을 대체하지 않습니다. 거버넌스 측면에서는 GitLab MCP 서버를 통한 행위가 감사 이벤트로 기록되어 에이전트와 사람의 활동이 구분되며, 관리자는 MCP 도구마다 Always Allow·Always Ask·Always Deny를 클라이언트와 무관하게 지정할 수 있습니다(베타, Premium·Ultimate). 보안 자동화로는 SAST·시크릿 탐지·의존성 스캔의 자동 분류·수정 프로필, 머지 리퀘스트 악성코드 탐지 정책, 유출된 개인 액세스 토큰의 Duo 자동 교체, Advanced SAST의 Rust 지원이 추가됐습니다. Rapid Diffs는 첫 변경 파일 표시 시간을 4.5초에서 1.5초로 줄였고, GitLab Runner는 HTTP/2를 지원합니다."
     },
     {
       "category": "Agents",
-      "title": "Keep agents working while they wait for tools",
-      "link": "https://claude.com/resources/articles/async-tools",
-      "source": "Claude Blog",
-      "headline": "Claude API 비동기 도구 정식 출시, 결과 대기 중 작업 계속",
-      "summary": "Claude가 도구 결과를 기다리지 않고 다른 작업을 이어가다 결과가 도착하면 처리하는 비동기 도구가 Messages API에서 정식 출시되었습니다. Claude Managed Agents에서는 공개 베타입니다.",
-      "detail": "기본 동작에서 Claude는 각 도구 호출의 결과를 받을 때까지 기다립니다. 비동기 도구를 쓰면 애플리케이션이 결과가 나중에 온다고 알리고, Claude는 그동안 다른 작업을 진행하다가 결과가 전달되면 이어서 처리합니다(예: 테스트 실패 원인 조사). 기존 도구 정의는 그대로 두고 호출마다 어떤 결과를 나중에 보낼지 선택할 수 있습니다. 예시로 20분 걸리는 테스트 스위트를 돌리는 동안 Claude가 관련 없는 릴리스 노트를 작성하는 흐름이 제시되었습니다. 적합한 용도는 테스트 실행, 대용량 데이터 분석, 다수 문서 검색처럼 대기 시간 동안 Claude가 할 다른 일이 있는 경우입니다. Claude Opus 4.8 이상이 필요합니다. Messages API와 Managed Agents 모두 Claude Platform, Claude Platform on AWS, Anthropic이 관리하는 Google Cloud의 Claude Models에서 제공되고, Messages API만 Amazon Bedrock, Google 관리형 Google Cloud, Microsoft Foundry에서 제공됩니다. Managed Agents에서는 세션 생성 시 켜며, Claude와 서브에이전트가 도구 실행 중에도 일하고 사용자 메시지에 응답할 수 있습니다. 문서는 platform.claude.com의 tool-use/async-tools 페이지입니다."
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "link": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "source": "Simon Willison",
+      "headline": "orjson 치명적 취약점, 패치 없이 공개",
+      "summary": "Trail of Bits가 월 2억 2700만 회 다운로드되는 Python JSON 라이브러리 orjson의 치명적 취약점을 공개했지만 메인테이너가 패치를 내지 않았습니다. 신뢰할 수 없는 JSON을 orjson으로 파싱한다면 즉시 제거하거나 포크로 교체해야 합니다.",
+      "detail": "Simon Willison은 Trail of Bits가 12월 10일 공개한 orjson 취약점 보고를 소개했습니다. orjson은 Rust로 구현된 고성능 Python JSON 라이브러리로 PyPI 인기 순위 155위, 월 약 2억 2700만 회 다운로드되며 vLLM, AutoGPT, Streamlit, DSPy 등이 의존합니다. Trail of Bits는 치명적 취약점을 찾았지만 \"were unable to get the maintainer to release a patched version\"이라고 밝혔고, 현재 수정 버전은 없습니다. 이 글에는 CVE 번호나 영향 버전, 기술적 세부 내용은 담겨 있지 않습니다. 권고 사항은 신뢰할 수 없는 출처의 JSON을 orjson으로 처리하는 경우 orjson을 완전히 제거하거나 Trail of Bits의 포크인 meteorjson으로 교체하는 것입니다. 직접 의존뿐 아니라 사용하는 라이브러리가 orjson에 전이적으로 의존하는지도 확인해야 합니다. LLM 서빙과 에이전트 스택에 널리 퍼진 의존성이므로 lockfile 점검이 필요합니다."
     },
     {
       "category": "Agents",
-      "title": "Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)",
-      "link": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+      "title": "Work has a new rhythm with Claude Duet",
+      "link": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
       "source": "Claude Blog",
-      "headline": "Claude Enterprise, Microsoft Purview 민감도 레이블 차단 지원",
-      "summary": "Claude Enterprise가 Microsoft Purview 민감도 레이블(MIP)을 지원해, 지정한 레이블의 파일과 메일을 Microsoft 365 커넥터와 Office 추가 기능에서 Claude가 열지 못하도록 막을 수 있게 되었습니다. 레이블 차단은 정식 기능이며 파일 검사 등은 베타입니다.",
-      "detail": "소유자는 차단할 레이블을 고르며, 하나의 목록이 Microsoft 365 커넥터와 Excel·PowerPoint·Word·Outlook용 Claude에 함께 적용됩니다. 커넥터로 차단된 파일이나 메일을 열려 하면 Claude는 내용 대신 안내를 받고, 추가 기능에서는 해당 문서에 Claude를 쓸 수 없다는 메시지가 표시됩니다. 레이블 차단은 Microsoft 365의 접근 권한 자체는 바꾸지 않습니다. 베타 기능으로 inference hooks를 통한 파일 검사가 추가되어, 채팅과 프로젝트에 첨부된 파일을 조직 자체 도구가 레이블이나 내용 기준으로 허용·거부할 수 있고 거부된 파일은 저장되거나 Claude에 전달되지 않습니다. Compliance API의 업로드 이벤트에는 Word·Excel·PowerPoint·PDF의 레이블 ID가 포함될 수 있어 SIEM에서 특정 레이블 알림을 걸 수 있습니다. 보안 센터는 Claude Enterprise에서 정식 제공되며 Admin API와 Compliance API로 커넥터 구성을 조회할 수 있습니다. 설정은 Organization settings에서 Microsoft Entra 테넌트를 연결하고 차단 레이블을 고르는 방식입니다. 기존 inference hook 고객은 파일 검사가 기본 꺼져 있고, 레이블 차단은 Microsoft가 보고하는 레이블에 의존해 모든 파일과 화면을 다루지는 않습니다."
+      "headline": "Claude Duet, 대기자 명단 없이 150개국 출시",
+      "summary": "Anthropic의 능동형 업무 에이전트 Claude Duet이 연구 프리뷰를 마치고 150개 이상 국가에서 대기자 명단 없이 제공됩니다.",
+      "detail": "Claude Duet은 이메일과 캘린더 등 연결된 도구를 지켜보다가 요청 없이 작업을 시작하고 각 앱에 초안을 준비하는 독립 앱 형태의 업무 에이전트이며, 전송 전에는 사용자 승인을 받습니다. 이번에 연구 프리뷰를 졸업해 Pro, Max, Ultra, Team 플랜 사용자가 iOS, Android, Mac, 웹(claude.ai/duet)에서 대기 없이 쓸 수 있습니다. EEA, 영국, 스위스는 아직 제외되며, Enterprise는 계정 팀을 통해 비공개 베타를 신청합니다. 별도 가격은 없고 Claude·Claude Code와 같은 사용량 한도를 공유하며 복잡한 작업일수록 더 많이 소모합니다. 기본 모델은 Claude Opus 5.5이고, 자체 클라우드 컴퓨터와 브라우저가 있어 사용자가 자리를 비워도 작업을 이어갑니다. 아침 브리핑, 긴급 항목 표시, 15,000개 이상의 커넥터·플러그인 연동, Claude Code 세션·프로젝트로의 메시지 전송, Mac에서의 옵트인 컴퓨터 사용을 지원합니다. 프리뷰보다 승인 요청 빈도는 줄었지만 결제·삭제 같은 고위험 행동 전에는 항상 확인을 받습니다. 브라우저 화면을 지켜보다 언제든 넘겨받을 수 있고, Tasks 탭과 기록·메모리 초기화 기능도 제공합니다."
+    },
+    {
+      "category": "Agents",
+      "title": "v2.8.0",
+      "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0",
+      "source": "MCP servers",
+      "headline": "MCP servers v2.8.0, 보안 권고 2건 수정",
+      "summary": "MCP 레퍼런스 서버 v2.8.0이 mcp-server-fetch와 server-filesystem의 보안 권고 두 건을 수정하고, mcp-server-git의 보안 모델을 '신뢰된 저장소' 기준으로 바꿨습니다.",
+      "detail": "이번 릴리스는 server-filesystem 2.4.3, mcp-server-fetch 2026.12.11, mcp-server-git 2026.12.11을 배포했습니다. mcp-server-fetch는 압축 응답에서 읽는 인코딩 바이트를 한도 대비 64KiB 이내로 제한해 GHSA-hv7x-73r7-c6pf를 해결했고, 페이지당 마감 시간을 최대 120초에서 60초로 줄였으며, 자식 프로세스 메모리 한도를 macOS·Windows에도 적용합니다. server-filesystem 2.4.3은 검증된 경로로 이름이 바뀐 읽기 전용 디렉터리에 쓰기를 거부해 GHSA-xchx-7969-4mm4를 해결했고, 동시 edit_file 호출의 편집 유실과 search_files의 2배 느려짐을 고쳤습니다. 주의할 변경은 mcp-server-git으로, 악성 저장소 대비 하드닝을 제거하고 저장소를 신뢰 대상으로 취급해 Git의 safe.directory 검사를 경계로 삼습니다. 대신 Git LFS·부분 클론을 지원하고 저장소에 설정된 필터·드라이버·훅을 실행하므로, 릴리스 노트는 업그레이드 전에 보안 모델을 읽으라고 안내합니다. git_merge·git_checkout에는 destructiveHint: true가 붙었습니다. 또한 2.4.3은 패키지 관리자에서 기존 날짜 버전(2025.x·2026.x)보다 낮게 정렬되므로 날짜 버전 사용자는 2.4.3을 명시적으로 설치해야 합니다. 저장소는 MCP TypeScript SDK 2.5.0으로 올라갔습니다."
     },
     {
       "category": "Architecture",
-      "title": "What we learned from scaling Git to 40 million repos in 3 months",
-      "link": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
-      "source": "Cloudflare",
-      "headline": "Cloudflare Artifacts, 90일 만에 Git 저장소 4천만 개로",
-      "summary": "Cloudflare가 저장소마다 Durable Object 하나를 두는 Git 서비스 Artifacts를 90일 만에 약 5배, 4천만 개 저장소로 확장한 과정과 설계를 공개했습니다. 스트리밍 설계와 엔진의 TypeScript 재작성이 핵심이었습니다.",
-      "detail": "Artifacts는 하루 50만 개 이상(최대 75만 개) 저장소가 생성되고 월 약 15억 건의 작업을 처리하며, 중앙 저장소 크기는 약 120KB입니다. 각 저장소는 SQLite가 내장된 단일 스레드 Durable Object로, 유휴 저장소는 저장 비용만 들고 저장소별 컴퓨트가 격리됩니다. 쓰기가 직렬화되므로 두 에이전트가 같은 브랜치를 동시에 갱신하면 하나만 성공하고, 별도 락 서비스가 필요 없습니다. 압축된 Git 객체를 SQLite에 그대로 두고 커밋·트리·히스토리 테이블을 함께 저장해, Git 클라이언트는 원본 객체를, API 읽기는 SQL 테이블을 사용합니다. readFile 등 API 읽기는 하루 3천만 건 이상, p50 약 42ms입니다. push는 packfile을 작은 배치로 SQLite에 스트리밍하며 검증 전까지 행을 숨겼다가 플래그만 바꿔 공개하므로 Durable Object의 128MB 메모리 한도가 저장소 크기가 아닌 단일 객체 크기에만 좌우됩니다. Zig로 작성해 약 100KB WebAssembly로 컴파일한 엔진 gitty는 스트리밍 중심의 TypeScript 엔진 gitty-js로 재작성되었고, 같은 테이블을 공유해 데이터 마이그레이션 없이 연산별 기능 플래그로 전환했습니다. 정식 출시 요금은 무료 1일 1,000회 작업·100MB, 유료는 월 10,000회 포함 후 1,000회당 0.15달러입니다."
+      "title": "LinkedIn Runs Self-Managed Kubernetes Across 500,000 Bare-Metal Servers",
+      "link": "https://www.infoq.com/news/2026/12/linkedin-kubernetes-bare-metal/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "headline": "LinkedIn, 베어메탈 50만 대에서 자체 K8s 운영",
+      "summary": "LinkedIn이 50만 대 이상의 베어메탈 서버에서 자체 관리형 Kubernetes를 운영하며, 노드 약 6,000개 규모의 클러스터와 유지보수 존 기반 롤아웃으로 플릿을 관리합니다.",
+      "detail": "LinkedIn은 기존 자체 컨테이너 런타임·스케줄러의 발전 비용이 커지자 무상태 서비스, 상태 저장 시스템, 배치, AI 워크로드 대부분을 Kubernetes로 옮겼습니다. QCon SF 발표 기준 약 500만 개 파드, 주당 11만 건 이상의 배포를 처리하며, 2,500만 CPU 코어 이상을 중앙에서 마이그레이션했습니다. 머신 계층에서는 Compute Broker가 머신을 풀에 할당하고 쿼터 원장이 할당·소비량을 추적합니다. 클러스터는 업스트림 권장치 5,000보다 큰 약 6,000노드 규모이며, 프로덕션 컨트롤 플레인은 Kubernetes 밖에서 고속 SSD와 32GiB etcd 백엔드 쿼터로 운영합니다. 애플리케이션은 LiDeployment·LiStatefulSet 커스텀 리소스를 쓰고, 상태 저장 파드는 Application Cluster Manager가 드레인 안전성을 확인합니다. 프로비저닝은 Cluster API 대신 자체 도구를 씁니다. 각 데이터센터를 20개 유지보수 존으로 나눠 한 존씩 롤아웃하므로 실패 시 영향은 데이터센터 용량의 약 5%로 제한됩니다. 그 결과 사람 개입 없이 30일 안에 전체 플릿을 패치하고, 준비된 머신은 2분 안에 풀에 합류합니다. 다음 단계로 멀티 클러스터 네이티브 플랫폼과 6,000노드 이상 클러스터를 시험하고 있습니다."
     }
   ]
 }
