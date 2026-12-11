@@ -1,7 +1,18 @@
 {
-  "updated": "2026-12-11T08:00:37+09:00",
-  "count": 156,
+  "updated": "2026-12-12T07:05:32+09:00",
+  "count": 157,
   "items": [
+    {
+      "ecosystem": "Python",
+      "source": "Python Security",
+      "title": "[CVE-2026-147483] http.client accepts responses with conflicting Content-Lengths, enabling response splitting",
+      "link": "https://mail.python.org/archives/list/security-announce@python.org/message/X3R3LMCLLUDSVPKLENUMK3S27M2NHJ3L/",
+      "published": "2026-12-11T14:51:15+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-147483"
+      ]
+    },
     {
       "ecosystem": "Node",
       "source": "Node.js Security",
