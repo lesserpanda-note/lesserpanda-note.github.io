@@ -48,6 +48,11 @@ EXCLUDE_CASES = [
     ("InfoQ Java", "Spring News Roundup: First Release Candidates of Boot, Framework, Data, Security, Modulith, AI", "", None),
     ("Latent Space", "The Revolution vs The Renaissance — Thariq Shihipar, OpenAI", "", None),  # 11-26
     ("Latent Space", "[One Million AI Engineer Special] How Stanford Teaches AI-Native Engineering — Mihail Eric, Monaco", "", None),
+    # #35 AC3 Byline Network product reviews out, its other tags and other feeds' [리뷰] in
+    ("Byline Network", "[리뷰] PS5 없이 PS5 게임을 즐기는 방법", "", "review"),  # 12-11
+    ("Byline Network", "[단독] 중소 금융사 60억원 해킹", "", None),
+    ("Byline Network", "뉴타닉스가 말하는 AI 토큰비", "", None),
+    ("Toss Tech", "[리뷰] 사내 코드 리뷰 문화", "", None),
     # AC5 patch bumps from library release feeds
     ("CrewAI", "1.15.45", "What's Changed Features Add ability to save HTML or markdown output as a PDF artifact.", "patch_bump"),  # 11-24
     ("Transformers", "Patch release v5.24.1", "Patch release v5.24.1 A patch to fix a bunch of stuff for vLLM", "patch_bump"),  # 11-25
@@ -102,6 +107,9 @@ EXCLUDE_CASES = [
 
 # (source, title) -> expected tier
 TIER_CASES = [
+    # #35 Korean words after a version are not release words: these are news, tier 2
+    ("Byline Network", "네이버, 하이퍼클로바X 2.0 공개", 2),
+    ("Byline Network", "토스, 3.0 베타 출시", 2),
     ("Spring Security", "cve-2026-59329 - LOW - Spring Security Reactive Authentication Timing Attack Enables Username Enumeration", 0),
     ("Node.js Security", "Wednesday, November 11, 2026 Security Releases", 0),  # security.json
     ("Node.js Blog", "Wednesday, November 11, 2026 Security Releases", 0),
@@ -227,6 +235,40 @@ def _check_cli_cases(node_day: list[dict]) -> tuple[int, int]:
                 if code != expected:
                     failed += 1
                     print(f"FAIL  {label}: exit {code}, expected {expected}")
+            # #35 AC4: check on data/digest.json also holds every highlight to a headline
+            path.write_text(json.dumps({**saved, "by_category": {"Node": node_day[1:]}}), encoding="utf-8")
+            long_headline = "Claude Enterprise, Microsoft Purview 민감도 레이블 차단 지원"
+            for label, updated, headline, expected in [
+                # 2026-12-13T15:00Z is 12-14 00:00 KST, the digest's day
+                ("check fails a digest highlight without a headline", "2026-12-13T15:00:00Z", None, 1),
+                ("check fails a digest headline over 40 characters", "2026-12-13T15:00:00Z", long_headline, 1),
+                ("check passes a digest headline of 40 characters", "2026-12-13T15:00:00Z",
+                 "Anthropic, Claude 아티팩트 공유 페이지 Explore 베타", 0),
+                ("check exempts a digest dated before HEADLINE_SINCE in KST", "2026-12-13T14:59:59Z", long_headline, 0),
+            ]:
+                total += 1
+                highlight = {**node_day[1], **({"headline": headline} if headline else {})}
+                (data / "digest.json").write_text(json.dumps({"updated": updated, "summary": "",
+                                                              "highlights": [highlight]}), encoding="utf-8")
+                code = _select.main(["check", "--candidates", str(path)])
+                if code != expected:
+                    failed += 1
+                    print(f"FAIL  {label}: exit {code}, expected {expected}")
+            # a backfill day from HEADLINE_SINCE on is held to it; the 11-12 cases above are not
+            (data / "digest.json").write_text(json.dumps({"updated": "2026-12-15T00:00:00Z", "summary": "",
+                                                          "highlights": []}), encoding="utf-8")
+            for label, headline, expected in [
+                ("check --date fails a backfill day without a headline", None, 1),
+                ("check --date passes a backfill day with a headline", "Node.js 22.23.5 보안 릴리스", 0),
+            ]:
+                total += 1
+                highlight = {**node_day[1], **({"headline": headline} if headline else {})}
+                (data / "archive.json").write_text(json.dumps({"digests": [
+                    {"date": "2026-12-14", "summary": "", "highlights": [highlight]}]}), encoding="utf-8")
+                code = _select.main(["check", "--candidates", str(path), "--date", "2026-12-14"])
+                if code != expected:
+                    failed += 1
+                    print(f"FAIL  {label}: exit {code}, expected {expected}")
         finally:
             _select.DATA = saved_data
     return failed, total
@@ -341,9 +383,30 @@ def backfill_cases() -> list[tuple[str, dict, bool]]:
     ]
 
 
+# #35 AC4 (headline, expect_violation): real 12-11 headlines of 50, 43 and 40 characters
+HEADLINE_CASES = [
+    ("Claude Enterprise, Microsoft Purview 민감도 레이블 차단 지원", True),
+    ("Cloudflare Artifacts, 90일 만에 Git 저장소 4천만 개로", True),
+    ("Anthropic, Claude 아티팩트 공유 페이지 Explore 베타", False),
+    ("Claude Tag, Slack에서 정식 출시", False),
+    ("", True),
+    ("   ", True),
+]
+
+
 def main() -> int:
     failed = 0
     total = 0
+    for headline, expected in HEADLINE_CASES:
+        total += 1
+        got = bool(_select.headline_violations([{**item("x", "t"), "headline": headline}]))
+        if got != expected:
+            failed += 1
+            print(f"FAIL  headline_violations({headline!r}) = {got}, expected {expected}")
+    total += 1
+    if not _select.headline_violations([item("x", "no headline field")]):
+        failed += 1
+        print("FAIL  headline_violations: a highlight without the field passes")
     for source, title, summary, expected in EXCLUDE_CASES:
         total += 1
         got = exclude_reason(item(source, title, summary=summary))
