@@ -107,6 +107,9 @@ EXCLUDE_CASES = [
 
 # (source, title) -> expected tier
 TIER_CASES = [
+    # #35 Korean words after a version are not release words: these are news, tier 2
+    ("Byline Network", "네이버, 하이퍼클로바X 2.0 공개", 2),
+    ("Byline Network", "토스, 3.0 베타 출시", 2),
     ("Spring Security", "cve-2026-59329 - LOW - Spring Security Reactive Authentication Timing Attack Enables Username Enumeration", 0),
     ("Node.js Security", "Wednesday, November 11, 2026 Security Releases", 0),  # security.json
     ("Node.js Blog", "Wednesday, November 11, 2026 Security Releases", 0),
