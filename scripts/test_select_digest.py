@@ -48,6 +48,11 @@ EXCLUDE_CASES = [
     ("InfoQ Java", "Spring News Roundup: First Release Candidates of Boot, Framework, Data, Security, Modulith, AI", "", None),
     ("Latent Space", "The Revolution vs The Renaissance — Thariq Shihipar, OpenAI", "", None),  # 11-26
     ("Latent Space", "[One Million AI Engineer Special] How Stanford Teaches AI-Native Engineering — Mihail Eric, Monaco", "", None),
+    # #35 AC3 Byline Network product reviews out, its other tags and other feeds' [리뷰] in
+    ("Byline Network", "[리뷰] PS5 없이 PS5 게임을 즐기는 방법", "", "review"),  # 12-11
+    ("Byline Network", "[단독] 중소 금융사 60억원 해킹", "", None),
+    ("Byline Network", "뉴타닉스가 말하는 AI 토큰비", "", None),
+    ("Toss Tech", "[리뷰] 사내 코드 리뷰 문화", "", None),
     # AC5 patch bumps from library release feeds
     ("CrewAI", "1.15.45", "What's Changed Features Add ability to save HTML or markdown output as a PDF artifact.", "patch_bump"),  # 11-24
     ("Transformers", "Patch release v5.24.1", "Patch release v5.24.1 A patch to fix a bunch of stuff for vLLM", "patch_bump"),  # 11-25

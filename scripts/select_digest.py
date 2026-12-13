@@ -5,8 +5,8 @@ The digest routines (local SKILL.md and the cloud prompt) leave three things to 
 script and keep the rest for the model:
 
 - exclude_reason(): candidates that never qualify — quizzes, link-roundup newsletters,
-  patch bumps from library release feeds, prereleases and Node point releases (unless
-  they are a Node security release).
+  Byline Network product reviews, patch bumps from library release feeds, prereleases
+  and Node point releases (unless they are a Node security release).
 - tier(): the priority band inside a category — 0 security advisory, 1 new major
   release, 2 everything else. Which item to take inside a band is the model's call.
 - same_release(): one release shipped on several lines at once — Node 26/24/22 LTS,
@@ -84,6 +84,10 @@ _QUIZ_RE = re.compile(r"^Quiz:", re.I)
 # Latent Space's daily X/Reddit digest and the "This Week in Spring"-style link lists.
 # InfoQ's "... News Roundup" carries the substance itself and is deliberately not matched.
 _ROUNDUP_RE = re.compile(r"^(?:\[AINews\]|This Week in\b)", re.I)
+# Byline Network marks its hands-on product reviews ("[리뷰] PS5 없이 PS5 게임을 즐기는
+# 방법"); they never clear the Korea bar. Its other tags, such as [단독], are news.
+REVIEW_FEEDS = frozenset({"Byline Network"})
+_REVIEW_RE = re.compile(r"^\[리뷰\]")
 _SECURITY_WORDS_RE = re.compile(r"\b(?:CVE|security|vulnerabilit(?:y|ies))\b", re.I)
 _CVE_RE = re.compile(r"\bCVE-\d{4}-\d+", re.I)
 _SECURITY_RELEASE_RE = re.compile(r"\bsecurity releases?\b", re.I)
@@ -155,6 +159,8 @@ def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = 
         return "quiz"
     if _ROUNDUP_RE.match(title):
         return "roundup"
+    if item.get("source") in REVIEW_FEEDS and _REVIEW_RE.match(title):
+        return "review"
     if not _is_release(item):
         return None
     versions = _versions(title)
