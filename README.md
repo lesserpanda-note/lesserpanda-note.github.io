@@ -63,6 +63,7 @@ security-announce@python.org(Python), rust-lang/rust·cargo 의 GitHub 보안 �
 - **Architecture**: InfoQ Architecture, Martin Fowler, Cloudflare, GitHub Security, GitHub Engineering, Netflix TechBlog, Meta Engineering, 토스·카카오·NAVER D2·당근 기술블로그
 - **Python**: Real Python, Python Insider, Astral (uv·ruff), PyPI Blog·Socket (공급망·보안)
 - **DataScience**: KDnuggets, Towards Data Science, Statistical Modeling, NumPy·pandas (라이브러리 릴리스) — 실무 예측모델(scikit-learn·XGBoost·표 데이터·특성공학·통계기법). LLM·agent·RAG 글은 제목 기준으로 AI·Agents 에 자동 재분류(`reclassify`)한다.
+- **Korea** (국내 IT 업계): Byline Network — 국내 기업·기관의 기술 결정, 장애·보안 사고, 규제. `[리뷰]` 글은 선별에서 자동 제외한다.
 
 피드를 추가/제거하려면 `FEEDS` 리스트에 `(url, 출처명, 카테고리)` 항목을 넣으면 된다. 카테고리는 페이지 필터·그룹을 결정한다. DataScience 로 들어온 항목 중 제목이 LLM/agent/RAG 류이면 `reclassify` 가 AI·Agents 로 옮긴다(피드 단위 분류의 한계를 글 단위로 보정; 키워드 휴리스틱).
 
