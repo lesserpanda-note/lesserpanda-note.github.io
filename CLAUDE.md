@@ -59,7 +59,9 @@ Each highlight also carries a `headline`: one Korean line of at most 40 characte
 names what happened ("Claude Tag, Slack에서 정식 출시", "Node.js 26.15.0 보안 릴리스, CVE 15건 수정").
 It is a title, not a sentence, so it takes no sentence ending and the 합쇼체 rule does not
 apply to it. The digest mail shows it in place of the summary; without one, the mail falls
-back to the summary's first sentence.
+back to the summary's first sentence. `select_digest.py check` fails a day whose highlight
+has no headline or one over 40 characters, from 2026-12-14 on (`HEADLINE_SINCE`), backfill
+days included; earlier archived days are not held to it.
 
 This holds for both digest paths (the local 09:39 KST routine and the cloud
 backup) and for anything written back into `archive.json`.
