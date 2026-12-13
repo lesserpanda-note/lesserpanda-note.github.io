@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic half of the daily digest selection.
 
-The digest routines (local SKILL.md and the cloud prompt) leave three things to this
-script and keep the rest for the model:
+The digest routines (local SKILL.md and the cloud prompt) leave these to this script
+and keep the rest for the model:
 
 - exclude_reason(): candidates that never qualify — quizzes, link-roundup newsletters,
   Byline Network product reviews, patch bumps from library release feeds, prereleases
@@ -14,6 +14,8 @@ script and keep the rest for the model:
 - check(): the caps (10 in total, 3 per category), no excluded item, at most one
   highlight per release across lines, and, in a category with more eligible candidates
   than its cap, no lower band taken while a higher one was left out.
+- headline_violations(): every highlight carries a `headline` of at most HEADLINE_MAX
+  characters, the line the digest mail shows. Days before HEADLINE_SINCE are exempt.
 
 Every decision reads only news.json fields (title, source, category, summary, published),
 because the cloud routine cannot open article bodies. The one outside input is the dates
@@ -46,6 +48,12 @@ from pathlib import Path
 
 MAX_HIGHLIGHTS = 10
 MAX_PER_CATEGORY = 3
+# The digest mail's one Korean line per highlight (CLAUDE.md, Writing Style).
+HEADLINE_MAX = 40
+# The first day `check` holds to it. Earlier archived days predate the field or the cap
+# (2026-12-11 carried headlines of 43 and 50 characters); a backfill day on or after it is
+# checked like the new digest.
+HEADLINE_SINCE = "2026-12-14"
 
 # GitHub release feeds of libraries (not languages or runtimes): their patch tags are
 # noise unless the notes say security. Feed names as in FEEDS of fetch_news.py.
@@ -332,6 +340,19 @@ def check(highlights: list[dict], candidates: list[dict],
     return violations
 
 
+def headline_violations(highlights: list[dict]) -> list[str]:
+    """Highlights whose `headline` is missing or longer than HEADLINE_MAX characters."""
+    out = []
+    for h in highlights:
+        headline = (h.get("headline") or "").strip()
+        if not headline:
+            out.append(f"{h['link']}: no headline — {h['title']}")
+        elif len(headline) > HEADLINE_MAX:
+            out.append(f"{h['link']}: headline is {len(headline)} characters, "
+                       f"over {HEADLINE_MAX} — {headline}")
+    return out
+
+
 def _load(name: str) -> dict:
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
@@ -413,6 +434,8 @@ def cmd_check(args: argparse.Namespace) -> int:
     feed_links = {it["link"] for it in _load("news.json")["items"]}
     violations = check(highlights, candidates, dict(args.skip or []), advisories, feed_links,
                        carried_links)
+    if not args.date or args.date >= HEADLINE_SINCE:
+        violations += headline_violations(highlights)
     for v in violations:
         print(v)
     if violations:

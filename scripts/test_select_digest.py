@@ -232,6 +232,36 @@ def _check_cli_cases(node_day: list[dict]) -> tuple[int, int]:
                 if code != expected:
                     failed += 1
                     print(f"FAIL  {label}: exit {code}, expected {expected}")
+            # #35 AC4: check on data/digest.json also holds every highlight to a headline
+            path.write_text(json.dumps({**saved, "by_category": {"Node": node_day[1:]}}), encoding="utf-8")
+            for label, headline, expected in [
+                ("check fails a digest highlight without a headline", None, 1),
+                ("check fails a digest headline over 40 characters", "Claude Enterprise, Microsoft Purview 민감도 레이블 차단 지원", 1),
+                ("check passes a digest headline of 40 characters", "Anthropic, Claude 아티팩트 공유 페이지 Explore 베타", 0),
+            ]:
+                total += 1
+                highlight = {**node_day[1], **({"headline": headline} if headline else {})}
+                (data / "digest.json").write_text(json.dumps({"updated": "2026-11-13T00:00:00Z", "summary": "",
+                                                              "highlights": [highlight]}), encoding="utf-8")
+                code = _select.main(["check", "--candidates", str(path)])
+                if code != expected:
+                    failed += 1
+                    print(f"FAIL  {label}: exit {code}, expected {expected}")
+            # a backfill day from HEADLINE_SINCE on is held to it; the 11-12 cases above are not
+            (data / "digest.json").write_text(json.dumps({"updated": "2026-12-15T00:00:00Z", "summary": "",
+                                                          "highlights": []}), encoding="utf-8")
+            for label, headline, expected in [
+                ("check --date fails a backfill day without a headline", None, 1),
+                ("check --date passes a backfill day with a headline", "Node.js 22.23.5 보안 릴리스", 0),
+            ]:
+                total += 1
+                highlight = {**node_day[1], **({"headline": headline} if headline else {})}
+                (data / "archive.json").write_text(json.dumps({"digests": [
+                    {"date": "2026-12-14", "summary": "", "highlights": [highlight]}]}), encoding="utf-8")
+                code = _select.main(["check", "--candidates", str(path), "--date", "2026-12-14"])
+                if code != expected:
+                    failed += 1
+                    print(f"FAIL  {label}: exit {code}, expected {expected}")
         finally:
             _select.DATA = saved_data
     return failed, total
@@ -346,9 +376,30 @@ def backfill_cases() -> list[tuple[str, dict, bool]]:
     ]
 
 
+# #35 AC4 (headline, expect_violation): real 12-11 headlines of 50, 43 and 40 characters
+HEADLINE_CASES = [
+    ("Claude Enterprise, Microsoft Purview 민감도 레이블 차단 지원", True),
+    ("Cloudflare Artifacts, 90일 만에 Git 저장소 4천만 개로", True),
+    ("Anthropic, Claude 아티팩트 공유 페이지 Explore 베타", False),
+    ("Claude Tag, Slack에서 정식 출시", False),
+    ("", True),
+    ("   ", True),
+]
+
+
 def main() -> int:
     failed = 0
     total = 0
+    for headline, expected in HEADLINE_CASES:
+        total += 1
+        got = bool(_select.headline_violations([{**item("x", "t"), "headline": headline}]))
+        if got != expected:
+            failed += 1
+            print(f"FAIL  headline_violations({headline!r}) = {got}, expected {expected}")
+    total += 1
+    if not _select.headline_violations([item("x", "no headline field")]):
+        failed += 1
+        print("FAIL  headline_violations: a highlight without the field passes")
     for source, title, summary, expected in EXCLUDE_CASES:
         total += 1
         got = exclude_reason(item(source, title, summary=summary))
