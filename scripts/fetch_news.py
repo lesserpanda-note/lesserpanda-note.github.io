@@ -28,7 +28,8 @@ import feedparser
 # (feed url, source label, category) — category drives grouping/filtering on the page.
 # Categories: Java (JVM), Kotlin, Spring, Node, Go, Rust, TypeScript, AI (incl.
 # models/LLM), Agents, Architecture, Python, DataScience (applied predictive modeling —
-# scikit-learn/XGBoost/tabular, feature engineering; not frontier LLM research, that's AI).
+# scikit-learn/XGBoost/tabular, feature engineering; not frontier LLM research, that's AI),
+# Korea (the Korean IT industry: company and agency tech decisions, incidents, regulation).
 FEEDS = [
     ("https://inside.java/feed.xml", "Inside Java", "Java"),
     ("https://feed.infoq.com/java/", "InfoQ Java", "Java"),
@@ -180,6 +181,11 @@ FEEDS = [
     # Core numerical / tabular libraries — release feeds (versions + security fixes).
     ("https://github.com/numpy/numpy/releases.atom", "NumPy", "DataScience"),
     ("https://github.com/pandas-dev/pandas/releases.atom", "pandas", "DataScience"),
+    # Korea — Korean IT industry news, which the engineering blogs under Architecture do
+    # not carry. Byline Network answered runners 200 for the feed and an article with this
+    # script's User-Agent (2026-12-12). Two candidates stayed out: yozm.wishket.com
+    # answers runners 405 and its feed has no dates; it.chosun.com runs 100+ items a day.
+    ("https://byline.network/feed/", "Byline Network", "Korea"),
 ]
 
 # GitHub Actions runners are UTC, so we can't trust the environment's local time —
