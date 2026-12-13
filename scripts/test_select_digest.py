@@ -237,14 +237,18 @@ def _check_cli_cases(node_day: list[dict]) -> tuple[int, int]:
                     print(f"FAIL  {label}: exit {code}, expected {expected}")
             # #35 AC4: check on data/digest.json also holds every highlight to a headline
             path.write_text(json.dumps({**saved, "by_category": {"Node": node_day[1:]}}), encoding="utf-8")
-            for label, headline, expected in [
-                ("check fails a digest highlight without a headline", None, 1),
-                ("check fails a digest headline over 40 characters", "Claude Enterprise, Microsoft Purview 민감도 레이블 차단 지원", 1),
-                ("check passes a digest headline of 40 characters", "Anthropic, Claude 아티팩트 공유 페이지 Explore 베타", 0),
+            long_headline = "Claude Enterprise, Microsoft Purview 민감도 레이블 차단 지원"
+            for label, updated, headline, expected in [
+                # 2026-12-13T15:00Z is 12-14 00:00 KST, the digest's day
+                ("check fails a digest highlight without a headline", "2026-12-13T15:00:00Z", None, 1),
+                ("check fails a digest headline over 40 characters", "2026-12-13T15:00:00Z", long_headline, 1),
+                ("check passes a digest headline of 40 characters", "2026-12-13T15:00:00Z",
+                 "Anthropic, Claude 아티팩트 공유 페이지 Explore 베타", 0),
+                ("check exempts a digest dated before HEADLINE_SINCE in KST", "2026-12-13T14:59:59Z", long_headline, 0),
             ]:
                 total += 1
                 highlight = {**node_day[1], **({"headline": headline} if headline else {})}
-                (data / "digest.json").write_text(json.dumps({"updated": "2026-11-13T00:00:00Z", "summary": "",
+                (data / "digest.json").write_text(json.dumps({"updated": updated, "summary": "",
                                                               "highlights": [highlight]}), encoding="utf-8")
                 code = _select.main(["check", "--candidates", str(path)])
                 if code != expected:

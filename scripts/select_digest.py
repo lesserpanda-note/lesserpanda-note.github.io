@@ -43,7 +43,7 @@ import re
 import sys
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 MAX_HIGHLIGHTS = 10
@@ -54,6 +54,8 @@ HEADLINE_MAX = 40
 # (2026-12-11 carried headlines of 43 and 50 characters); a backfill day on or after it is
 # checked like the new digest.
 HEADLINE_SINCE = "2026-12-14"
+# A digest's day, as archive.json dates it: its `updated` in KST.
+KST = timezone(timedelta(hours=9))
 
 # GitHub release feeds of libraries (not languages or runtimes): their patch tags are
 # noise unless the notes say security. Feed names as in FEEDS of fetch_news.py.
@@ -435,7 +437,8 @@ def cmd_check(args: argparse.Namespace) -> int:
     feed_links = {it["link"] for it in _load("news.json")["items"]}
     violations = check(highlights, candidates, dict(args.skip or []), advisories, feed_links,
                        carried_links)
-    if not args.date or args.date >= HEADLINE_SINCE:
+    day = args.date or _parse_time(digest["updated"]).astimezone(KST).date().isoformat()
+    if day >= HEADLINE_SINCE:
         violations += headline_violations(highlights)
     for v in violations:
         print(v)
