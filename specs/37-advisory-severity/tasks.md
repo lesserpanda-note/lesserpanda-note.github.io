@@ -16,14 +16,16 @@ spec: `specs/37-advisory-severity/spec.md` (2026-12-13 master 합의).
 | AC9 | `CLAUDE.md`·README·SKILL.md·클라우드 지시문에서 "any security advisory"·"모든 보안 권고"가 0건이고 CRITICAL·HIGH 기준이 있음을 `grep`으로 확인. 클라우드 지시문은 저장본과 보낸 본 비교 | glue |
 
 ## 마일스톤
-현재: spec·tasks 합의(2026-12-13), /analyze 통과. 구현 전
-다음: M1 — `/implement`로 시작. PR까지 열고, 머지는 #35 M2의 12-14 07:00 실행 관찰 뒤
+현재: M1 게이트 통과, PR #38 열어 둠(2026-12-13). 머지 전
+다음: 12-14 07:00 실행 관찰(#35 M2)이 끝나면 PR #38 머지 → M2 시작
 
 ### M1: 스크립트·테스트·CLAUDE.md (PR 하나)
 - 다룸: 등급에 따른 제외와 tier, `candidates` 출력에 판정 등급 기록, `check`의 같은 등급 사용, `CLAUDE.md` 세 문단(README는 문구가 어긋날 때만) · 관련 AC: AC1~AC8, AC9(repo 부분)
 - 병렬: 없음(파일이 겹치고 분량이 작음)
-- 시작 커밋: —
-- [ ] 게이트 M1: AC1~AC7 테스트 green + 나머지 `scripts/test_*.py` green + 11-20 수집분 실데이터 관찰(Spring 권고가 패널 등급 CRITICAL·HIGH만 후보에 남음) + AC8 diff 확인 → /gate-review → /code-review → PR 생성까지
+- 시작 커밋: 8dcd2c8
+- [x] 게이트 M1: AC1~AC7 테스트 green + 나머지 `scripts/test_*.py` green + 11-20 수집분 실데이터 관찰(Spring 권고가 패널 등급 CRITICAL·HIGH만 후보에 남음) + AC8 diff 확인 → /gate-review → /code-review → PR 생성까지 (2026-12-13: 테스트 5개 파일 통과, 11-20 수집분에서 Spring 권고 15건 유지·37건 제외, AC8 diff 없음, /gate-review 지적 해소, /code-review 지적 0건, PR #38)
+- 수정 기록:
+  - `1 | Opus 5.5 | cve-2026-59349 테스트 제목을 news.json 원본으로 정정·현재/다음 갱신·AC5/AC6 제외 여부 사례 3건 추가·exclude_reason/check docstring에 severity 설명 | 해소(두 축 재리뷰 지적 없음)`
 - [ ] 머지: #35 M2의 12-14 07:00 실행 관찰이 끝난 뒤(그 전에는 PR을 열어 두기만 한다)
 
 ### M2: 루틴 지시문 + 실행 확인
