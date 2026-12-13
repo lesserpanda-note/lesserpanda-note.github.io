@@ -16,14 +16,17 @@ spec: `specs/35-korea-category/spec.md` (2026-12-13 master 합의).
 | AC9 | master가 브리핑 지시문을 고친 뒤 다음 07:00 브리핑 초안(Gmail draft)에 국내 IT·개발 트렌드가 없음 | glue |
 
 ## 마일스톤
-현재: M1 구현 완료, 게이트 리뷰 중
-다음: M1 게이트 → PR 머지 → M2
+현재: M1 완료(PR 머지)
+다음: M2 — 클라우드 지시문·SKILL.md 반영, 12-14 07:00 실행 관찰
 
 ### M1: repo 변경 (PR 하나)
 - 다룸: Byline 피드, `[리뷰]` 제외, headline 40자 검사, `.cat-Korea`, 메일 색·순서, CLAUDE.md·README 13개 동기화 · 관련 AC: AC1, AC3, AC4, AC5, AC6, AC7(repo 부분), AC2(CLAUDE.md 부분)
 - 병렬: 없음(파일이 겹치고 분량이 작음)
 - 시작 커밋: 350a0e1
-- [ ] 게이트 M1: AC3·AC4·AC6 테스트 green + 나머지 세 테스트 green + AC1 로컬 수집 + AC5 화면 확인 → /gate-review → PR 머지(이 repo는 자동 머지 허용)
+- [x] 게이트 M1: AC3·AC4·AC6 테스트 green + 나머지 세 테스트 green + AC1 로컬 수집 + AC5 화면 확인 → /gate-review → PR 머지(이 repo는 자동 머지 허용)
+- 수정 기록:
+  - `1 | Opus 5.5 | 커밋 분리, docstring·긴 줄, "인사" 번역, 백필 날 headline 검사(HEADLINE_SINCE) | 해소`
+  - `2 | Opus 5.5 | /code-review: 한국어 제목의 tier 1 오분류, digest.json headline 검사의 날짜 무시 | 해소. NFC 정규화·[단독][리뷰] 겹침은 후속`
 
 ### M2: 루틴 지시문 + 실행 확인
 - 다룸: 클라우드 지시문(trig_01Cijh5…)·로컬 SKILL.md에 Korea 목록·순서·선별 기준, 다음 실행 관찰 · 관련 AC: AC2, AC7(repo 밖), AC8
