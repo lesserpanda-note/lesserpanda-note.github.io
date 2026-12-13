@@ -140,7 +140,8 @@ def _release_shaped(title: str) -> bool:
     if ":" in name or len(name.split()) > _MAX_NAME_WORDS:
         return False
     rest = _VERSION_RE.sub(" ", title[first.start():]).lower()
-    return all(w in _RELEASE_WORDS or w.isdigit() for w in re.findall(r"[a-z]+|\d+", rest))
+    # Any letters, not only Latin: "하이퍼클로바X 2.0 공개" from Byline Network is news.
+    return all(w in _RELEASE_WORDS or w.isdigit() for w in re.findall(r"[^\W\d_]+|\d+", rest))
 
 
 def _is_release(item: dict) -> bool:
