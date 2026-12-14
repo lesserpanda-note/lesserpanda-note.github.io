@@ -324,6 +324,9 @@ function archiveItem(d) {
   return det;
 }
 
+const ARCHIVE_PAGE = 10;      // archived days per "더 보기" step
+const ARCHIVE_HITS_PAGE = 20; // archive search hits per step
+
 function renderArchive(data) {
   const wrap = document.getElementById("archive-list");
   const note = document.getElementById("archive-search-note");
@@ -360,12 +363,17 @@ function renderArchive(data) {
     return out;
   };
 
+  let limit = ARCHIVE_PAGE;
+
   function showBrowse() {
     wrap.innerHTML = "";
     setNote("");
     const days = el("div", "archive-days");
-    for (const d of digests) days.appendChild(archiveItem(d));
+    for (const d of digests.slice(0, limit)) days.appendChild(archiveItem(d));
     wrap.appendChild(days);
+    if (digests.length > limit) {
+      wrap.appendChild(moreButton(digests.length - limit, () => { limit += ARCHIVE_PAGE; showBrowse(); }, "일"));
+    }
   }
 
   function search(q) {
@@ -382,15 +390,19 @@ function renderArchive(data) {
       return;
     }
     const ul = el("ul", "entry-list");
-    for (const a of hits) {
+    for (const a of hits.slice(0, limit)) {
       const day = kst(a.date);
       ul.appendChild(digestItem(a.h, { dateLabel: day ? day.date : a.date }));
     }
     wrap.appendChild(ul);
+    if (hits.length > limit) {
+      wrap.appendChild(moreButton(hits.length - limit, () => { limit += ARCHIVE_HITS_PAGE; search(q); }));
+    }
   }
 
   function run() {
     const q = ((input && input.value) || "").trim();
+    limit = q ? ARCHIVE_HITS_PAGE : ARCHIVE_PAGE;
     if (!q) showBrowse(); else search(q);
   }
 
@@ -424,8 +436,8 @@ function filterChips(bar, labels, onPick) {
   };
 }
 
-function moreButton(remaining, onClick) {
-  const more = el("button", "more", `더 보기 (${remaining}건 남음)`);
+function moreButton(remaining, onClick, unit = "건") {
+  const more = el("button", "more", `더 보기 (${remaining}${unit} 남음)`);
   more.type = "button";
   more.addEventListener("click", onClick);
   return more;
