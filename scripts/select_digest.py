@@ -5,8 +5,9 @@ The digest routines (local SKILL.md and the cloud prompt) leave these to this sc
 and keep the rest for the model:
 
 - exclude_reason(): candidates that never qualify — quizzes, link-roundup newsletters,
-  Byline Network product reviews, patch bumps from library release feeds, prereleases
-  and Node point releases (unless they are a Node security release).
+  Byline Network product reviews, patch bumps from library release feeds, prereleases,
+  Node point releases (unless they are a Node security release) and Spring Security
+  advisories rated MEDIUM or LOW.
 - tier(): the priority band inside a category — 0 security advisory, 1 new major
   release, 2 everything else. Which item to take inside a band is the model's call.
 - same_release(): one release shipped on several lines at once — Node 26/24/22 LTS,
@@ -18,10 +19,11 @@ and keep the rest for the model:
   characters, the line the digest mail shows. Days before HEADLINE_SINCE are exempt.
 
 Every decision reads only news.json fields (title, source, category, summary, published),
-because the cloud routine cannot open article bodies. The one outside input is the dates
-of Node's "Security Releases" advisories in data/security.json: the Node.js Blog feed
-has no summary, so its point releases can only be told apart from a security release by
-an advisory within NODE_ADVISORY_WINDOW of them.
+because the cloud routine cannot open article bodies. Two inputs come from
+data/security.json. One is the dates of Node's "Security Releases" advisories: the Node.js
+Blog feed has no summary, so its point releases can only be told apart from a security
+release by an advisory within NODE_ADVISORY_WINDOW of them. The other is the severity of
+Spring's advisories, which Spring revises after news.json has stored the title.
 
 CLI, run from the repo root before and after the model's selection:
 
@@ -32,7 +34,8 @@ CLI, run from the repo root before and after the model's selection:
 `candidates` applies STEP 2 of the routine (the window since the last digest) and the
 exclusions, grouped by category and tier. `check` judges data/digest.json, or the
 archive.json day given by --date, against the candidates saved for that window — saved,
-because once the digest is written the previous `updated` that bounded it is gone.
+because once the digest is written the previous `updated` that bounded it is gone, and
+because an advisory's severity may be revised in between.
 It prints one line per violation and exits 1 if there is any.
 """
 from __future__ import annotations
@@ -64,6 +67,8 @@ LIBRARY_RELEASE_FEEDS = frozenset({
 })
 # The security tripwire feeds; data/security.json collects the same advisories for the panel.
 SECURITY_FEEDS = frozenset({"Spring Security", "Node.js Security"})
+# Severities that leave a Spring Security advisory to the security panel alone.
+PANEL_ONLY_SEVERITIES = frozenset({"MEDIUM", "LOW"})
 
 # A Node.js Blog release this close to a Node "Security Releases" advisory is that security
 # release. The advisory's feed time is often midnight UTC of the release day, the release
@@ -100,6 +105,8 @@ REVIEW_FEEDS = frozenset({"Byline Network"})
 _REVIEW_RE = re.compile(r"^\[리뷰\]")
 _SECURITY_WORDS_RE = re.compile(r"\b(?:CVE|security|vulnerabilit(?:y|ies))\b", re.I)
 _CVE_RE = re.compile(r"\bCVE-\d{4}-\d+", re.I)
+# Spring's title convention, "cve-2026-59330 - HIGH - ...", as fetch_news.py reads it.
+_SPRING_SEVERITY_RE = re.compile(r"\s-\s(CRITICAL|HIGH|MEDIUM|LOW)\s-\s")
 _SECURITY_RELEASE_RE = re.compile(r"\bsecurity releases?\b", re.I)
 _NODE_RELEASE_RE = re.compile(r"^Node\.js v?\d+\.\d+\.\d+")
 LINE_RELEASE_TITLES = {
@@ -163,8 +170,26 @@ def _node_security_release(item: dict, node_security_advisories: Collection[date
     return any(abs(released - a) <= NODE_ADVISORY_WINDOW for a in node_security_advisories)
 
 
+def _advisory_severity(item: dict) -> str | None:
+    """Severity of a Spring Security advisory: its `severity` field, else the one in its title.
+
+    The field is what the security panel said when the candidates were saved. None for an
+    advisory rated in neither place, and for every other source.
+    """
+    if item.get("source") != "Spring Security":
+        return None
+    if item.get("severity"):
+        return item["severity"]
+    in_title = _SPRING_SEVERITY_RE.search(item.get("title", ""))
+    return in_title[1] if in_title else None
+
+
 def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = ()) -> str | None:
-    """Why a news.json item can never be a highlight, or None if it may be."""
+    """Why a news.json item can never be a highlight, or None if it may be.
+
+    A Spring Security item may carry the security panel's `severity`, as `candidates` saves
+    it; without one it is judged by the severity in its title.
+    """
     title = item.get("title", "").strip()
     if _QUIZ_RE.match(title):
         return "quiz"
@@ -172,6 +197,9 @@ def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = 
         return "roundup"
     if item.get("source") in REVIEW_FEEDS and _REVIEW_RE.match(title):
         return "review"
+    severity = _advisory_severity(item)
+    if severity in PANEL_ONLY_SEVERITIES:
+        return f"severity_{severity.lower()}"
     if not _is_release(item):
         return None
     versions = _versions(title)
@@ -268,7 +296,8 @@ def check(highlights: list[dict], candidates: list[dict],
 
     `candidates` are that day's news.json items. A highlight is judged through its
     candidate (matched by link), because the digest's own summary is the Korean one
-    the model wrote, not the feed text the rules read. `skipped` maps the link of a
+    the model wrote, not the feed text the rules read, and because the candidate keeps
+    the `severity` an advisory was judged by. `skipped` maps the link of a
     candidate the routine left out on purpose to one of SKIP_REASONS; it drops out of
     the tier-order check. `node_security_advisories` are those the candidates were judged
     with. `feed_links` are every news.json link: a highlight outside the candidates is a
@@ -370,6 +399,15 @@ def node_security_advisories(security: dict) -> list[datetime]:
     })
 
 
+def spring_severities(security: dict) -> dict[str, str]:
+    """Current severity of each rated Spring Security advisory in data/security.json, by link."""
+    return {
+        a["link"]: a["severity"]
+        for a in security["items"]
+        if a.get("source") == "Spring Security" and a.get("severity")
+    }
+
+
 def _known_links(digest: dict, archive: dict) -> set[str]:
     days = [digest, *archive["digests"]]
     return {h["link"] for day in days for h in day.get("highlights", [])}
@@ -383,16 +421,21 @@ def cmd_candidates(args: argparse.Namespace) -> int:
         _load("news.json")["items"], updated, _known_links(digest, _load("archive.json")),
         since, args.until,
     )
-    advisories = node_security_advisories(_load("security.json"))
+    security = _load("security.json")
+    advisories = node_security_advisories(security)
+    severities = spring_severities(security)
     by_category: dict[str, list[dict]] = {}
     excluded = []
     for it in window:
         entry = {k: it.get(k) for k in CANDIDATE_FIELDS}
-        reason = exclude_reason(it, advisories)
+        severity = _advisory_severity({**it, "severity": severities.get(it["link"])})
+        if severity:
+            entry["severity"] = severity
+        reason = exclude_reason(entry, advisories)
         if reason:
             excluded.append({**entry, "reason": reason})
         else:
-            by_category.setdefault(it["category"], []).append({**entry, "tier": tier(it, advisories)})
+            by_category.setdefault(it["category"], []).append({**entry, "tier": tier(entry, advisories)})
     for entries in by_category.values():
         entries.sort(key=lambda e: e["tier"])
         for e in entries:

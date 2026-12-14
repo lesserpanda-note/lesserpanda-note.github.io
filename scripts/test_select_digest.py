@@ -103,6 +103,10 @@ EXCLUDE_CASES = [
     ("Cloudflare", "Quad9’s withdrawal from France: A canary in the coal mine", "", None),
     # AC7 security advisories stay
     ("Spring Security", "cve-2026-59273 - CRITICAL - Spring Security ELRequestMatcher allows Remote Code Execution via unrestricted SpEL evaluation", "", None),  # 11-20
+    # #37 AC5 AC6 the severity rule is Spring Security's alone: unrated notices and CVE posts stay
+    ("Node.js Security", "Wednesday, November 11, 2026 Security Releases", "", None),  # security.json
+    ("Foojay", "Java4Shell (CVE-2026-114938): What It Is, Who Is Affected, and What to Do Now", "", None),  # 11-19
+    ("Cloudflare", "How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)", "", None),  # 11-21
 ]
 
 # (source, title) -> expected tier
@@ -110,7 +114,7 @@ TIER_CASES = [
     # #35 Korean words after a version are not release words: these are news, tier 2
     ("Byline Network", "네이버, 하이퍼클로바X 2.0 공개", 2),
     ("Byline Network", "토스, 3.0 베타 출시", 2),
-    ("Spring Security", "cve-2026-59329 - LOW - Spring Security Reactive Authentication Timing Attack Enables Username Enumeration", 0),
+    ("Spring Security", "cve-2026-59330 - HIGH - WebAuthn Signature Counter Check Fails to Detect Cloned Authenticators", 0),
     ("Node.js Security", "Wednesday, November 11, 2026 Security Releases", 0),  # security.json
     ("Node.js Blog", "Wednesday, November 11, 2026 Security Releases", 0),
     ("Foojay", "Java4Shell (CVE-2026-114938): What It Is, Who Is Affected, and What to Do Now", 0),  # 11-19
@@ -169,6 +173,29 @@ NODE_SECURITY_CASES = [
      _node_release("Node.js 27.0.0-alpha.0.1.0 (Alpha)", "2026-11-11T13:36:10+00:00"), NODE_ADVISORIES, "prerelease", 2),
     ("an article on an advisory day is not a release",
      _node_release("Notable V8 changes from Node.js 26 to 27 (Alpha)", "2026-11-11T08:00:00+00:00"), NODE_ADVISORIES, None, 2),
+]
+
+
+# #37 (label, title, severity on the security panel, expected exclude_reason). Titles as in
+# news.json on 2026-12-13, the panel's severity as in security.json that day. Whatever is
+# not excluded is tier 0.
+SEVERITY_CASES = [
+    ("AC1 LOW is out", "cve-2026-59329 - LOW - Spring Security Reactive Authentication Timing Attack Enables Username Enumeration",
+     "LOW", "severity_low"),
+    ("AC1 MEDIUM is out", "cve-2026-59340 - MEDIUM - Denial of Service via crafted PDF in PagePdfDocumentReader",
+     "MEDIUM", "severity_medium"),
+    ("AC2 CRITICAL stays", "cve-2026-59367 - CRITICAL - Embedded Test LDAP Server Binds to All Network Interfaces with a "
+     "Hardcoded Administrative Credential in Spring LDAP", "CRITICAL", None),
+    ("AC2 HIGH stays", "cve-2026-59330 - HIGH - WebAuthn Signature Counter Check Fails to Detect Cloned Authenticators",
+     "HIGH", None),
+    ("AC3 CRITICAL title rated MEDIUM since is out", "cve-2026-59273 - CRITICAL - Spring Security ELRequestMatcher allows "
+     "Remote Code Execution via unrestricted SpEL evaluation", "MEDIUM", "severity_medium"),
+    ("AC3 HIGH title rated MEDIUM since is out", "cve-2026-59349 - HIGH - Spring Web Services Denial of Service via "
+     "Unbounded Incoming Message Size", "MEDIUM", "severity_medium"),
+    ("AC3 MEDIUM title rated HIGH since stays", "cve-2026-1 - MEDIUM - Spring advisory", "HIGH", None),  # shape
+    ("AC4 no panel severity, HIGH title stays", "cve-2026-1 - HIGH - Spring advisory", None, None),  # shape
+    ("AC4 no panel severity, LOW title is out", "cve-2026-1 - LOW - Spring advisory", None, "severity_low"),  # shape
+    ("AC4 no severity anywhere stays", "cve-2026-1 - Spring advisory", None, None),  # shape
 ]
 
 
@@ -269,6 +296,85 @@ def _check_cli_cases(node_day: list[dict]) -> tuple[int, int]:
                 if code != expected:
                     failed += 1
                     print(f"FAIL  {label}: exit {code}, expected {expected}")
+        finally:
+            _select.DATA = saved_data
+    return failed, total
+
+
+def _severity_cli_cases() -> tuple[int, int]:
+    """#37: `candidates` saves the severity it judged by, and `check` uses that one."""
+    import contextlib
+    import io
+    import json
+    import tempfile
+    failed = total = 0
+
+    def expect(label: str, got: object, expected: object) -> None:
+        nonlocal failed, total
+        total += 1
+        if got != expected:
+            failed += 1
+            print(f"FAIL  severity CLI: {label} -> {got!r}, expected {expected!r}")
+
+    def run(*argv: str) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = _select.main(list(argv))
+        return code, out.getvalue()
+
+    def advisory(n: int, title_severity: str) -> dict:
+        return {**news(f"cve-2026-{n} - {title_severity} - Spring advisory {n}", "Spring Security",
+                       SINCE + timedelta(hours=3), SINCE, link=f"https://spring.io/security/cve-2026-{n}"),
+                "category": "Spring"}
+
+    lowered, raised, unrated, unlisted = (
+        advisory(1, "HIGH"), advisory(2, "MEDIUM"), advisory(3, "LOW"), advisory(4, "HIGH"))
+    post = {**news("Java4Shell (CVE-2026-114938): What It Is", "Foojay", SINCE + timedelta(hours=3), SINCE),
+            "category": "Java"}
+    saved_data = _select.DATA
+    with tempfile.TemporaryDirectory() as tmp:
+        data = Path(tmp)
+
+        def write(name: str, content: dict) -> None:
+            (data / name).write_text(json.dumps(content), encoding="utf-8")
+
+        def write_panel(lowered_to: str, raised_to: str) -> None:
+            write("security.json", {"items": [
+                {**lowered, "severity": lowered_to}, {**raised, "severity": raised_to}, {**unrated, "severity": None}]})
+
+        def write_digest(highlight: dict) -> None:
+            write("digest.json", {"updated": SINCE.isoformat(), "summary": "", "highlights": [highlight]})
+
+        _select.DATA = data
+        try:
+            write("news.json", {"items": [lowered, raised, unrated, unlisted, post]})
+            write("archive.json", {"digests": []})
+            write("digest.json", {"updated": SINCE.isoformat(), "summary": "", "highlights": []})
+            write_panel("MEDIUM", "HIGH")
+            _, output = run("candidates")
+            (data / "candidates.json").write_text(output, encoding="utf-8")
+            saved = json.loads(output)
+            expect("AC1 AC3 AC4 excluded with the severity", [(e["link"], e["reason"], e.get("severity")) for e in saved["excluded"]],
+                   [(lowered["link"], "severity_medium", "MEDIUM"), (unrated["link"], "severity_low", "LOW")])
+            expect("AC2 AC3 AC4 eligible as tier 0",
+                   [(e["link"], e["tier"], e.get("severity")) for e in saved["by_category"]["Spring"]],
+                   [(raised["link"], 0, "HIGH"), (unlisted["link"], 0, "HIGH")])
+            expect("AC6 a CVE post carries no severity",
+                   [(e["tier"], "severity" in e) for e in saved["by_category"]["Java"]], [(0, False)])
+            # the panel moves on after the candidates were saved: the verdict does not
+            for label, panel in [("same panel", ("MEDIUM", "HIGH")), ("panel changed since", ("HIGH", "MEDIUM"))]:
+                write_panel(*panel)
+                for highlight, expected in [(lowered, 1), (raised, 0)]:
+                    write("archive.json", {"digests": []})
+                    write_digest(highlight)
+                    code, output = run("check", "--candidates", str(data / "candidates.json"))
+                    expect(f"AC7 check, {label}, {highlight['title']}", (code, highlight["link"] in output),
+                           (expected, bool(expected)))
+                    write("archive.json", {"digests": [{"date": "2026-11-25", "summary": "", "highlights": [highlight]}]})
+                    write_digest(post)
+                    code, output = run("check", "--candidates", str(data / "candidates.json"), "--date", "2026-11-25")
+                    expect(f"AC7 check --date, {label}, {highlight['title']}", (code, highlight["link"] in output),
+                           (expected, bool(expected)))
         finally:
             _select.DATA = saved_data
     return failed, total
@@ -419,6 +525,13 @@ def main() -> int:
         if got != expected:
             failed += 1
             print(f"FAIL  tier({source!r}, {title!r}) = {got!r}, expected {expected!r}")
+    for label, title, severity, expected in SEVERITY_CASES:
+        total += 1
+        advisory = {**item("Spring Security", title, "Spring"), "severity": severity}
+        got = exclude_reason(advisory)
+        if got != expected or (got is None and tier(advisory) != 0):
+            failed += 1
+            print(f"FAIL  severity: {label} -> {got!r} tier {tier(advisory)}, expected {expected!r}")
     for label, node_item, dates, expected_reason, expected_tier in NODE_SECURITY_CASES:
         total += 1
         got = (exclude_reason(node_item, dates), tier(node_item, dates))
@@ -447,9 +560,9 @@ def main() -> int:
         if bool(got) != expect_violation:
             failed += 1
             print(f"FAIL  check: {label} -> {got!r}")
-    failed_cli, total_cli = _check_cli_cases(node_day)
-    failed += failed_cli
-    total += total_cli
+    for failed_cli, total_cli in (_check_cli_cases(node_day), _severity_cli_cases()):
+        failed += failed_cli
+        total += total_cli
     for label, highlights, candidates, expect_violation in check_cases():
         total += 1
         got = check(highlights, candidates)
