@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-14T09:58:27+09:00",
-  "count": 1335,
+  "updated": "2026-12-14T11:00:54+09:00",
+  "count": 1339,
   "items": [
     {
       "title": "인핸스 “AI 운영 주도권까지 확보해야 진정한 데이터 주권”",
@@ -21,6 +21,46 @@
       "ts": 1797206458,
       "published": "2026-12-14T00:00:58+00:00",
       "collected_at": "2026-12-14T09:55:08+09:00"
+    },
+    {
+      "title": "What Changes for a Java Client When Kafka Brokers Hold No Data",
+      "link": "https://foojay.io/today/java-client-kafka-brokers-without-data/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Some Kafka-compatible services keep messages in object storage and nothing on the brokers. What a Java producer or consumer keeps, and what changes.",
+      "ts": 1797206400,
+      "published": "2026-12-14T00:00:00+00:00",
+      "collected_at": "2026-12-14T10:59:34+09:00"
+    },
+    {
+      "title": "Instrumenting Spring Boot 4 with the OpenTelemetry Starter and Micrometer",
+      "link": "https://foojay.io/today/instrumenting-spring-boot-4-opentelemetry-starter-micrometer/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "How to choose between Spring's OpenTelemetry starter and the community starter in Spring Boot 4, keep Micrometer cardinality bounded, and test OTLP contracts.",
+      "ts": 1797206400,
+      "published": "2026-12-14T00:00:00+00:00",
+      "collected_at": "2026-12-14T10:59:34+09:00"
+    },
+    {
+      "title": "Debugging Virtual Threads in Java 25: A Hands-On Guide to JSON Thread Dumps",
+      "link": "https://foojay.io/today/debugging-virtual-threads-java-25/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Diagnose virtual thread contention in Java 25 using JSON thread dumps, built-in JVM diagnostics, and a lightweight HTTP server.",
+      "ts": 1797206400,
+      "published": "2026-12-14T00:00:00+00:00",
+      "collected_at": "2026-12-14T10:59:34+09:00"
+    },
+    {
+      "title": "An approval nobody is waiting for",
+      "link": "https://foojay.io/today/an-approval-nobody-is-waiting-for/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "An operator approves a reply written hours ago, after the node that asked for it has restarted. The decision is stored, and nothing happens. Who can act on it?",
+      "ts": 1797206400,
+      "published": "2026-12-14T00:00:00+00:00",
+      "collected_at": "2026-12-14T10:59:34+09:00"
     },
     {
       "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
