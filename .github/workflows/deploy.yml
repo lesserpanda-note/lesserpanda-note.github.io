@@ -63,6 +63,18 @@ jobs:
       - name: Keep design sources off the site
         run: rm -rf design
 
+      # Pages serves assets with a 10-minute cache, so a browser could run a new
+      # index.html against yesterday's app.js. Stamp each asset URL with a hash of
+      # its contents: a changed file gets a new URL, an unchanged one keeps its cache.
+      # Done on the build copy only, so nothing is committed.
+      - name: Version asset URLs
+        run: |
+          for f in assets/app.js assets/style.css; do
+            v=$(sha1sum "$f" | cut -c1-8)
+            sed -i "s|\"$f\"|\"$f?v=$v\"|" index.html
+            grep -q "$f?v=$v" index.html || { echo "failed to version $f"; exit 1; }
+          done
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
