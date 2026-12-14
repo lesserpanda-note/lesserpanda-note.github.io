@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-14T07:05:22+09:00",
-  "count": 1337,
+  "updated": "2026-12-14T09:58:27+09:00",
+  "count": 1335,
   "items": [
+    {
+      "title": "인핸스 “AI 운영 주도권까지 확보해야 진정한 데이터 주권”",
+      "link": "https://byline.network/2026/12/0838123/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "기업 내부 데이터를 외부로 반출하지 않는 것만으로 인공지능(AI) 시대의 데이터 주권을 확보할 수 있을까. 인핸스는 기업이 데이터를 어디에 보관하느냐 못지않게 데이터를 활용하는 방법을 누가 알고, AI를 누가 운영하느냐가 중요하다고 봤다. 자사 온톨로지 기반 AI 에이전트 플랫폼 ‘에이전트 OS(Agent OS)’를 통해 기업이 외부 구축 인력에 의존하지 않고 직접 AI를 운영할 수 있는…",
+      "ts": 1797206738,
+      "published": "2026-12-14T00:05:38+00:00",
+      "collected_at": "2026-12-14T09:55:08+09:00"
+    },
+    {
+      "title": "‘AI 에이전트의 병목은 데이터…마이크로소프트의 해법은",
+      "link": "https://byline.network/2026/12/8304829348203482300240324/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "“모델 성능은 매달 좋아지고 있습니다. 그런데 에이전트 프로젝트가 멈추는 지점을 보면 모델보다 데이터에서 먼저 막히는 경우가 훨씬 많았습니다.” 서지영 한국마이크로소프트 클라우드·인공지능(AI) 스페셜리스트는 지난 10일 바이라인플러스에서 진행된 웨비나에서 이렇게 말했다. 이날 마이크로소프트의 발표 주제는 ‘AI 에이전트의 판단과 실행을 위한 데이터 플랫폼 전략’이었다. 서 스페셜리스트는…",
+      "ts": 1797206458,
+      "published": "2026-12-14T00:00:58+00:00",
+      "collected_at": "2026-12-14T09:55:08+09:00"
+    },
+    {
+      "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+      "link": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web…",
+      "ts": 1797205515,
+      "published": "2026-12-13T23:45:15+00:00",
+      "collected_at": "2026-12-14T09:55:08+09:00"
+    },
+    {
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'…",
+      "ts": 1797200211,
+      "published": "2026-12-13T22:16:51+00:00",
+      "collected_at": "2026-12-14T09:55:08+09:00"
+    },
     {
       "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
       "link": "https://www.air.security/blog-posts/ai-hulud",
@@ -13303,74 +13343,14 @@
       "collected_at": "2026-11-14T18:56:25+09:00"
     },
     {
-      "title": "Anthropic Upgrades Claude Code Projects to Run Parallel AI Workers Hands-Free",
-      "link": "https://alphasignal.ai/news/anthropic-upgrades-claude-code-projects-to-run-parallel-ai-workers-hands-free",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://alphasignal.ai/news/anthropic-upgrades-claude-code-projects-to-run-parallel-ai-workers-hands-free Comments URL: https://news.ycombinator.com/item?id=50492141 Points: 20 # Comments: 3",
-      "ts": 1794616091,
-      "published": "2026-11-14T00:28:11+00:00",
-      "collected_at": "2026-11-14T11:03:31+09:00"
-    },
-    {
-      "title": "Anthropic upgrades Claude Code Projects to run parallel AI workers",
-      "link": "https://claude.com/resources/articles/projects-redesigned",
+      "title": "Llama.cpp hits v1.0 with a native app for macOS",
+      "link": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
       "source": "Hacker News",
       "category": "AI",
-      "summary": "Article URL: https://claude.com/resources/articles/projects-redesigned Comments URL: https://news.ycombinator.com/item?id=50492141 Points: 88 # Comments: 81",
-      "ts": 1794616091,
-      "published": "2026-11-14T00:28:11+00:00",
-      "collected_at": "2026-11-14T18:56:25+09:00"
-    },
-    {
-      "title": "Adaptive Heap Sizing + Numeric Conversion + Primitive Patterns - Inside Java Newscast #117",
-      "link": "https://inside.java/newscast/117/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "ZGC gets adaptive heap sizing, value classes complicate numeric conversions, and primitive patterns are withdrawn as JDK 28 takes shape.",
-      "ts": 1794614400,
-      "published": "2026-11-14T00:00:00+00:00",
-      "collected_at": "2026-11-14T18:56:25+09:00"
-    },
-    {
-      "title": "If the Jensen Huang / Nvidia spy scandal had happened two weeks ago . . .",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/13/if-the-jensen-huang-nvidia-spy-scandal-had-happened-two-weeks-ago/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "If the Jensen Huang / Nvidia spy scandal had happened two weeks ago, I expect the midterm elections would’ve gone pretty much just as they actually went, but lots of pundits would’ve seized on this as the explanation fo…",
-      "ts": 1794611447,
-      "published": "2026-11-13T23:10:47+00:00",
-      "collected_at": "2026-11-14T09:57:27+09:00"
-    },
-    {
-      "title": "datasette-cluster-map 0.19",
-      "link": "https://simonwillison.net/2026/Nov/13/datasette-cluster-map/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-cluster-map 0.19 One of the oldest Datasette plugins, and still one of my favorites. It now works with Datasette 1.0a42, and depends on the new datasette-leaflet to ensure OpenStreetMap tiles are requ…",
-      "ts": 1794610965,
-      "published": "2026-11-13T23:02:45+00:00",
-      "collected_at": "2026-11-14T09:57:27+09:00"
-    },
-    {
-      "title": "v0.14.26",
-      "link": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26",
-      "source": "LlamaIndex",
-      "category": "Agents",
-      "summary": "Release Notes [2026-11-13] llama-index-agent-agentmesh [0.3.0] Python security relock: all integration uv.lock files (lock files only, no Python floor changes) ( #24039 ) BREAKING: raise requires-python for security fix…",
-      "ts": 1794609495,
-      "published": "2026-11-13T22:38:15+00:00",
-      "collected_at": "2026-11-14T09:57:27+09:00"
-    },
-    {
-      "title": "datasette-leaflet 0.3",
-      "link": "https://simonwillison.net/2026/Nov/13/datasette-leaflet/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-leaflet 0.3 OpenStreetMap have a very reasonable policy that hits to their hosted tile server should send a referrer header . Datasette table pages used the Referrer-Policy: no-referrer HTTP header, c…",
-      "ts": 1794609054,
-      "published": "2026-11-13T22:30:54+00:00",
-      "collected_at": "2026-11-14T09:57:27+09:00"
+      "summary": "Article URL: https://huggingface.co/blog/ggml-org/llama-cpp-v1 Comments URL: https://news.ycombinator.com/item?id=50492877 Points: 26 # Comments: 4",
+      "ts": 1794621937,
+      "published": "2026-11-14T02:05:37+00:00",
+      "collected_at": "2026-12-14T09:55:08+09:00"
     }
   ]
 }
