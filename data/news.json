@@ -1,7 +1,127 @@
 {
-  "updated": "2026-12-14T21:51:45+09:00",
-  "count": 1351,
+  "updated": "2026-12-14T23:11:35+09:00",
+  "count": 1360,
   "items": [
+    {
+      "title": "Programmable Flow Protection is now generally available",
+      "link": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Programmable Flow Protection is now GA for Magic Transit, letting you filter custom UDP traffic with C programs verified via pfp-verifier. Test logic locally, replay PCAPs, and roll out rules safely for gaming, media, Q…",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "Build an LLM RAG Chatbot With LangChain",
+      "link": "https://realpython.com/build-llm-rag-chatbot-with-langchain/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Build an LLM RAG chatbot in Python with LangChain and Neo4j. Retrieve structured and unstructured data and serve it through a FastAPI app.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "Build an Asteroids Game With Python and Pygame",
+      "link": "https://realpython.com/asteroids-game-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Build a clone of the Asteroids game in Python with Pygame. Step by step, you'll add images, input handling, game logic, sounds, and text.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "First Steps With PySpark and Big Data Processing",
+      "link": "https://realpython.com/pyspark-intro/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Take your first steps with Spark, PySpark, and Big Data processing. You'll learn the functional Python ideas behind PySpark and run programs locally.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "PyCharm for Productive Python Development (Guide)",
+      "link": "https://realpython.com/pycharm-guide/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to use PyCharm to be a more productive Python developer, from writing, running, and debugging code to testing and version control.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "How to Implement a Python Stack",
+      "link": "https://realpython.com/how-to-implement-python-stack/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to implement a Python stack with list, deque, and LifoQueue, and see which one fits your program, with or without threads.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "PyQt Layouts: Create Professional-Looking GUI Applications",
+      "link": "https://realpython.com/python-pyqt-layout/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to use PyQt layouts to arrange and manage the graphical components of your GUI applications and build polished, professional GUIs.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "Python args and kwargs: Demystified",
+      "link": "https://realpython.com/python-kwargs-and-args/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Use Python args and kwargs to write more flexible functions, and learn how the single and double asterisk operators unpack iterables and dictionaries.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "Understanding the Python Traceback",
+      "link": "https://realpython.com/python-traceback/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Learn how to read a Python traceback, what each part of it tells you, and how to recognize the most common tracebacks you'll run into.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "Handling SQL Databases With PyQt: The Basics",
+      "link": "https://realpython.com/python-pyqt-database/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "In this step-by-step tutorial, you'll learn how to use PyQt's built-in SQL support to create GUI applications that effectively manage SQL databases.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "Natural Language Processing With Python's NLTK Package",
+      "link": "https://realpython.com/nltk-nlp-python/",
+      "source": "Real Python",
+      "category": "Python",
+      "summary": "Take your first steps with natural language processing in Python using NLTK, and learn how to turn unstructured text into data you can analyze.",
+      "ts": 1797256800,
+      "published": "2026-12-14T14:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
+    {
+      "title": "5 Self-Hosted AI Agents You Can Run on Free Tiers",
+      "link": "https://www.kdnuggets.com/5-self-hosted-ai-agents-you-can-run-on-free-tiers",
+      "source": "KDnuggets",
+      "category": "Agents",
+      "summary": "Compare five self-hosted AI agents, AnythingLLM, OpenClaw, n8n, Dify and OpenHands, with setup commands, free hosting options and a plain reality check on what free tiers and free models can actually handle.",
+      "ts": 1797253200,
+      "published": "2026-12-14T13:00:00+00:00",
+      "collected_at": "2026-12-14T23:11:00+09:00"
+    },
     {
       "title": "Quiz: Build an LLM RAG Chatbot With LangChain",
       "link": "https://realpython.com/quizzes/build-llm-rag-chatbot-with-langchain/",
@@ -13480,36 +13600,6 @@
       "summary": "A step-by-step guide to transition matrices, the Chapman–Kolmogorov equation, and stationary distributions, built around a three-state writing example. The post How to Build a Markov Chain in Python With NumPy appeared…",
       "ts": 1794668400,
       "published": "2026-11-14T15:00:00+00:00",
-      "collected_at": "2026-11-15T01:29:09+09:00"
-    },
-    {
-      "title": "Zombie citations: A short empirical investigation",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/14/zombie-citations-a-short-empirical-investigation/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "So, we had this discussion the other day about nonexistent or irrelevant citations included in articles produced by chatbots. This is part of a larger concern about AI slop polluting the scholarly literature. The usual…",
-      "ts": 1794665065,
-      "published": "2026-11-14T14:04:25+00:00",
-      "collected_at": "2026-11-15T01:29:09+09:00"
-    },
-    {
-      "title": "How to Do a Binary Search in Python",
-      "link": "https://realpython.com/binary-search-python/",
-      "source": "Real Python",
-      "category": "Python",
-      "summary": "Use the bisect module to do a binary search in Python, then implement this classic algorithm yourself, both iteratively and recursively.",
-      "ts": 1794664800,
-      "published": "2026-11-14T14:00:00+00:00",
-      "collected_at": "2026-11-15T01:29:09+09:00"
-    },
-    {
-      "title": "Data From 100+ AI Agents Shows They Fail by Silent Drift, Not Errors",
-      "link": "https://towardsdatascience.com/data-from-100-ai-agents-shows-they-fail-by-silent-drift-not-errors/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "Quality and token alerts were early signals for 38% of agents and errors for about 1%, so monitoring should start with quality, cost, and latency. The post Data From 100+ AI Agents Shows They Fail by Silent Drift, Not E…",
-      "ts": 1794661200,
-      "published": "2026-11-14T13:00:00+00:00",
       "collected_at": "2026-11-15T01:29:09+09:00"
     }
   ]
