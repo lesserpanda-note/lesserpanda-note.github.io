@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-15T02:39:06+09:00",
-  "count": 1371,
+  "updated": "2026-12-15T07:06:43+09:00",
+  "count": 1381,
   "items": [
+    {
+      "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "link": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1797284984,
+      "published": "2026-12-14T21:49:44+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
+    },
+    {
+      "title": "Cloudflare Cuts DNS Build Delay and Memory Use with Targeted Zone Builds",
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-targeted-dns-builds/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Cloudflare extended targeted DNS builds to some zone-setting changes and combined queued work in one scheduler. The company reported an 85% reduction in peak Zone Builder memory. By Mark Silvester",
+      "ts": 1797281580,
+      "published": "2026-12-14T20:53:00+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
+    },
     {
       "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
       "link": "https://openai.com/index/norad-tracks-santa-2026",
@@ -11,6 +31,56 @@
       "ts": 1797278400,
       "published": "2026-12-14T20:00:00+00:00",
       "collected_at": "2026-12-15T02:38:43+09:00"
+    },
+    {
+      "title": "Identical Correlation Matrices Hid a 32.6-Point MLP Accuracy Gap",
+      "link": "https://towardsdatascience.com/identical-correlation-matrices-hid-a-326-point-mlp-accuracy-gap/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "Gaussian, XOR-like, Rings, Clusters, and Heavy-tailed data shared one Pearson matrix, yet an MLP hit 66.33% on Gaussian and 98.96% on XOR-like. The post Identical Correlation Matrices Hid a 32.6-Point MLP Accuracy Gap a…",
+      "ts": 1797274813,
+      "published": "2026-12-14T19:00:13+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
+    },
+    {
+      "title": "19 Malicious Firefox Add-ons Steal Banking Credentials From Banco do Brasil Corporate Customers",
+      "link": "https://socket.dev/blog/malicious-firefox-add-ons-banco-do-brasil?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "19 malicious Firefox add-ons posing as bank support tools steal passwords, session cookies and one-time codes from Banco do Brasil corporate customers.",
+      "ts": 1797274490,
+      "published": "2026-12-14T18:54:50+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
+    },
+    {
+      "title": "The AI clone economy",
+      "link": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
+      "source": "MIT Tech Review",
+      "category": "AI",
+      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-re…",
+      "ts": 1797271669,
+      "published": "2026-12-14T18:07:49+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
+    },
+    {
+      "title": "Meet Skydive",
+      "link": "https://openai.com/index/meet-skydive",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Skydive lets ChatGPT see and operate your Mac in real time. Give it typed or voice instructions and guide it while it works.",
+      "ts": 1797271200,
+      "published": "2026-12-14T18:00:00+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
+    },
+    {
+      "title": "Is insurance the answer?",
+      "link": "https://openai.com/index/is-insurance-the-answer",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Dean Ball explores how insurers could use independent assessments to price the risk of losing control of frontier AI agents inside research labs.",
+      "ts": 1797271200,
+      "published": "2026-12-14T18:00:00+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
     },
     {
       "title": "AWS Open-Sources Tokenomics Framework to Control AI Agent Costs",
@@ -91,6 +161,16 @@
       "ts": 1797260628,
       "published": "2026-12-14T15:03:48+00:00",
       "collected_at": "2026-12-15T02:38:43+09:00"
+    },
+    {
+      "title": "7 Easy Steps to Set Up Automatic Code Reviews With Claude Code",
+      "link": "https://www.kdnuggets.com/7-easy-steps-to-set-up-automatic-code-reviews-with-claude-code",
+      "source": "KDnuggets",
+      "category": "Agents",
+      "summary": "A step-by-step guide to setting up Claude Code GitHub Actions.",
+      "ts": 1797260400,
+      "published": "2026-12-14T15:00:00+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
     },
     {
       "title": "Netflix Previews ja, a Terminal Development Environment for Java Modules, Maven, and Gradle",
@@ -491,6 +571,26 @@
       "ts": 1797206400,
       "published": "2026-12-14T00:00:00+00:00",
       "collected_at": "2026-12-15T02:38:43+09:00"
+    },
+    {
+      "title": "Go Contributions in the LLM Era",
+      "link": "https://go.dev/blog/llm-era",
+      "source": "Go Blog",
+      "category": "Go",
+      "summary": "",
+      "ts": 1797206400,
+      "published": "2026-12-14T00:00:00+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
+    },
+    {
+      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "link": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+      "ts": 1797206400,
+      "published": "2026-12-14T00:00:00+00:00",
+      "collected_at": "2026-12-15T07:06:07+09:00"
     },
     {
       "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
