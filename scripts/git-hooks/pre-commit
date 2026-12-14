@@ -3,12 +3,25 @@
 # Cloud routines commit from fresh clones without this config, so the hook binds local commits only.
 set -e
 cd "$(git rev-parse --show-toplevel)"
-if ! git diff --cached --name-only --diff-filter=ACMR | grep -qE '^scripts/.*\.py$'; then
+# --no-renames lists a moved or deleted script under its old path too.
+if ! git diff --cached --name-only --no-renames | grep -qE '^scripts/.*\.py$'; then
   exit 0
 fi
+# .venv is gitignored, so a linked worktree has none: fall back to the main checkout's.
+main_tree=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
 py=python3
-[ -x .venv/bin/python ] && py=.venv/bin/python
-echo "pre-commit: running scripts/test_*.py"
+for v in "$PWD/.venv/bin/python" "$main_tree/.venv/bin/python"; do
+  if [ -x "$v" ]; then
+    py=$v
+    break
+  fi
+done
+# Test what is being committed, not the working tree: unstaged edits stay out.
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+git checkout-index --all --prefix="$snapshot/"
+cd "$snapshot"
+echo "pre-commit: running scripts/test_*.py on the staged tree"
 for t in scripts/test_*.py; do
-  out=$("$py" "$t" 2>&1) || { echo "$out"; echo "pre-commit: $t failed"; exit 1; }
+  out=$("$py" "$t" 2>&1) || { echo "$out"; echo "pre-commit: $t failed (python: $py)"; exit 1; }
 done
