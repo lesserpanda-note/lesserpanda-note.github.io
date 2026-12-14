@@ -25,6 +25,7 @@ scripts/test_select_digest.py         선별 규칙 단위 테스트 (news.json 
 scripts/test_reclassify.py            DataScience → AI·Agents 재분류(reclassify) 단위 테스트
 scripts/build_digest_mail.py          digest.json → 다이제스트 메일(제목·HTML·텍스트, 카테고리 필터)
 scripts/test_build_digest_mail.py     다이제스트 메일 단위 테스트
+scripts/git-hooks/pre-commit          scripts/*.py가 바뀐 로컬 커밋 전에 test_*.py 실행 (설치: git config core.hooksPath scripts/git-hooks)
 .github/workflows/deploy.yml          매시간 뉴스 재생성 + 배포
 ```
 
