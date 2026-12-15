@@ -62,7 +62,7 @@ security-announce@python.org(Python), rust-lang/rust·cargo 의 GitHub 보안 �
 - **AI** (모델·LLM 트렌드 포함): OpenAI, DeepMind, Google AI, Hugging Face, MIT Tech Review, InfoQ AI/ML, Anthropic, Ollama, Ahead of AI, Import AI, Hacker News (Grok / Llama / Anthropic), Transformers (라이브러리 릴리스)
 - **Agents**: Anthropic Engineering, Claude Blog, claude.dev, MCP Blog, Simon Willison, Latent Space, Hacker News (Claude Code / 에이전트 / 컨텍스트 엔지니어링 / MCP), 프레임워크 릴리스 (MCP servers · Pydantic AI · LlamaIndex · CrewAI)
 - **Architecture**: InfoQ Architecture, Martin Fowler, Cloudflare, GitHub Security, GitHub Engineering, Netflix TechBlog, Meta Engineering, 토스·카카오·NAVER D2·당근 기술블로그
-- **Python**: Real Python, Python Insider, Astral (uv·ruff), PyPI Blog·Socket (공급망·보안)
+- **Python**: Python Insider, Astral (uv·ruff), PyPI Blog·Socket (공급망·보안)
 - **DataScience**: KDnuggets, Towards Data Science, Statistical Modeling, NumPy·pandas (라이브러리 릴리스) — 실무 예측모델(scikit-learn·XGBoost·표 데이터·특성공학·통계기법). LLM·agent·RAG 글은 제목 기준으로 AI·Agents 에 자동 재분류(`reclassify`)한다.
 - **Korea** (국내 IT 업계): Byline Network — 국내 기업·기관의 기술 결정, 장애·보안 사고, 규제. `[리뷰]` 글은 선별에서 자동 제외한다.
 
