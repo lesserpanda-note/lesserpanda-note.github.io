@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-15T18:58:46+09:00",
-  "count": 1237,
+  "updated": "2026-12-15T23:10:05+09:00",
+  "count": 1243,
   "items": [
+    {
+      "title": "What is a generative model?",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/15/what-is-a-generative-model/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "The concept of generative modeling has been increasingly important in statistics and artificial intelligence, but it’s not always so easy to define, as I’ll show with some examples: 1. Start with the regression model of…",
+      "ts": 1797343435,
+      "published": "2026-12-15T14:03:55+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
+    {
+      "title": "3 things we learned from 60 million AI interactions",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Text \"AI & Economy ATLAS v2.0 2026\" over a wireframe globe shape. At the top right is the Google G",
+      "ts": 1797343200,
+      "published": "2026-12-15T14:00:00+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
+    {
+      "title": "How to Fix Power BI Matrix Totals That Don't Match the Column Sums",
+      "link": "https://towardsdatascience.com/how-to-fix-power-bi-matrix-totals-that-dont-match-the-column-sums/",
+      "source": "Towards Data Science",
+      "category": "DataScience",
+      "summary": "A limited many-to-many relationship leaves the total unfiltered; this walkthrough fixes it with Visual Totals or a SUMMARIZECOLUMNS and SUMX measure. The post How to Fix Power BI Matrix Totals That Don't Match the Colum…",
+      "ts": 1797343200,
+      "published": "2026-12-15T14:00:00+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
+    {
+      "title": "Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs",
+      "link": "https://socket.dev/blog/bex-compromise?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "Malicious commits in AI-native deployment platform Bex bypass secret masking to exfiltrate credentials through public GitHub Actions logs.",
+      "ts": 1797340228,
+      "published": "2026-12-15T13:10:28+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
+    {
+      "title": "Can AI Agents Break Bitcoin’s Cryptography? A Hands-On Experiment",
+      "link": "https://www.kdnuggets.com/can-ai-agents-break-bitcoins-cryptography-a-hands-on-experiment",
+      "source": "KDnuggets",
+      "category": "Agents",
+      "summary": "I launched three independent AI agents to solve a miniature version of Bitcoin's cryptographic problem and explored what their results mean for the future of Bitcoin.",
+      "ts": 1797339600,
+      "published": "2026-12-15T13:00:00+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
+    {
+      "title": "I Built 20+ Pipelines in 3 Months With LLMs. Design Became the Hard Part",
+      "link": "https://towardsdatascience.com/i-built-20-pipelines-in-3-months-with-llms-design-became-the-hard-part/",
+      "source": "Towards Data Science",
+      "category": "AI",
+      "summary": "how agents, data apps, and automation bots are pulling data scientists toward solution-architect work. The post I Built 20+ Pipelines in 3 Months With LLMs. Design Became the Hard Part appeared first on Towards Data Sci…",
+      "ts": 1797336000,
+      "published": "2026-12-15T12:00:00+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
+    {
+      "title": "AWS Previews Aurora PostgreSQL Integration with S3 Tables",
+      "link": "https://www.infoq.com/news/2026/12/postgresql-s3-tables-integration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "AWS has introduced a fully managed integration between Amazon Aurora PostgreSQL and Amazon S3 Tables currently in preview. It continuously replicates data from Aurora PostgreSQL to S3 Tables in the open Apache Iceberg f…",
+      "ts": 1797328800,
+      "published": "2026-12-15T10:00:00+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
+    {
+      "title": "AWS Previews Aurora PostgreSQL Integration with S3 Tables",
+      "link": "https://www.infoq.com/news/2026/12/postgresql-s3-tables-integration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "AWS has introduced a fully managed integration between Amazon Aurora PostgreSQL and Amazon S3 Tables currently in preview. It continuously replicates data from Aurora PostgreSQL to S3 Tables in the open Apache Iceberg f…",
+      "ts": 1797328800,
+      "published": "2026-12-15T10:00:00+00:00",
+      "collected_at": "2026-12-15T23:06:45+09:00"
+    },
     {
       "title": "Article: Building a Mobile Testing Automation Framework with Maestro and MCP",
       "link": "https://www.infoq.com/articles/building-mobile-test-automation-maestro/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
@@ -12350,26 +12430,6 @@
       "summary": "Longtime readers of this blog will recall the concept of the John Yoo line: The point at which nothing you write gets taken seriously, and so you might as well become a hack because you have no scholarly reputation rema…",
       "ts": 1794752224,
       "published": "2026-11-15T14:17:04+00:00",
-      "collected_at": "2026-11-16T01:15:00+09:00"
-    },
-    {
-      "title": "Computing Effective Dimension for Quantum ML Models in PyTorch",
-      "link": "https://towardsdatascience.com/computing-effective-dimension-for-quantum-ml-models-in-pytorch/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Local and global variants, Fisher estimation, epsilon-ball sampling, and log-space stability, with PennyLane code and a time-series experiment. The post Computing Effective Dimension for Quantum ML Models in PyTorch app…",
-      "ts": 1794747600,
-      "published": "2026-11-15T13:00:00+00:00",
-      "collected_at": "2026-11-16T01:15:00+09:00"
-    },
-    {
-      "title": "Understanding Positional Embeddings in Modern LLMs",
-      "link": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
-      "source": "Ahead of AI",
-      "category": "AI",
-      "summary": "The Methods Behind How LLMs Represent Token Positions",
-      "ts": 1794744637,
-      "published": "2026-11-15T12:10:37+00:00",
       "collected_at": "2026-11-16T01:15:00+09:00"
     }
   ]
