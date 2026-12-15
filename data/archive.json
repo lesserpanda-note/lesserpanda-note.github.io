@@ -1,6 +1,75 @@
 {
   "digests": [
     {
+      "date": "2026-12-15",
+      "summary": "오늘은 7건을 골랐습니다. Java에서는 Jakarta EE 12 일정 연기와 ADK for Kotlin 2.0을 담은 주간 정리, Netflix의 모듈 기반 터미널 개발 환경 ja 프리뷰를 실었습니다. AI에서는 DuckDB를 다중 노드로 확장하는 DuckDB Scales와 AWS의 에이전트 토큰 비용 통제 프레임워크를, Architecture에서는 Cloudflare Programmable Flow Protection 정식 출시를 다룹니다. Python 3.15의 프리스레딩용 Stable ABI abi3t(PEP 803)와 과기정통부 '모두의 AI' 정식 출시도 함께 정리했습니다.",
+      "highlights": [
+        {
+          "category": "Java",
+          "title": "Java News Roundup: Yupiik BundleBee, ADK for Kotlin, Spring Tools, Azul Payara, JBang, Hibernate",
+          "link": "https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
+          "source": "InfoQ Java",
+          "headline": "Jakarta EE 12 연기, ADK for Kotlin 2.0 출시",
+          "summary": "InfoQ의 12월 둘째 주 Java 뉴스 정리로, Jakarta EE 12 Core Profile 일정이 2027년 2월로 밀렸고 ADK for Kotlin 2.0.0과 Payara 보안 수정 릴리스가 나왔습니다.",
+          "detail": "Jakarta EE 12 Core Profile 출시가 12월에서 2027년 2월 15일로 연기됐습니다. Jakarta RESTful Web Services 5.0은 진행 중이지만 Eclipse Jersey 활동이 적어 참조 구현인 GlassFish가 늦어질 수 있습니다. Web Profile은 2027년 3월 31일, Platform은 5월 15일로 예정돼 있습니다. JDK 28은 EA Build 28, JDK 29는 EA Build 2가 나왔습니다. ADK for Kotlin 2.0.0은 동시 fan-out/fan-in, 횟수 제한 재시도 루프, 사람 승인 체크포인트를 갖춘 그래프 기반 워크플로를 추가했고 Claude, OpenAI Chat Completion, Spring AI 모델을 지원하며 Dev Server에서 워크플로 그래프 렌더링과 OpenTelemetry span 내보내기를 제공합니다. Spring 쪽에서는 Spring AI 2.1.0 기반의 실험적 Spring AI Agent(타입 안전 에이전트 그래프, A2A 프로토콜)와 Spring Tools 5.5.0이 나왔습니다. Azul Payara 7.7.0(Community 7.2026.12, Enterprise 6.45.0/5.94.0)은 REST 로그 뷰어의 경로 탐색 취약점 CVE-2026-121002와 HTTP/2 스트림 누수, SSH 노드 비밀번호 로그 노출을 수정했습니다. 그 밖에 Hibernate ORM 8.0.0.CR3(@DynamicInsert/@DynamicUpdate 엔티티의 SQL MERGE 지원, OffsetDateTime 등 값 유실 수정), JBang 0.145.0, TornadoVM 8.3.0(TF32 연산 모드, 문서용 MCP 서버)이 포함됐습니다."
+        },
+        {
+          "category": "Java",
+          "title": "Netflix Previews ja, a Terminal Development Environment for Java Modules, Maven, and Gradle",
+          "link": "https://www.infoq.com/news/2026/12/netflix-ja-java-module-toolchain/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
+          "source": "InfoQ Java",
+          "headline": "Netflix, Java 터미널 개발환경 ja 프리뷰 공개",
+          "summary": "Netflix JVM Ecosystem 팀이 module-info.java를 프로젝트 기술서로 삼아 빌드·테스트·배포까지 처리하는 터미널 개발 환경 ja를 Apache-2.0으로 프리뷰 공개했습니다.",
+          "detail": "ja는 작은 도구를 조합한 Java용 터미널 개발 환경으로, 모듈·Maven·Gradle 프로젝트를 지원하며 JDK 25 이상이 필요합니다. 모듈 프로젝트에서는 module-info.java가 프로젝트 전체 기술서가 되어, requires 지시문 옆 주석에 의존성 버전을, 문서 태그에 메인 클래스를 적으며 파일은 그대로 유효한 Java입니다. 구성 도구는 jig(버전 해석·컴파일·조립·Maven 저장소 브리지), jfmt(포매터), jist(인덱싱 없는 심볼·소스 검색), jdocserver(로컬 API 문서 서버) 네 가지입니다. 라이브러리가 필요한 접근 권한을 선언하고 애플리케이션이 명시적으로 승인하지 않으면 해석이 실패하도록 해 Integrity by Default에 대비하며, 해석된 바이너리 의존성은 module-info.hash에 해시로 기록해 이후 변조된 아티팩트를 거부합니다. Netflix는 코딩 에이전트가 의존성·문서·소스를 찾는 데 어려움을 겪는 점을 동기로 들었습니다. Maven Central 상위 1,000개 아티팩트 중 명시적 모듈 정의는 232개, 자동 모듈 이름 선언은 248개, 둘 다 없는 것은 520개였습니다. 기본 설치는 원본 JDK를 건드리지 않고 ja 지원 개발용 JDK를 만들며, --standalone 옵션으로 기존 JDK에 ja 명령만 추가할 수 있습니다."
+        },
+        {
+          "category": "AI",
+          "title": "DuckLabs Extends DuckDB Across Many Nodes with DuckDB Scales",
+          "link": "https://www.infoq.com/news/2026/12/ducklabs-db-scales/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "headline": "DuckDB Scales, 다중 노드 분산 쿼리 프리뷰",
+          "summary": "DuckLabs가 DuckDB의 SQL 방언을 유지한 채 하나의 분석 쿼리를 여러 노드에서 실행하는 확장 DuckDB Scales를 Amazon Athena 프리뷰로 공개했습니다.",
+          "detail": "데이터는 S3 같은 객체 스토리지에 DuckLake나 Iceberg 형식으로 두고, 코디네이터가 최적화된 논리 계획을 스테이지로 나눠 입력 파일 단위 SQL 태스크를 워커에 배분합니다. 워커끼리는 직접 통신하지 않고 중간 결과를 공유 스토리지의 파일로 교환하므로 실패한 태스크를 재시도할 수 있으며, 태스크는 멱등이라 at-least-once로 실행되고 처음 성공한 결과만 커밋됩니다. 작은 쿼리는 코디네이터 옆 단일 DuckDB 프로세스에서 투기적으로 먼저 실행하고 몇 초 뒤 분산 계획을 시작해 먼저 끝난 쪽을 채택합니다. 집계는 워커가 로컬에서 부분 집계한 뒤 그룹 키별 해시 버킷에 써서 다음 스테이지가 마무리합니다. DuckLabs 자체 벤치마크(866억 행, 100TB, Graviton4)에서 집계 쿼리는 워커 64개 37.5초, 128개 21.1초, 256개 11.1초로 3.38배 빨라졌고 스캔 처리량은 초당 약 540억 행이었습니다. 256 워커 평균 쿼리 시간은 57.1초로, 지난해 단일 노드 구성의 1.19시간과 비교됩니다. 현재는 Athena 프리뷰이며 오픈소스 공개는 2027년 상반기로 계획돼 있습니다."
+        },
+        {
+          "category": "AI",
+          "title": "AWS Open-Sources Tokenomics Framework to Control AI Agent Costs",
+          "link": "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "headline": "AWS, 에이전트 토큰 비용 통제 프레임워크 공개",
+          "summary": "AWS가 Bedrock AgentCore 기반 멀티 에이전트 앱의 토큰 비용을 추적·통제하는 참조 구현 Agent Tokenomics Framework를 오픈소스로 공개했습니다.",
+          "detail": "구조는 애플리케이션 플레인(예제 고객지원 앱)과 지출을 관리하는 컨트롤 플레인으로 나뉩니다. 앱은 매 턴 토큰 수, 모델 ID, 달러 비용을 EventBridge로 발행하고 Lambda가 DynamoDB 지표 테이블에 기록하며, 컨트롤 플레인은 에이전트·사용자·기간별 지출을 보여 주고 읽기 전용 Advisor 에이전트와 Agent Skill이 캐싱·라우팅·출력 상한을 둘 위치를 제안합니다. 최적화 패턴은 프롬프트 캐시 배치, Strands의 슬라이딩 윈도·요약 대화 관리자, LLM-as-a-judge로 쉬운 프롬프트를 저렴한 모델로 보내는 모델 라우팅, 시스템 프롬프트 최적화이며 재배포 없이 기능 플래그로 켜고 끕니다. 벤치마크는 같은 대화를 기준 구성과 후보 구성으로 돌려 토큰과 세션당 비용을 비교합니다. 거버넌스는 사용자별 일·월 할당량, 분당 스로틀, 에이전트별 상한, 세션 예산을 두고 Strands BeforeModelCallEvent 훅이 매 모델 호출 전에 검사하며, 한도를 넘으면 어느 한도인지 보고하고 실행을 멈춥니다. 예제는 Claude Sonnet 5.5를 오케스트레이터, Haiku 5.5를 전문 에이전트로 씁니다. AWS는 절감 수치를 공개하지 않았고 구현은 AgentCore와 Strands에 묶여 있습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Programmable Flow Protection is now generally available",
+          "link": "https://blog.cloudflare.com/programmable-flow-protection-ga/",
+          "source": "Cloudflare",
+          "headline": "Cloudflare, 고객 eBPF DDoS 필터 PFP 정식 출시",
+          "summary": "Cloudflare가 고객이 C로 작성한 eBPF 프로그램으로 자체 UDP 프로토콜 트래픽을 걸러 내는 DDoS 완화 기능 Programmable Flow Protection을 Magic Transit 고객 대상으로 정식 출시했습니다.",
+          "detail": "고객은 보호 대상 프리픽스로 들어오는 UDP 패킷을 IP 헤더부터 받아 CF_EBPF_PASS 또는 CF_EBPF_DROP을 돌려주는 C 함수 cf_ebpf_main을 작성합니다. Cloudflare는 이를 eBPF로 컴파일해 패킷을 받은 서버의 사용자 공간에서 기존 DDoS 완화 뒤에 실행합니다. 헬퍼로 소스 IP·플로별 상태 유지, 챌린지 전송, SHA-256/SHA-512/BLAKE2b 해시, Network Analytics 태깅이 가능합니다. 패킷은 허용 목록 통과, 비매칭 통과, 차단 목록 드롭, 나머지는 프로그램 판정 순으로 처리되며 프로그램이 실행되지 못하면 통과시키는 fail-open 방식입니다. 업로드 전 PREVAIL 기반 pfp-verifier가 메모리 안전성, 루프 종료, 모든 경로의 판정 존재를 증명하며 헤더와 검증기는 cloudflare/pfp-tools에 Apache 2.0으로 공개됐습니다. 프로그램은 최대 1만 개 eBPF 명령어까지 허용되고 예제는 QUIC 67개, WireGuard 78개 명령어입니다. 12월 1일 이전 한 주 동안 실행의 96%가 32마이크로초, 99%가 64마이크로초 안에 끝났습니다. 베타 이후 오픈소스 검증기, 예제 5종, 대시보드·분석, 파라미터 맵, 에이전트 스킬이 추가됐고 게임 트래픽 보호에 이미 쓰이고 있습니다. 가격은 공개되지 않았고 계정 팀을 통해 활성화합니다."
+        },
+        {
+          "category": "Python",
+          "title": "Stable ABI for Free-Threaded Builds",
+          "link": "https://blog.python.org/2026/12/abi3t/",
+          "source": "Python Insider",
+          "headline": "PEP 803 abi3t, 프리스레딩용 Stable ABI 도입",
+          "summary": "Python 3.15에 프리스레딩 빌드와 일반 빌드 모두에서 동작하는 새 Stable ABI인 abi3t(PEP 803)가 들어갑니다.",
+          "detail": "프리스레딩은 PyObject 메모리 레이아웃을 바꿨기 때문에 기존 abi3 약속은 프리스레딩 빌드에서 사실상 지켜지지 않았습니다. PEP 803은 PyObject 레이아웃과 관련 항목 일부를 제외한 abi3t를 정의하며, 이제 abi3는 일반 빌드에만 적용되고 abi3t는 프리스레딩 빌드와 일반 빌드 양쪽에서 동작합니다. abi3t로 빌드한 휠은 abi3.abi3t 결합 태그를 씁니다. abi3t를 대상으로 하려면 소스 수정이 필요하고, 확장 클래스를 정의하는 라이브러리에는 그 수정이 클 수 있습니다. 대안으로 MarkupSafe 3.0.4처럼 비안정 ABI를 유지하고 프리스레딩용과 일반용 휠을 따로 빌드할 수 있으며, PySide6처럼 일반 빌드만 지원하는 경우도 있습니다. Cython과 nanobind가 향후 abi3t를 채택할 수 있고 Nathan Goldbaum이 여러 라이브러리를 이미 이식했습니다. PEP 697이 관련 PyObject 변경 일부를 다루지만 특수 용도용으로 설계돼 개선이 더 필요하며, 글은 abi3t를 첫 번째 반복으로 보고 Python 3.16에서 API가 추가될 수 있다고 밝힙니다."
+        },
+        {
+          "category": "Korea",
+          "title": "‘국민 누구나 AI 쓴다’ 모두의 AI ‘모두아이’ 출범…접점 확보·서비스 연동 경쟁 나선다",
+          "link": "https://byline.network/2026/12/14_ai/",
+          "source": "Byline Network",
+          "headline": "과기정통부 '모두의 AI' 12월 15일 정식 출시",
+          "summary": "과학기술정보통신부가 전 국민 대상 생활형 AI 서비스 '모두의 AI(모두아이)'를 12월 14일 선공개하고 15일 정식 출시하며, SKT·KT·카카오 컨소시엄이 각각 서비스를 내놓았습니다.",
+          "detail": "SKT '에이닷올(A.ll)'은 기존 에이닷을 개편해 앱 없이 전화·문자(1532-1000)로도 쓸 수 있고, 자체 파운데이션 모델 A.X K2를 기반으로 자체 품질 평가 플랫폼 '스펙트라'로 응답을 상시 점검하며, PASS 인증 후 공공 증명서 79종을 발급받을 수 있습니다. KT '이음큐브'는 지니TV, 전화, 포털 다음, 전용 앱·웹의 4개 접점을 제공하고 업스테이지, 모티프, NC AI, 솔트룩스 등 국산 모델에 질문을 배분하는 오케스트레이터 역할을 맡으며, 정부 혜택 안내·신청을 돕는 '혜택알리미'를 운영합니다. 카카오 '톡톡박사'는 카카오톡 안에서 카나나와 LG AI연구원 엑사원을 기반으로 동작하며 카카오 툴즈로 선물하기·지도·예약을 호출하고 루닛, 삼쩜삼, 서울대병원, 신한은행과 연계합니다. 행정안전부 등 4개 기관과 연계해 재난문자, 정부 혜택, 미세먼지, 청약·부동산 통계 같은 공공데이터를 안내합니다. 과기정통부는 12월 15일부터 30일까지 답변의 정확성·편향성·안전성을 평가하는 '모두의 AI 국민체험단'을 운영하며, 카카오는 내년 1분기 시범 운영을 목표로 '소상공인 AI 패키지'를 준비하고 있습니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "summary": "오늘은 아키텍처 분야 두 건을 골랐습니다. AWS가 Envoy를 Nitro 격리 전용 인스턴스에서 관리형으로 실행하는 ELB for Envoy를 정식 출시했고, 가격·제약·App Mesh 이후의 위치가 정리됐습니다. GTA VI 출시 때 CloudFront가 평소 4.1배의 다운로드 트래픽을 사전 예열 없이 처리한 사례와 대용량 배포 설계 권고도 함께 담았습니다. Korea·DataScience 후보는 원문에 접근할 수 없어 싣지 않았습니다.",
       "highlights": [
