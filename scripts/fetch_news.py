@@ -164,7 +164,6 @@ FEEDS = [
     # Served by medium.com, which answered 200 to runners on 3 of 3 (2026-11-30).
     ("https://medium.com/feed/daangn", "Daangn Tech", "Architecture"),
     # Python — the AI-agent-development stack (language, packaging, performance, PyPI security)
-    ("https://realpython.com/atom.xml", "Real Python", "Python"),
     ("https://blog.python.org/feeds/posts/default", "Python Insider", "Python"),
     # Astral builds uv, ruff and ty, the packaging and tooling half of this category.
     ("https://astral.sh/blog/rss.xml", "Astral", "Python"),
