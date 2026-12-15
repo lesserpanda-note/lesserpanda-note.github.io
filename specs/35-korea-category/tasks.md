@@ -16,8 +16,8 @@ spec: `specs/35-korea-category/spec.md` (2026-12-13 master 합의).
 | AC9 | master가 브리핑 지시문을 고친 뒤 다음 07:00 브리핑 초안(Gmail draft)에 국내 IT·개발 트렌드가 없음 | glue |
 
 ## 마일스톤
-현재: M2 지시문 반영과 12-14 07:00 실행 관찰 완료, master 확인 대기
-다음: M2 — 12-15 07:00 실행에서 `byline.network` 본문을 읽는지 확인 → 게이트 확인(master) → M3
+현재: M2 12-15 07:00 실행에서 Korea 선별 확인, master 확인 대기
+다음: M2 게이트 master 확인 → M3
 
 ### M1: repo 변경 (PR 하나)
 - 다룸: Byline 피드, `[리뷰]` 제외, headline 40자 검사, `.cat-Korea`, 메일 색·순서, CLAUDE.md·README 13개 동기화 · 관련 AC: AC1, AC3, AC4, AC5, AC6, AC7(repo 부분), AC2(CLAUDE.md 부분)
@@ -33,6 +33,7 @@ spec: `specs/35-korea-category/spec.md` (2026-12-13 master 합의).
 - 시작 커밋: —
 - 관찰(2026-12-14 07:00): `digest-status.json`의 `passed_over`에 Korea가 있어 AC8 충족. 다만 Korea 후보 19건이 모두 `byline.network` 글이고, 클라우드 환경이 이 도메인을 차단해(`ENOTFOUND`) 본문을 읽지 못했음. 허용하기 전에는 클라우드 실행에서 Korea가 계속 빔
 - 조치(2026-12-14): master가 클라우드 환경의 허용 도메인에 `byline.network`를 추가함. 실제로 읽히는지는 12-15 07:00 실행에서 확인
+- 관찰(2026-12-15 07:00, `c433d0a`): `byline.network` 본문을 읽었고 Korea 후보 13건 중 1건(과기정통부 '모두의 AI' 정식 출시)을 실음. headline 28자, `check` 통과
 - [ ] 게이트 M2: 지시문 저장본 비교 일치 → 다음 07:00 실행에서 AC8 관찰 → master 확인
 
 ### M3: 아침 브리핑 축소
