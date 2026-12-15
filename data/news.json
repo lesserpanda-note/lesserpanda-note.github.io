@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-15T07:06:43+09:00",
-  "count": 1381,
+  "updated": "2026-12-15T09:06:35+09:00",
+  "count": 1385,
   "items": [
+    {
+      "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
+      "link": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14) Today's demo is a feature that I just landed but have not yet released in an alpha - \"extract columns\" ( PR here ), which adds a UI to Dat…",
+      "ts": 1797292375,
+      "published": "2026-12-14T23:52:55+00:00",
+      "collected_at": "2026-12-15T09:05:59+09:00"
+    },
+    {
+      "title": "클라우데라 “AI 에이전트 시대, 데이터만큼 맥락이 중요”",
+      "link": "https://byline.network/2026/12/15-663/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "“에이전트 시대에 가장 어려운 일은 쿼리를 실행하는 것보다 적합한 데이터를 찾는 것이다. 사람은 경험을 통해 어떤 데이터를 신뢰해야 하는지 알지만, 에이전트는 모른다. 이런 맥락이 없으면 에이전트는 무차별 탐색에 의존하게 된다. 느리고 비용도 많이 들 뿐 아니라, 확신에 찬 오답으로 이어지기 쉽다.” -카르틱 크리슈나무르티 클라우데라 제품 총괄 수석 부사장",
+      "ts": 1797291778,
+      "published": "2026-12-14T23:42:58+00:00",
+      "collected_at": "2026-12-15T09:05:59+09:00"
+    },
+    {
+      "title": "Quoting Sarah Drasner",
+      "link": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "AI has changed things : it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...] You don't need a Google-…",
+      "ts": 1797289270,
+      "published": "2026-12-14T23:01:10+00:00",
+      "collected_at": "2026-12-15T09:05:59+09:00"
+    },
+    {
+      "title": "sqlite-utils 4.4",
+      "link": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the pla…",
+      "ts": 1797288118,
+      "published": "2026-12-14T22:41:58+00:00",
+      "collected_at": "2026-12-15T09:05:59+09:00"
+    },
     {
       "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
       "link": "https://huggingface.co/blog/ibm-research/programmatic-inference",
@@ -353,6 +393,16 @@
       "collected_at": "2026-12-14T21:51:10+09:00"
     },
     {
+      "title": "Preserving human understanding in the age of superintelligence",
+      "link": "https://openai.com/index/preserving-human-understanding",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+      "ts": 1797249600,
+      "published": "2026-12-14T12:00:00+00:00",
+      "collected_at": "2026-12-15T09:05:59+09:00"
+    },
+    {
       "title": "‘모두의 AI’ 진짜 승부는 내년…SKT·KT·카카오의 2027년 전략",
       "link": "https://byline.network/2026/12/14_29182773-3/",
       "source": "Byline Network",
@@ -591,6 +641,16 @@
       "ts": 1797206400,
       "published": "2026-12-14T00:00:00+00:00",
       "collected_at": "2026-12-15T07:06:07+09:00"
+    },
+    {
+      "title": "How teams across MIXI build software with Codex",
+      "link": "https://openai.com/business/customer-stories/mixi-codex",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "MIXI uses Codex to test mobile games and build tools across teams. One employee who had never coded connected a robot to a sensor for a trial in about a week.",
+      "ts": 1797206400,
+      "published": "2026-12-14T00:00:00+00:00",
+      "collected_at": "2026-12-15T09:05:59+09:00"
     },
     {
       "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
@@ -13791,26 +13851,6 @@
       "ts": 1794710520,
       "published": "2026-11-15T02:42:00+00:00",
       "collected_at": "2026-11-15T17:57:47+09:00"
-    },
-    {
-      "title": "datasette-llm 0.1a11",
-      "link": "https://simonwillison.net/2026/Nov/14/datasette-llm/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-llm 0.1a11 datasette-llm is the intermediate plugin for Datasette that supports configuring LLMs for use with other Datasette plugins. This release adds support for OpenAI-compatible endpoints, so you…",
-      "ts": 1794700768,
-      "published": "2026-11-14T23:59:28+00:00",
-      "collected_at": "2026-11-15T09:51:17+09:00"
-    },
-    {
-      "title": "If the air traffic control scandal had happened two weeks ago . . .",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/14/if-the-air-traffic-control-scandal-had-happened-two-weeks-ago/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "What we said here.",
-      "ts": 1794696052,
-      "published": "2026-11-14T22:40:52+00:00",
-      "collected_at": "2026-11-15T09:51:17+09:00"
     }
   ]
 }
