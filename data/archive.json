@@ -1,6 +1,75 @@
 {
   "digests": [
     {
+      "date": "2026-12-16",
+      "summary": "Go 프로젝트가 LLM으로 만든 기여에 대한 정책을 내놓고 AI 공동저자 표기를 금지했습니다. OpenAI는 ChatGPT macOS 앱에서 음성으로 컴퓨터를 조작하는 Skydive를, Anthropic은 Claude Enterprise용 모델 자동 라우터를 공개했습니다. 아키텍처에서는 토스증권의 LLM 게이트웨이 운영기, Cloudflare의 DNS 대상 빌드, Aurora PostgreSQL의 S3 Tables 복제 프리뷰를 다룹니다. 국내에서는 정부가 국산 보안 특화 AI에 1,200억원을 투입합니다.",
+      "highlights": [
+        {
+          "category": "Go",
+          "title": "Go Contributions in the LLM Era",
+          "link": "https://go.dev/blog/llm-era",
+          "source": "Go Blog",
+          "headline": "Go, LLM 시대 기여 정책 발표…AI 공동저자 금지",
+          "summary": "Go 프로젝트가 LLM 도구로 만든 기여에 대한 정책을 발표했습니다. 책임은 사람에게 있으며, 기준을 지키지 않은 기여는 리뷰 없이 닫힐 수 있습니다.",
+          "detail": "Go 팀은 LLM 확산으로 기여량이 급증했다고 밝혔습니다. 최근 3개월 전체 CL 수는 전년 같은 기간의 두 배를 넘었고 증가 속도가 빨라지고 있습니다. 특히 GitHub PR이나 최근 6개월간 반영된 CL이 없는 사람의 '캐주얼' 기여는 세 배로 늘었지만 반영률은 약 30%로 절반이 됐습니다. 이에 따라 기여자는 코드, 커밋 메시지, 문서, 버그 리포트를 메인테이너에게 넘기기 전에 직접 검토해야 하며, 변경된 모든 줄을 설명할 수 있어야 합니다. AI 도구는 공동저자로 올릴 수 없습니다. CLA에 서명하고 책임을 질 수 있는 것은 사람뿐이기 때문입니다. 버그 리포트와 수정은 영향 범위와 실제 사용자 영향 여부를 밝혀야 하고, CL 설명 맨 위에는 가급적 손으로 쓴 요약을 두어야 합니다. 다듬지 않은 LLM 초안은 'WIP'나 'unreviewed LLM draft'처럼 명확히 표시할 때만 허용됩니다. 정책을 어긴 기여는 리뷰 없이 닫힐 수 있고, 반복 위반자는 기여가 금지될 수 있습니다. 앞으로 LLM에게 프로젝트 기대치를 알려 줄 AGENTS.md 파일과 신규 기여자의 자기 확인(self-attestation) 절차를 도입할 계획입니다. Go 팀은 LLM 역량 변화에 따라 이 방침을 다시 검토하겠다고 밝혔습니다."
+        },
+        {
+          "category": "AI",
+          "title": "Meet Skydive",
+          "link": "https://openai.com/index/meet-skydive",
+          "source": "OpenAI",
+          "headline": "OpenAI, 음성으로 맥 조작하는 'Skydive' 공개",
+          "summary": "OpenAI가 ChatGPT macOS 앱에서 음성이나 텍스트로 컴퓨터를 조작하는 Skydive를 공개했습니다. 기존 컴퓨터 사용 기능보다 동작 반응 속도가 17~26배 빠르다고 밝혔습니다.",
+          "detail": "Skydive는 화면을 보고 클릭·입력·앱 이동을 수행하며, 화면 위에 텍스트와 주석을 겹쳐 보여 주는 ChatGPT 데스크톱 앱의 새 인터페이스입니다. 스크린샷을 반복 전송하는 대신 데스크톱 화면을 실시간 영상으로, 음성을 오디오로 모델에 직접 스트리밍합니다. GPT-6 모델 계열을 쓰며, 기존 ChatGPT 컴퓨터 사용(GPT-6.1 Terra, Fast 티어) 대비 동작 반응 시간이 Default 티어에서 17배, Fastest 티어에서 26배 빠릅니다. OSWorld 2.1 데스크톱 과제는 건당 약 11분에서 2분으로 5배 이상 줄었고 정확도는 비슷했습니다. 메시지 전송이나 파일 영구 삭제 전에는 검토를 위해 멈추고, 사용자의 마우스 조작이 우선합니다. 이미지·영상·음성은 저장하지 않지만 안전 점검에 걸리면 대화록과 화면 요약, 동작 기록을 보관할 수 있습니다. 현재 EEA·영국·스위스를 제외한 지역의 Pro 사용자와 전 세계 Business Premium 사용자에게 macOS로 배포 중이며, Windows는 추후 지원됩니다. 별도 요금 없이 ChatGPT·Codex 사용 한도에서 차감되며, 한도를 모두 쓸 경우 Pro 100은 주 5시간, Pro 200은 10시간, Pro 500은 25시간(Fastest는 2.7시간)입니다. API 제공 여부는 언급되지 않았습니다."
+        },
+        {
+          "category": "Agents",
+          "title": "Introducing a model router for Claude Enterprise",
+          "link": "https://claude.com/resources/articles/auto-model-router",
+          "source": "Claude Blog",
+          "headline": "Claude Enterprise, 모델 자동 라우터 베타 출시",
+          "summary": "Anthropic이 Claude Enterprise에 첫 메시지를 보고 모델과 effort 수준을 자동으로 고르는 Auto 라우터를 베타로 내놓았습니다. 라우터 자체에는 추가 요금이 없습니다.",
+          "detail": "Auto는 새 대화의 첫 메시지를 읽고 Haiku 5.5, Sonnet 5.5, Opus 5.5 중 하나와 effort 수준을 고릅니다. 이메일 요약·데이터 추출 같은 단순 작업은 Haiku 5.5, 문서 작성 같은 일상 업무는 Sonnet 5.5, 다단계 분석이나 전략처럼 중요도가 높은 작업은 Opus 5.5가 맡습니다. 인사나 일반 질문으로 시작하면 작업이 나타날 때까지 Sonnet 5.5로 진행합니다. 대화 중 모델을 바꾸면 전체 대화를 다시 처리해야 해 비용이 커지므로, 프롬프트 캐시를 유지하려고 보통 한 모델에 머뭅니다. 요금은 선택된 모델의 표준 단가로 청구되며, Anthropic 테스트에서는 전체적으로 비용 중립에 가까웠지만 기존에 작은 모델을 기본으로 쓰던 조직은 약간 더 냈습니다. 관리자가 조직 전체나 특정 커스텀 역할에 켜는 옵트인 방식이며, 켜면 모델 선택기의 기본값이 Auto가 되고 Haiku·Sonnet·Opus의 기존 모델·effort 제한을 덮어씁니다. Fable 등 다른 모델의 제한은 그대로입니다. 새 Analytics 페이지에서 Auto 사용 인원, 처리 모델, 사용량과 지출 변화를 볼 수 있습니다. Efficient 모드 사용자와 ZDR, HIPAA 대응 구성, 고객 관리 암호화 키(CMEK)를 쓰는 조직에서는 사용할 수 없습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
+          "link": "https://toss.tech/article/securities-llm-gateway",
+          "source": "Toss Tech",
+          "headline": "토스증권 LLM 게이트웨이, 성공률 99.99% 달성",
+          "summary": "토스증권이 클라우드 LLM 호출을 하나의 게이트웨이로 모으고 이중화·다중 리전·서킷 브레이커를 적용한 과정을 공개했습니다. 10월 이후 최종 성공률은 99.99%를 넘었습니다.",
+          "detail": "토스증권은 사내 GPU로 서빙하는 오픈소스 모델과 CSP API 모델을 함께 쓰며, 모든 클라우드 모델 호출을 LLM 게이트웨이 한 곳으로 모았습니다. 게이트웨이는 인증·권한, 호출 한도와 예산, 개인정보 마스킹, 가드레일을 처리하고 계정별 사용량을 기록합니다. 운영 환경에서는 클라우드 모델로 나가는 통신 경로 자체를 게이트웨이로 강제했고, 인터페이스는 널리 쓰이는 LLM API 형식 하나로 통일해 서비스는 모델 이름만 바꾸면 됩니다. 클라우드 모델 요청은 연초 대비 10배 넘게, 3월 대비 10월에 약 4배 늘었고, 한 CSP에서만 3~11월에 주력 모델 세대가 4~5번 바뀌었습니다. 자체 게이트웨이를 오픈소스 기반으로 교체해 6월에 무중단 이전했고, 7월부터 매주 수요일 릴리즈 커미티 검토 후 금요일 장 마감 뒤 점진 배포합니다. 게이트웨이는 두 클러스터로 이중화하고 대고객용과 사내용의 게이트웨이·DB를 분리했습니다. 같은 모델을 예약형 배포, 같은 리전 온디맨드, 다른 리전 온디맨드 순으로 라우팅합니다. 초기에는 CSP의 Retry-After를 그대로 따라 배포가 한꺼번에 빠지는 문제가 있어, 짧은 시간에 실패가 몰릴 때만 짧게 고정된 시간 동안 제외하도록 서킷 브레이커를 바꿨습니다. 오류 없이 느려지는 요청에는 시도별 타임아웃을 권장합니다. 그 결과 최종 실패 비율은 3~7월 대비 약 5분의 1로 줄었습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Cloudflare Cuts DNS Build Delay and Memory Use with Targeted Zone Builds",
+          "link": "https://www.infoq.com/news/2026/12/cloudflare-targeted-dns-builds/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "headline": "Cloudflare DNS 대상 빌드로 메모리 85% 절감",
+          "summary": "Cloudflare가 DNS Zone Builder에서 존 설정 변경 시 전체 재빌드 대신 영향받는 레코드만 다시 빌드하도록 바꿔 피크 메모리를 85% 줄였습니다. p99 지연 급증도 14.6분에서 1.21분으로 줄었습니다.",
+          "detail": "2022년 레코드 단위 빌드 도입 이후에도 존 설정 변경은 전체 재빌드를 유발했습니다. 이번 변경에서 이벤트 생산자는 바뀐 필드와 이전·이후 값을 기록하고, 플래너는 Universal SSL 활성화 시 apex CAA 레코드처럼 영향받는 레코드나 공유 메타데이터만 건드리는 가장 작은 안전한 빌드를 고릅니다. 빌드 직전에는 큐 대기 중 바뀌었을 수 있는 설정과 게시 상태를 다시 읽습니다. 스케줄러는 같은 존의 작업을 병합하고 Kafka ack를 따로 추적해, 파티션의 앞선 메시지가 모두 끝난 뒤에만 오프셋을 커밋합니다. 재시작 시 완료된 작업을 다시 할 수 있지만 변경을 잃는 것보다 반복 작업을 택했다고 밝혔습니다. 작은 존은 전체 빌드를 유지하고, 메모리에 담기지 않는 큰 존은 apex, 공유 메타데이터, 이벤트에 언급된 이름만 재빌드합니다. 같은 DB 상태에서 대상 빌드와 전체 빌드를 키 단위로 비교했고, 미러 환경에서 존 20%를 샘플링해 검증했습니다. 그 결과 피크 메모리는 79GiB에서 12GiB로, 평균은 49GiB에서 7GiB로 줄었습니다. 24시간 측정에서 빌드의 92.95%가 전체 재빌드를 피했고 전체 빌드는 약 40% 줄었습니다. 이후 재빌드 간격과 복제 지연 버퍼를 줄여 중앙값 지연은 약 7.7초에서 3.3초가 됐습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "AWS Previews Aurora PostgreSQL Integration with S3 Tables",
+          "link": "https://www.infoq.com/news/2026/12/postgresql-s3-tables-integration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "headline": "Aurora PostgreSQL→S3 Tables 복제 프리뷰",
+          "summary": "AWS가 Aurora PostgreSQL 데이터를 Apache Iceberg 형식의 S3 Tables로 지속 복제하는 관리형 통합을 프리뷰로 공개했습니다. 별도 파이프라인 없이 OLTP 데이터를 분석 엔진에서 조회할 수 있습니다.",
+          "detail": "이 통합은 Aurora PostgreSQL 데이터를 Amazon S3 Tables에 개방형 Apache Iceberg 형식으로 계속 복제하는 완전 관리형 기능이며 현재 프리뷰입니다. 복제 범위는 데이터베이스, 스키마, 테이블 단위로 정할 수 있고, 개인식별정보 같은 민감 데이터는 제외할 수 있습니다. 초기 동기화 뒤에는 CDC로 INSERT, UPDATE, DELETE를 복제하며, 컬럼 추가·삭제·이름 변경과 새 테이블 같은 스키마 변경도 자동으로 반영됩니다. 복제된 데이터는 Amazon Athena, Redshift, EMR, Aurora 또는 Iceberg 호환 엔진에서 OLAP 용도로 조회할 수 있습니다. AWS는 트랜잭션 커밋 후 수 분 안에 데이터가 나타난다고 밝혔습니다. 독립 테스트에서는 통합 생성 약 5분 뒤 활성화됐고, 이후 DML과 기본값 없는 컬럼 추가가 2분 이내에 Athena에 반영됐습니다. 기사에는 지원 엔진 버전, 리전, 한도, 가격이 나오지 않습니다."
+        },
+        {
+          "category": "Korea",
+          "title": "정부가 ‘보안 특화 AI’에 1200억을 투자하는 이유",
+          "link": "https://byline.network/2026/12/15-684/",
+          "source": "Byline Network",
+          "headline": "정부, 보안 특화 AI에 1200억 투입…국산 모델 의무",
+          "summary": "과기정통부와 KISA가 2027년 국산 사이버보안 특화 AI 생태계 구축에 1,200억원을 투입합니다. 실증사업에는 국산 보안 특화 파운데이션 모델 사용이 의무입니다.",
+          "detail": "과학기술정보통신부와 한국인터넷진흥원(KISA)은 2026년 12월 15일 사업설명회에서 2027년 사이버보안 특화 AI 연계 사업 4개, 총 1,200억원을 발표했습니다. 사이버보안 데이터 확보·공급 450억원, AI 모델 평가체계 구축 50억원, AI 모델 고도화 실증 200억원, 중소기업 대상 AI 기반 서비스형 보안(AI-SECaaS) 보급 500억원입니다. 취약점·패치, 보안관제, 국내 위협정보, 악성코드, 침해사고 대응을 하나의 흐름으로 묶은 학습데이터 47만건과, AI가 공격·방어 과제를 직접 수행하고 검증받는 실행형 학습환경을 만듭니다. 평가체계는 모델 성능과 에이전트 성능을 구분해 평가합니다. 네이버클라우드 컨소시엄이 보안 특화 파운데이션 모델을 개발 중이며, 2027년 7월 개발 완료, 하반기 현장 투입이 목표입니다. 실증사업은 외산이 아닌 국산 보안 특화 모델을 반드시 써야 하며, 정부 지원 데이터는 개발기업에 무상 우선 공급됩니다. AI-SECaaS는 국산 클라우드와 국내 보안 제품 사용 조건이 검토 중이고, 중소기업 구독료는 1년간 지원됩니다. 국내 보안기업 상당수가 외산 AI 모델에 의존하는 상황에서 기술주권을 확보하려는 조치입니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "summary": "오늘은 7건을 골랐습니다. Java에서는 Jakarta EE 12 일정 연기와 ADK for Kotlin 2.0을 담은 주간 정리, Netflix의 모듈 기반 터미널 개발 환경 ja 프리뷰를 실었습니다. AI에서는 DuckDB를 다중 노드로 확장하는 DuckDB Scales와 AWS의 에이전트 토큰 비용 통제 프레임워크를, Architecture에서는 Cloudflare Programmable Flow Protection 정식 출시를 다룹니다. Python 3.15의 프리스레딩용 Stable ABI abi3t(PEP 803)와 과기정통부 '모두의 AI' 정식 출시도 함께 정리했습니다.",
       "highlights": [
