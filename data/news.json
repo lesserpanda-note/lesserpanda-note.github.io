@@ -1,7 +1,157 @@
 {
-  "updated": "2026-12-16T07:06:17+09:00",
-  "count": 1267,
+  "updated": "2026-12-16T16:02:30+09:00",
+  "count": 1268,
   "items": [
+    {
+      "title": "Scaling Git for Agents: Inside Cloudflare’s 40 Million Repository Architecture",
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-git/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Cloudflare has shared the engineering work behind scaling Artifacts, its Git hosting service, to more than 40 million repositories following a fivefold increase in just 90 days. The company now handles approximately 1.5…",
+      "ts": 1797404400,
+      "published": "2026-12-16T07:00:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "홍승균 에브리존 대표 “일상이 된 AI 해킹 시대, 공장 중단만은 막아야”",
+      "link": "https://byline.network/2026/12/14-689/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "최근 인공지능(AI)을 활용한 해킹과 잇따른 정보 유출 사고로, 어떤 정보가 얼마나 빠져 나갔는지에 많은 관심이 쏠린다. 하지만 당장 기업에 더 큰 피해를 안길 수 있는 게 있다. 바로 데이터를 암호화해 업무를 마비시키는 랜섬웨어다. 생산과 업무에 필요한 데이터가 암호화되면 정보가 밖으로 새지 않아도 공장의 시스템은 멈춘다. 홍승균 에브리존 대표는 바이라인네트워크와의 인터뷰에서 “랜섬웨어가…",
+      "ts": 1797399090,
+      "published": "2026-12-16T05:31:30+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "datasette 1.0a49",
+      "link": "https://simonwillison.net/2026/Dec/16/datasette/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another…",
+      "ts": 1797399037,
+      "published": "2026-12-16T05:30:37+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+      "link": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "December 15, 2026 — Four documents in 20 minutes. What happens if you leave a few pieces out?",
+      "ts": 1797397837,
+      "published": "2026-12-16T05:10:37+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "더 빠르고 안전하게: 토스증권 셀프서비스 ML 플랫폼 구축기",
+      "link": "https://toss.tech/article/securities-ml-platform",
+      "source": "Toss Tech",
+      "category": "Architecture",
+      "summary": "더 많은 메이커가 직접 실험하고 모델을 배포할 수 있도록, 토스증권이 셀프서비스 ML 플랫폼을 만든 과정을 소개합니다.",
+      "ts": 1797397620,
+      "published": "2026-12-16T05:07:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "[심재석의 입장] 나는 모두의 AI가 마음에 든다",
+      "link": "https://byline.network/2026/12/moduai/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "저는 정부 홈페이지에 접속하는 것을 몹시 싫어합니다. 서류 한 장을 발급받으려는데 이것저것 보안 프로그램부터 설치하라고 합니다. 어쩌다 한 번 이용하는 서비스 때문에 컴퓨터에 원치 않는 프로그램을 깔거나 스마트폰에 앱을 설치해야 한다는 사실이 못마땅합니다.",
+      "ts": 1797386928,
+      "published": "2026-12-16T02:08:48+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "은행 망 안에서 WebRTC로 영상 인증 시스템 만들기",
+      "link": "https://toss.tech/article/webrtc-video-verification",
+      "source": "Toss Tech",
+      "category": "Architecture",
+      "summary": "방화벽으로 나뉜 은행 망에 오픈소스 미디어 서버를 올리고, 녹화한 영상을 한 건도 빠짐없이 남기기까지의 과정을 공유합니다.",
+      "ts": 1797382800,
+      "published": "2026-12-16T01:00:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "Why We Built Discovery, Messaging, and Caching into One Java Runtime",
+      "link": "https://foojay.io/today/discovery-messaging-and-caching-in-one-java-runtime/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Follow a low-stock query from a Java reporting node to the node that holds the inventory, then check what each node stores.",
+      "ts": 1797379200,
+      "published": "2026-12-16T00:00:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "In Wasmtime's Slipstream: Native Wasm Speed from a Plain JAR",
+      "link": "https://foojay.io/today/redline-wasmtime-slipstream/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Wasmtime still crossed the line first, but Redline finished in its slipstream, side by side with wazero, with no native library to install.",
+      "ts": 1797379200,
+      "published": "2026-12-16T00:00:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "EngAidro: Controlling Apache NiFi from Spring Boot Without Writing a REST Client",
+      "link": "https://foojay.io/today/engaidro-spring-boot-starter-for-apache-nifi/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "EngAidro is an open-source Spring Boot starter that lets your app monitor and control Apache NiFi 2.x through an injectable NifiClient.",
+      "ts": 1797379200,
+      "published": "2026-12-16T00:00:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "Building an adaptive AI gateway in Java: inside Pointsman",
+      "link": "https://foojay.io/today/building-adaptive-ai-gateway-java-pointsman/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Follow a request through Pointsman, from virtual keys and budget reservations to Java Thompson sampling, feedback and durable accounting.",
+      "ts": 1797379200,
+      "published": "2026-12-16T00:00:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about bac…",
+      "ts": 1797378847,
+      "published": "2026-12-15T23:54:07+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "datasette-agent-sandbox-sprites 0.1a0",
+      "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datase…",
+      "ts": 1797375494,
+      "published": "2026-12-15T22:58:14+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "datasette-agent-sandbox 0.1a0",
+      "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxing , datasette",
+      "ts": 1797375058,
+      "published": "2026-12-15T22:50:58+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
+    {
+      "title": "datasette-secrets 0.3a1",
+      "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes…",
+      "ts": 1797373625,
+      "published": "2026-12-15T22:27:05+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
+    },
     {
       "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
       "link": "https://latent.space/p/harbor/",
@@ -21,6 +171,16 @@
       "ts": 1797369261,
       "published": "2026-12-15T21:14:21+00:00",
       "collected_at": "2026-12-16T07:05:48+09:00"
+    },
+    {
+      "title": "Making Claude Science easier to use and share",
+      "link": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+      "source": "Claude Blog",
+      "category": "Agents",
+      "summary": "",
+      "ts": 1797361041,
+      "published": "2026-12-15T18:57:21+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
     },
     {
       "title": "Isolating, observing and controlling AI agents",
@@ -121,6 +281,16 @@
       "ts": 1797355800,
       "published": "2026-12-15T17:30:00+00:00",
       "collected_at": "2026-12-16T07:05:48+09:00"
+    },
+    {
+      "title": "Bringing Salesforce into Claude",
+      "link": "https://claude.com/resources/articles/salesforce-in-claude",
+      "source": "Claude Blog",
+      "category": "Agents",
+      "summary": "",
+      "ts": 1797353958,
+      "published": "2026-12-15T16:59:18+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
     },
     {
       "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
@@ -561,6 +731,16 @@
       "ts": 1797292800,
       "published": "2026-12-15T00:00:00+00:00",
       "collected_at": "2026-12-16T07:05:48+09:00"
+    },
+    {
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "link": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "source": "Anthropic",
+      "category": "AI",
+      "summary": "Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.",
+      "ts": 1797292800,
+      "published": "2026-12-15T00:00:00+00:00",
+      "collected_at": "2026-12-16T16:01:48+09:00"
     },
     {
       "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
@@ -12501,176 +12681,6 @@
       "ts": 1794815713,
       "published": "2026-11-16T07:55:13+00:00",
       "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "Advancing computer-use agents for healthcare teams",
-      "link": "https://openai.com/index/advancing-computer-use-for-healthcare-teams",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "",
-      "ts": 1794808800,
-      "published": "2026-11-16T06:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "More ways to move care forward with ChatGPT for Healthcare",
-      "link": "https://openai.com/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Introducing computer-use agents, improved clinical answers, and new healthcare plugins that work across healthcare software to get real work done.",
-      "ts": 1794808800,
-      "published": "2026-11-16T06:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "Spring Config Import Demystified",
-      "link": "https://foojay.io/today/spring-config-import-demystified/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "How Spring Boot processes spring.config.import: loading passes, property precedence, resolvers, loaders, and integration with Vault and Config Server.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-16T18:13:10+09:00"
-    },
-    {
-      "title": "Giving AI Agents Live Observability into a JVM Runtime with MCP",
-      "link": "https://foojay.io/today/giving-ai-agents-live-observability-into-a-jvm-runtime-with-mcp/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "BxMCP exposes live JVM, cache, datasource, request, scheduler, logging, and runtime diagnostics to AI agents through MCP, with 150+ tools and production security controls.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-16T18:13:10+09:00"
-    },
-    {
-      "title": "Foojay Podcast #105: Security Is Your Job: OWASP, AI and Safer Java Dependencies with Jim Manico",
-      "link": "https://foojay.io/today/foojay-podcast-105/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "OWASP's Jim Manico on modernizing the Java Encoder and HTML Sanitizer with AI, trimming dependencies, and why every Java team needs a security process.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-16T18:13:10+09:00"
-    },
-    {
-      "title": "Why It Takes 3000 Commits to Bring Valhalla’s Value Objects to the JDK",
-      "link": "https://inside.java/2026/11/16/devoxxbelgium-valhalla-value-objects/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "JEP 401 (Value Objects) arrives in OpenJDK as a preview feature, enabling a new Java type model with minimal code changes. The talk explains what value objects are, JVM benefits, Valhalla history, implementation details…",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "What's New In The November 2026 Azul Payara Release?",
-      "link": "https://foojay.io/today/whats-new-in-the-november-2026-azul-payara-release/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Payara Community 7.2026.11 and Azul Payara patch RCE in JMX and an admin auth bypass, and remove the vulnerable eMudhra CAs from the trust store.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "Enabling the parallel frontend on nightly",
-      "link": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/",
-      "source": "Rust Blog",
-      "category": "Rust",
-      "summary": "TL;DR: We are enabling the parallel frontend of the Rust compiler on nightly by default, to find remaining issues in preparation for its stabilization. Context The Rust compiler has been using multiple threads to compil…",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "The King’s Trust and OpenAI launch £1m partnership",
-      "link": "https://openai.com/index/the-kings-trust-and-openai",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "The King’s Trust and OpenAI launch a £1m partnership to help up to 25,000 young people across the UK build practical AI skills for work.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run",
-      "link": "https://huggingface.co/blog/openrouter",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "XTM Transifex sponsors Python’s documentation translations",
-      "link": "https://blog.python.org/2026/11/transifex-sponsors-python-docs/",
-      "source": "Python Insider",
-      "category": "Python",
-      "summary": "XTM Transifex is supporting Python’s documentation translation teams with a year of free access to its Growth plan.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T05:05:53+09:00"
-    },
-    {
-      "title": "At Holiday Extras, dots get to work before anyone asks",
-      "link": "https://openai.com/business/customer-stories/holiday-extras-dots",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Dots deliver launch reports unprompted, flag issues people might miss, and talk through upcoming meetings on the commute to work.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T12:31:15+09:00"
-    },
-    {
-      "title": "Spring Office Hours Podcast: S5E30 - What’s New in IntelliJ IDEA and AIR with Anton Arhipov",
-      "link": "https://spring.io/blog/2026/11/16/spring-office-hours-podcast-S5E30",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Join Dan Vega and DaShaun Carter for the latest updates from the Spring Ecosystem. This week, Dan and DaShaun are joined by Anton Arhipov from JetBrains to talk about what’s new in IntelliJ IDEA and AIR. They look at th…",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-17T21:54:10+09:00"
-    },
-    {
-      "title": "Making open models work for long-horizon agentic workloads",
-      "link": "https://ollama.com/blog/open-models-long-horizon-agents",
-      "source": "Ollama",
-      "category": "AI",
-      "summary": "Prefix caching helps coding agents stay fast as conversations grow. Prompts, tool calls, and inference routing determine how much work the model can reuse.",
-      "ts": 1794787200,
-      "published": "2026-11-16T00:00:00+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "datasette-maplibre 0.1a0",
-      "link": "https://simonwillison.net/2026/Nov/15/datasette-maplibre/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-maplibre 0.1a0 The first new Datasette geospatial plugin in quite a while! This one combines the excellent MapLibre GL library with OpenFreeMap , the free vector map server operated by Zsolt Ero (you…",
-      "ts": 1794787116,
-      "published": "2026-11-15T23:58:36+00:00",
-      "collected_at": "2026-11-16T10:39:26+09:00"
-    },
-    {
-      "title": "datasette 1.0a43",
-      "link": "https://simonwillison.net/2026/Nov/15/datasette/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette 1.0a43 I've been leaning hard into Claude Fable 5.2 to help knock things off the 1.0 milestone , which is now 53% complete. The biggest 1.0 item in this release is streaming support for output rendere…",
-      "ts": 1794784827,
-      "published": "2026-11-15T23:20:27+00:00",
-      "collected_at": "2026-11-16T10:39:26+09:00"
-    },
-    {
-      "title": "datasette 0.65.6",
-      "link": "https://simonwillison.net/2026/Nov/15/datasette-2/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette 0.65.6 I backported a minor security fix from 1.0a43: Fixed a security issue where a database registered using add_database(db, name=..., route=...) with a route that differs from its name could be do…",
-      "ts": 1794784697,
-      "published": "2026-11-15T23:18:17+00:00",
-      "collected_at": "2026-11-16T09:51:52+09:00"
     }
   ]
 }
