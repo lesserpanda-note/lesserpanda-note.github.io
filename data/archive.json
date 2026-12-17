@@ -1,6 +1,75 @@
 {
   "digests": [
     {
+      "date": "2026-12-17",
+      "summary": "Kotlin이 기존 버전에 보안 수정을 백포트하는 유료 장기 보안 지원을 도입했고, Hugging Face는 최대 50배 빨라진 tokenizers 1.0을 내놓았습니다. Anthropic은 Arm 등과 에이전트의 물리 장치 제어 규격 MHS를 넓혔고, Salesforce in Claude가 정식 출시되었습니다. 아키텍처에서는 GitHub의 Agent Host Protocol, 키 없는 인증을 위한 Cloudflare Workers OIDC 바인딩, 저장소 4천만 개를 다루는 Cloudflare의 에이전트용 Git 구조를 다룹니다.",
+      "highlights": [
+        {
+          "category": "Kotlin",
+          "title": "Kotlin Long-Term Security Support",
+          "link": "https://kotlinlang.org/lts/",
+          "source": "kotlinlang.org",
+          "headline": "Kotlin, 유료 장기 보안 지원(LTS) 도입",
+          "summary": "JetBrains가 Kotlin 스택에 보안 패치를 백포트해 주는 유료 구독 Kotlin Long-Term Security Support를 내놓았습니다. 버전을 올리지 않고도 기존 버전에서 CVE 수정을 받을 수 있습니다.",
+          "detail": "Kotlin Long-Term Security Support는 새 Kotlin 버전으로 올리지 않고 현재 쓰는 버전에 보안 수정을 백포트해 주는 유료 구독입니다. 대상은 컴파일러·컴파일러 플러그인·표준 라이브러리를 포함한 전 타깃의 Kotlin, coroutines와 serialization 등 kotlinx 라이브러리, Ktor(서버·클라이언트), Exposed, Compose Multiplatform(플랫폼·버전 범위는 협의)입니다. 무료 공개 지원은 JVM용 표준 라이브러리만 다루며 Kotlin 2.4부터 언어 릴리스마다 18개월간 보안 수정을 제공합니다. 현재 2.4 라인은 2027년 12월까지 지원되고 2.3 이하는 공개 지원 대상이 아닙니다. 유료 LTS는 지원 기간을 고객과 합의해 공개 기간보다 길게 잡을 수 있고, 2.4 이전 버전에 대한 백포트도 요청할 수 있습니다. 패치는 구독자 전용 저장소에서 drop-in 아티팩트로 배포되며 JetBrains의 전체 테스트 파이프라인을 거칩니다. 새로 공개된 CVE의 수정이 백포트 대상이 되며 전달 일정은 건별로 정합니다. 가입은 스택 무료 진단 후 범위·기간·조건을 정해 견적을 받는 방식이고 가격은 공개하지 않았습니다. 원 공지인 Kotlin 블로그는 403으로 읽을 수 없어 kotlinlang.org의 LTS 안내 페이지를 근거로 작성했습니다."
+        },
+        {
+          "category": "AI",
+          "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+          "link": "https://huggingface.co/blog/tokenizers-v1-release",
+          "source": "Hugging Face",
+          "headline": "Hugging Face tokenizers 1.0, 최대 50배 빨라져",
+          "summary": "Hugging Face가 tokenizers v1.0.0을 공개했습니다. 0.23보다 최대 50배 빠르면서 99.99%의 인코딩에서 같은 토큰 ID를 냅니다.",
+          "detail": "tokenizers v1.0.0은 단일 스레드 기준 0.23보다 최대 50배 빠르고, 14개 언어·5개 다국어 토크나이저에서 4~51배의 속도 향상을 보였습니다. 32스레드 배치는 단일 스레드보다 11배 빠릅니다. Rust API에서 Llama 3의 메모리는 27.1MiB에서 9.8MiB로 줄었고, Python 휠은 Linux/macOS에서 2.1배 작아졌습니다. 정확성은 Hub 상위 5만 개 모델의 토크나이저 3,611개와 FineWeb 문서 4,047,185건, 대화 120,677건으로 검증해 0.23.3과 99.99% 같은 ID를 냅니다. 차이는 Unicode 16 표 갱신에 따른 희귀 문자 대상 BERT 계열 토크나이저 등 의도된 부분에 한정됩니다. 1.0.0에는 학습 API가 없고 windowing·토큰 바이트 오프셋 등 일부 0.23 기능도 아직 이식되지 않았으며, transformers는 아직 0.23을 쓰고 v1 전환을 준비 중입니다. 새 API로 힙 할당 없는 encode_into, set_max_threads, 토크나이저에 묶인 DecodeStream이 추가되었습니다. Python 휠은 16개 플랫폼, Node.js 바인딩, 2MB 미만의 새 WebAssembly 바인딩(tokenizers-wasm)을 제공합니다. 내부적으로는 정규식을 대체한 SIMD 프리토크나이저(bitcannon)와 PtrHash 기반 어휘 인덱스를 도입했습니다."
+        },
+        {
+          "category": "AI",
+          "title": "Advancing the Model Hardware Standard with Arm",
+          "link": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "source": "Anthropic",
+          "headline": "Anthropic·Arm, 에이전트 장치 제어 규격 MHS 확장",
+          "summary": "Anthropic이 HHMI Janelia, Arm과 함께 AI 에이전트가 물리 장치를 제어하는 규격 Model Hardware Standard(MHS)를 센서부터 로봇까지로 넓혔습니다. 세 곳은 이 규격의 오픈소스 공개를 준비하고 있습니다.",
+          "detail": "Model Hardware Standard(MHS)는 AI 에이전트가 하나의 인터페이스로 여러 물리 장치를 다루게 하는 규격으로, 장치마다 안전 한계를 설정하며 현재 리서치 프리뷰 단계입니다. Anthropic과 HHMI Janelia Research Campus는 지난 1년간 Arm과 협업했고, Arm은 공동 개발자로서 네트워킹 기능을 만들고 단일 장치에서 대규모 장치군으로 확장해 권한 있는 에이전트가 네트워크의 여러 장치를 찾고 조작할 수 있게 했습니다. 별도 컴퓨터 없이 측정하는 온도 센서 칩 같은 저전력 하드웨어로도 확장했습니다. 파트너로 Infineon은 칩의 MHS 호환을, NXP는 장치 제조사용 AI 소프트웨어에 MHS 내장을 검토합니다. Universal Robots는 각 로봇의 안전 한계를 둔 채 에이전트가 협동로봇 팔을 프로그래밍하는 데 MHS를 썼고, AWS는 오픈소스 에이전트 툴킷 Strands Agents에 MHS 지원을 추가합니다. Oracle은 데이터센터와 자동화 실험실의 로봇 조율에 MHS를 검토합니다. 오픈소스 공개 일정은 밝히지 않았습니다."
+        },
+        {
+          "category": "Agents",
+          "title": "Bringing Salesforce into Claude",
+          "link": "https://claude.com/resources/articles/salesforce-in-claude",
+          "source": "Claude Blog",
+          "headline": "Salesforce in Claude 정식 출시, 스킬 37개",
+          "summary": "Salesforce와 함께 만든 Claude 플러그인 Salesforce in Claude가 2026년 12월 15일 정식 출시되었습니다. 기존 Salesforce 권한 그대로 계정·영업기회·파이프라인을 Claude에서 다룹니다.",
+          "detail": "Salesforce in Claude는 Salesforce와 Slack 두 커넥터로 구성된 플러그인으로 Team과 Enterprise 플랜에서 쓸 수 있습니다. Salesforce 커넥터는 데이터를 읽고 통화 기록, 영업기회 갱신, 태스크 생성 같은 쓰기 작업을 하며, Slack 커넥터는 딜 채널 요약과 계정팀 스레드를 읽고 씁니다. 관리자가 조직 단위로 한 번 연결하고 접근 그룹을 정하며, 접근 신청은 AgentExchange를 통합니다. 영업 담당자는 Salesforce 자격증명으로 로그인해 자기 권한 범위만 보고, Claude는 기본적으로 Salesforce에 쓰기 전 매번 승인을 받습니다. 스킬은 37개로 일일 브리핑과 관리자용 금요일 요약, Salesforce·Slack·이메일을 묶은 미팅 준비, 딜 스코어링과 클로즈 플랜, 미팅 후속 메일과 영업기회 갱신, 파이프라인 대시보드와 포캐스트 서술을 포함합니다. Salesforce 영업 인력 약 1만 4천 명이 이미 쓰고 있으며 GitLab, Siemens, Legora가 도입 사례로 소개되었습니다. 마켓플레이스에서 설치하는 별도의 Salesforce MCP도 있습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Github Introduces Agent Host Protocol for Cross-Device AI Agent Sessions",
+          "link": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "headline": "GitHub, 기기 간 에이전트 세션 규격 AHP 공개",
+          "summary": "GitHub이 AI 에이전트 세션을 클라이언트와 분리해 편집기·모바일·클라우드에서 이어 쓰게 하는 개방형 규격 Agent Host Protocol(AHP)을 공개했습니다. VS Code가 첫 도입 제품입니다.",
+          "detail": "Agent Host Protocol은 VS Code에서 처음 개발된 규격으로, 편집기 확장 안에서 돌던 에이전트가 창을 닫으면 멈추던 문제를 세션과 클라이언트의 분리로 해결합니다. 기능은 URI로 식별하는 채널로 나뉘며 root, session, chat 채널이 필수이고 터미널, MCP 확장, OpenTelemetry 보고는 선택 채널입니다. 각 채널은 reducer 기반 상태를 가지며, 클라이언트가 순서 있는 action을 호스트에 보내면 호스트가 상태 변경의 권한자로서 갱신을 브로드캐스트합니다. 네트워크가 끊기면 클라이언트는 대기 중인 action을 재전송하고 호스트의 조정과 확인을 기다립니다. GitHub은 TypeScript로 된 VS Code 호스트와 Rust로 된 클라우드 호스트를 각각 구현했고, 이 과정에서 PTY 없는 셸 출력 표현과 세션 URI 구조 가정 같은 규격의 빈틈을 찾았습니다. 테스트를 빼고 40만 줄이 넘던 VS Code Copilot Chat 확장 대신 Copilot SDK를 새 에이전트 스택의 기반으로 삼았습니다. 클라이언트 라이브러리는 Rust, TypeScript, Kotlin, Swift, .NET, Go로 제공되고 문서와 소스는 microsoft/agent-host-protocol에 공개되었습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+          "link": "https://blog.cloudflare.com/oidc-workers-bindings/",
+          "source": "Cloudflare",
+          "headline": "Cloudflare Workers, OIDC 바인딩 오픈 베타",
+          "summary": "Cloudflare가 Workers에서 정적 API 키 없이 AWS·Google Cloud·Anthropic·OpenAI에 인증하는 OIDC 바인딩 두 종을 오픈 베타로 내놓았습니다. OIDC JWT와 단기 자격증명이 Worker 코드에 노출되지 않습니다.",
+          "detail": "새 바인딩은 두 가지입니다. federated_credentials는 범위가 제한된 fetch() 메서드를 노출하고 런타임이 요청에 서명하며 AWS, Google Cloud, Anthropic, OpenAI를 기본 지원합니다. oidc_tokens는 getToken()으로 서명된 JWT 원본을 돌려주는 사용자 정의 공급자·내부 API용이며, 토큰이 Worker 메모리에 올라오므로 별도 게이트웨이 Worker로 격리할 것을 권장합니다. 설정은 cloudflare.config.ts에서 bindings.federatedCredential({ provider, roleArn, region }), bindings.oidcToken({ audience, alg })로 선언하며 alg 기본값은 ES256이고 Microsoft Entra ID에는 RS256이 필요합니다. 호출마다 런타임은 목적지를 검증하고(HTTPS만, 사용자 정의 포트·userinfo 불가, 공급자 허용 목록), 캐시가 없으면 5분짜리 JWT를 새로 서명해 공급자와 교환한 뒤 호출자 자격증명을 지우고 인증을 붙입니다. AWS는 STS 자격증명으로 SigV4 서명을 합니다. Worker isolate는 서명 코드와 메모리를 공유하지 않아 Worker에는 응답만 돌아옵니다. Worker마다 영구 WORKER_ID가 부여되어 신뢰 정책이 이를 매칭하고, 프리뷰는 별도 subject를 받습니다. 포스트 양자 ML-DSA 지원은 계획 중이며 가격은 언급되지 않았습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Scaling Git for Agents: Inside Cloudflare’s 40 Million Repository Architecture",
+          "link": "https://www.infoq.com/news/2026/12/cloudflare-git/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "headline": "Cloudflare 에이전트용 Git, 저장소 4천만 개 아키텍처",
+          "summary": "InfoQ가 90일 만에 저장소가 다섯 배 늘어 4천만 개를 넘긴 Cloudflare Artifacts의 Git 아키텍처를 분석했습니다. 저장소마다 Durable Object와 내장 SQLite를 두는 구조입니다.",
+          "detail": "Cloudflare의 에이전트용 Git 서비스 Artifacts는 저장소가 90일 만에 다섯 배 늘어 4천만 개를 넘었고 월 약 15억 건의 작업을 처리합니다. 저장소는 작고 수명이 짧아 중앙값이 120KB이며 매일 50만 개 넘게 생성되고 6만 개가 포크됩니다. 각 저장소는 Durable Objects 위에서 독립 실행 컨텍스트와 내장 SQLite를 가지며, 유휴 저장소는 연산 비용 없이 데이터만 유지합니다. 동시 쓰기는 저장소 내부에서 조율되어 별도 락 서비스가 필요 없습니다. 압축된 Git 객체와 함께 커밋·디렉터리 트리·이력을 SQL 테이블로 저장해, 일반 Git 클라이언트는 객체를, API와 Workers 바인딩은 클론 없이 테이블을 조회하며 이런 조회가 하루 3천만 건을 넘습니다. push 때는 packfile 객체를 점진적으로 풀고 검증해 작은 배치로 SQLite에 쓰고 전체 검증이 끝날 때까지 숨기며, clone 때는 메모리에 미리 만들지 않고 클라이언트 소비 속도에 맞춰 스트리밍합니다. 새 엔진은 데이터 마이그레이션 없이 수천만 개 저장소에 적용되었습니다. 기사는 S3를 내구 저장소로 쓰는 Netlify와 단일 저장소에 초당 7,200회 push를 보고한 GitHub Project Rubicon의 접근도 함께 비교합니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "summary": "Go 프로젝트가 LLM으로 만든 기여에 대한 정책을 내놓고 AI 공동저자 표기를 금지했습니다. OpenAI는 ChatGPT macOS 앱에서 음성으로 컴퓨터를 조작하는 Skydive를, Anthropic은 Claude Enterprise용 모델 자동 라우터를 공개했습니다. 아키텍처에서는 토스증권의 LLM 게이트웨이 운영기, Cloudflare의 DNS 대상 빌드, Aurora PostgreSQL의 S3 Tables 복제 프리뷰를 다룹니다. 국내에서는 정부가 국산 보안 특화 AI에 1,200억원을 투입합니다.",
       "highlights": [
