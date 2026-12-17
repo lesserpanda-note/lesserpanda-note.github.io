@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-18T07:07:43+09:00",
-  "count": 1279,
+  "updated": "2026-12-18T08:44:15+09:00",
+  "count": 1281,
   "items": [
+    {
+      "title": "CmdStanR 1.0 is now officially released!",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/17/cmdstanr-1-0-is-now-officially-released/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Jonah writes: I’m happy to announce that CmdStanR 1.0 is now officially released. You can install it from R-universe install.packages(\"cmdstanr\", repos = c('https://stan-dev.r-universe.dev', getOption(\"repos\"))) or from…",
+      "ts": 1797550793,
+      "published": "2026-12-17T23:39:53+00:00",
+      "collected_at": "2026-12-18T08:40:55+09:00"
+    },
+    {
+      "title": "vscode-typescript/v1.1.0",
+      "link": "https://github.com/microsoft/TypeScript/releases/tag/vscode-typescript%2Fv1.1.0",
+      "source": "TypeScript Releases",
+      "category": "TypeScript",
+      "summary": "Bundles TypeScript 7.1.2 from commit 936387e .",
+      "ts": 1797548455,
+      "published": "2026-12-17T23:00:55+00:00",
+      "collected_at": "2026-12-18T08:40:55+09:00"
+    },
+    {
+      "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+      "link": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1797547863,
+      "published": "2026-12-17T22:51:03+00:00",
+      "collected_at": "2026-12-18T08:40:55+09:00"
+    },
+    {
+      "title": "UK mountains in the Grand Canyon",
+      "link": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Tool: UK mountains in the Grand Canyon When I visited the Grand Canyon in Arizona a few years ago and looked down into the South Rim one of my first thoughts was to ponder if the Brecon Beacons in Wales - the largest mo…",
+      "ts": 1797546739,
+      "published": "2026-12-17T22:32:19+00:00",
+      "collected_at": "2026-12-18T08:40:55+09:00"
+    },
     {
       "title": "TypeScript 7.1.2",
       "link": "https://github.com/microsoft/TypeScript/releases/tag/v7.1.2",
@@ -571,6 +611,16 @@
       "ts": 1797465600,
       "published": "2026-12-17T00:00:00+00:00",
       "collected_at": "2026-12-18T07:06:44+09:00"
+    },
+    {
+      "title": "Go, 256-bit ECC, and Post-Quantum Cryptography",
+      "link": "https://go.dev/blog/go-256ecc-pqc",
+      "source": "Go Blog",
+      "category": "Go",
+      "summary": "How the latest Go release incorporates the NSA’s guidance towards post-quantum cryptography.",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T08:40:55+09:00"
     },
     {
       "title": "Datasette Enrichments (Datasette Advent Day 16)",
@@ -12761,36 +12811,6 @@
       "ts": 1794960000,
       "published": "2026-11-18T00:00:00+00:00",
       "collected_at": "2026-11-19T11:59:16+09:00"
-    },
-    {
-      "title": "Microsoft’s agent-framework PyPI package Compromised with Credential Stealer",
-      "link": "https://socket.dev/blog/agent-framework-pypi-package-compromised-with-credential-stealer?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Compromised agent-framework versions 1.26.1 and 1.26.2 on PyPI use .pth startup hooks to exfiltrate Azure, GitHub Actions, and CI/CD credentials.",
-      "ts": 1794956725,
-      "published": "2026-11-17T23:05:25+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "External sandboxes for coding agents",
-      "link": "https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "External sandboxes for coding agents I've been exploring new ways to sandbox code that is executed by agents, with a focus on making it safer to try out local models without worrying that a mistake or prompt injection a…",
-      "ts": 1794955949,
-      "published": "2026-11-17T22:52:29+00:00",
-      "collected_at": "2026-11-18T12:25:43+09:00"
-    },
-    {
-      "title": "GPT‑6.2 Astra and GPT‑6.2 Sol",
-      "link": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "GPT‑6.2 Astra and GPT‑6.2 Sol OpenAI: We’re introducing GPT‑6.2 Astra, our new frontier model for your hardest projects, and GPT‑6.2 Sol, our efficient, versatile model for everyday work. They're available in the API as…",
-      "ts": 1794955132,
-      "published": "2026-11-17T22:38:52+00:00",
-      "collected_at": "2026-11-18T12:25:43+09:00"
     }
   ]
 }
