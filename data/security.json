@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18T04:47:23+09:00",
-  "count": 158,
+  "updated": "2026-12-18T14:34:19+09:00",
+  "count": 208,
   "items": [
     {
       "ecosystem": "Node",
@@ -10,6 +10,558 @@
       "published": "2026-12-17T00:00:00+00:00",
       "severity": null,
       "ids": []
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123882 - HIGH - Spring Integration JSON deserialization allowlist does not check array and generic types",
+      "link": "https://spring.io/security/cve-2026-123882",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-123882"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123883 - HIGH - Spring Cloud Commons environment key allow-list not applied to the Spring Cloud Bus busenv endpoint",
+      "link": "https://spring.io/security/cve-2026-123883",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-123883",
+        "CVE-2026-59284"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123884 - MEDIUM - Spring AI OracleVectorStore concurrent writes cross-contaminate OSON metadata",
+      "link": "https://spring.io/security/cve-2026-123884",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-123884"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123887 - LOW - HTTPS requests sent to Datadog include sensitive information in the query string",
+      "link": "https://spring.io/security/cve-2026-123887",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "LOW",
+      "ids": [
+        "CVE-2026-123887"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123888 - MEDIUM - Spring AI RedisVectorStore searchByText skips metadata filters for two exact queries",
+      "link": "https://spring.io/security/cve-2026-123888",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-123888"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123889 - MEDIUM - Spring Framework Resource Disclosure via View Name in AbstractPdfStamperView",
+      "link": "https://spring.io/security/cve-2026-123889",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-123889"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123896 - MEDIUM - Spring Framework Path Traversal via Percent-Encoded Characters in SpringTemplateLoader",
+      "link": "https://spring.io/security/cve-2026-123896",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-123896"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123897 - HIGH - Spring Framework Denial of Service via Collection Auto-Growing in Direct Field Binding",
+      "link": "https://spring.io/security/cve-2026-123897",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-123897"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-123901 - MEDIUM - Spring Cloud Gateway LocalResponseCache may expose response data to other clients",
+      "link": "https://spring.io/security/cve-2026-123901",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-123901"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59402 - MEDIUM - Spring Security Authorization Server allows Authorization Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59402",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59402"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59421 - MEDIUM - Spring Security Authorization Server allows Refresh Token reuse after rotation via a race condition",
+      "link": "https://spring.io/security/cve-2026-59421",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59421"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59420 - MEDIUM - Spring Authorization Server allows Authorization Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59420",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59420"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59422 - MEDIUM - Spring Authorization Server allows Refresh Token reuse after rotation via a race condition",
+      "link": "https://spring.io/security/cve-2026-59422",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59422"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59423 - MEDIUM - Spring Security Authorization Server allows Device Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59423",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59423"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59424 - MEDIUM - Spring Authorization Server allows Device Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59424",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59424"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59447 - MEDIUM - Spring Cloud Config Server webhook signature validation bypassed when the monitor endpoint path is customized",
+      "link": "https://spring.io/security/cve-2026-59447",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59447",
+        "CVE-2026-47837"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59448 - LOW - Spring Security Authorization Server allows DCR Initial Access Token reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59448",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "LOW",
+      "ids": [
+        "CVE-2026-59448"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59449 - LOW - Spring Authorization Server allows DCR Initial Access Token reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59449",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "LOW",
+      "ids": [
+        "CVE-2026-59449"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59451 - MEDIUM - Denial of Service in versioned static resources",
+      "link": "https://spring.io/security/cve-2026-59451",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59451"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59453 - MEDIUM - Spring Cloud Config Server Log Injection",
+      "link": "https://spring.io/security/cve-2026-59453",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59453"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59455 - CRITICAL - Embedded ApacheDS Test LDAP Server Binds to All Network Interfaces in Spring LDAP",
+      "link": "https://spring.io/security/cve-2026-59455",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "CRITICAL",
+      "ids": [
+        "CVE-2026-59455"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59456 - MEDIUM - Spring LDAP LDIF Parser Attribute Validation Regular Expression Denial of Service",
+      "link": "https://spring.io/security/cve-2026-59456",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59456"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59458 - MEDIUM - Spring Security OAuth2 Resource Server allows authorities to be merged from an existing authenticated session",
+      "link": "https://spring.io/security/cve-2026-59458",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59458"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59459 - MEDIUM - Spring Security Authorization Server client_secret_jwt client authentication accepts expired client secrets",
+      "link": "https://spring.io/security/cve-2026-59459",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59459"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59460 - MEDIUM - Spring Authorization Server client_secret_jwt client authentication accepts expired client secrets",
+      "link": "https://spring.io/security/cve-2026-59460",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59460"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59461 - MEDIUM - Spring Cloud Gateway Forwarded header injection through the Host header",
+      "link": "https://spring.io/security/cve-2026-59461",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59461"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59462 - MEDIUM - Numeric Precision Loss in S3VectorStore Filter Evaluation Allows Deleting Vectors Outside the Requested Scope",
+      "link": "https://spring.io/security/cve-2026-59462",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59462"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59463 - MEDIUM - Anonymous WebFlux Actuator request sees values under when-authorized",
+      "link": "https://spring.io/security/cve-2026-59463",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59463"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59464 - MEDIUM - Spring Boot Cloud Foundry JWT header allows unauthenticated log injection",
+      "link": "https://spring.io/security/cve-2026-59464",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59464"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59465 - LOW - Servlet-based gRPC matcher leaks state across application contexts, disabling CSRF for a non-gRPC endpoint at the same path in a different context",
+      "link": "https://spring.io/security/cve-2026-59465",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "LOW",
+      "ids": [
+        "CVE-2026-59465"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59467 - MEDIUM - Spring Security Authorization Server allows refresh of DPoP-bound access token for Public Clients without a DPoP Proof",
+      "link": "https://spring.io/security/cve-2026-59467",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59467"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59468 - MEDIUM - Spring Authorization Server allows refresh of DPoP-bound access token for Public Clients without a DPoP Proof",
+      "link": "https://spring.io/security/cve-2026-59468",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59468"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59466 - MEDIUM - Spring Session cookie is not marked Secure when a Spring Boot application is deployed as a war",
+      "link": "https://spring.io/security/cve-2026-59466",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59466"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59469 - HIGH - Spring LDAP StartTLS Not Negotiated for Anonymous Read-Only Contexts",
+      "link": "https://spring.io/security/cve-2026-59469",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-59469"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59470 - MEDIUM - Open Redirect in Spring Web Flow via Leading Double Slash in Request URI",
+      "link": "https://spring.io/security/cve-2026-59470",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59470"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59471 - MEDIUM - Spring Web Flow Exposes Trusted Property Accessors to Data Binding Expressions",
+      "link": "https://spring.io/security/cve-2026-59471",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59471"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59472 - MEDIUM - Denial of Service in Spring Web Flow via Unbounded Collection Auto-Growth",
+      "link": "https://spring.io/security/cve-2026-59472",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59472"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59473 - MEDIUM - Expression Injection in Spring Web Flow Validation Error Handling",
+      "link": "https://spring.io/security/cve-2026-59473",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59473"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59474 - MEDIUM - Spring AMQP Stateful Retry Cache Eviction Can Cause Unbounded Message Redelivery",
+      "link": "https://spring.io/security/cve-2026-59474",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59474"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59476 - MEDIUM - Spring AMQP Fatal Message Handling Stops Listener Containers and Requeues Poison Messages",
+      "link": "https://spring.io/security/cve-2026-59476",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59476"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59477 - MEDIUM - Spring AMQP Consumer Thread Termination on Unsupported Message Bodies",
+      "link": "https://spring.io/security/cve-2026-59477",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59477"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59480 - MEDIUM - Spring Security Authorization Server allows a revoked client_secret_jwt assertion to continue authenticating",
+      "link": "https://spring.io/security/cve-2026-59480",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59480"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59481 - MEDIUM - Spring Authorization Server allows a revoked client_secret_jwt assertion to continue authenticating",
+      "link": "https://spring.io/security/cve-2026-59481",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59481"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59482 - MEDIUM - Spring Cloud Gateway may expose sensitive information to privileged users",
+      "link": "https://spring.io/security/cve-2026-59482",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59482"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59483 - MEDIUM - Spring AI AzureVectorStore comma delimiter injection broadens IN filters",
+      "link": "https://spring.io/security/cve-2026-59483",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59483"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59484 - CRITICAL - Spring LDAP Authentication Skips Password Verification with ExternalTlsDirContextAuthenticationStrategy",
+      "link": "https://spring.io/security/cve-2026-59484",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "CRITICAL",
+      "ids": [
+        "CVE-2026-59484"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59485 - MEDIUM - Spring LDAP LdapAttributes Does Not Neutralize Attribute Values in LDIF Output",
+      "link": "https://spring.io/security/cve-2026-59485",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59485"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59486 - HIGH - Spring Cloud Gateway path traversal with gRPC",
+      "link": "https://spring.io/security/cve-2026-59486",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-59486"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59487 - MEDIUM - Spring Cloud Gateway denial of service through excessive memory use",
+      "link": "https://spring.io/security/cve-2026-59487",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59487"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59490 - HIGH - Missing session idle timeout and limit configuration in Spring AI MCP server Streamable HTTP starters",
+      "link": "https://spring.io/security/cve-2026-59490",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-59490"
+      ]
     },
     {
       "ecosystem": "Python",
