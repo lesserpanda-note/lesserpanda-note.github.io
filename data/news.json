@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-19T03:12:08+09:00",
+  "updated": "2026-12-19T07:07:03+09:00",
   "count": 1330,
   "items": [
+    {
+      "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
+      "link": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to im…",
+      "ts": 1797629460,
+      "published": "2026-12-18T21:31:00+00:00",
+      "collected_at": "2026-12-19T07:06:39+09:00"
+    },
+    {
+      "title": "1.15.53",
+      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.53",
+      "source": "CrewAI",
+      "category": "Agents",
+      "summary": "What's Changed Features Add optional openpyxl support for CrewAI. Add optional pdfplumber support for CrewAI. Move instructor into the CrewAI litellm extra. Resume conversational checkpoints as conversations. Bug Fixes…",
+      "ts": 1797617638,
+      "published": "2026-12-18T18:13:58+00:00",
+      "collected_at": "2026-12-19T07:06:39+09:00"
+    },
     {
       "title": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology",
       "link": "https://latent.space/p/databricks-unity-ontology/",
@@ -43,6 +63,16 @@
       "collected_at": "2026-12-19T03:11:43+09:00"
     },
     {
+      "title": "Anthropic's Rattle Language",
+      "link": "https://github.com/anthropics/rattle",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://github.com/anthropics/rattle Comments URL: https://news.ycombinator.com/item?id=50953345 Points: 466 # Comments: 323",
+      "ts": 1797610501,
+      "published": "2026-12-18T16:15:01+00:00",
+      "collected_at": "2026-12-19T07:06:39+09:00"
+    },
+    {
       "title": "Adding custom CodeQL queries to Code Scanning",
       "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
       "source": "GitHub Security",
@@ -51,6 +81,16 @@
       "ts": 1797609600,
       "published": "2026-12-18T16:00:00+00:00",
       "collected_at": "2026-12-19T03:11:43+09:00"
+    },
+    {
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Collage of 2026 research visuals, including a robot in a kitchen, a hummingbird, and tiles for Gemini Neon and Gemma 4.",
+      "ts": 1797609600,
+      "published": "2026-12-18T16:00:00+00:00",
+      "collected_at": "2026-12-19T07:06:39+09:00"
     },
     {
       "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
@@ -151,6 +191,16 @@
       "ts": 1797595200,
       "published": "2026-12-18T12:00:00+00:00",
       "collected_at": "2026-12-18T21:57:32+09:00"
+    },
+    {
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "link": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "ts": 1797593400,
+      "published": "2026-12-18T11:30:00+00:00",
+      "collected_at": "2026-12-19T07:06:39+09:00"
     },
     {
       "title": "Presentation: Use For",
@@ -411,6 +461,26 @@
       "ts": 1797552000,
       "published": "2026-12-18T00:00:00+00:00",
       "collected_at": "2026-12-19T03:11:43+09:00"
+    },
+    {
+      "title": "Spring Cloud 2025.1.6 (aka Oakwood) Has Been Released",
+      "link": "https://spring.io/blog/2026/12/18/spring-cloud-2025-1-6-has-been-released",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "On behalf of the community, I am pleased to announce that the General Availability (RELEASE) of the Spring Cloud 2025.1.6 Release Train is available today. The release can be found in Maven Central . You can check out t…",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-19T07:06:39+09:00"
+    },
+    {
+      "title": "Spring Cloud 2026.0.1 (aka Paddington) Has Been Released",
+      "link": "https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "On behalf of the community, I am pleased to announce that the General Availability (RELEASE) of the Spring Cloud 2026.0.1 Release Train is available today. The release can be found in Maven Central . You can check out t…",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-19T07:06:39+09:00"
     },
     {
       "title": "CmdStanR 1.0 is now officially released!",
@@ -13231,76 +13301,6 @@
       "ts": 1795046360,
       "published": "2026-11-18T23:59:20+00:00",
       "collected_at": "2026-11-19T20:27:37+09:00"
-    },
-    {
-      "title": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team",
-      "link": "https://blog.cloudflare.com/open-clairic/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "Clairic graduates from preview, while Clairic-flash joins the repertoire on Workers AI. We’re doing an open-weight release for both extraction models.",
-      "ts": 1795039200,
-      "published": "2026-11-18T22:00:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Introducing Gemini 4 Neon",
-      "link": "https://deepmind.google/blog/introducing-gemini-4-neon/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795037743,
-      "published": "2026-11-18T21:35:43+00:00",
-      "collected_at": "2026-11-19T22:22:16+09:00"
-    },
-    {
-      "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
-      "link": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795037743,
-      "published": "2026-11-18T21:35:43+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency",
-      "link": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795031696,
-      "published": "2026-11-18T19:54:56+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "MITRE Acknowledges Inaccurate Publication Timestamps in 87% of Its Recent CVE Records",
-      "link": "https://socket.dev/blog/mitre-cve-timestamp-issues?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "MITRE acknowledges inaccurate publication timestamps in 87% of its recent CVE records and plans to retire the legacy system responsible in 2027.",
-      "ts": 1795030708,
-      "published": "2026-11-18T19:38:28+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "Why your fine-tuning job takes longer than the FLOPs say",
-      "link": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795028023,
-      "published": "2026-11-18T18:53:43+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "Genie 4 is now available",
-      "link": "https://deepmind.google/blog/genie-4-is-now-available/",
-      "source": "DeepMind",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795025622,
-      "published": "2026-11-18T18:13:42+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
     }
   ]
 }
