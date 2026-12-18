@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-18T08:44:15+09:00",
-  "count": 1281,
+  "updated": "2026-12-18T14:37:41+09:00",
+  "count": 1329,
   "items": [
+    {
+      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "link": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "source": "Hugging Face",
+      "category": "AI",
+      "summary": "",
+      "ts": 1797570013,
+      "published": "2026-12-18T05:00:13+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
+      "link": "https://latent.space/p/ainews-claude-conjectures/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "December 17, 2026 — Hundreds of research leads, four preliminary experimental results, and a glimpse of Anthropic’s unreleased Model 7.",
+      "ts": 1797565171,
+      "published": "2026-12-18T03:39:31+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "연쇄 AI 해킹 피해에…국가 사이버보안 체계, ‘상시 예방·능동 방어’ 중심 전환",
+      "link": "https://byline.network/2026/12/18-657/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "정부가 AI 시대 전방위로 확산·고도화되는 사이버위협에 맞서 상시 예방과 능동 방어 중심으로 국가 보호 체계를 전환한다. 기존의 정기점검·사후제재 중심 대책에서 탈피해 선제적이고 능동적인 국가 보호역량을 확보한다는 목표로 ‘사이버보안·개인정보보호 종합대책’을 내놨다. 과학기술정보통신부와 개인정보보호위원회는 관계부처와 함께 논의, 의결한 ‘선제적·회복력 중심 사이버보안·개인정보보호 종합대책’…",
+      "ts": 1797561572,
+      "published": "2026-12-18T02:39:32+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "Quoting Gilad Edelman",
+      "link": "https://simonwillison.net/2026/Dec/18/gilad-edelman/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, t…",
+      "ts": 1797553647,
+      "published": "2026-12-18T00:27:27+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "more-log4j2-2.2.0 has been released",
+      "link": "https://foojay.io/today/more-log4j2-2-2-0-released/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Reworked throttling and a hardened AsyncHttpAppender: what changes in more-log4j2-2.2.0.",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "How One Large Java Fleet Enabled Transparent Huge Pages Without the Memory Bloat",
+      "link": "https://foojay.io/today/how-one-large-java-fleet-enabled-transparent-huge-pages-without-the-memory-bloat/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "A large Go and JVM fleet had disabled Transparent Huge Pages after memory bloat and stalls. Here is how it turned them back on, opt-in, for Azul Prime.",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "From Spring Data JPA to MongoDB",
+      "link": "https://foojay.io/today/from-spring-data-jpa-to-mongodb/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "A beginner-friendly walkthrough of the MongoDB Extension for Hibernate ORM: build a Spring Boot app with H2, then move its persistence layer to MongoDB.",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "Building Android Apps from Plain Jars: Qt for Java Without Gradle",
+      "link": "https://foojay.io/today/qtjambi-android-apps-without-gradle/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "QtJambi 6.12.1 turns the jars of a Java or Kotlin Qt app into a signed Android APK or App Bundle, with just the Android SDK. How it works and when it fits.",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
     {
       "title": "CmdStanR 1.0 is now officially released!",
       "link": "https://statmodeling.stat.columbia.edu/2026/12/17/cmdstanr-1-0-is-now-officially-released/",
@@ -11,6 +91,26 @@
       "ts": 1797550793,
       "published": "2026-12-17T23:39:53+00:00",
       "collected_at": "2026-12-18T08:40:55+09:00"
+    },
+    {
+      "title": "Node.js Patches Critical Remote Code Execution Vulnerability in JSON.parse()",
+      "link": "https://socket.dev/blog/nodejs-json-parse-rce?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "The emergency release addresses a V8 memory corruption flaw discovered through AI-assisted research, with exposure extending to routine JSON request processing.",
+      "ts": 1797550497,
+      "published": "2026-12-17T23:34:57+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "link": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "source": "GitHub Security",
+      "category": "Architecture",
+      "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable. The post How GitHub Copilot Fusion pic…",
+      "ts": 1797550450,
+      "published": "2026-12-17T23:34:10+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
     },
     {
       "title": "vscode-typescript/v1.1.0",
@@ -621,6 +721,516 @@
       "ts": 1797465600,
       "published": "2026-12-17T00:00:00+00:00",
       "collected_at": "2026-12-18T08:40:55+09:00"
+    },
+    {
+      "title": "Spring Web Services 5.1.1 and 5.0.5 available now",
+      "link": "https://spring.io/blog/2026/12/17/spring-ws-5-1-1-and-5-0-5-available-now",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "On behalf of the team and everyone who has contributed, I'm happy to announce that Spring Web Services 5.1.1 and 5.0.5 have been released and are now available from Maven Central. Spring Web Services 5.1.1 includes 11 b…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123882 - HIGH - Spring Integration JSON deserialization allowlist does not check array and generic types",
+      "link": "https://spring.io/security/cve-2026-123882",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "The AllowListTypeIdResolver used by JacksonJsonUtils and JacksonMessagingUtils in Spring Integration checks only the raw class of a resolved JSON type id against the allowlist of trusted packages. Array type ids (for ex…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123883 - HIGH - Spring Cloud Commons environment key allow-list not applied to the Spring Cloud Bus busenv endpoint",
+      "link": "https://spring.io/security/cve-2026-123883",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "The fix for CVE-2026-59284 added the management.endpoint.env.post.valid-keys-regex allow-list for the /actuator/env . The busenv actuator endpoint of Spring Cloud Bus, which corresponds to /actuator/env , writes also al…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123884 - MEDIUM - Spring AI OracleVectorStore concurrent writes cross-contaminate OSON metadata",
+      "link": "https://spring.io/security/cve-2026-123884",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring AI's OracleVectorStore in spring-ai-oracle-store is vulnerable to a race condition when a single instance is used for concurrent writes. Metadata of one add() call may be associated with a document from another c…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123887 - LOW - HTTPS requests sent to Datadog include sensitive information in the query string",
+      "link": "https://spring.io/security/cve-2026-123887",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Micrometer's Datadog registry ( micrometer-registry-datadog ) sends API and Application keys in the query string of the HTTPS requests to Datadog. An application is vulnerable when all of the following are true: the app…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123888 - MEDIUM - Spring AI RedisVectorStore searchByText skips metadata filters for two exact queries",
+      "link": "https://spring.io/security/cve-2026-123888",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring AI's RedisVectorStore#searchByText may not apply the caller-supplied metadata filter expression for certain search inputs. An application is vulnerable when all of the following are true: the application uses a v…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123889 - MEDIUM - Spring Framework Resource Disclosure via View Name in AbstractPdfStamperView",
+      "link": "https://spring.io/security/cve-2026-123889",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring MVC applications that use a subclass of AbstractPdfStamperView and derive the view name from the request path may be vulnerable to resource disclosure.",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123896 - MEDIUM - Spring Framework Path Traversal via Percent-Encoded Characters in SpringTemplateLoader",
+      "link": "https://spring.io/security/cve-2026-123896",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Applications using Spring Framework's FreeMarker integration may be vulnerable to a path traversal attack when a controller returns a view name derived from untrusted input and FreeMarker is configured to resolve templa…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123897 - HIGH - Spring Framework Denial of Service via Collection Auto-Growing in Direct Field Binding",
+      "link": "https://spring.io/security/cve-2026-123897",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Framework applications that bind untrusted input using a DataBinder configured for direct field access may be vulnerable to a Denial of Service (DoS) attack, since the binder's configured limit for auto-growing a…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-123901 - MEDIUM - Spring Cloud Gateway LocalResponseCache may expose response data to other clients",
+      "link": "https://spring.io/security/cve-2026-123901",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Cloud Gateway's local response cache can return a cached response to a client other than the one it was originally generated for. Under certain conditions, response data intended for one client may be exposed to…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59402 - MEDIUM - Spring Security Authorization Server allows Authorization Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59402",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "The OAuth2 Authorization Server support in Spring Security does not atomically enforce single use of an authorization code in the authorization code grant. Under concurrent use, a single code can be accepted more than o…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59421 - MEDIUM - Spring Security Authorization Server allows Refresh Token reuse after rotation via a race condition",
+      "link": "https://spring.io/security/cve-2026-59421",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "The OAuth2 Authorization Server support in Spring Security does not guarantee that a refresh token is consumed exactly once when refresh token rotation is enabled. Under concurrent use, a refresh token that has been rot…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59420 - MEDIUM - Spring Authorization Server allows Authorization Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59420",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Authorization Server does not atomically enforce single use of an authorization code in the authorization code grant. Under concurrent use, a single code can be accepted more than once, resulting in multiple vali…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59422 - MEDIUM - Spring Authorization Server allows Refresh Token reuse after rotation via a race condition",
+      "link": "https://spring.io/security/cve-2026-59422",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Authorization Server does not guarantee that a refresh token is consumed exactly once when refresh token rotation is enabled. Under concurrent use, a refresh token that has been rotated can still be accepted by m…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59423 - MEDIUM - Spring Security Authorization Server allows Device Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59423",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Security Authorization Server's handling of the OAuth 2.0 Device Authorization Grant does not guarantee that a device code is redeemed only once when token requests are processed concurrently (CWE-362, CWE-367).…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59424 - MEDIUM - Spring Authorization Server allows Device Code reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59424",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Authorization Server's handling of the OAuth 2.0 Device Authorization Grant does not guarantee that a device code is redeemed only once when token requests are processed concurrently (CWE-362, CWE-367). Under cer…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59447 - MEDIUM - Spring Cloud Config Server webhook signature validation bypassed when the monitor endpoint path is customized",
+      "link": "https://spring.io/security/cve-2026-59447",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Webhook validation does not occur in Spring Cloud Config Monitor when spring.cloud.config.server.monitor.endpoint.path or spring.cloud.config.monitor.endpoint.path is set. This then causes the same vulnerability as CVE-…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59448 - LOW - Spring Security Authorization Server allows DCR Initial Access Token reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59448",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Security Authorization Server's OAuth2/OIDC Dynamic Client Registration endpoint is intended to accept each initial access token for only one client registration. Due to improper synchronization (CWE-362), the si…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59449 - LOW - Spring Authorization Server allows DCR Initial Access Token reuse via a race condition",
+      "link": "https://spring.io/security/cve-2026-59449",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Authorization Server's OIDC Dynamic Client Registration endpoint is intended to accept each initial access token for only one client registration. Due to improper synchronization (CWE-362), the single-use propert…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59451 - MEDIUM - Denial of Service in versioned static resources",
+      "link": "https://spring.io/security/cve-2026-59451",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring MVC and Spring WebFlux applications that serve static resources with a content-based version strategy are vulnerable to a denial of service. More precisely, an application is vulnerable when all the following are…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59453 - MEDIUM - Spring Cloud Config Server Log Injection",
+      "link": "https://spring.io/security/cve-2026-59453",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Cloud Config Server logs the application , profile , and label parameters in various controllers and environment repositories without sanitizing them. An attacker can inject newline characters through the URL whi…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59455 - CRITICAL - Embedded ApacheDS Test LDAP Server Binds to All Network Interfaces in Spring LDAP",
+      "link": "https://spring.io/security/cve-2026-59455",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "The embedded Apache Directory Server (ApacheDS) LDAP server provided by the spring-ldap-test artifact listens on every network interface of the host and accepts unauthenticated connections. EmbeddedLdapServer is intende…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59456 - MEDIUM - Spring LDAP LDIF Parser Attribute Validation Regular Expression Denial of Service",
+      "link": "https://spring.io/security/cve-2026-59456",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring LDAP's LDIF support is vulnerable to a regular expression denial of service (ReDoS) when it validates attributes of LDIF content. The default attribute validation policy used by the LDIF parser checks each attrib…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59458 - MEDIUM - Spring Security OAuth2 Resource Server allows authorities to be merged from an existing authenticated session",
+      "link": "https://spring.io/security/cve-2026-59458",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Security OAuth2 Resource Server BearerTokenAuthenticationFilter combines authorities from an existing authenticated session with those of a separately authenticated bearer token without confirming both belong to…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59459 - MEDIUM - Spring Security Authorization Server client_secret_jwt client authentication accepts expired client secrets",
+      "link": "https://spring.io/security/cve-2026-59459",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Security Authorization Server does not enforce the configured client secret expiration when a client authenticates with a JWT assertion signed using its client secret. A client whose secret has expired may contin…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59460 - MEDIUM - Spring Authorization Server client_secret_jwt client authentication accepts expired client secrets",
+      "link": "https://spring.io/security/cve-2026-59460",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Authorization Server does not enforce the configured client secret expiration when a client authenticates with a JWT assertion signed using its client secret. A client whose secret has expired may continue to aut…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59461 - MEDIUM - Spring Cloud Gateway Forwarded header injection through the Host header",
+      "link": "https://spring.io/security/cve-2026-59461",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "With Spring Cloud Gateway deployed behind a trusted edge and trusted-proxies configured, an unauthenticated client can inject arbitrary RFC-7239 Forwarded parameters, notably for= (client IP spoofing) and proto= , into…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59462 - MEDIUM - Numeric Precision Loss in S3VectorStore Filter Evaluation Allows Deleting Vectors Outside the Requested Scope",
+      "link": "https://spring.io/security/cve-2026-59462",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "S3VectorStore.delete(Filter.Expression) evaluates the filter expression locally against the metadata of the listed vectors and then passes the matching keys to the S3 Vectors DeleteVectors operation. S3VectorStoreFilter…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59463 - MEDIUM - Anonymous WebFlux Actuator request sees values under when-authorized",
+      "link": "https://spring.io/security/cve-2026-59463",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "WebFlux applications with custom security configuration that enables anonymous authentication may incorrectly show data in actuator endpoint responses to anonymous users. To be affected, an endpoint must be configured t…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59464 - MEDIUM - Spring Boot Cloud Foundry JWT header allows unauthenticated log injection",
+      "link": "https://spring.io/security/cve-2026-59464",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "When running on Cloud Foundry, an unauthenticated request to cloudfoundryapplication/ can perform log injection.",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59465 - LOW - Servlet-based gRPC matcher leaks state across application contexts, disabling CSRF for a non-gRPC endpoint at the same path in a different context",
+      "link": "https://spring.io/security/cve-2026-59465",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "A Servlet-based application using gRPC with multiple application contexts may disable CSRF protection too broadly. Specifically, CSRF protection will be disabled in all contexts that use GrpcRequest.toAnyService() for t…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59467 - MEDIUM - Spring Security Authorization Server allows refresh of DPoP-bound access token for Public Clients without a DPoP Proof",
+      "link": "https://spring.io/security/cve-2026-59467",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Security Authorization Server refresh token grant does not consistently enforce sender-constraint (DPoP key binding) for public clients. Under certain non-default configurations, an attacker who has obtained a pu…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59468 - MEDIUM - Spring Authorization Server allows refresh of DPoP-bound access token for Public Clients without a DPoP Proof",
+      "link": "https://spring.io/security/cve-2026-59468",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Authorization Server refresh token grant does not consistently enforce sender-constraint (DPoP key binding) for public clients. Under certain non-default configurations, an attacker who has obtained a public clie…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59466 - MEDIUM - Spring Session cookie is not marked Secure when a Spring Boot application is deployed as a war",
+      "link": "https://spring.io/security/cve-2026-59466",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "When a Spring Boot application that uses Spring Session is deployed as a war file to a Servlet container, the session cookie is not marked as secure unless the SessionCookieConfig has been configured to return true from…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59469 - HIGH - Spring LDAP StartTLS Not Negotiated for Anonymous Read-Only Contexts",
+      "link": "https://spring.io/security/cve-2026-59469",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring LDAP's context source support does not apply the configured authentication strategy to anonymous read-only contexts. When a TLS-based strategy is configured, read-only operations on such a context source can ther…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59470 - MEDIUM - Open Redirect in Spring Web Flow via Leading Double Slash in Request URI",
+      "link": "https://spring.io/security/cve-2026-59470",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Web Flow does not properly validate the request URI when building the URL used to continue a flow execution. An attacker can craft a request that causes the application to redirect the user's browser to an extern…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59471 - MEDIUM - Spring Web Flow Exposes Trusted Property Accessors to Data Binding Expressions",
+      "link": "https://spring.io/security/cve-2026-59471",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Web Flow's data binding for view-states does not sufficiently restrict the properties that can be reached by request parameters. A remote user who can submit a form to a view-state may be able to modify applicati…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59472 - MEDIUM - Denial of Service in Spring Web Flow via Unbounded Collection Auto-Growth",
+      "link": "https://spring.io/security/cve-2026-59472",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Web Flow's data binding does not apply sufficient limits to the resources consumed when processing request parameters. A single crafted request can exhaust memory and cause a denial of service. Preconditions : Th…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59473 - MEDIUM - Expression Injection in Spring Web Flow Validation Error Handling",
+      "link": "https://spring.io/security/cve-2026-59473",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Web Flow does not sufficiently validate input that is used when reporting validation errors. A remote user may be able to craft a request that results in the evaluation of unintended expressions on the server. Pr…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59474 - MEDIUM - Spring AMQP Stateful Retry Cache Eviction Can Cause Unbounded Message Redelivery",
+      "link": "https://spring.io/security/cve-2026-59474",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring AMQP's StatefulRetryOperationsInterceptor silently evicts active retry state when its bounded cache reaches capacity. A redelivered message whose state has been evicted receives a new retry budget instead of prog…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59476 - MEDIUM - Spring AMQP Fatal Message Handling Stops Listener Containers and Requeues Poison Messages",
+      "link": "https://spring.io/security/cve-2026-59476",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring AMQP's AMQP 1.0 RabbitAmqpListenerContainer incorrectly treats a fatal message-conversion failure as a reason to stop the entire listener container and requeue the message when a custom ErrorHandler returns norma…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59477 - MEDIUM - Spring AMQP Consumer Thread Termination on Unsupported Message Bodies",
+      "link": "https://spring.io/security/cve-2026-59477",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "In Spring AMQP, an attacker with permission to publish to a queue consumed by an AmqpMessageListenerContainer can send an AMQP 1.0 message with an unsupported, non-binary body that terminates the consumer thread. With t…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59480 - MEDIUM - Spring Security Authorization Server allows a revoked client_secret_jwt assertion to continue authenticating",
+      "link": "https://spring.io/security/cve-2026-59480",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Security Authorization Server caches the JwtDecoder it uses to verify JWT client assertions in a way that is not invalidated when a registered client's verification credentials change. As a result, a client crede…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59481 - MEDIUM - Spring Authorization Server allows a revoked client_secret_jwt assertion to continue authenticating",
+      "link": "https://spring.io/security/cve-2026-59481",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Authorization Server caches the JwtDecoder it uses to verify JWT client assertions in a way that is not invalidated when a registered client's verification credentials change. As a result, a client credential tha…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59482 - MEDIUM - Spring Cloud Gateway may expose sensitive information to privileged users",
+      "link": "https://spring.io/security/cve-2026-59482",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Under certain conditions, Spring Cloud Gateway may expose sensitive application information to a privileged user. Applications are affected only if the gateway actuator endpoint is exposed and enabled.",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59483 - MEDIUM - Spring AI AzureVectorStore comma delimiter injection broadens IN filters",
+      "link": "https://spring.io/security/cve-2026-59483",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring AI's AzureVectorStore may not preserve the boundaries of individual values when it translates an IN filter expression into an Azure AI Search search.in predicate. A value that contains the delimiter character may…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59484 - CRITICAL - Spring LDAP Authentication Skips Password Verification with ExternalTlsDirContextAuthenticationStrategy",
+      "link": "https://spring.io/security/cve-2026-59484",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring LDAP's ContextSource#getContext(String, String) authenticated a user with the same DirContextAuthenticationStrategy that the ContextSource uses for its own connections. When that strategy is ExternalTlsDirContext…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59485 - MEDIUM - Spring LDAP LdapAttributes Does Not Neutralize Attribute Values in LDIF Output",
+      "link": "https://spring.io/security/cve-2026-59485",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring LDAP's LdapAttributes does not neutralize attribute values when it writes an entry in LDIF format, which allows LDIF injection. An attribute value that contains a line break ends its line early, and an LDIF consu…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59486 - HIGH - Spring Cloud Gateway path traversal with gRPC",
+      "link": "https://spring.io/security/cve-2026-59486",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Cloud Gateway JsonToGrpcGatewayFilterFactory does not fully validate Spring Resource locations used for defining the proto descriptor, allowing path traversal outside the allowed locations.",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59487 - MEDIUM - Spring Cloud Gateway denial of service through excessive memory use",
+      "link": "https://spring.io/security/cve-2026-59487",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "Spring Cloud Gateway did not adequately limit the memory used when processing certain response bodies from upstream services. A specially crafted response can cause the gateway to consume excessive memory. Applications…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
+    },
+    {
+      "title": "cve-2026-59490 - HIGH - Missing session idle timeout and limit configuration in Spring AI MCP server Streamable HTTP starters",
+      "link": "https://spring.io/security/cve-2026-59490",
+      "source": "Spring Security",
+      "category": "Spring",
+      "summary": "The Spring AI MCP server starters for Streamable HTTP did not provide properties to limit the number of server-side sessions or to evict idle sessions. Sessions were therefore retained until the application was restarte…",
+      "ts": 1797465600,
+      "published": "2026-12-17T00:00:00+00:00",
+      "collected_at": "2026-12-18T14:34:19+09:00"
     },
     {
       "title": "Datasette Enrichments (Datasette Advent Day 16)",
@@ -12681,136 +13291,6 @@
       "ts": 1794980794,
       "published": "2026-11-18T05:46:34+00:00",
       "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "Optimizely Supply Chain Attack Distributes Malware Across Global Brands",
-      "link": "https://socket.dev/blog/optimizely-supply-chain-attack?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Attackers exploited Optimizely to inject malicious JavaScript into major websites, delivering cryptocurrency clippers, card skimmers, and iOS malware.",
-      "ts": 1794961020,
-      "published": "2026-11-18T00:17:00+00:00",
-      "collected_at": "2026-11-20T20:24:41+09:00"
-    },
-    {
-      "title": "v2.70.0 (2026-11-17)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.70.0",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed 🛡️ Security GHSA-m4cr-m4qc-9hh3 (high): With strip_ansi=True , Pydantic AI Harness's ToolOutputLimits capability removed ANSI escape sequences with a pattern that took time quadratic in the length of a li…",
-      "ts": 1794960736,
-      "published": "2026-11-18T00:12:16+00:00",
-      "collected_at": "2026-11-18T12:25:43+09:00"
-    },
-    {
-      "title": "This Week in Spring - November 18th, 2026",
-      "link": "https://spring.io/blog/2026/11/18/this-week-in-spring-november-18th-2026",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Hi, Spring fans! Welcome to another installment of This Week in Spring ! I've literally just touched down in gorgeous Thessaloniki, Greece for the Voxxed Days Thessaloniki event. I'm so excited! We've got a ton of stuff…",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-18T12:25:43+09:00"
-    },
-    {
-      "title": "Spring Boot JPA vs JDBC: How Much Can a Small App Save?",
-      "link": "https://foojay.io/today/spring-boot-jpa-vs-jdbc/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A small Spring Boot app used about 90 MiB less RSS with JDBC than with JPA and Hibernate, and reached its dashboard sooner.",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-18T21:47:26+09:00"
-    },
-    {
-      "title": "I Trained a Neural Net to Play Pokémon",
-      "link": "https://foojay.io/today/i-trained-a-neural-net-to-play-pokemon/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A neural net that plays the Pokémon TCG, 4.2 million games, and the Java batch jobs that kept the training league running overnight.",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-18T21:47:26+09:00"
-    },
-    {
-      "title": "An Introduction to JSR 381, the Java Visual Recognition API",
-      "link": "https://foojay.io/today/jsr-381-java-visual-recognition-api/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "JSR 381 is Java's standard API for image classification. Use its Deep Netts reference implementation, then write a DuckDB-backed classifier in five files.",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-18T21:47:26+09:00"
-    },
-    {
-      "title": "Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT",
-      "link": "https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Le Groupe Figaro and OpenAI partner to bring Le Figaro’s journalism to ChatGPT through summaries and excerpts, with links to original stories.",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-18T21:47:26+09:00"
-    },
-    {
-      "title": "Java4Shell (CVE-2026-114938): What It Is, Who Is Affected, and What to Do Now",
-      "link": "https://foojay.io/today/java4shell-cve-2026-114938-what-it-is-who-is-affected-and-what-to-do-now/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Java4Shell is a memory-corruption flaw in OpenJDK that could allow remote code execution on x86-64 systems with AVX-512. Here is who is affected and what to do.",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "Advancing chip design with OpenAI models",
-      "link": "https://openai.com/index/advancing-chip-design-with-our-models",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra.",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "The Silent Consensus",
-      "link": "https://openai.com/index/the-silent-consensus",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Dean Ball, Head of Strategic Futures at OpenAI, examines how more capable AI could reshape society and how people can retain control of their institutions.",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers",
-      "link": "https://huggingface.co/blog/moe-expert-streaming",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "Rumble-2-Flash: an open 0.5B speech model for 40+ languages",
-      "link": "https://huggingface.co/blog/rumble-2-flash",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-19T06:11:27+09:00"
-    },
-    {
-      "title": "Anthropic prices initial public offering",
-      "link": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
-      "source": "Anthropic",
-      "category": "AI",
-      "summary": "Anthropic prices initial public offering",
-      "ts": 1794960000,
-      "published": "2026-11-18T00:00:00+00:00",
-      "collected_at": "2026-11-19T11:59:16+09:00"
     }
   ]
 }
