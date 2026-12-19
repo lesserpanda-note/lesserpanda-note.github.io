@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-18T22:06:19Z",
+  "checked_at": "2026-12-19T22:05:08Z",
   "result": "updated",
-  "candidates": 113,
-  "picked": 10,
+  "candidates": 37,
+  "picked": 3,
   "dropped": [],
   "skipped": [],
   "passed_over": {
-    "Java": "InfoQ의 GC 스파이크 사례와 THP 적용기는 수치는 있으나 하루 10건 한도 안에서 다른 범주의 보안·API 변경보다 우선순위가 낮았고, more-log4j2 2.2.0과 나머지는 범용 영향이 작았습니다.",
-    "Kotlin": "유일한 후보가 앱 아이디어 독려 글로 언어·도구 변경이 없었습니다.",
-    "TypeScript": "TypeScript 7.1.2는 패치 릴리스이고 vscode-typescript v1.1.0은 편집기 확장 릴리스로 기준에 못 미쳤습니다.",
-    "Python": "Node.js JSON.parse RCE 패치는 어제 Node.js 26.15.1 하이라이트로 이미 다뤘고, 나머지는 인터뷰와 파트너 프로그램 홍보였습니다."
+    "Agents": "Pydantic AI v2.83.0은 라이브러리 마이너 릴리스이고, Claude Blog 보안 과제 글은 새로 제공하는 것이 없는 가이드이며, 나머지는 고객 사례와 Datasette 개인 프로젝트 글입니다.",
+    "Architecture": "유일한 후보인 Netflix 생성형 추천 글은 netflixtechblog.com과 medium.com 모두 접근되지 않았고 웹 검색에서도 같은 내용을 담은 다른 출처를 찾지 못했습니다.",
+    "DataScience": "Columbia 포스트닥 모집 공고는 대상이 아니며, Towards Data Science 환각 시뮬레이션 글은 403으로 읽을 수 없었습니다.",
+    "Java": "Kotlin 2.5 해설은 이미 다룬 Kotlin 2.5.0 릴리스를 다시 설명한 글이고, JVM AI 가드레일 글은 측정 결과 없는 도구 소개입니다."
   }
 }
