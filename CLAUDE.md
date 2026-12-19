@@ -79,8 +79,8 @@ back to the summary's first sentence. `select_digest.py check` fails a day whose
 has no headline or one over 40 characters, from 2026-12-14 on (`HEADLINE_SINCE`), backfill
 days included; earlier archived days are not held to it.
 
-This holds for both digest paths (the local 09:39 KST routine and the cloud
-backup) and for anything written back into `archive.json`.
+This holds for both digest paths (the cloud 07:00 KST routine and the local
+09:39 KST backup) and for anything written back into `archive.json`.
 
 ## Digest Mail
 
