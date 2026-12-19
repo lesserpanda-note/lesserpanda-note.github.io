@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-19T07:07:03+09:00",
-  "count": 1330,
+  "updated": "2026-12-19T10:24:12+09:00",
+  "count": 1271,
   "items": [
+    {
+      "title": "1.15.54",
+      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.54",
+      "source": "CrewAI",
+      "category": "Agents",
+      "summary": "What's Changed Bug Fixes Fix import of crewai and crewai-tools on a default install Documentation Update snapshot and changelog for v1.15.53 Contributors Vidit Ostwal (@Vidit-Ostwal) , João Moura (@joaomdmoura)",
+      "ts": 1797642768,
+      "published": "2026-12-19T01:12:48+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
+    },
+    {
+      "title": "My AI-guardrails for JVM projects",
+      "link": "https://foojay.io/today/ai-guardrails-jvm-projects/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "The linters, nullability checkers, coverage and architecture tools I rely on to keep AI assistants from turning a JVM codebase into a mess.",
+      "ts": 1797638400,
+      "published": "2026-12-19T00:00:00+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
+    },
+    {
+      "title": "Kotlin 2.5 Through a Java Developer’s Eyes. Which Account Did We Just Debit?",
+      "link": "https://foojay.io/today/kotlin-2-5-jvm/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "See how Kotlin 2.5’s name-based destructuring and unused return value warnings help Java developers catch two subtle bugs in a JVM payment service.",
+      "ts": 1797638400,
+      "published": "2026-12-19T00:00:00+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
+    },
+    {
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "link": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://modulovalue.com/blog/bugs-in-a-verified-parser/ Comments URL: https://news.ycombinator.com/item?id=50958822 Points: 205 # Comments: 50",
+      "ts": 1797635844,
+      "published": "2026-12-18T23:17:24+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
+    },
     {
       "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
       "link": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
@@ -11,6 +51,26 @@
       "ts": 1797629460,
       "published": "2026-12-18T21:31:00+00:00",
       "collected_at": "2026-12-19T07:06:39+09:00"
+    },
+    {
+      "title": "datasette-import-from-url 0.1a1",
+      "link": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video . Tags: datasette",
+      "ts": 1797623911,
+      "published": "2026-12-18T19:58:31+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
+    },
+    {
+      "title": "datasette-open-data-search 0.1a0",
+      "link": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-open-data-search 0.1a0 One of the two new plugins demonstrated in today's advent video . Tags: datasette",
+      "ts": 1797623686,
+      "published": "2026-12-18T19:54:46+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
     },
     {
       "title": "1.15.53",
@@ -31,6 +91,16 @@
       "ts": 1797616740,
       "published": "2026-12-18T17:59:00+00:00",
       "collected_at": "2026-12-19T03:11:43+09:00"
+    },
+    {
+      "title": "ijson-pyodide 3.6.0.post1",
+      "link": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: ijson-pyodide 3.6.0.post1 See alse re2-pyodide the other day - the ijson Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until…",
+      "ts": 1797615039,
+      "published": "2026-12-18T17:30:39+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
     },
     {
       "title": "Observing BGP during an RPKI outage",
@@ -91,6 +161,16 @@
       "ts": 1797609600,
       "published": "2026-12-18T16:00:00+00:00",
       "collected_at": "2026-12-19T07:06:39+09:00"
+    },
+    {
+      "title": "datasette-unsafe-root-for-all 0.1a0",
+      "link": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found mysel…",
+      "ts": 1797608017,
+      "published": "2026-12-18T15:33:37+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
     },
     {
       "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
@@ -481,6 +561,36 @@
       "ts": 1797552000,
       "published": "2026-12-18T00:00:00+00:00",
       "collected_at": "2026-12-19T07:06:39+09:00"
+    },
+    {
+      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+      "link": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
+    },
+    {
+      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "link": "https://openai.com/business/customer-stories/qodo",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
+    },
+    {
+      "title": "From better models to faster inference with Etched",
+      "link": "https://openai.com/index/faster-inference-with-etched",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+      "ts": 1797552000,
+      "published": "2026-12-18T00:00:00+00:00",
+      "collected_at": "2026-12-19T10:23:49+09:00"
     },
     {
       "title": "CmdStanR 1.0 is now officially released!",
@@ -12601,706 +12711,6 @@
       "ts": 1795054385,
       "published": "2026-11-19T02:13:05+00:00",
       "collected_at": "2026-11-19T11:59:16+09:00"
-    },
-    {
-      "title": "Your Agent's Tool Calls Will Run Twice: Idempotency and Evaluation Gates in Java Services",
-      "link": "https://foojay.io/today/agent-tool-calls-run-twice/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Why every LLM tool call eventually runs twice, and how idempotency keys plus evaluation gates make that safe in Java services.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-19T20:27:37+09:00"
-    },
-    {
-      "title": "One Does Not Simply Vibe-Code My Executor",
-      "link": "https://foojay.io/today/one-does-not-simply-vibe-code-my-executor/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A coding assistant was given a real feature request against the execution engine of an open-source orchestrator. Three pull requests later, the code was plausible and still wrong. The author, who maintains that engine,…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-19T20:27:37+09:00"
-    },
-    {
-      "title": "Idempotent Spring Boot: From 0.1 to 1.1 — Lessons in Reliability, Performance, and Open Source",
-      "link": "https://foojay.io/today/idempotent-spring-boot-1-1/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "How an idempotent Spring Boot starter evolved from 0.1 to 1.1: exactly-once JDBC, production fixes, a stability promise, and a first outside contribution.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-19T20:27:37+09:00"
-    },
-    {
-      "title": "Ahead-of-Time Method Profiling: Method Profiles in the AOT Cache (JEP 515)",
-      "link": "https://foojay.io/today/ahead-of-time-method-profiling/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Since Java 25, the AOT cache holds method profiles. They shorten the warmup – and cost speed in the long run. Measured and explained.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-19T20:27:37+09:00"
-    },
-    {
-      "title": "A Bootiful Podcast: JobRunr founder Ronald Dehuysser",
-      "link": "https://spring.io/blog/2026/11/19/a-bootiful-podcast-november-19th-2026",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Hi, Spring fans! Come listen in on a conversation you won’t want to miss: a deep dive into JobRunner 9 with its creator, Ronald Dehuysser. If you care about distributed processing in the Java and Spring Boot ecosystem,…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-19T21:41:19+09:00"
-    },
-    {
-      "title": "Spring Batch 6.1 is now GA!",
-      "link": "https://spring.io/blog/2026/11/19/spring-batch-6-1-0-available-now",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the team and all contributors, I am pleased to announce that Spring Batch 6.1 is available from Maven Central now! This release brings a number of new features, enhancements and bug fixes, as well as a few…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "Spring Shell 4.0.4 available now",
-      "link": "https://spring.io/blog/2026/11/19/spring-shell-4-0-4-available-now",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the team and all contributors, I am pleased to announce that Spring Shell 4.0.4 is now available from Maven Central! What's new in Spring Shell 4.0.4? This release comes with a number of bug fixes, document…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "Spring Vault 4.0.5 and 4.1.2 available",
-      "link": "https://spring.io/blog/2026/11/19/spring-vault-4-0-5-4-1-2-available",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the team and everyone who has contributed, I am pleased to announce that the Spring Vault 4.0.5 and 4.1.2 releases are available now. Both releases ship bug fixes, selected improvements, and dependency upgr…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-123886 - HIGH - Spring Data Elasticsearch SpEL Expression Injection through String-based Query Method Arguments",
-      "link": "https://spring.io/security/cve-2026-123886",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Data Elasticsearch replaces positional placeholders in string-based @Query methods with the method arguments before it evaluates SpEL expressions in the resulting query string. As a result, an argument that conta…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59273 - CRITICAL - Spring Security ELRequestMatcher allows Remote Code Execution via unrestricted SpEL evaluation",
-      "link": "https://spring.io/security/cve-2026-59273",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "ELRequestMatcher evaluates a provided SpEL expression against an unrestricted evaluation context that grants full reflection, type references, and arbitrary method invocation, rather than a context limited to its docume…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-41698 - LOW - Spring Vault Path Traversal via unsanitized secret path parameter",
-      "link": "https://spring.io/security/cve-2026-41698",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Vault's Key/Value accessors perform no validation or normalization of the entity identifier argument before incorporating it into a Vault API URL. A caller-supplied value containing path traversal sequences is no…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59329 - LOW - Spring Security Reactive Authentication Timing Attack Enables Username Enumeration",
-      "link": "https://spring.io/security/cve-2026-59329",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Security's reactive authentication support, AbstractUserDetailsReactiveAuthenticationManager and UserDetailsRepositoryReactiveAuthenticationManager , do not invoke the configured PasswordEncoder when a submitted…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59330 - HIGH - WebAuthn Signature Counter Check Fails to Detect Cloned Authenticators",
-      "link": "https://spring.io/security/cve-2026-59330",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Security's WebAuthn relying-party support, Webauthn4JRelyingPartyOperations , does not effectively enforce its authenticator signature-counter check. WebAuthn authenticators are expected to increment a per-creden…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59331 - HIGH - Spring Security RSocket Basic Authentication Decoder Enables Denial of Service via Unbounded Allocation",
-      "link": "https://spring.io/security/cve-2026-59331",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Security's RSocket support includes BasicAuthenticationPayloadExchangeConverter , which decodes username and password metadata from a non-standard RSocket Basic Authentication frame. The decoder read a length fie…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59333 - HIGH - Spring Security IP Address CIDR Matching Ignores Address Family",
-      "link": "https://spring.io/security/cve-2026-59333",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Security's IP address matching support, including IpAddressMatcher , IpAddressServerWebExchangeMatcher , and the InetAddressMatchers factory introduced in 7.1, matches a remote address against a configured IP add…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59336 - LOW - Incomplete SSRF blocklist in spring-ai-bedrock-converse URLValidator",
-      "link": "https://spring.io/security/cve-2026-59336",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Applications using spring-ai-bedrock-converse to build multi-modal chat requests for Amazon Bedrock are vulnerable to a Server-Side Request Forgery (SSRF) attack via media URLs. This is due to an incomplete blocklist in…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59337 - LOW - Full prompt logged at WARN",
-      "link": "https://spring.io/security/cve-2026-59337",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "The full Prompt, that may contain end-user PII, proprietary system prompts is written to the WARN log and shipped to centralized log stores with broader read access than the originating tenant.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59338 - HIGH - Unbounded Tika text extraction can exhaust JVM memory",
-      "link": "https://spring.io/security/cve-2026-59338",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "TikaDocumentReader in Spring AI uses Apache Tika to extract text from documents. Its default configuration disables Tika's built-in content-size limit, so the extracted text of a parsed document is buffered in memory wi…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59339 - HIGH - Denial of Service via uncontrolled recursion in FilterExpressionTextParser",
-      "link": "https://spring.io/security/cve-2026-59339",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "FilterExpressionTextParser, the vector store filter expression parser, is vulnerable to a denial of service when parsing untrusted filter expressions. The parser is a recursive-descent ANTLR4 parser with no limit on nes…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59340 - MEDIUM - Denial of Service via crafted PDF in PagePdfDocumentReader",
-      "link": "https://spring.io/security/cve-2026-59340",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "PagePdfDocumentReader and ParagraphPdfDocumentReader are vulnerable to a denial of service when processing untrusted PDF input. The underlying text extraction logic reconstructs layout from a PDF's glyph positions and l…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59342 - MEDIUM - Spring Data MongoDB - String query logic injection via function operator bind parameter",
-      "link": "https://spring.io/security/cve-2026-59342",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Data MongoDB's parameter binding mechanism for JSON-based query and aggregation using placeholder syntax did not contextually escape bound String argument values when those placeholders appeared inside a quoted s…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59344 - HIGH - User-controlled filter keys can bypass Coherence metadata filtering",
-      "link": "https://spring.io/security/cve-2026-59344",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "CoherenceVectorStore is vulnerable to a metadata filter bypass when evaluating filter expressions against an Oracle Coherence backend. CoherenceFilterExpressionConverter builds its underlying Coherence extractor directl…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59345 - HIGH - Denial of Service via regex-recursion",
-      "link": "https://spring.io/security/cve-2026-59345",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "ExtractedTextFormatter is vulnerable to a denial of service when processing untrusted text extracted from documents. trimAdjacentBlankLines() and alignToLeft() collapse runs of blank lines using regular expressions with…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59348 - MEDIUM - Incomplete Escaping in RedisChatMemoryRepository Query Methods",
-      "link": "https://spring.io/security/cve-2026-59348",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "RedisChatMemoryRepository is vulnerable to RediSearch query injection when processing untrusted input. The repository builds RediSearch queries from caller-supplied conversation content and metadata values. A prior fix…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59349 - HIGH - Spring Web Services Denial of Service via Unbounded Incoming Message Size",
-      "link": "https://spring.io/security/cve-2026-59349",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "SaajSoapMessageFactory , AxiomSoapMessageFactory , and DomPoxMessageFactory read an incoming message's InputStream directly into the underlying XML parser without any bound on the number of bytes consumed. An attacker w…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59350 - MEDIUM - WS-Addressing out-of-band replies are sent without response-side WS-Security protection",
-      "link": "https://spring.io/security/cve-2026-59350",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "When a WebServiceMessageSender is configured on an addressing endpoint mapping to send out-of-band replies, and a response-securing interceptor (such as Wss4jSecurityInterceptor ) is registered as a pre-interceptor, WS-…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59352 - MEDIUM - Certificate revocation check can be bypassed when a message carries multiple XML signatures",
-      "link": "https://spring.io/security/cve-2026-59352",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Wss4jSecurityInterceptor.verifyCertificateTrust() is the only place inbound WS-Security signing certificates are checked for revocation, but it only validated the first SIGN result found in the message. When an inbound…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59351 - MEDIUM - Predictable Message-ID allows forged responses over the mail transport",
-      "link": "https://spring.io/security/cve-2026-59351",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "MailSenderConnection correlates a SOAP response to its request solely by matching the request's JavaMail Message-ID against the In-Reply-To header of messages in the store mailbox. The default Message-ID generated by Ja…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59353 - MEDIUM - Forged responses accepted over the XMPP client transport due to missing sender verification",
-      "link": "https://spring.io/security/cve-2026-59353",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "The client-side XMPP transport ( XmppSenderConnection ) accepts any incoming message stanza whose type and thread match the outbound request, without checking which JID sent it. Since the thread identifier travels in cl…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59356 - LOW - Spring for GraphQL Federation Controller Exception Message Disclosure",
-      "link": "https://spring.io/security/cve-2026-59356",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring GraphQL's Apollo Federation support has default exception handling that includes the full message of any exception that the application does not handle through an @EntityMapping method or through a global GraphQl…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59361 - HIGH - RediSearch Query Injection and Tenant Isolation Bypass in RedisFilterExpressionConverter",
-      "link": "https://spring.io/security/cve-2026-59361",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "RedisVectorStore is vulnerable to RediSearch query injection when metadata filter expressions are built from untrusted values. RedisFilterExpressionConverter translates Spring AI filter expressions into RediSearch query…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59362 - MEDIUM - Spring Integration SFTP Revoked known_hosts Entry Does Not Veto Server Key Acceptance",
-      "link": "https://spring.io/security/cve-2026-59362",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "If an administrator marks a compromised SFTP server key as @revoked in the known_hosts resource but the original (non-revoked) line for that key is still present, Spring Integration continues to accept the compromised k…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59363 - MEDIUM - Spring Integration MQTT v5 Header Mapper Maps All User Properties Including Framework-Significant Headers",
-      "link": "https://spring.io/security/cve-2026-59363",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "MQTT v5 PUBLISH packets carry arbitrary user properties supplied by the publisher. With its default inboundHeaderNames of * , MqttHeaderMapper maps every user property into the message headers without excluding framewor…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59364 - MEDIUM - Spring Integration DefaultFtpsSessionFactory Does Not Verify FTPS Server Certificate and Hostname by Default",
-      "link": "https://spring.io/security/cve-2026-59364",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "When no TrustManager is explicitly configured, DefaultFtpsSessionFactory relies on the Apache Commons Net FTPSClient default trust manager, which only checks each certificate's validity dates and does not verify the cer…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59365 - MEDIUM - Spring Integration AMQP Default Inbound Header Mapper Maps replyChannel and errorChannel Headers",
-      "link": "https://spring.io/security/cve-2026-59365",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "With its default inbound request header pattern of * , DefaultAmqpHeaderMapper.inboundMapper() copies all AMQP application headers into the Spring Integration message headers, including the framework-significant replyCh…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59367 - CRITICAL - Embedded Test LDAP Server Binds to All Network Interfaces with a Hardcoded Administrative Credential in Spring LDAP",
-      "link": "https://spring.io/security/cve-2026-59367",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "The embedded LDAP server provided by the spring-ldap-test artifact listens on every network interface of the host and accepts a fixed, publicly known administrative credential. EmbeddedLdapServer is intended as a test f…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59368 - MEDIUM - LdapQueryBuilder Silently Discards Existing Filter When Built From Another Query in Spring LDAP",
-      "link": "https://spring.io/security/cve-2026-59368",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "LdapQueryBuilder can lose a search filter that an application expects to be enforced, causing an LDAP search to run with broader criteria than intended. When a builder is created from an existing query, the filter carri…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59369 - HIGH - Typesense Vector Store filter expression injection bypasses tenant isolation",
-      "link": "https://spring.io/security/cve-2026-59369",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "TypesenseVectorStore is vulnerable to a filter expression injection that can bypass application-enforced metadata filters. TypesenseFilterExpressionConverter escapes user-controlled filter values only as JSON string lit…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59370 - MEDIUM - WS-Security faults disclose why validation of a request failed",
-      "link": "https://spring.io/security/cve-2026-59370",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "When validation of an inbound WS-Security header failed, the SOAP fault returned to the sender used the message of the underlying exception as its fault string, telling an unauthenticated sender which check failed and w…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59371 - MEDIUM - Client-side schema validation of a response can bypass its WS-Security validation",
-      "link": "https://spring.io/security/cve-2026-59371",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "A client that sets validateResponse on PayloadValidatingInterceptor did not reject a response that failed schema validation. The errors were logged and the response was returned to the application anyway, and the rest o…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59372 - LOW - Actuator sanitization bypass when running in a Turkish or Azerbaijani locale",
-      "link": "https://spring.io/security/cve-2026-59372",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Boot Actuator's sanitization mishandles certain characters when running in a Turkish or Azerbaijani locale.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59373 - MEDIUM - Jedis SSL auto-configuration does not enable TLS hostname verification",
-      "link": "https://spring.io/security/cve-2026-59373",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Boot's Redis auto-configuration does not perform hostname verification when establishing an SSL connection to Redis.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59374 - HIGH - Spring Framework Data Binding vulnerability on indexed data types",
-      "link": "https://spring.io/security/cve-2026-59374",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Framework applications that use DataBinder 's allowedFields / disallowedFields mechanism to restrict which properties may be set through data binding may be vulnerable to a data binding rules bypass when targetin…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59376 - MEDIUM - Spring HATEOAS allows mutation of read-only properties via Collection+JSON and UBER payloads",
-      "link": "https://spring.io/security/cve-2026-59376",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring HATEOAS does not honour Jackson's @JsonProperty(access = Access.READ_ONLY) declaration when deserializing Collection+JSON ( application/vnd.collection+json ) and UBER ( application/vnd.uber+json ) request bodies.…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59377 - MEDIUM - Spring Data REST allows POST requests on association resources although save(…) is not exported",
-      "link": "https://spring.io/security/cve-2026-59377",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Data REST can be configured to make an aggregate read-only by excluding the repository's save(…) method from export, for example via @RestResource(exported = false) . In that case, the PUT , PATCH and DELETE meth…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59378 - HIGH - Authentication Bypass under Actuator Health Endpoints on Jersey",
-      "link": "https://spring.io/security/cve-2026-59378",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Boot applications with Actuator can be vulnerable to an \"Authentication Bypass\" vulnerability when an application resource that requires authentication is mapped under the same path used by the health endpoint. M…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59379 - MEDIUM - Spring WS SSRF via insufficient WS-Addressing destination checks",
-      "link": "https://spring.io/security/cve-2026-59379",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring WS added destination checks to each WebServiceMessageSender , see CVE-2026-40999 . Screening a peer-supplied destination for reachability this way cannot be made correct. A remote attacker who controls a wsa:Repl…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59381 - HIGH - Spring Integration Remote File MGET Local Directory Path Traversal via Server-Controlled Remote Directory",
-      "link": "https://spring.io/security/cve-2026-59381",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "The fix for CVE-2026-40987 validates only the file name against the local directory. For the remote file outbound gateway MGET command, the local directory itself can be derived from the server-controlled listing entry…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59382 - MEDIUM - Spring Integration Zip Transformer Default Work Directory Can Be Redirected via Symlink",
-      "link": "https://spring.io/security/cve-2026-59382",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "The symbolic link guard in AbstractZipTransformer.onInit() protects an explicitly configured workDirectory , but not the default one. The default work directory, ${java.io.tmpdir}/ziptransformer , is canonicalized when…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59383 - HIGH - Spring Integration JdbcMessageStore Allow-List Bypass Leading to Unsafe Deserialization",
-      "link": "https://spring.io/security/cve-2026-59383",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "The fix for CVE-2026-59307 introduced a regression in JdbcMessageStore . When the store is configured as a <bean> or via @Bean , the Spring container populates properties (including addAllowedPatterns() ) before invokin…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59389 - MEDIUM - Spring Framework multipart part smuggling vulnerability",
-      "link": "https://spring.io/security/cve-2026-59389",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring WebFlux applications that parse multipart request are vulnerable to part smuggling when relaying multipart to downstream services. Specifically, an application is vulnerable when all the following conditions are…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59390 - MEDIUM - Spring Framework No Origin Validation If WebSocket Handling Configured Directly",
-      "link": "https://spring.io/security/cve-2026-59390",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Framework's WebSocket support does not validate the Origin header by default if WebSocketHttpRequestHandler is configured directly by the application, rather than through the WebSocket config via WebSocketHandler…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59391 - MEDIUM - Spring Framework Message Smuggling with External STOMP Broker",
-      "link": "https://spring.io/security/cve-2026-59391",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Framework's STOMP broker relay can allow an authenticated user to bypass message authorization rules when an external STOMP broker is used. An application is affected if it uses the STOMP broker relay with an ext…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59392 - MEDIUM - Spring Framework STOMP Message Disclosure with SockJS Transport",
-      "link": "https://spring.io/security/cve-2026-59392",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Framework's STOMP over SockJS support can expose messages intended for one user to another user. An application is affected if it uses STOMP messaging with the SockJS transport and sends messages to specific user…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59393 - MEDIUM - Spring Framework maxInMemorySize Bypassed in Jaxb2Decoder",
-      "link": "https://spring.io/security/cve-2026-59393",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Framework's WebFlux XML decoding can exceed the configured maxInMemorySize limit. This is a follow-up to CVE-2026-47891. An application is affected if it decodes XML request or response bodies with WebFlux using…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59394 - MEDIUM - Spring Framework Open Redirect in UrlHandlerFilter",
-      "link": "https://spring.io/security/cve-2026-59394",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring Framework's UrlHandlerFilter can be used to issue redirects that send users to an unintended, attacker-chosen location. This is a follow-up to CVE-2026-47883. An application is affected if it uses UrlHandlerFilte…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59395 - MEDIUM - Spring AMQP Publisher-Controlled Headers Overwrite Framework-Derived amqp_* Headers",
-      "link": "https://spring.io/security/cve-2026-59395",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "SimpleAmqpHeaderMapper.toHeaders() first populates the Spring Messaging headers with framework-derived values from the received MessageProperties (such as amqp_receivedUserId , amqp_consumerQueue , amqp_deliveryTag and…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "cve-2026-59398 - MEDIUM - Spring Framework Denial of Service with Parameter-based Content Negotiation",
-      "link": "https://spring.io/security/cve-2026-59398",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Spring MVC and Spring WebFlux applications that resolve the requested media type from a query parameter may be vulnerable to a denial of service attack. Specifically, an application is vulnerable when all the following…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "Deploying Daybreak Red",
-      "link": "https://openai.com/business/learn/deploying-daybreak-red",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Explore a reference architecture for supervised security investigations with Daybreak Red, including safety controls, setup, and monitoring.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "See PR scans in action",
-      "link": "https://openai.com/business/learn/pr-scans-demo",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Watch a walkthrough of PR scans and see how the presenter reviews scan results in a pull request workflow.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "Explore the Codex Security Plugin",
-      "link": "https://openai.com/business/learn/codex-security-plugin-demo",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Watch a demo of the Codex Security Plugin and see the workflow in action, from getting started to reviewing the results shown in the recording.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "Get started with Daybreak Blue",
-      "link": "https://openai.com/business/learn/daybreak-blue-onboarding-demo",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Watch a walkthrough of onboarding to Daybreak Blue, with a closer look at the setup experience and how to get started.",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T10:25:16+09:00"
-    },
-    {
-      "title": "Spring Boot 4.2.0 available now",
-      "link": "https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the team and everyone who has contributed, I'm happy to announce that Spring Boot 4.2.0 has been released and is now available from Maven Central. This release includes a number of improvements, new feature…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T18:16:42+09:00"
-    },
-    {
-      "title": "Spring Data 2026.0.3 and 2025.1.9 released",
-      "link": "https://spring.io/blog/2026/11/19/spring-data-2026-0-3-and-2025-1-9-released",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the team and everyone who has contributed, I'm pleased to announce the availability of the 2026.0.3 and 2025.1.9 service releases. The releases include bug fixes, documentation improvements, and dependency…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T18:27:04+09:00"
-    },
-    {
-      "title": "cve-2026-59399 - MEDIUM - In Spring for Apache Kafka, DelegatingDeserializer allows header-driven arbitrary class loading and deserializer selection",
-      "link": "https://spring.io/security/cve-2026-59399",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "DelegatingDeserializer selects the delegate deserializer for each record from the spring.kafka.serialization.selector (value) or spring.kafka.key.serialization.selector (key) header. When the selector matched no configu…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T18:27:04+09:00"
-    },
-    {
-      "title": "cve-2026-59400 - MEDIUM - Spring Security ClientRegistration discloses OAuth2 Client Secret",
-      "link": "https://spring.io/security/cve-2026-59400",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "ClientRegistration , Spring Security's representation of an OAuth2/OpenID Connect client registration, includes the confidential client secret in the plaintext output of its toString() method. Because toString() is invo…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-20T18:27:04+09:00"
-    },
-    {
-      "title": "cve-2026-59401 - LOW - In Spring for Apache Kafka, trusted-package allowlist bypass via java.lang.Class header type allows arbitrary class initialization",
-      "link": "https://spring.io/security/cve-2026-59401",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "JsonKafkaHeaderMapper and the deprecated DefaultKafkaHeaderMapper check the header type requested in the spring_json_header_types header against the mapper's trusted packages before deserializing a header value. Because…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "cve-2026-59403 - MEDIUM - Spring AMQP Per-Reply AMQP Sender Link Leak Enables Handle Exhaustion",
-      "link": "https://spring.io/security/cve-2026-59403",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "Every reply produced by an @AmqpListener method opens a new AMQP 1.0 sender link on the shared connection and never closes it. A peer able to publish request messages with a reply-to property to the listened address can…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "cve-2026-59404 - MEDIUM - Spring AMQP Unbounded Recursion over Nested AMQP Header Field-Arrays/Field-Tables",
-      "link": "https://spring.io/security/cve-2026-59404",
-      "source": "Spring Security",
-      "category": "Spring",
-      "summary": "DefaultMessagePropertiesConverter recurses into nested List and Map header values when converting LongString instances, without any depth limit. AMQP 0-9-1 field-arrays and field-tables may nest arbitrarily, so a single…",
-      "ts": 1795046400,
-      "published": "2026-11-19T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "llm-gemini 0.38",
-      "link": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: llm-gemini 0.38 Today Google introduced Gemini 4 Neon . I wrote recently about how confusing the pricing for the Gemini 4 series was - Neon has somehow made this even worse. Previously the Gemini 4 lineup was H…",
-      "ts": 1795046360,
-      "published": "2026-11-18T23:59:20+00:00",
-      "collected_at": "2026-11-19T20:27:37+09:00"
     }
   ]
 }
