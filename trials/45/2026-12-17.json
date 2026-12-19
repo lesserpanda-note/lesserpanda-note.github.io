@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-17",
+  "digest": {
+    "updated": "2026-12-16T22:05:54Z",
+    "summary": "NGINX HTTP/2에서 원격 코드 실행까지 확인된 CVE-2026-123007이 공개돼, NGINX를 운영하는 팀은 1.31.9 또는 1.30.7로 올려야 합니다. Kotlin은 무료 보안 지원을 2.4 이상의 JVM 표준 라이브러리로 한정해 2.3 이하에 머무는 팀의 판단이 필요해졌습니다. Hugging Face tokenizers 1.0.0과 GitHub의 에이전트 세션 프로토콜 AHP도 함께 나왔습니다.",
+    "highlights": [
+      {
+        "category": "Kotlin",
+        "title": "Kotlin Long-Term Security Support",
+        "link": "https://kotlinlang.org/lts/",
+        "source": "kotlinlang.org",
+        "headline": "Kotlin, 무료 보안 지원은 2.4+ JVM stdlib만",
+        "summary": "JetBrains가 Kotlin 보안 지원 정책을 정하고, 업그레이드할 수 없는 팀을 위한 유료 장기 보안 지원(Kotlin LTS)을 내놓았습니다. Kotlin 2.3 이하에 머무는 팀은 무료 보안 패치 대상이 아니라는 점을 확인해야 합니다.",
+        "detail": "무료 공개 지원은 Kotlin 2.4 이상에서 JVM용 표준 라이브러리만 대상으로 하며, 언어 릴리스마다 18개월 동안 보안 패치를 제공합니다. Kotlin 2.4는 2027년 12월까지 지원되고, 2.3 이하는 무료 지원에 들어가지 않습니다. 유료 Kotlin LTS는 컴파일러와 컴파일러 플러그인, 모든 타깃의 표준 라이브러리, kotlinx coroutines와 serialization, Ktor 서버·클라이언트, Exposed까지 다루고, 2.4 이전 버전으로의 백포트도 제공합니다. 신청하면 사용 중인 컴포넌트 버전과 업그레이드 제약을 검토한 뒤 범위와 기간을 정해 견적을 받고, 구독자 전용 저장소에서 패치를 받는 방식입니다. Kotlin 버전을 쉽게 올릴 수 없는 서버 팀은 지금 쓰는 버전이 무료 지원 범위에 드는지부터 확인해야 합니다. 가격, 기본 지원 기간, SLA는 공개되지 않았고 Compose Multiplatform 포함 여부는 아직 확정되지 않았습니다."
+      },
+      {
+        "category": "AI",
+        "title": "Dynamic Weird Machine Programming",
+        "link": "https://openai.com/index/dynamic-weird-machine-programming",
+        "source": "OpenAI",
+        "headline": "NGINX HTTP/2 취약점, GPT-6 Cyber로 코드 실행 확인",
+        "summary": "OpenAI가 GPT-6 Cyber로 NGINX HTTP/2 취약점(CVE-2026-123007)에서 원격 코드 실행까지 이르는 과정을 공개했습니다. NGINX를 운영하는 모든 팀은 수정 버전으로 올려야 합니다.",
+        "detail": "OpenAI는 모델이 실행 중인 대상의 힙 상태에 맞춰 익스플로잇 페이로드를 바꿔 가는 방식을 '동적 weird machine 프로그래밍'이라고 부르며, 미리 짠 익스플로잇이 실패한 NGINX HTTP/2 결함에서 GPT-6 Cyber가 코드 실행에 성공했다고 밝혔습니다. F5는 이 결함을 CVE-2026-123007로 지정해 NGINX Open Source 1.31.9와 1.30.7에서 고쳤으므로, 운영 중인 NGINX는 이 버전 이상으로 올려야 합니다. 시험 환경은 부하가 걸린 Rocky Linux였고 AVX-512 유무와 관계없이 모든 시도에서 코드 실행이 됐다고 하지만 시도 횟수는 밝히지 않았습니다. OpenAI는 취약점 분류에 AI 기반 익스플로잇 검증을 넣고 근거가 있으면 CVSS를 다시 매기라고 권하며, 임시 방어책이 정상 트래픽을 깨지 않고 공격을 막는지 시험하는 오픈소스 런타임 Shirudo를 Cisco와 함께 공개했습니다. 취약한 인터넷 노출 시스템 수와 완화 지침은 아직 나오지 않았습니다."
+      },
+      {
+        "category": "AI",
+        "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+        "link": "https://huggingface.co/blog/tokenizers-v1-release",
+        "source": "Hugging Face",
+        "headline": "Hugging Face tokenizers 1.0.0 출시",
+        "summary": "Hugging Face가 첫 RC 이후 3개월 만에 tokenizers 1.0.0을 정식 출시했습니다. 토크나이저를 직접 쓰는 LLM 서빙·전처리 파이프라인은 일부 토큰 ID 변경을 확인하고 올려야 합니다.",
+        "detail": "tokenizers 1.0.0은 단일 스레드 인코딩이 0.23.1보다 최대 50배 빨라졌고, Python 휠은 2.1배 작아졌으며, Rust API에서 Llama 3 토크나이저의 메모리는 27.1MiB에서 9.8MiB로 줄었습니다. 2MB 미만의 WASM 바인딩과 Node 바인딩도 함께 나왔습니다. Hub 상위 모델의 토크나이저 3,611개로 시험한 결과 인코딩의 99.99%에서 0.23과 같은 토큰 ID를 냈지만, 새 유니코드 테이블 적용으로 히브리어, 태국어, 타밀어, 미얀마어 같은 드문 문자에서 BERT 계열 토크나이저의 ID가 의도적으로 바뀝니다. pip install -U tokenizers 후 마이그레이션 가이드를 따르면 되며, Transformers는 아직 이식되지 않은 기능 때문에 0.23을 계속 씁니다. 학습 API, 토큰 바이트 오프셋, C 바인딩은 1.0.0에 들어가지 않았습니다."
+      },
+      {
+        "category": "Architecture",
+        "title": "Github Introduces Agent Host Protocol for Cross-Device AI Agent Sessions",
+        "link": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+        "source": "InfoQ Architecture",
+        "headline": "GitHub, 에이전트 세션 공개 프로토콜 AHP 발표",
+        "summary": "GitHub가 에이전트 세션을 클라이언트에서 분리해 에디터, 모바일 앱, 클라우드 에이전트 사이에서 이어 쓰게 하는 공개 프로토콜 Agent Host Protocol(AHP)을 내놓았습니다. 에이전트 클라이언트나 호스트를 만드는 개발자가 대상입니다.",
+        "detail": "AHP는 VS Code에서 먼저 개발된 공개 프로토콜로, 하나의 에이전트 세션을 Copilot 앱, 휴대폰, VS Code, 클라우드 에이전트에서 이어서 쓸 수 있게 합니다. URI로 식별하는 채널 구조이며 root, session, chat 채널은 필수이고 터미널, MCP 추가, OpenTelemetry는 선택입니다. 각 채널은 리듀서 기반 상태를 가지며 호스트가 상태의 기준이 되고, 연결이 끊긴 클라이언트는 쌓인 액션을 다시 재생합니다. GitHub는 VS Code용 TypeScript 호스트와 클라우드용 Rust 호스트를 만들었고, 라이브러리는 Rust, TypeScript, Kotlin, Swift, .NET, Go로 제공됩니다. 기존 Copilot 사용자가 할 일은 없고, 여러 기기에서 세션을 이어야 하는 에이전트 제품을 만드는 팀이 구현을 검토할 대상입니다. 프로토콜 버전 번호와 채택·성능 수치는 공개되지 않았습니다."
+      },
+      {
+        "category": "Architecture",
+        "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+        "link": "https://blog.cloudflare.com/oidc-workers-bindings/",
+        "source": "Cloudflare",
+        "headline": "Cloudflare Workers, 정적 키 없는 OIDC 바인딩",
+        "summary": "Cloudflare가 Workers에서 정적 API 키 없이 AWS, Google Cloud, Anthropic, OpenAI를 호출하는 OIDC 바인딩을 오픈 베타로 내놓았습니다. Workers에 클라우드·LLM API 키를 넣어 두고 있는 팀이 대상입니다.",
+        "detail": "federated_credentials 바인딩은 AWS, Google Cloud, Anthropic, OpenAI로 가는 요청에 서명하는 범위 제한 fetch()를 제공하며, 토큰과 자격 증명이 Worker 코드에 노출되지 않습니다. oidc_tokens 바인딩의 getToken()은 사내 API용 서명된 JWT를 돌려주며 게이트웨이 Worker에서 쓰도록 설계됐습니다. 정적 키를 바인딩으로 바꾸려면 AWS의 경우 /federated 발급자를 IAM OIDC 공급자로 등록하고 신뢰 정책의 sub를 worker:<WORKER_ID>로 고정해야 하며, 프리뷰 배포는 sub가 달라지므로 별도 역할을 둬야 합니다. JWT 유효 시간은 5분이고, HTTPS만 허용하며 사용자 지정 포트는 쓸 수 없습니다. 네 곳 외의 공급자와 원격 바인딩을 통한 로컬 개발은 아직 지원하지 않습니다. Cloudflare는 2027년 2분기 말까지 양자내성 JWT 지원을 목표로 합니다."
+      },
+      {
+        "category": "Architecture",
+        "title": "더 빠르고 안전하게: 토스증권 셀프서비스 ML 플랫폼 구축기",
+        "link": "https://toss.tech/article/securities-ml-platform",
+        "source": "Toss Tech",
+        "headline": "토스증권 ML 플랫폼, 노트북 GPU 55→31개로 회수",
+        "summary": "토스증권이 Kubeflow와 KServe로 셀프서비스 ML 플랫폼 MLHub를 만들고 GPU 회수 정책을 숫자로 공개했습니다. 사내 GPU와 모델 서빙을 운영하는 플랫폼 팀이 그대로 참고할 수 있는 기준입니다.",
+        "detail": "토스증권은 개발자 두 명이 만든 MLHub로 사용자가 플랫폼 팀 없이 노트북을 만들고 모델을 배포하게 했습니다. 서빙은 Helm과 ArgoCD에서 KServe InferenceService로 옮겨 배포 단계를 4단계에서 2단계로 줄였고, 요청·응답 로그는 Kafka로 보냅니다. 노트북 GPU는 24시간 동안 최대 사용률이 1% 미만이고 해당 GPU 종류의 할당률이 80% 이상일 때만 회수합니다. 알림만 보내던 4주 동안 노트북 GPU는 55개에서 31개로 줄고 평균 사용률은 약 30배 올랐으며, 현재 정책 첫 주에는 알림 11건 중 9건에서 GPU 10개를 회수했습니다. CPU 서빙 약 60개의 자원을 조정해 735코어와 540GiB를 확보했습니다. 사용자 직접 배포·수정은 월 3회 수준에서 2026년 10월 94회로 늘었습니다. 대형 LLM용 GPU 할당은 아직 수동이고, 수치에는 대조군이 없습니다."
+      }
+    ]
+  },
+  "check": "ok: 6 highlights",
+  "rule_conflicts": [],
+  "read": 26,
+  "not_picked_after_reading": [
+    {
+      "link": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "reason": "Gemini Titanium은 승인된 파트너만 Fairwind Beacon 등급으로 쓸 수 있는 모델이라 대부분의 독자가 바로 쓸 수 없습니다."
+    },
+    {
+      "link": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "reason": "Model Hardware Standard는 아직 research preview이고 오픈소스 공개 일정도 없어, 개발자가 지금 쓸 수 있는 것이 없습니다."
+    },
+    {
+      "link": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "reason": "Gemini Decision 2는 지난달 나온 Decisions API의 점진적 모델 교체로, 하위 3개 검토에서 독자가 아쉬워하지 않을 항목으로 판단해 뺐습니다."
+    },
+    {
+      "link": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "title": "Rethinking Claude Code best practices",
+      "reason": "Claude Code 모범 사례 안내 글로, 새로 출시된 기능이나 한도 변경이 없습니다."
+    },
+    {
+      "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "reason": "개인 플러그인 데모 영상이며 플랫폼 릴리스가 아닙니다."
+    },
+    {
+      "link": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+      "title": "Making Claude Science easier to use and share",
+      "reason": "Claude Science의 앱 통합은 최종 사용자 제품 변경이며 개발자용 API가 없습니다."
+    },
+    {
+      "link": "https://claude.com/resources/articles/salesforce-in-claude",
+      "title": "Bringing Salesforce into Claude",
+      "reason": "Salesforce in Claude는 영업 담당자용 플러그인 정식 출시로, 개발자가 위에 짓는 표면이 아닙니다."
+    },
+    {
+      "link": "https://www.infoq.com/news/2026/12/cloudflare-git/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "title": "Scaling Git for Agents: Inside Cloudflare’s 40 Million Repository Architecture",
+      "reason": "Cloudflare Git 호스팅 아키텍처는 수치가 있지만 Architecture 3건 한도 안에서 AHP, OIDC 바인딩, 토스증권 GPU 회수 정책보다 재사용할 결정이 적다고 봤습니다."
+    },
+    {
+      "link": "https://toss.tech/article/webrtc-video-verification",
+      "title": "은행 망 안에서 WebRTC로 영상 인증 시스템 만들기",
+      "reason": "토스뱅크 WebRTC 영상 인증 사례는 수치가 있지만 은행 망 특수 환경 사례라 범주 한도 안에서 우선순위가 낮았습니다."
+    },
+    {
+      "link": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?source=rss----2615bd06b42e---4",
+      "title": "Isolating, observing and controlling AI agents",
+      "reason": "본문을 읽지 못했고 릴리스·권고가 아닌 사례 글이라 다른 출처를 찾지 않았습니다."
+    },
+    {
+      "link": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a?source=rss----2615bd06b42e---4",
+      "title": "How Netflix Sees Inside GenAI Requests",
+      "reason": "본문을 읽지 못했고 릴리스·권고가 아닌 사례 글이라 다른 출처를 찾지 않았습니다."
+    },
+    {
+      "link": "https://www.kdnuggets.com/7-statistical-concepts-data-scientists-still-get-wrong-and-how-to-fix-them",
+      "title": "7 Statistical Concepts Data Scientists Still Get Wrong (And How to Fix Them)",
+      "reason": "통계 개념 입문 튜토리얼로 새 결과나 결정이 없습니다."
+    },
+    {
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/15/survey-statistics-regression-with-survey-data/",
+      "title": "Survey Statistics: regression with survey data",
+      "reason": "본문을 읽지 못했고 방법론 블로그 글이라 다른 출처를 찾지 않았습니다."
+    },
+    {
+      "link": "https://foojay.io/today/discovery-messaging-and-caching-in-one-java-runtime/",
+      "title": "Why We Built Discovery, Messaging, and Caching into One Java Runtime",
+      "reason": "v0.1.0 프레임워크를 저자가 소개하는 홍보성 튜토리얼입니다."
+    },
+    {
+      "link": "https://foojay.io/today/redline-wasmtime-slipstream/",
+      "title": "In Wasmtime's Slipstream: Native Wasm Speed from a Plain JAR",
+      "reason": "Redline은 실험 단계 기능이고 다룬 릴리스는 9월과 11월에 이미 나온 것입니다."
+    },
+    {
+      "link": "https://byline.network/2026/12/kakao-ai-agent/",
+      "title": "살을 내주고 뼈를 취한다…카카오의 AI 커머스 전략",
+      "reason": "카카오 KBC는 UCP 기반 플랫폼 발표지만 수치 근거가 파트너 수뿐이라 Korea 기준(수치로 뒷받침된 기술 결정)에 못 미칩니다."
+    },
+    {
+      "link": "https://byline.network/2026/12/15-691/",
+      "title": "로그프레소 “오픈 XDR에 AI 관제 결합…2027년 ‘자율 방어’ 추진”",
+      "reason": "로그프레소의 2027년 로드맵 발표로 출시된 변화가 없습니다."
+    }
+  ],
+  "passed_over": {
+    "Agents": "Claude Code 모범 사례, Salesforce·Claude Science 같은 최종 사용자 기능, 개인 데모뿐이라 개발자가 위에 짓는 새 릴리스가 없었습니다.",
+    "Java": "Foojay 4건 모두 저자 자신의 프레임워크·도구 소개였고, 읽은 2건도 v0.1.0 홍보와 이미 나온 실험 기능 설명이었습니다.",
+    "DataScience": "통계 입문 튜토리얼, 직군·팀 운영 글, Python 패턴 글이라 응용 모델링의 새 결과가 없었습니다.",
+    "Korea": "카카오 KBC는 수치 근거가 파트너 수뿐이었고, 나머지는 토론회 발언·인터뷰 전망·칼럼·기업 로드맵이었습니다.",
+    "Spring": "Spring Office Hours 팟캐스트 연말 회고뿐이었습니다."
+  },
+  "published_not_picked": [
+    {
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "reason": "research preview이고 오픈소스 공개 일정이 없어 STEP B(개발자가 위에 짓는 것을 출시해야 함)에 못 미친다고 봤습니다."
+    },
+    {
+      "title": "Bringing Salesforce into Claude",
+      "reason": "영업 담당자용 플러그인 GA로, STEP B의 최종 사용자 제품 기능 제외에 해당합니다."
+    },
+    {
+      "title": "Scaling Git for Agents: Inside Cloudflare’s 40 Million Repository Architecture",
+      "reason": "읽었지만 Architecture 3건 한도 안에서 토스증권 ML 플랫폼의 GPU 회수 정책을 택했습니다. 판단이 갈릴 수 있는 선택입니다."
+    }
+  ],
+  "picked_not_published": [
+    "Dynamic Weird Machine Programming",
+    "더 빠르고 안전하게: 토스증권 셀프서비스 ML 플랫폼 구축기"
+  ]
+}

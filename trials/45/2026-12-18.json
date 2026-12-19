@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-18",
+  "digest": {
+    "updated": "2026-12-17T22:06:15Z",
+    "summary": "Node.js 26의 JSON.parse에서 원격 코드 실행까지 가능한 치명적 취약점이 고쳐져, Node.js 26을 쓰는 서비스는 26.15.1로 바로 올려야 합니다. Spring은 리버스 프록시 헤더를 한 종류만 신뢰하도록 기본값을 바꿨고, Google은 실시간 음성 에이전트용 Gemini Live 모델을 API로 공개했습니다.",
+    "highlights": [
+      {
+        "category": "Java",
+        "title": "BTrace 3.0: an 18-year-old JVM tracer, rebuilt with coding agents and now driven by them",
+        "link": "https://foojay.io/today/btrace-3-rebuilt-with-coding-agents/",
+        "source": "Foojay",
+        "headline": "BTrace 3.0 출시, 패키지명 io.btrace로 변경",
+        "summary": "JVM 동적 트레이서 BTrace가 메이저 버전 3.0.0을 출시했습니다. 운영 중인 JVM에 BTrace 프로브를 쓰는 팀은 패키지명과 라이선스 변경을 확인해야 합니다.",
+        "detail": "BTrace 3.0.0이 2026년 12월 17일 출시됐습니다. 한 줄짜리 프로브를 지원하고, JDK 24 이상에서는 JDK ClassFile API 기반의 두 번째 계측 백엔드를 쓰며, 로컬 MCP 서버를 통해 Claude Code나 Codex 같은 코딩 에이전트가 프로브를 배포할 수 있습니다. 기존 사용자는 스크립트의 패키지를 org.openjdk.btrace에서 io.btrace로 바꿔야 하며, 이를 위한 migrate-btrace-script.sh가 제공됩니다. 컴파일된 2.x 프로브는 그대로 로드됩니다. JDK 21 이상에서 동적 에이전트 경고가 뜨면 -XX:+EnableDynamicAgentLoading을 주거나 -javaagent로 붙이는 prepared 모드를 써야 합니다. 라이선스는 3.x부터 Apache 2.0으로 바뀌었고 2.x는 GPLv2+CPE로 남습니다. ASM 백엔드는 Java 27 클래스 파일까지만 검증됐고, 프로브 오버헤드 수치는 공개되지 않았습니다."
+      },
+      {
+        "category": "Spring",
+        "title": "The X-Forwarded-* vs Forwarded Header Conundrum",
+        "link": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults",
+        "source": "Spring Blog",
+        "headline": "Spring, 프록시 Forwarded 헤더 기본값 강화",
+        "summary": "Spring Framework와 Spring Boot가 프록시 헤더를 X-Forwarded-*와 RFC 7239 Forwarded 가운데 한 종류만 신뢰하도록 바꿨습니다. 리버스 프록시나 CDN 뒤에서 Spring 앱을 운영하는 팀이 대상입니다.",
+        "detail": "대부분의 프록시와 CDN이 Forwarded 헤더를 걸러내지 않아, 클라이언트가 직접 보낸 Forwarded 헤더로 scheme, host, port를 바꿀 수 있다는 점이 보고됐습니다. 이에 ForwardedHeaderFilter(MVC)와 ForwardedHeaderTransformer(WebFlux)에 신뢰할 헤더 종류를 하나만 고르는 새 생성자가 추가됐고, 새 생성자에서는 X-Forwarded-Prefix가 기본으로 꺼집니다. 변경은 Framework 7.1에 들어갔고 7.0.9와 상용 6.2.20, 6.1.29에 백포트됐으며, 기존 생성자는 7.1에서 제거 예정으로 지정됐습니다. Spring Boot 4.2는 server.request.header.forwarded.* 속성(strategy, naming, use-prefix)을 새로 두고 server.forward-headers-strategy를 폐기 예정으로 돌렸습니다. 바로 올릴 수 없다면 엣지 프록시에서 클라이언트가 보낸 Forwarded와 X-Forwarded-* 헤더를 모두 지우거나 덮어써야 합니다. CVE는 발급되지 않았습니다."
+      },
+      {
+        "category": "Node",
+        "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+        "link": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "source": "Node.js Blog",
+        "headline": "Node.js 26.15.1, JSON.parse 치명적 취약점 수정",
+        "summary": "Node.js 26.15.1이 V8 JSON 파서의 메모리 손상 취약점(CVE-2026-143945, Critical)을 고쳤습니다. Node.js 26을 쓰는 모든 서비스는 즉시 업그레이드해야 합니다.",
+        "detail": "V8 14.6의 JSON 파서가 깊게 중첩된 특정 형태의 잘못된 JSON을 거부할 때 SyntaxError를 던지지만, 메모리가 손상된 채로 프로세스가 계속 실행되는 결함입니다. Node.js 팀은 공식 26.15.0 바이너리와 최소한의 HTTP 앱으로 원격 코드 실행 익스플로잇을 재현했으며, try/catch나 프레임워크의 body parser로는 막을 수 없습니다. 영향 범위는 Node.js 26.15.0 이하와 27.0.0-alpha.0.3.0 이하이고, 각각 26.15.1과 27.0.0-alpha.0.4.0에서 수정됐습니다. Node.js 24와 22는 이전 V8을 써서 영향이 없습니다. 수정은 12월 17일 정기 릴리스인 26.15.1에 먼저 들어갔고 보안 공지는 영향을 확인한 뒤 따로 나왔습니다. node --version으로 버전을 확인하고 26.15.1 이상으로 올린 뒤 모든 프로세스와 컨테이너를 재시작해야 합니다. 업그레이드 외의 우회책은 없습니다."
+      },
+      {
+        "category": "AI",
+        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "link": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "source": "DeepMind",
+        "headline": "Gemini Live 1·Duplex 1, Gemini API로 공개",
+        "summary": "Google이 음성 에이전트용 모델 Gemini Live 1과, 보고 듣고 말하기를 동시에 하는 전이중 모델 Gemini Live Duplex 1을 API로 공개했습니다. 실시간 음성·영상 에이전트를 만드는 개발자가 대상입니다.",
+        "detail": "gemini-live-1은 70개 이상의 언어와 2,000개 이상의 목소리를 지원하는 프로덕션 음성 에이전트 모델로, Google AI Studio와 Gemini API에서 쓸 수 있습니다. gemini-live-duplex-1은 Live Interactions API를 통해 WebRTC나 WebSocket으로 연결하며 비동기 도구 호출과 Search 그라운딩을 지원하고, LiveKit, Pipecat, Agora, Vercel 등과 통합됐습니다. 암묵적 컨텍스트 캐싱으로 캐시된 입력은 95% 할인됩니다. Tau-Bench 3.0 Voice에서 Live 1은 88.0%(이전 79.2%)를, Full-Duplex-Bench v1.5에서 Duplex 1은 88.4%를 기록했습니다. Duplex 1은 주로 영어에 최적화돼 있고 Gemini 앱에는 들어가지 않으며, 모든 출력 오디오에는 SynthID 워터마크가 들어갑니다. 캐싱 할인 외의 가격은 별도 페이지에 있습니다."
+      },
+      {
+        "category": "Agents",
+        "title": "Let users sign up and connect to your plugin with their Claude account",
+        "link": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+        "source": "Claude Blog",
+        "headline": "플러그인용 'Sign in with Claude' 베타 출시",
+        "summary": "플러그인과 MCP 서버에 Claude 계정 로그인을 붙일 수 있는 'Sign in with Claude'가 베타로 나왔습니다. Claude용 플러그인이나 MCP 서버를 운영하는 개발자가 대상입니다.",
+        "detail": "개발자는 Claude Console에서 앱을 만든 뒤 플러그인의 MCP 서버나 자사 앱·웹사이트 로그인 화면에 'Sign in with Claude'를 넣을 수 있습니다. 사용자는 Claude 계정으로 가입과 연결을 한 번에 끝냅니다. 출시 시점에 Sentry, Supabase, Vercel, Netlify, Zapier 등 22개 플러그인이 지원하며, Free, Pro, Max, Ultra, Team 플랜에서 쓸 수 있고 Team·Enterprise 관리자의 자동 연결과 함께 동작합니다. 이 기능은 계정 생성과 로그인만 다루며 Claude 크레딧이나 플랜 사용량을 넘겨주지 않습니다. 조건을 갖춘 Claude Platform 조직은 결제를 연동할 수 있습니다. 정식 출시 일정과 호출 한도는 밝히지 않았습니다."
+      },
+      {
+        "category": "Architecture",
+        "title": "A Framework for Anonymizing Unstructured Data",
+        "link": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+        "source": "Meta Engineering",
+        "headline": "Meta, 비정형 데이터 익명화 기준 공개",
+        "summary": "Meta가 AI 학습 전에 비정형 텍스트를 익명화하는 6단계 프레임워크와 잔여 재식별 위험 기준을 공개했습니다. 사용자 텍스트로 모델을 학습시키거나 분석하는 팀이 그대로 가져다 쓸 수 있는 수치 기준입니다.",
+        "detail": "Meta는 Facebook 그룹 게시글 같은 비정형 텍스트를 메타데이터 제거, 식별자 탐지, 위험 평가, 대체(주로 합성값), 잔여 식별 가능성 측정, 격리의 6단계로 처리하고, 기준을 넘지 못한 데이터는 학습에서 뺍니다. 어떤 식별자가 대상을 100명 미만으로 좁히면 제거 대상으로 보며, 잔여 재식별 위험(RIDR)은 1% 이하로 묶습니다. 사내 개체명 인식기 PriNER는 63개 언어에서 31종의 식별자를 탐지합니다. 이 기준을 맞추려면 식별자 탐지 재현율이 95% 이상 필요한 경우가 많다고 설명합니다. 이미지·오디오·영상 익명화는 계획 단계이고, PriNER의 벤치마크와 실제 운영 수치는 공개되지 않았습니다. 외부에 공개된 도구는 없습니다."
+      }
+    ]
+  },
+  "check": "ok: 6 highlights",
+  "rule_conflicts": [],
+  "read": 25,
+  "not_picked_after_reading": [
+    {
+      "link": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "reason": "Molmo 3용 vLLM 플러그인 구현기로 특정 모델 사용자 외에는 바뀌는 것이 없습니다."
+    },
+    {
+      "link": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+      "reason": "Granite Switch 어댑터 갱신은 IBM 모델 사용자 한정이고 핵심 수치가 사내 실험값입니다."
+    },
+    {
+      "link": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "reason": "EmbeddingGemma for Biomedicine은 의료 도메인 전용 모델이라 대상 독자 대부분과 관계가 없습니다."
+    },
+    {
+      "link": "https://huggingface.co/blog/smolswarm",
+      "title": "SmolSwarm: learning to collaborate through self-distillation",
+      "reason": "SmolSwarm은 수학 문제 협업 연구 레시피로 실무에 바로 쓸 것이 없습니다."
+    },
+    {
+      "link": "https://www.anthropic.com/conjectures",
+      "title": "Introducing Claude Conjectures",
+      "reason": "Claude Conjectures는 연구 카탈로그와 연구비 프로그램으로, STEP B의 프로그램·지원금 제외에 해당합니다."
+    },
+    {
+      "link": "https://towardsdatascience.com/freehand-vs-codex-the-25-per-failure-break-even-for-agent-harnesses/",
+      "title": "Freehand vs. Codex: The $25-Per-Failure Break-Even for Agent Harnesses",
+      "reason": "본문을 읽지 못했고(403) 분석 글이라 다른 출처를 찾지 않았습니다."
+    },
+    {
+      "link": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+      "title": "How the Claude Code team uses Artifacts",
+      "reason": "Artifacts 활용 안내 글로 새 API가 없습니다."
+    },
+    {
+      "link": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
+      "title": "Advancing Claude for Microsoft 365",
+      "reason": "Claude for Microsoft 365는 Office 추가 기능 변경으로, STEP B가 명시한 최종 사용자 기능입니다."
+    },
+    {
+      "link": "https://www.infoq.com/news/2026/12/google-ml-kit-decisions-alpha/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "title": "Google ML Kit Decisions API Brings Fast Text- and Image-based Decisions to Android",
+      "reason": "ML Kit Decisions API는 알파이고 Android 온디바이스 전용이라 백엔드·에이전트 독자와 거리가 멉니다."
+    },
+    {
+      "link": "https://toss.tech/article/paper-zero-1",
+      "title": "페이퍼 제로 #1: 인터넷 은행에 종이 서류가 들어오면",
+      "reason": "토스뱅크 페이퍼 제로 1편은 결과 수치가 없는 구조 소개입니다."
+    },
+    {
+      "link": "https://www.infoq.com/news/2026/12/automated-rust-transcoding/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "title": "Rust Anything Automates Incremental Rust Migrations Using Behavioral Recording and Replay",
+      "reason": "Rust Anything은 버전·출시일이 없고 수치가 모두 프로젝트 자체 벤치마크입니다."
+    },
+    {
+      "link": "https://towardsdatascience.com/why-untrained-neural-networks-favor-one-class-even-on-balanced-data/",
+      "title": "Why Untrained Neural Networks Favor One Class Even on Balanced Data",
+      "reason": "본문을 읽지 못했고(403) 설명 글이라 다른 출처를 찾지 않았습니다."
+    },
+    {
+      "link": "https://foojay.io/today/java-pod-oomkilled-kubernetes-half-empty-heap/",
+      "title": "Why a Java Pod Gets OOMKilled in Kubernetes With a Half-Empty Heap",
+      "reason": "컨테이너 JVM 메모리 산정은 유용하지만 이미 널리 알려진 내용이라 하위 3개 검토에서 뺐습니다."
+    },
+    {
+      "link": "https://foojay.io/today/which-path-does-your-filter-see/",
+      "title": "Which Path Does Your Filter See? A High Vulnerability in Axelix Master",
+      "reason": "Axelix Master는 널리 쓰이지 않는 프로젝트라 STEP B의 비벤더 보안 글 기준에 못 미칩니다."
+    },
+    {
+      "link": "https://foojay.io/today/when-http-200-lies/",
+      "title": "When HTTP 200 Lies: Semantic Circuit Breaking in Java with Resilience4j",
+      "reason": "저자 개인 라이브러리(0.2.0) 홍보 글입니다."
+    },
+    {
+      "link": "https://byline.network/2026/12/83942809240204234/",
+      "title": "이소영 중기부 장관이 2026 코스포 타운홀에서 약속한 것들",
+      "reason": "장관의 타운홀 약속으로 시행된 규칙이나 예산이 없습니다."
+    },
+    {
+      "link": "https://blog.rust-lang.org/2026/12/17/Rustup-1.29.4/",
+      "title": "Announcing rustup 1.29.4",
+      "reason": "rustup 1.29.4는 설치 도구 패치 릴리스로 CVE나 툴체인 변경이 없습니다."
+    },
+    {
+      "link": "https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents",
+      "title": "Spring Tools for coding agents: Ten things to ask your agent",
+      "reason": "Spring Tools 5.5 에이전트 플러그인은 이미 출시된 도구의 사용법 글이라 하위 3개 검토에서 뺐습니다."
+    }
+  ],
+  "passed_over": {
+    "Rust": "rustup 1.29.4는 설치 도구의 소규모 패치 릴리스로 CVE나 언어·툴체인 변경이 없었습니다.",
+    "Go": "유일한 후보 go1.28rc1은 릴리스 후보라 제외 대상입니다.",
+    "Korea": "장관 타운홀 약속, 기업 매출, 프로그램 선정, 게임 소개, AI 에이전트 비교 칼럼으로 수치 근거가 있는 기술 결정·사고·규제가 없었습니다.",
+    "DataScience": "통계 블로그 의견 글 2건, 로컬 코딩 모델 사용법, 읽지 못한 설명 글뿐이었습니다.",
+    "Python": "Socket의 임원 영입 소식뿐이었습니다."
+  },
+  "published_not_picked": [
+    {
+      "title": "Which Path Does Your Filter See? A High Vulnerability in Axelix Master",
+      "reason": "Axelix Master는 널리 쓰이는 소프트웨어가 아니고 CRITICAL도 아니어서 STEP B의 비벤더 보안 글 기준에서 빠집니다."
+    },
+    {
+      "title": "Introducing Claude Conjectures",
+      "reason": "연구 카탈로그와 최대 1억 달러 연구비 프로그램으로, STEP B의 프로그램·지원금 제외에 해당합니다."
+    },
+    {
+      "title": "Advancing Claude for Microsoft 365",
+      "reason": "Outlook 등 Office 추가 기능 변경으로, STEP B가 명시한 최종 사용자 기능(Office add-in)입니다."
+    },
+    {
+      "title": "v2.82.0 (2026-12-16)",
+      "reason": "Pydantic AI 마이너 릴리스로, STEP B는 일곱 라이브러리 피드에서 메이저나 보안 수정만 허용합니다."
+    }
+  ],
+  "picked_not_published": []
+}
