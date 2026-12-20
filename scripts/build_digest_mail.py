@@ -2,8 +2,9 @@
 """Build the digest mail from data/digest.json.
 
 The cloud routine runs this after it pushes a new digest and sends the result through
-its Gmail connector. The mail is the short form: one Korean line per highlight under a
-category heading, the original title as the link, and the long `detail` left to the site.
+its Gmail connector. The mail is the short form: per highlight under a category heading,
+its Korean headline, the one- or two-sentence `summary` under it, and the original title
+as the link; the long `detail` is left to the site.
 
   python scripts/build_digest_mail.py [--digest FILE] [--categories AI,Agents,...]
 
@@ -48,6 +49,15 @@ def one_line(h: dict) -> str:
     return m.group(1) if m else summary
 
 
+def summary_line(h: dict) -> str:
+    """The summary shown under the line: all of it, or the rest when the line is its first sentence."""
+    summary = (h.get("summary") or "").strip()
+    if (h.get("headline") or "").strip():
+        return summary
+    m = _FIRST_SENTENCE.match(summary)
+    return summary[m.end():].strip() if m else ""
+
+
 def date_label(updated: str) -> str:
     """'2026-12-10T03:29:20Z' -> '12월 10일 (목)' in KST."""
     t = datetime.fromisoformat(updated.replace("Z", "+00:00")).astimezone(KST)
@@ -73,8 +83,10 @@ def build(digest: dict, categories: list[str] | None = None) -> dict:
     for cat, hs in groups.items():
         rows = "".join(
             '<tr><td style="padding:0 0 14px">'
-            f'<div style="font-size:15px;line-height:1.6;color:#151922">{e(one_line(h))}</div>'
-            f'<a href="{e(h["link"])}" style="font-size:13px;color:#3155E7;text-decoration:none">{e(h["title"])} ↗</a>'
+            f'<div style="font-size:15px;line-height:1.6;font-weight:600;color:#151922">{e(one_line(h))}</div>'
+            + (f'<div style="margin:2px 0 4px;font-size:13px;line-height:1.6;color:#434751">{e(s)}</div>'
+               if (s := summary_line(h)) else "")
+            + f'<a href="{e(h["link"])}" style="font-size:13px;color:#3155E7;text-decoration:none">{e(h["title"])} ↗</a>'
             "</td></tr>"
             for h in hs)
         sections.append(
@@ -84,7 +96,10 @@ def build(digest: dict, categories: list[str] | None = None) -> dict:
             "</td></tr>")
         text_lines.append(f"● {cat}")
         for h in hs:
-            text_lines += [f"- {one_line(h)}", f"  {h['title']}", f"  {h['link']}"]
+            text_lines.append(f"- {one_line(h)}")
+            if s := summary_line(h):
+                text_lines.append(f"  {s}")
+            text_lines += [f"  {h['title']}", f"  {h['link']}"]
         text_lines.append("")
     text_lines.append(footer.replace("사이트", f"사이트({SITE_URL})"))
 
