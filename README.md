@@ -1,6 +1,7 @@
 # lesserpanda-note
 
-Java · Spring Boot · AI 최신 뉴스를 모아 보여주는 정적 사이트.
+백엔드·AI 에이전트 개발자를 위한 기술 뉴스 정적 사이트. Java·Spring·Node·AI 등 13개 카테고리의
+RSS를 매시 모으고, 매일 아침 그날 꼭 볼 소식만 골라 한국어 다이제스트로 정리한다.
 
 👉 **https://lesserpanda-note.github.io/**
 
