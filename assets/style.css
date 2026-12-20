@@ -337,11 +337,15 @@ h1, h2, h3 { margin: 0; }
   margin-top: 12px;
   padding-left: 16px;
   border-left: 2px solid var(--line);
+  max-width: 68ch;
   white-space: pre-line;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink);
+  word-break: keep-all;
 }
+.entry-detail-body p { margin: 0; }
+.entry-detail-body p + p { margin-top: 10px; }
 
 /* bookmark toggle */
 .bm-btn {
