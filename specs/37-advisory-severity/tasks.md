@@ -16,8 +16,8 @@ spec: `specs/37-advisory-severity/spec.md` (2026-12-13 master 합의).
 | AC9 | `CLAUDE.md`·README·SKILL.md·클라우드 지시문에서 "any security advisory"·"모든 보안 권고"가 0건이고 CRITICAL·HIGH 기준이 있음을 `grep`으로 확인. 클라우드 지시문은 저장본과 보낸 본 비교 | glue |
 
 ## 마일스톤
-현재: M2 첫 실행(2026-12-15 07:00) 관찰 완료, master 확인 대기
-다음: M2 게이트 master 확인 → DoD(/verify, `8dcd2c8` 기준 /gate-review, /code-review)
+현재: 완료(2026-12-20). M2 게이트 master 확인, DoD 충족, 이슈 닫음
+다음: 없음
 
 ### M1: 스크립트·테스트·CLAUDE.md (PR 하나)
 - 다룸: 등급에 따른 제외와 tier, `candidates` 출력에 판정 등급 기록, `check`의 같은 등급 사용, `CLAUDE.md` 세 문단(README는 문구가 어긋날 때만) · 관련 AC: AC1~AC8, AC9(repo 부분)
@@ -34,9 +34,10 @@ spec: `specs/37-advisory-severity/spec.md` (2026-12-13 master 합의).
 - 병렬: 없음(두 지시문은 같은 문구를 써야 한다)
 - 시작 커밋: 0c558a3
 - 진행: 2026-12-14 클라우드 지시문(19550자) 저장본이 보낸 본과 일치하고 다른 설정은 그대로임. SKILL.md 세 문단 반영. AC9 grep: 두 지시문과 `CLAUDE.md`에 "모든 보안 권고" 0건, CRITICAL·HIGH 기준 있음
-- [ ] 게이트 M2: 두 지시문의 기준 일치, 클라우드 저장본 비교 일치 → 반영 후 첫 07:00 실행에서 `check` 통과와 `digest-status.json` 확인 → master 확인
+- [x] 게이트 M2: 두 지시문의 기준 일치, 클라우드 저장본 비교 일치 → 반영 후 첫 07:00 실행에서 `check` 통과와 `digest-status.json` 확인 → master 확인 (2026-12-20 master 확인. 같은 날 AC9 grep 재확인: 클라우드 지시문 24532자와 로컬 SKILL.md 모두 "any security advisory"·"모든 보안 권고" 0건, CRITICAL 기준 있음)
 - 참고: Spring 권고는 드물게 나오므로 첫 실행에 MEDIUM·LOW 권고가 없을 수 있다. 그때는 실제 제외를 관찰하지 못했다고 적고, M1의 실데이터 관찰을 근거로 삼는다.
 - 관찰(2026-12-15 07:00, `c433d0a`): 후보 69건·선별 7건, 실행 안의 `check`가 `ok: 7 highlights`. 직전 커밋으로 `candidates`를 다시 만들어 돌린 `check`도 같은 결과. 창 안에 Spring 권고가 없어 MEDIUM·LOW 제외는 관찰하지 못함(제외는 `quiz` 2건뿐) — M1의 11-20 실데이터 관찰(15건 유지·37건 제외)을 근거로 삼음. `digest-status.json`의 `dropped`·`skipped` 비어 있음
 
 ## 완료 정의 (DoD)
-- 전체 AC 검증 통과 · /verify 통과 · 영향받은 문서 갱신 · /gate-review · /code-review
+- [x] 전체 AC 검증 통과 · /verify 통과 · 영향받은 문서 갱신 · /gate-review · /code-review
+  - 2026-12-20: `scripts/test_*.py` 다섯 개가 main 기준으로 모두 통과(select_digest 181건 포함). 이 이슈의 repo 코드 변경은 M1의 PR #38뿐이고 M2는 repo 밖 지시문만 바꿨으므로, /gate-review와 /code-review는 M1에서 같은 diff에 대해 통과한 결과(지적 해소, 0건)를 DoD로 삼고 다시 돌리지 않음
