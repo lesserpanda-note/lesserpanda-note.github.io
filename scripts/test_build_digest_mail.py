@@ -66,6 +66,19 @@ def cases() -> list[tuple[str, bool]]:
         ("text version keeps the raw title and link",
          "ModelGraphAgent <beta> & more" in all_cats["text"] and "https://example.test/Report check" in all_cats["text"]),
         ("text footer links the site", _mail.SITE_URL in all_cats["text"]),
+        ("headline item also carries its summary",
+         "요약입니다. 둘째 문장입니다." in picked["html"] and "요약입니다. 둘째 문장입니다." in picked["text"]),
+        ("summary comes after the headline",
+         html_all.index("Claude Tag, Slack에서 정식 출시") < html_all.index("요약입니다. 둘째 문장입니다.")),
+        ("no headline: the line is the first sentence, the summary line is the rest",
+         "Node.js 26.15.0이 나왔습니다.</div>" in html_all and "보안 수정입니다." in html_all
+         and "Node.js 26.15.0이 나왔습니다. 보안 수정입니다." not in html_all),
+        ("one-sentence summary with no headline is not repeated",
+         build({**DIGEST, "highlights": [hl("AI", "x", summary="한 문장입니다.")]})["html"].count("한 문장입니다.") == 1),
+        ("summary is HTML-escaped",
+         "a &lt;b&gt; 입니다." in build({**DIGEST, "highlights": [hl("AI", "x", summary="a <b> 입니다.", headline="h")]})["html"]),
+        ("detail never goes into the mail",
+         "상세" not in build({**DIGEST, "highlights": [{**hl("AI", "x", headline="h"), "detail": "상세 설명입니다."}]})["html"]),
     ]
 
 
