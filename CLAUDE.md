@@ -66,16 +66,19 @@ Write each highlight from what was read, for the reader in **How many**:
 - `detail`: 300 to 700 characters, never more than 700, in this order: what changed or was
   decided; who is affected and what they should do (upgrade, migrate, check a setting, or
   ignore it unless a stated condition holds); the two to four numbers or facts that matter
-  most. Do not list every feature, and never write about the process (what could or could
-  not be read, which tool was used).
+  most. Write those three parts as two or three short paragraphs separated by a blank line
+  (`\n\n` in the JSON string), each of two or three sentences; the site shows them apart, and
+  one block of 600 characters is hard to read. Do not list every feature, and never write
+  about the process (what could or could not be read, which tool was used).
 - The day's `summary`: two or three sentences on what matters most that day and why, not a
   list of every pick.
 
 Each highlight also carries a `headline`: one Korean line of at most 40 characters that
 names what happened ("Claude Tag, Slack에서 정식 출시", "Node.js 26.15.0 보안 릴리스, CVE 15건 수정").
 It is a title, not a sentence, so it takes no sentence ending and the 합쇼체 rule does not
-apply to it. The digest mail shows it in place of the summary; without one, the mail falls
-back to the summary's first sentence. `select_digest.py check` fails a day whose highlight
+apply to it. The digest mail shows it as each item's line with the `summary` under it, and
+never the `detail`; without a headline, the mail's line is the summary's first sentence and
+the rest of the summary goes under it. `select_digest.py check` fails a day whose highlight
 has no headline or one over 40 characters, from 2026-12-14 on (`HEADLINE_SINCE`), backfill
 days included; earlier archived days are not held to it.
 
