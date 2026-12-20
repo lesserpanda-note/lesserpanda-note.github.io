@@ -11,9 +11,10 @@ on:
       - "data/news.json"        # our own news commits must not re-trigger a deploy
       - "data/security.json"    # same for the accumulated security advisories
   schedule:
-    - cron: "17 * * * *"       # hourly, off the top of the hour: GitHub drops and delays
-                               # :00 schedules under load — "0 * * * *" ran 2-4 times a day
-                               # in 2026-11-21..25
+    - cron: "17 * * * *"       # hourly on paper. GitHub drops and delays schedules under
+                               # load: "0 * * * *" ran 2-4 times a day in 2026-11-21..25 and
+                               # ":17" still ran 1-5 times a day in 2026-12-09..20, so the
+                               # 07:00 digest routine fetches the feed itself first (#20)
   workflow_dispatch:
 
 permissions:
