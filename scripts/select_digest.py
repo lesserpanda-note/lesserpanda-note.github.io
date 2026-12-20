@@ -81,8 +81,17 @@ NODE_ADVISORY_WINDOW = timedelta(days=1)
 # titles are in LINE_RELEASE_TITLES below the regexes.
 RELEASE_LINE_WINDOW = timedelta(hours=6)
 
-# A late-published item older than this is a backfill from a newly added feed, not news.
+# An item published longer ago than this before the last digest is late. A feed that brings
+# BACK_CATALOGUE_BURST or more late items in one collection run is delivering a back
+# catalogue, not news: a newly added feed (2026-11-30: Claude Blog 17, Google AI 14), or one
+# that came back from an outage or changed its links. Fewer is a late post, and it stays
+# (2026-12-19: DeepMind's "Introducing Gemini Helium", dated 12-08 in the feed though the
+# page says 12-18), unless it is older than LATE_POST_LIMIT: a lone item that old is a
+# re-slugged or re-dated old post more likely than news (late posts seen so far were 8-13
+# days). fetch_news.py drops items published over 30 days ago.
 PUBLISHED_WINDOW = timedelta(days=7)
+BACK_CATALOGUE_BURST = 3
+LATE_POST_LIMIT = timedelta(days=14)
 # Reasons the routine may give for leaving a higher-tier candidate out (M1 gate decision).
 SKIP_REASONS = ("duplicate", "unreadable")
 
@@ -263,14 +272,24 @@ def select_candidates(items: Iterable[dict], updated: datetime, known_links: set
                       since: datetime | None = None, until: datetime | None = None) -> list[dict]:
     """News items that are up for review in the window (since, until].
 
-    STEP 2 of the routine: collected after the last digest, published within
-    PUBLISHED_WINDOW of it unless it is a security advisory (those arrive days late and
-    still matter), and not carried by any earlier digest. `updated` is that last
-    digest's time. A backfill cuts the days by collection time alone, so `since` and
-    `until` move the window while the 7-day guard stays anchored to `updated`.
+    STEP 2 of the routine: collected after the last digest, with a published date, not
+    part of a back catalogue, published within LATE_POST_LIMIT of the last digest, and not
+    carried by any earlier digest. A back catalogue is BACK_CATALOGUE_BURST or more items
+    published over PUBLISHED_WINDOW before the last digest that one feed brought in one
+    collection run. Security advisories skip the date rules (they arrive days late and
+    still matter). `updated` is that last digest's
+    time. A backfill cuts the days by collection time alone, so `since` and `until` move
+    the window while the 7-day line stays anchored to `updated`.
     """
+    items = list(items)
     since = since or updated
     oldest = updated - PUBLISHED_WINDOW
+
+    def late(it: dict) -> bool:
+        return bool(it.get("published")) and _parse_time(it["published"]) <= oldest
+
+    # Keyed by source name: feeds sharing one (the Hacker News queries) also share a run.
+    late_per_run = Counter((it.get("source"), it.get("collected_at")) for it in items if late(it))
     out = []
     for it in items:
         collected = _parse_time(it["collected_at"])
@@ -281,7 +300,9 @@ def select_candidates(items: Iterable[dict], updated: datetime, known_links: set
         advisory = it.get("source") in SECURITY_FEEDS or "CVE" in it.get("title", "")
         if not advisory:
             published = it.get("published")
-            if not published or _parse_time(published) <= oldest:
+            if not published or _parse_time(published) <= updated - LATE_POST_LIMIT:
+                continue
+            if late(it) and late_per_run[it.get("source"), it.get("collected_at")] >= BACK_CATALOGUE_BURST:
                 continue
         out.append(it)
     return out
