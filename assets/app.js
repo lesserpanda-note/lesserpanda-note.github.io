@@ -235,6 +235,16 @@ function entryMeta(parts) {
   return `<div class="entry-meta">${shown.join(`<span aria-hidden="true">·</span>`)}</div>`;
 }
 
+// A detail is written as two or three paragraphs split by a blank line; older days are one.
+function detailParagraphs(detail) {
+  return detail
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${escapeHTML(p)}</p>`)
+    .join("");
+}
+
 // One article row shared by every list: meta line, linked title, bookmark toggle,
 // optional summary and a collapsible detail.
 function entry({ tag = "li", lead = false, meta, title, link, summary, detail, bm }) {
@@ -249,7 +259,7 @@ function entry({ tag = "li", lead = false, meta, title, link, summary, detail, b
     (summary ? `<p class="entry-summary">${escapeHTML(summary)}</p>` : "") +
     (detail
       ? `<details class="entry-detail"><summary><span>자세히</span>${CHEVRON}</summary>` +
-        `<div class="entry-detail-body">${escapeHTML(detail)}</div></details>`
+        `<div class="entry-detail-body">${detailParagraphs(detail)}</div></details>`
       : "");
   return node;
 }
