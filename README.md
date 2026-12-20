@@ -1,7 +1,7 @@
 # lesserpanda-note
 
 백엔드·AI 에이전트 개발자를 위한 기술 뉴스 정적 사이트. Java·Spring·Node·AI 등 13개 카테고리의
-RSS를 매시 모으고, 매일 아침 그날 꼭 볼 소식만 골라 한국어 다이제스트로 정리한다.
+RSS를 하루 여러 번 모으고, 매일 아침 그날 꼭 볼 소식만 골라 한국어 다이제스트로 정리한다.
 
 👉 **https://lesserpanda-note.github.io/**
 
@@ -75,7 +75,8 @@ security-announce@python.org(Python), rust-lang/rust·cargo 의 GitHub 보안 �
 Actions**가 배치 역할을 한다. Pages Source는 "GitHub Actions"이고,
 `deploy.yml` 한 워크플로가 생성과 배포를 같이 한다:
 
-1. cron(매시 17분 — 정각 예약은 GitHub이 자주 늦추거나 건너뜀) · main push · 수동 실행 시 워크플로 실행
+1. cron(매시 17분) · main push · 수동 실행 시 워크플로 실행. 단 GitHub이 예약 실행을 자주 늦추거나
+   건너뛰어 실제로는 하루 1~5번만 돈다(2026-12-09~20 측정)
 2. `fetch_news.py` 로 `data/news.json` 재생성
 3. 사이트 전체를 아티팩트로 묶어 `deploy-pages` 로 그대로 배포
 
@@ -88,7 +89,9 @@ Actions**가 배치 역할을 한다. Pages Source는 "GitHub Actions"이고,
 매일 07:00 KST에 claude.ai 클라우드 루틴이 최근 뉴스에서 카테고리별 하이라이트를 골라
 `data/digest.json`(오늘) · `data/archive.json`(보관) · `data/digest-status.json`
 (실행 heartbeat)을 만들고 main에 직접 push한다. 그 push가 `deploy.yml`을 트리거해 바로 배포된다.
-맥이 꺼져 있어도 돈다.
+맥이 꺼져 있어도 돈다. 위의 예약 수집이 드물어 07:00에 `data/news.json`이 2~16시간 묵어
+있었으므로, 루틴은 고르기 전에 `fetch_news.py`로 한 번 더 모으고 그 결과를 다이제스트 커밋에
+함께 넣는다(#20).
 
 09:39 KST에는 로컬 맥의 예약 작업이 백업으로 돈다. 그날 다이제스트가 이미 있으면 같은 날
 가드에 걸려 heartbeat만 남기므로, 클라우드 실행이 실패한 날에만 실제로 만든다.
