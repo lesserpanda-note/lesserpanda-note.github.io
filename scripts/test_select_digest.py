@@ -441,8 +441,9 @@ def skip_cases() -> list[tuple[str, list[dict], list[dict], dict[str, str], bool
     ]
 
 
-# STEP 2 of the local routine, as it stood on 2026-11-27: collected after the last digest,
-# published within 7 days of it unless it is a security advisory, and never carried before.
+# STEP 2 of the routine: collected after the last digest, with a published date unless it
+# is a security advisory, not part of a back catalogue (late_feed_cases), and never carried
+# before.
 SINCE = datetime(2026, 11, 26, 0, 30, tzinfo=timezone.utc)
 KST = timezone(timedelta(hours=9))
 
@@ -465,7 +466,7 @@ def candidate_cases() -> list[tuple[str, dict, datetime | None, set[str], bool]]
         ("collected at the last digest", news("b", "Inside Java", SINCE, fresh), None, set(), False),
         ("collected before the last digest", news("c", "Inside Java", SINCE - timedelta(minutes=1), fresh), None, set(), False),
         ("published 6 days before", news("d", "Inside Java", after, SINCE - timedelta(days=6)), None, set(), True),
-        ("published 8 days before", news("e", "Inside Java", after, stale), None, set(), False),
+        ("a lone item published 8 days before is a late post", news("e", "Inside Java", after, stale), None, set(), True),
         ("no published date", news("f", "Inside Java", after, None), None, set(), False),
         ("Spring Security ignores the 7 days", news("g", "Spring Security", after, stale), None, set(), True),
         ("CVE in the title ignores the 7 days", news("Java4Shell (CVE-2026-114938): What It Is", "Foojay", after, stale), None, set(), True),
@@ -479,13 +480,49 @@ def candidate_cases() -> list[tuple[str, dict, datetime | None, set[str], bool]]
 def backfill_cases() -> list[tuple[str, dict, bool]]:
     """(label, item, expect_candidate) for a later backfill day, window starting a day after SINCE.
 
-    The 7-day guard stays anchored to the last digest, not to the day's window.
+    The 7-day line stays anchored to the last digest, not to the day's window.
     """
     later = SINCE + timedelta(days=1, hours=3)
     return [
         ("6 days before the digest, 7.5 before the day", news("l", "NAVER D2", later, SINCE - timedelta(days=6, hours=12)), True),
-        ("8 days before the digest", news("m", "NAVER D2", later, SINCE - timedelta(days=8)), False),
+        ("a lone item 8 days before the digest", news("m", "NAVER D2", later, SINCE - timedelta(days=8)), True),
         ("collected before the day's window", news("n", "NAVER D2", SINCE + timedelta(hours=12), SINCE), False),
+    ]
+
+
+def late_feed_cases() -> list[tuple[str, list[dict], datetime | None, bool]]:
+    """(label, items, since, expect the last item to be a candidate)
+
+    Three or more items published over 7 days before the last digest, brought by one feed
+    in one collection run, are a back catalogue (a new feed, an outage ending, a link
+    change). Fewer are late posts (2026-12-19: DeepMind's "Introducing Gemini Helium",
+    dated 12-08 in the feed, never reached a digest).
+    """
+    run = SINCE + timedelta(hours=3)
+    stale = SINCE - timedelta(days=11)
+
+    def burst(source: str, n: int, when: datetime = run) -> list[dict]:
+        return [news(f"{source} {i}", source, when, stale - timedelta(days=i)) for i in range(n)]
+
+    helium = news("Introducing Gemini Helium", "DeepMind", run, SINCE - timedelta(days=11))
+    later = SINCE + timedelta(days=1)
+    return [
+        ("a lone late post", [helium], None, True),
+        ("two late posts in one run", burst("DeepMind", 2), None, True),
+        ("a lone post 13 days before", [news("u", "DeepMind", run, SINCE - timedelta(days=13))], None, True),
+        ("a lone post 15 days before is past the limit", [news("v", "DeepMind", run, SINCE - timedelta(days=15))], None, False),
+        ("an advisory 20 days before", [news("w", "Spring Security", run, SINCE - timedelta(days=20))], None, True),
+        ("three late items in one run are a back catalogue", burst("Claude Blog", 3), None, False),
+        ("a new Hacker News query shares the source name", burst("Hacker News", 3), None, False),
+        ("late items of one feed in separate runs",
+         burst("Kotlin", 2) + burst("Kotlin", 1, run + timedelta(hours=1)), None, True),
+        ("a fresh item in a back-catalogue run", burst("Claude Blog", 3) + [news("new", "Claude Blog", run, SINCE)], None, True),
+        ("a CVE post in a back-catalogue run", burst("Foojay", 3) + [news("CVE-2026-1 in X", "Foojay", run, stale)], None, True),
+        ("no published date next to a lone late post", [helium, news("p", "DeepMind", run, None)], None, False),
+        ("a back catalogue on a later backfill day",
+         burst("NAVER D2", 3, later + timedelta(hours=3)), later, False),
+        ("6.5 days before the digest stays fresh on a later backfill day",
+         [news(f"t{i}", "NAVER D2", later + timedelta(hours=3), SINCE - timedelta(days=6, hours=12)) for i in range(3)], later, True),
     ]
 
 
@@ -600,6 +637,12 @@ def main() -> int:
         if got != expected:
             failed += 1
             print(f"FAIL  select_candidates backfill: {label} -> {got}, expected {expected}")
+    for label, items, since, expected in late_feed_cases():
+        total += 1
+        got = items[-1]["link"] in {c["link"] for c in select_candidates(items, SINCE, set(), since=since)}
+        if got != expected:
+            failed += 1
+            print(f"FAIL  select_candidates late feed: {label} -> {got}, expected {expected}")
     for argv in (["candidates", "--since", "2026-11-26"], ["candidates", "--until", "2026-11-26T00:06:00"]):
         # a window bound without an offset is refused by argparse instead of crashing later
         total += 1
