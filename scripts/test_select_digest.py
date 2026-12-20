@@ -73,6 +73,11 @@ EXCLUDE_CASES = [
     ("CrewAI", "1.15.31", "What's Changed Features Support conversational flow context compaction. Bug Fixes Update vulnerable audit dependencies.", "patch_bump"),
     # the rule is scoped to library feeds: a Go point release is left to selection
     ("Go Releases", "[release-branch.go1.27] go1.27.4", "", None),
+    # #26 Go's own prerelease spelling, which the version token does not read
+    ("Go Releases", "[release-branch.go1.28] go1.28rc1", "", "prerelease"),  # 12-17
+    ("Go Releases", "[release-branch.go1.28] go1.28rc2", "", "prerelease"),  # shape
+    ("Go Releases", "[release-branch.go1.29] go1.29beta1", "", "prerelease"),  # shape
+    ("Go Releases", "[release-branch.go1.28] go1.28.0", "", None),  # shape: the final
     # AC6 Node alpha and point releases out; new lines, minor/LTS releases and security in
     ("Node.js Blog", "Node.js 27.0.0-alpha.0.1.1 (Alpha)", "", "prerelease"),  # 11-17
     ("Node.js Blog", "Node.js 27.0.0-alpha.0.0.0 (Alpha)", "", "prerelease"),

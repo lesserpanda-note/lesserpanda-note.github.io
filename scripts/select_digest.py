@@ -122,6 +122,9 @@ LINE_RELEASE_TITLES = {
     "Node.js Blog": _NODE_RELEASE_RE,
     "Go Releases": re.compile(r"^\[release-branch\.go\d+\.\d+\] go\d+\.\d+"),
 }
+# Go spells its prereleases into the tag, "[release-branch.go1.28] go1.28rc1", where the
+# version token below cannot see them (its lookbehind rejects the "go" prefix).
+_GO_PRERELEASE_RE = re.compile(r"^\[release-branch\.go\d+\.\d+\] go\d+\.\d+(?:rc|beta)\d+\b")
 
 # A version token: 5.0.0, v2.75.0, 2026.0.0, 1.0. The optional suffix marks a
 # prerelease in the spellings the feeds use: -alpha.0, -RC2, .CR1, .Beta4, " alpha 2",
@@ -209,6 +212,8 @@ def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = 
     severity = _advisory_severity(item)
     if severity in PANEL_ONLY_SEVERITIES:
         return f"severity_{severity.lower()}"
+    if item.get("source") == "Go Releases" and _GO_PRERELEASE_RE.match(title):
+        return "prerelease"
     if not _is_release(item):
         return None
     versions = _versions(title)
