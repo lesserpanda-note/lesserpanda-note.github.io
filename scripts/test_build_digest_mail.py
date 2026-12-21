@@ -9,6 +9,7 @@ category, title, link, summary and the optional headline.
 from __future__ import annotations
 
 import importlib.util
+import re
 from pathlib import Path
 
 _spec = importlib.util.spec_from_file_location("build_digest_mail", Path(__file__).with_name("build_digest_mail.py"))
@@ -66,6 +67,10 @@ def cases() -> list[tuple[str, bool]]:
         ("text version keeps the raw title and link",
          "ModelGraphAgent <beta> & more" in all_cats["text"] and "https://example.test/Report check" in all_cats["text"]),
         ("text footer links the site", _mail.SITE_URL in all_cats["text"]),
+        # #58 a plain-text mail client links up to the next space, so ")에서" glued to the
+        # URL became part of the link
+        ("text footer's site URL ends at a line or space",
+         all(re.search(re.escape(_mail.SITE_URL) + r"(?:\s|$)", b["text"]) for b in (all_cats, picked))),
         ("headline item also carries its summary",
          "요약입니다. 둘째 문장입니다." in picked["html"] and "요약입니다. 둘째 문장입니다." in picked["text"]),
         ("summary comes after the headline",

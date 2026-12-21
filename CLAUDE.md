@@ -62,7 +62,15 @@ sentence ends in `~습니다`, `~합니다` or `~입니다`. The plain declarati
 text stay verbatim and are never restyled.
 
 Write each highlight from what was read, for the reader in **How many**:
-- `summary`: one or two sentences on what happened and who it matters to.
+- `summary`: one or two sentences on what happened and who it matters to. When the
+  announcement came out before the previous digest — a story carried late, often through a
+  second outlet — say when it was announced ("12월 7일 전 플랜에 정식 출시된 …"), so it
+  does not read as today's news. On 2026-12-21 the digest carried GitHub's Copilot Fusion,
+  generally available since 12-07, through InfoQ two weeks later with no date.
+- A figure in a `summary` or `detail` says what it is measured against when the source says
+  so — a saving at API list prices, a score on one benchmark — and what it leaves out when
+  the source does (subscription plans, say). "67% 비용 절감" alone reads as a saving for
+  everyone.
 - `detail`: 300 to 700 characters, never more than 700, in this order: what changed or was
   decided; who is affected and what they should do (upgrade, migrate, check a setting, or
   ignore it unless a stated condition holds); the two to four numbers or facts that matter
