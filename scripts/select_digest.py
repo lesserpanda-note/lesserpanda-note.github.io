@@ -333,6 +333,9 @@ def check(highlights: list[dict], candidates: list[dict],
     violation when it is a feed item from another window, and allowed when it is another
     source for the same story, which CLAUDE.md tells the routine to take. `carried_links`
     are every other day's highlights: no link may appear twice, whatever its source.
+    A highlight that is a candidate keeps the candidate's category; one from a source
+    outside news.json has no candidate to compare with, and its category is left to the
+    routine.
     """
     skipped = skipped or {}
     by_link = {c["link"]: c for c in candidates}
@@ -352,6 +355,10 @@ def check(highlights: list[dict], candidates: list[dict],
         if h["link"] not in by_link and h["link"] in feed_links:
             violations.append(f"{h['link']}: a feed item outside this window's candidates — {h['title']}")
             continue
+        candidate = by_link.get(h["link"])
+        if candidate and h["category"] != candidate["category"]:
+            violations.append(f"{h['link']}: filed under {h['category']}, but its feed's category is "
+                              f"{candidate['category']} — {h['title']}")
         reason = exclude_reason(by_link.get(h["link"], h), node_security_advisories)
         if reason:
             violations.append(f"{h['link']}: excluded item ({reason}) — {h['title']}")
