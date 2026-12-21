@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-18T14:34:19+09:00",
-  "count": 208,
+  "updated": "2026-12-22T05:18:00+09:00",
+  "count": 210,
   "items": [
     {
       "ecosystem": "Node",
@@ -561,6 +561,28 @@
       "severity": "HIGH",
       "ids": [
         "CVE-2026-59490"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59491 - HIGH - ParagraphPdfDocumentReader is vulnerable to a denial of service when processing untrusted PDF input.",
+      "link": "https://spring.io/security/cve-2026-59491",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-59491"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59492 - MEDIUM - Improper Neutralization of Special Elements in Data Query Logic",
+      "link": "https://spring.io/security/cve-2026-59492",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-59492"
       ]
     },
     {
