@@ -101,7 +101,9 @@ def build(digest: dict, categories: list[str] | None = None) -> dict:
                 text_lines.append(f"  {s}")
             text_lines += [f"  {h['title']}", f"  {h['link']}"]
         text_lines.append("")
-    text_lines.append(footer.replace("사이트", f"사이트({SITE_URL})"))
+    # The URL gets a line of its own: a plain-text client links up to the next space, so
+    # "사이트(URL)에서" made ")에서" part of the link.
+    text_lines += [footer, SITE_URL]
 
     body = (
         '<div style="background:#F7F8FA;padding:20px 12px;font-family:-apple-system,BlinkMacSystemFont,'
