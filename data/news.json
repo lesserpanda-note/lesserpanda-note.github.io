@@ -1,7 +1,77 @@
 {
-  "updated": "2026-12-21T07:04:37+09:00",
-  "count": 1220,
+  "updated": "2026-12-21T11:18:28+09:00",
+  "count": 1223,
   "items": [
+    {
+      "title": "Anthropic's developer backlash has officially broken a GitHub record",
+      "link": "https://twitter.com/hanoverr56/status/2134663585133412667",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://twitter.com/hanoverr56/status/2134663585133412667 Comments URL: https://news.ycombinator.com/item?id=50983734 Points: 110 # Comments: 65",
+      "ts": 1797814208,
+      "published": "2026-12-21T00:50:08+00:00",
+      "collected_at": "2026-12-21T11:17:44+09:00"
+    },
+    {
+      "title": "Zero-Config GraalVM Reflection Metadata and Compile-Time JPQL Linting for JPA in Gradle",
+      "link": "https://foojay.io/today/graalvm-metadata-jpql-linting-jpa-gradle/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Automatically generate GraalVM reflect-config.json for JPA entities and catch broken @NamedQuery definitions at build time in Gradle.",
+      "ts": 1797811200,
+      "published": "2026-12-21T00:00:00+00:00",
+      "collected_at": "2026-12-21T11:17:44+09:00"
+    },
+    {
+      "title": "Serving HTTPS and Changing Routes at Runtime with AppRook",
+      "link": "https://foojay.io/today/serving-https-and-changing-routes-at-runtime-with-approok/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Add v2 of an orders API, serve both versions, then retire v1. Six HTTPS requests show which Java handler answers on the same port.",
+      "ts": 1797811200,
+      "published": "2026-12-21T00:00:00+00:00",
+      "collected_at": "2026-12-21T11:17:44+09:00"
+    },
+    {
+      "title": "Garbage costs when you create it",
+      "link": "https://foojay.io/today/garbage-costs-when-you-create-it/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "Removing temporary objects made a hot loop 2.7x faster, and the GC pauses barely moved. Where object creation really costs in Java.",
+      "ts": 1797811200,
+      "published": "2026-12-21T00:00:00+00:00",
+      "collected_at": "2026-12-21T11:17:44+09:00"
+    },
+    {
+      "title": "A2A in Action: Agents from Three Teams Vet One Dependency",
+      "link": "https://foojay.io/today/a2a-in-action-agents-from-three-teams-vet-one-dependency/",
+      "source": "Foojay",
+      "category": "Java",
+      "summary": "An introduction to the Agent2Agent (A2A) protocol through a demo where security and legal team agents decide together whether a dependency may be added.",
+      "ts": 1797811200,
+      "published": "2026-12-21T00:00:00+00:00",
+      "collected_at": "2026-12-21T11:17:44+09:00"
+    },
+    {
+      "title": "The Web Component (Datasette Advent Day 20)",
+      "link": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "The <datasette-lite> Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see this previous video for more on how that works. Until recently,…",
+      "ts": 1797807017,
+      "published": "2026-12-20T22:50:17+00:00",
+      "collected_at": "2026-12-21T11:17:44+09:00"
+    },
+    {
+      "title": "Bun 1.5: the compiler behind Claude Code's 40% memory cut opens to everyone",
+      "link": "https://thenewstack.io/bun-javascript-aot-compiler/",
+      "source": "Hacker News",
+      "category": "Agents",
+      "summary": "Article URL: https://thenewstack.io/bun-javascript-aot-compiler/ Comments URL: https://news.ycombinator.com/item?id=50980549 Points: 25 # Comments: 1",
+      "ts": 1797794520,
+      "published": "2026-12-20T19:22:00+00:00",
+      "collected_at": "2026-12-21T11:17:44+09:00"
+    },
     {
       "title": "Copilot Fusion Optimizes Each Turn of an Agentic Coding Task to Reduce Costs",
       "link": "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
@@ -12161,46 +12231,6 @@
       "ts": 1795237333,
       "published": "2026-11-21T05:02:13+00:00",
       "collected_at": "2026-11-21T18:24:47+09:00"
-    },
-    {
-      "title": "JavaOne 2027 & Java 28 Value Objects - Inside Java Newsletter",
-      "link": "https://inside.java/2026/11/21/inside-java-newsletter/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "In this edition, we share content highlights from recent events featuring the Java team and take a look at Value Objects in JDK 28. With technical articles, videos, and podcasts, there’s something for everyone. But noth…",
-      "ts": 1795219200,
-      "published": "2026-11-21T00:00:00+00:00",
-      "collected_at": "2026-11-21T18:24:47+09:00"
-    },
-    {
-      "title": "Show US What You're Proud Of",
-      "link": "https://foojay.io/today/passion-project-contest/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Enter the free Passion Project Contest by 31 December 2026. Share what you built and why for a chance at a showcase video and €500.",
-      "ts": 1795219200,
-      "published": "2026-11-21T00:00:00+00:00",
-      "collected_at": "2026-11-21T18:24:47+09:00"
-    },
-    {
-      "title": "Shopify Was Wrong and Right to Dump React Native",
-      "link": "https://foojay.io/today/shopify-was-wrong-and-right-to-dump-react-native/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Shopify dumped React Native for two native codebases because agents write the second copy for free. React Native deserved it: it's a heavyweight toolkit...",
-      "ts": 1795219200,
-      "published": "2026-11-21T00:00:00+00:00",
-      "collected_at": "2026-11-21T18:24:47+09:00"
-    },
-    {
-      "title": "If the stock market crash had happened three weeks ago . . .",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/20/if-the-stock-market-crash-had-happened-three-weeks-ago/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "What we said here. And here.",
-      "ts": 1795218829,
-      "published": "2026-11-20T23:53:49+00:00",
-      "collected_at": "2026-11-21T09:52:02+09:00"
     }
   ]
 }
