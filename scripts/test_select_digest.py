@@ -399,6 +399,68 @@ def _severity_cli_cases() -> tuple[int, int]:
     return failed, total
 
 
+def _cutoff_cli_cases() -> tuple[int, int]:
+    """#19: the window starts at the digest's `cutoff`, the newest collected_at it read, not at
+    `updated`, and `candidates` reports the cutoff the next digest records."""
+    import contextlib
+    import io
+    import json
+    import tempfile
+    read_at = datetime(2026, 12, 21, 22, 2, tzinfo=timezone.utc)
+    updated = read_at + timedelta(minutes=3)
+    during_run = news("Collected while the routine ran", "Inside Java", read_at + timedelta(minutes=1),
+                      read_at, "https://example.com/during-run")
+    later = news("Collected after the digest", "Inside Java", updated + timedelta(hours=1),
+                 updated, "https://example.com/later")
+
+    def run(digest: dict, items: list[dict], *args: str) -> dict:
+        (data / "digest.json").write_text(json.dumps({"summary": "", "highlights": [], **digest}),
+                                          encoding="utf-8")
+        (data / "news.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            _select.main(["candidates", *args])
+        return json.loads(out.getvalue())
+
+    def links(result: dict) -> set[str]:
+        return {c["link"] for entries in result["by_category"].values() for c in entries}
+
+    failed = total = 0
+    saved_data = _select.DATA
+    with tempfile.TemporaryDirectory() as tmp:
+        data = Path(tmp)
+        _select.DATA = data
+        try:
+            (data / "archive.json").write_text(json.dumps({"digests": []}), encoding="utf-8")
+            (data / "security.json").write_text(json.dumps({"items": []}), encoding="utf-8")
+            with_cutoff = {"updated": updated.isoformat(), "cutoff": read_at.isoformat()}
+            for label, got, expected in [
+                ("an item collected while the routine ran is a candidate the next day",
+                 "https://example.com/during-run" in links(run(with_cutoff, [during_run])), True),
+                ("a digest without a cutoff starts the window at updated",
+                 "https://example.com/during-run" in links(run({"updated": updated.isoformat()}, [during_run])),
+                 False),
+                ("candidates reports the cutoff as the window start",
+                 run(with_cutoff, [during_run])["since"] == read_at.isoformat(), True),
+                ("candidates reports the newest collected_at as the next cutoff",
+                 _select._parse_time(run(with_cutoff, [during_run, later])["cutoff"])
+                 == _select._parse_time(later["collected_at"]), True),
+                ("the next cutoff never falls before the window start",
+                 run(with_cutoff, [])["cutoff"] == read_at.isoformat(), True),
+                ("a backfill window's cutoff stops at --until",
+                 _select._parse_time(run(with_cutoff, [during_run, later], "--until",
+                                         (updated + timedelta(minutes=30)).isoformat())["cutoff"])
+                 == _select._parse_time(during_run["collected_at"]), True),
+            ]:
+                total += 1
+                if got != expected:
+                    failed += 1
+                    print(f"FAIL  {label}: {got}, expected {expected}")
+        finally:
+            _select.DATA = saved_data
+    return failed, total
+
+
 def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
     """(label, highlights, candidates, expect_violation)"""
     cats = ["Java", "Spring", "AI", "Agents", "Architecture", "Python"]
@@ -627,7 +689,7 @@ def main() -> int:
         if bool(got) != expect_violation:
             failed += 1
             print(f"FAIL  check: {label} -> {got!r}")
-    for failed_cli, total_cli in (_check_cli_cases(node_day), _severity_cli_cases()):
+    for failed_cli, total_cli in (_check_cli_cases(node_day), _severity_cli_cases(), _cutoff_cli_cases()):
         failed += failed_cli
         total += total_cli
     for label, highlights, candidates, expect_violation in check_cases():

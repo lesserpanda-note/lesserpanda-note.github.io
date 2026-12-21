@@ -31,10 +31,11 @@ CLI, run from the repo root before and after the model's selection:
   python scripts/select_digest.py check --candidates candidates.json [--date YYYY-MM-DD]
                                         [--skip URL duplicate|unreadable]...
 
-`candidates` applies STEP 2 of the routine (the window since the last digest) and the
-exclusions, grouped by category and tier. `check` judges data/digest.json, or the
+`candidates` applies STEP 2 of the routine (the window since the last digest's `cutoff`) and
+the exclusions, grouped by category and tier, and reports the `cutoff` the digest chosen
+from it records. `check` judges data/digest.json, or the
 archive.json day given by --date, against the candidates saved for that window — saved,
-because once the digest is written the previous `updated` that bounded it is gone, and
+because once the digest is written the previous `cutoff` that bounded it is gone, and
 because an advisory's severity may be revised in between.
 It prints one line per violation and exits 1 if there is any.
 """
@@ -444,6 +445,21 @@ def spring_severities(security: dict) -> dict[str, str]:
     }
 
 
+def window_start(digest: dict) -> datetime:
+    """Where the next window starts: the digest's `cutoff`, the newest collected_at in the
+    news.json it was chosen from. A digest written before that field (#19) has only `updated`."""
+    return _parse_time(digest.get("cutoff") or digest["updated"])
+
+
+def window_cutoff(items: Iterable[dict], since: datetime, until: datetime | None = None) -> datetime:
+    """The `cutoff` a digest chosen from this window records: the newest collected_at at or
+    before `until`, never earlier than `since`. Cutting the next window here rather than at
+    `updated` keeps an item collected while the routine was still running, which would
+    otherwise fall before the next window and never be reviewed."""
+    collected = (_parse_time(it["collected_at"]) for it in items)
+    return max([since, *(c for c in collected if until is None or c <= until)])
+
+
 def _known_links(digest: dict, archive: dict) -> set[str]:
     days = [digest, *archive["digests"]]
     return {h["link"] for day in days for h in day.get("highlights", [])}
@@ -452,11 +468,10 @@ def _known_links(digest: dict, archive: dict) -> set[str]:
 def cmd_candidates(args: argparse.Namespace) -> int:
     digest = _load("digest.json")
     updated = _parse_time(digest["updated"])
-    since = args.since or updated
-    window = select_candidates(
-        _load("news.json")["items"], updated, _known_links(digest, _load("archive.json")),
-        since, args.until,
-    )
+    since = args.since or window_start(digest)
+    items = _load("news.json")["items"]
+    window = select_candidates(items, updated, _known_links(digest, _load("archive.json")),
+                               since, args.until)
     security = _load("security.json")
     advisories = node_security_advisories(security)
     severities = spring_severities(security)
@@ -481,6 +496,7 @@ def cmd_candidates(args: argparse.Namespace) -> int:
     out = {
         "since": since.isoformat(),
         "until": args.until.isoformat() if args.until else None,
+        "cutoff": window_cutoff(items, since, args.until).isoformat(),
         "count": len(window),
         "eligible": len(window) - len(excluded),
         "node_security_advisories": [a.isoformat() for a in advisories],
@@ -532,7 +548,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     cand = sub.add_parser("candidates", help="list the window's candidates by category and tier")
     cand.add_argument("--since", type=_window_bound,
-                      help="window start for a backfill day, default: data/digest.json updated")
+                      help="window start for a backfill day, default: data/digest.json cutoff "
+                           "(updated, for a digest without one)")
     cand.add_argument("--until", type=_window_bound, help="window end for a backfill day")
     cand.set_defaults(func=cmd_candidates)
     chk = sub.add_parser("check", help="check a day's highlights against its saved candidates")
