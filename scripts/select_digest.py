@@ -140,6 +140,9 @@ _RELEASE_WORDS = frozenset(
     "and ga available now released release is out has been reaches general availability final".split()
 )
 _MAX_NAME_WORDS = 4
+# Article forms whose short name passes for a project's: Python's "What's New in Python
+# 3.15" docs page and Simon Willison's "Quoting ..." posts (#25).
+_ARTICLE_PREFIX_RE = re.compile(r"^(?:quoting|what['’]s new in)\b", re.I)
 
 
 def _versions(title: str) -> list[re.Match[str]]:
@@ -158,7 +161,7 @@ def _release_shaped(title: str) -> bool:
     if first is None:
         return False
     name = title[: first.start()]
-    if ":" in name or len(name.split()) > _MAX_NAME_WORDS:
+    if ":" in name or len(name.split()) > _MAX_NAME_WORDS or _ARTICLE_PREFIX_RE.match(name.strip()):
         return False
     rest = _VERSION_RE.sub(" ", title[first.start():]).lower()
     # Any letters, not only Latin: "하이퍼클로바X 2.0 공개" from Byline Network is news.

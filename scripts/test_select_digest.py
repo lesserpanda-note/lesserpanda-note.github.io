@@ -136,6 +136,20 @@ TIER_CASES = [
     ("Towards Data Science", "DuckDB 2.0 vs Polars 2.0 in Five Real-World Tests and One 14x Gap", 2),
     ("Kotlin", "Kotlin Benchmark 2.0: How AI Coding Agents Handle Harder Tasks and Closed-Source Code", 2),
     ("InfoQ Java", "Java News Roundup: Java4Shell, Oracle CSPUs, OpenJDK, Azul Payara, BellSoft, Helidon, LangChain4j", 2),
+    # #25 an article that names an x.0 version is not a major release
+    ("Python Insider", "What's New in Rust 2.0", 2),  # shape
+    ("Simon Willison", "Quoting Anthropic on Claude 6.0", 2),  # shape
+]
+
+# #25 title -> whether it reads as a release announcement. The two article titles are
+# real; the x.0 forms that would reach tier 1 are in TIER_CASES.
+RELEASE_SHAPE_CASES = [
+    ("What's New in Python 3.15", False),  # archive.json 09-30, the docs page
+    ("What’s New in Python 3.15", False),  # the same with a typographic apostrophe
+    ("Quoting Prompting Claude Fable 5.2", False),  # Simon Willison, news.json before 12-21
+    ("Announcing Rust 1.100.0", True),
+    ("Kotlin 2.5.0 Released", True),
+    ("ty 1.0", True),  # Astral, news.json 12-21
 ]
 
 
@@ -567,6 +581,12 @@ def main() -> int:
         if got != expected:
             failed += 1
             print(f"FAIL  tier({source!r}, {title!r}) = {got!r}, expected {expected!r}")
+    for title, expected in RELEASE_SHAPE_CASES:
+        total += 1
+        got = _select._release_shaped(title)
+        if got != expected:
+            failed += 1
+            print(f"FAIL  _release_shaped({title!r}) = {got}, expected {expected}")
     for label, title, severity, expected in SEVERITY_CASES:
         total += 1
         advisory = {**item("Spring Security", title, "Spring"), "severity": severity}
