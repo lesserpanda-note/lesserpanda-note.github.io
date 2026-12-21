@@ -1,6 +1,21 @@
 {
   "digests": [
     {
+      "date": "2026-12-21",
+      "summary": "오늘은 GitHub이 코딩 에이전트의 각 턴마다 모델과 추론 강도를 고르는 Copilot Fusion을 공개한 소식이 핵심입니다. 단일 모델 대비 작업당 비용을 크게 낮췄다는 수치와 함께, 모델 전환이 프롬프트 캐시를 깨는 문제를 어떻게 다뤘는지 보여 주어 에이전트 비용을 설계하는 팀이 참고할 만합니다.",
+      "highlights": [
+        {
+          "category": "AI",
+          "title": "Copilot Fusion Optimizes Each Turn of an Agentic Coding Task to Reduce Costs",
+          "link": "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "source": "InfoQ AI/ML",
+          "headline": "GitHub Copilot Fusion, 턴별 모델 라우팅 도입",
+          "summary": "GitHub이 코딩 에이전트 작업의 매 턴마다 모델과 추론 강도를 골라 비용을 줄이는 Copilot Fusion을 공개했습니다. Copilot이나 Claude Code로 에이전트 작업을 돌리는 팀의 도구 선택과 비용 계산에 영향을 줍니다.",
+          "detail": "GitHub이 Copilot Fusion을 공개했습니다. 프롬프트마다 한 모델을 쓰는 대신, 작업의 역할별로 워크플로 패턴과 모델, 추론 강도를 매 턴 고르는 코딩 에이전트 오케스트레이션입니다. 패턴은 한 모델이 처리하는 Single, 저렴한 모델의 결과를 판정 모델이 채점해 3점 미만이면 강한 모델이 고치는 Cascade, 최대 세 명의 비평 모델이 피드백하는 Critique 세 가지입니다.\n\nCopilot으로 에이전트 작업을 돌리는 팀은 비용 비교 대상으로 검토할 만합니다. 조직이 허용한 모델 안에서만 선택하지만, 개발자가 특정 모델을 제외하는 세밀한 제어는 아직 제공되지 않습니다. 커뮤니티에서는 직접 모델을 고를 때보다 크레딧을 더 썼다는 보고도 있어 실제 사용량을 확인하는 것이 좋습니다.\n\nArtificial Analysis 기준으로 Fusion Max는 Claude Code(Opus 5.5 Max) 대비 작업당 비용이 67% 낮고, 토큰은 약 절반, 소요 시간은 절반 미만입니다. 모델을 섞으면 같은 모델 턴의 전체 캐시 적중이 10번 중 1번 수준으로 떨어져, 루트 모델이 대화를 소유하고 꼭 필요할 때만 모델을 바꾸도록 설계했습니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "summary": "Spring Cloud가 2026.0.1과 2025.1.6을 함께 내고 Gateway·Config·Commons의 CVE 8건을 고쳤으므로, 이 모듈을 쓰는 팀은 BOM 업그레이드가 오늘 가장 시급한 일입니다. Anthropic은 차기 Opus부터 LLM 사전학습 작업 지원을 기본 차단하고 API에서는 이전 모델로의 대체 실행을 옵트인하도록 해, LLM 학습 연구에 Claude를 쓰는 팀은 파이프라인을 점검해야 합니다. Google은 입력 100만 토큰당 1.50달러의 빠른 모델 Gemini Helium을 API에 내놓았습니다. 국내에서는 카카오의 에이전트 마켓플레이스가 A2A·MCP 준수를 등록 조건으로 내걸었습니다.",
       "highlights": [

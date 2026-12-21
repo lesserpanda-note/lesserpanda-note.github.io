@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-22T05:18:11+09:00",
-  "count": 1255,
+  "updated": "2026-12-22T07:05:09+09:00",
+  "count": 1263,
   "items": [
+    {
+      "title": "Fragments: December 21",
+      "link": "https://martinfowler.com/fragments/2026-12-21.html",
+      "source": "Martin Fowler",
+      "category": "Architecture",
+      "summary": "Here’s a second batch of notes from the Thoughtworks Future of Software Development Retreat in Rishikesh. In one conversation about AI my interlocutor observed that the limit on how fast you can make a car go is its bra…",
+      "ts": 1797885480,
+      "published": "2026-12-21T20:38:00+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
+    },
+    {
+      "title": "Datasette Files (Datasette Advent Day 21)",
+      "link": "https://simonwillison.net/2026/Dec/21/datasette-files/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Datasette Files (Datasette Advent Day 21) datasette-files is a plugin that adds file storage and management to Datasette. File content is stored in a BLOB table, on the filesystem, or in object storage using plugins lik…",
+      "ts": 1797884871,
+      "published": "2026-12-21T20:27:51+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
+    },
     {
       "title": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
       "link": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
@@ -113,6 +133,26 @@
       "collected_at": "2026-12-22T05:18:00+09:00"
     },
     {
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.",
+      "ts": 1797868800,
+      "published": "2026-12-21T16:00:00+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
+    },
+    {
+      "title": "AI and Quantum Computing Are Threatening Modern Encryption: Are We Ready?",
+      "link": "https://www.kdnuggets.com/ai-and-quantum-computing-are-threatening-modern-encryption-are-we-ready",
+      "source": "KDnuggets",
+      "category": "DataScience",
+      "summary": "Recent advances in AI and quantum computing are challenging modern encryption, from online banking to Bitcoin. Here's why the threat is real and why we need cryptographically agile systems that can evolve as new threats…",
+      "ts": 1797865200,
+      "published": "2026-12-21T15:00:00+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
+    },
+    {
       "title": "I hope Anthropic don’t bring an end to our luck",
       "link": "https://simmsreeve.com/blog/lucky/",
       "source": "Hacker News",
@@ -191,6 +231,16 @@
       "ts": 1797854400,
       "published": "2026-12-21T12:00:00+00:00",
       "collected_at": "2026-12-21T22:24:38+09:00"
+    },
+    {
+      "title": "Getting the most out of Opus 5.6",
+      "link": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "source": "claude.dev",
+      "category": "Agents",
+      "summary": "How to hand Opus 5.6 bigger jobs, work from drawings and screenshots, and keep long runs in check.",
+      "ts": 1797854400,
+      "published": "2026-12-21T12:00:00+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
     },
     {
       "title": "Podcast: System Design in AI Native: Evolving Architectures, Avoiding Drift & Iterating",
@@ -411,6 +461,26 @@
       "ts": 1797811200,
       "published": "2026-12-21T00:00:00+00:00",
       "collected_at": "2026-12-22T05:18:00+09:00"
+    },
+    {
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "ts": 1797811200,
+      "published": "2026-12-21T00:00:00+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
+    },
+    {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Anthropic",
+      "category": "AI",
+      "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday rep…",
+      "ts": 1797811200,
+      "published": "2026-12-21T00:00:00+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
     },
     {
       "title": "Goodbye, Anthropic",
@@ -1381,6 +1451,16 @@
       "ts": 1797546739,
       "published": "2026-12-17T22:32:19+00:00",
       "collected_at": "2026-12-18T08:40:55+09:00"
+    },
+    {
+      "title": "Announcing TypeScript 7.1",
+      "link": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+      "source": "TypeScript Blog",
+      "category": "TypeScript",
+      "summary": "Today we’re excited to announce the release of TypeScript 7.1! If you’re not familiar with TypeScript, it’s a language that builds on JavaScript by adding syntax for types. Using TypeScript’s compiler and type-checker (…",
+      "ts": 1797542379,
+      "published": "2026-12-17T21:19:39+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
     },
     {
       "title": "TypeScript 7.1.2",
@@ -5661,6 +5741,16 @@
       "ts": 1796860800,
       "published": "2026-12-10T00:00:00+00:00",
       "collected_at": "2026-12-11T21:07:09+09:00"
+    },
+    {
+      "title": "Firmware Vulnerability Research With Codex",
+      "link": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.",
+      "ts": 1796860800,
+      "published": "2026-12-10T00:00:00+00:00",
+      "collected_at": "2026-12-22T07:04:25+09:00"
     },
     {
       "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
@@ -12540,16 +12630,6 @@
       "summary": "Muru Graham Dumpleton started mod_wsgi 20 years ago, and has been thinking about the ideal way to serve Python web applications in production ever since. Muru is his new, AI-assisted Rust server that aims to provide the…",
       "ts": 1795305388,
       "published": "2026-11-21T23:56:28+00:00",
-      "collected_at": "2026-11-22T11:54:03+09:00"
-    },
-    {
-      "title": "Pandex – Official European Law for AI Agents, over MCP",
-      "link": "https://www.pandex.io",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://www.pandex.io Comments URL: https://news.ycombinator.com/item?id=50593481 Points: 40 # Comments: 7",
-      "ts": 1795294061,
-      "published": "2026-11-21T20:47:41+00:00",
       "collected_at": "2026-11-22T11:54:03+09:00"
     }
   ]
