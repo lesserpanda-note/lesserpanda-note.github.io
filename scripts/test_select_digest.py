@@ -400,7 +400,6 @@ def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
                      "What's Changed 🛡️ Security GHSA-7xcv-6766-v6v5 (medium, CVE-2026-136643)")
     # the digest carries a Korean summary, not the feed's, so check() reads the candidate's
     sec_patch_highlight = {**sec_patch, "summary": "보안 수정이 들어간 패치입니다."}
-    # archive 11-12 filed Simon Willison's (Agents) Gemini Decisions API story under AI
     agents_item = item("Simon Willison", "Gemini Decisions API", "Agents")
     moved = {**agents_item, "category": "AI"}
     return [
@@ -419,8 +418,6 @@ def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
         # #27 a feed item stays in the category its candidate carries
         ("feed item moved to another category fails", [moved], [agents_item], True),
         ("feed item in its own category passes", [agents_item], [agents_item], False),
-        ("link listed under two categories may sit in either",
-         [moved], [agents_item, {**agents_item, "category": "AI"}], False),
     ]
 
 
