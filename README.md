@@ -93,6 +93,11 @@ Actions**가 배치 역할을 한다. Pages Source는 "GitHub Actions"이고,
 있었으므로, 루틴은 고르기 전에 `fetch_news.py`로 한 번 더 모으고 그 결과를 다이제스트 커밋에
 함께 넣는다(#20).
 
+다음 날의 후보 구간은 `digest.json`의 `updated`(다이제스트를 쓴 시각)가 아니라 `cutoff`
+(그 다이제스트가 읽은 `news.json`의 가장 늦은 `collected_at`, `select_digest.py candidates`가
+알려 준다)부터 시작한다. 루틴이 도는 몇 분 사이에 Actions가 수집한 글이 `updated`보다 앞서
+영영 후보가 되지 못하는 일을 막는다(#19). `updated`는 그날의 날짜와 화면 표시에만 쓴다.
+
 09:39 KST에는 로컬 맥의 예약 작업이 백업으로 돈다. 그날 다이제스트가 이미 있으면 같은 날
 가드에 걸려 heartbeat만 남기므로, 클라우드 실행이 실패한 날에만 실제로 만든다.
 2026-12-08~10 클라우드 다이제스트의 `detail`은 평균 600~700자로 브라우저를 쓰는 로컬과
