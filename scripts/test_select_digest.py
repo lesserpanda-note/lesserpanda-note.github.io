@@ -447,6 +447,10 @@ def _cutoff_cli_cases() -> tuple[int, int]:
                  == _select._parse_time(later["collected_at"]), True),
                 ("the next cutoff never falls before the window start",
                  run(with_cutoff, [])["cutoff"] == read_at.isoformat(), True),
+                ("an empty window keeps the cutoff though older items are in the feed",
+                 run(with_cutoff, [news("Collected the day before", "Inside Java", read_at - timedelta(days=1),
+                                        read_at - timedelta(days=1), "https://example.com/older")])["cutoff"]
+                 == read_at.isoformat(), True),
                 ("a backfill window's cutoff stops at --until",
                  _select._parse_time(run(with_cutoff, [during_run, later], "--until",
                                          (updated + timedelta(minutes=30)).isoformat())["cutoff"])
