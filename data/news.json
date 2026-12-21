@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-21T22:25:00+09:00",
-  "count": 1236,
+  "updated": "2026-12-21T23:48:18+09:00",
+  "count": 1242,
   "items": [
+    {
+      "title": "How the Epstein files and the Dialog invitations tell us what’s missing from Nate Silver’s theory of politics: He had the River and the Village. He forgot the Fort.",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/21/how-the-epstein-files-and-the-dialog-invitations-tell-us-whats-missing-from-nate-silvers-theory-of-politics-he-had-the-river-and-the-village-he-forgot-the-fort/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "I’ll get to the Epstein files and the Dialog invitations at the end. First, some background: A couple years ago I reviewed the book, On the Edge, by politics and sports analyst Nate Silver. I’m a big fan of much … Conti…",
+      "ts": 1797863830,
+      "published": "2026-12-21T14:37:10+00:00",
+      "collected_at": "2026-12-21T23:47:41+09:00"
+    },
+    {
+      "title": "Pinterest Rebuilds Guardian Abuse Platform, Reducing Indexed Data Scale from 20K to 1K Columns",
+      "link": "https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Pinterest has rebuilt Guardian, its real-time abuse detection platform, replacing a monolithic architecture with independent execution paths for analytics, continuous event processing, and historical replay. Built on St…",
+      "ts": 1797863760,
+      "published": "2026-12-21T14:36:00+00:00",
+      "collected_at": "2026-12-21T23:47:41+09:00"
+    },
+    {
+      "title": "Introducing OpenAI Voyager",
+      "link": "https://openai.com/index/voyager",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "ts": 1797861600,
+      "published": "2026-12-21T14:00:00+00:00",
+      "collected_at": "2026-12-21T23:47:41+09:00"
+    },
+    {
+      "title": "Introducing global rate limiting",
+      "link": "https://blog.cloudflare.com/global-rate-limiting/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to synchronize counters across our edge network without sacrifici…",
+      "ts": 1797861600,
+      "published": "2026-12-21T14:00:00+00:00",
+      "collected_at": "2026-12-21T23:47:41+09:00"
+    },
+    {
+      "title": "Turn the SDLC Into a Loop for Agents That Build and Become Software",
+      "link": "https://towardsdatascience.com/turn-the-sdlc-into-a-loop-for-agents-that-build-and-become-software/",
+      "source": "Towards Data Science",
+      "category": "Agents",
+      "summary": "Engineers set policy, operational agents triage and propose fixes, and only deterministic checks, lineage, and real outcomes count as verification. The post Turn the SDLC Into a Loop for Agents That Build and Become Sof…",
+      "ts": 1797861600,
+      "published": "2026-12-21T14:00:00+00:00",
+      "collected_at": "2026-12-21T23:47:41+09:00"
+    },
     {
       "title": "The State of Agentic AI in 2027: Where We’re Headed and What’s Overhyped",
       "link": "https://www.kdnuggets.com/the-state-of-agentic-ai-in-2027-where-were-headed-and-whats-overhyped",
@@ -111,6 +161,26 @@
       "ts": 1797840246,
       "published": "2026-12-21T08:04:06+00:00",
       "collected_at": "2026-12-21T19:48:53+09:00"
+    },
+    {
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "link": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "ts": 1797832800,
+      "published": "2026-12-21T06:00:00+00:00",
+      "collected_at": "2026-12-21T23:47:41+09:00"
+    },
+    {
+      "title": "The next generation of game development",
+      "link": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "ts": 1797831840,
+      "published": "2026-12-21T05:44:00+00:00",
+      "collected_at": "2026-12-21T23:47:41+09:00"
     },
     {
       "title": "Anthropic designed Rattle to prevent ML research",
@@ -12350,16 +12420,6 @@
       "summary": "Each 5-minute case study pairs operational context, a problem statement, and documented code, so data scientists and non-coding planners learn together. The post How to Learn Supply Chain Analytics in 2027 with Claude C…",
       "ts": 1795273200,
       "published": "2026-11-21T15:00:00+00:00",
-      "collected_at": "2026-11-22T02:13:00+09:00"
-    },
-    {
-      "title": "“By program end, each participant has four case studies tied to their research, four implemented workflows, and a complete set of standardized templates including a grant proposal framework.”",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/21/by-program-end-each-participant-has-four-case-studies-tied-to-their-research-four-implemented-workflows-and-a-complete-set-of-standardized-templates-including-a-grant-proposal-framework/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "The following bit of spam arrived in my inbox: Dear Professor Gelman, I hope you are doing well. I recently delivered a structured cohort program with the Engineering Science and Mechanics department at Penn State addre…",
-      "ts": 1795270172,
-      "published": "2026-11-21T14:09:32+00:00",
       "collected_at": "2026-11-22T02:13:00+09:00"
     }
   ]
