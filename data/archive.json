@@ -1,6 +1,84 @@
 {
   "digests": [
     {
+      "date": "2026-12-22",
+      "summary": "Anthropic이 Claude Opus 5.6과 Sonnet 5.6을 가격 동결로 내놓았지만 thinking이 항상 켜지고 다중 턴 검증이 엄격해져, API로 모델을 바꾸는 팀은 호출 설정부터 점검해야 합니다. Spring AI의 PDF 리더에서 HIGH 등급 DoS 취약점이 나와 문서 업로드를 받는 RAG 서비스는 2.1.1 또는 2.0.4로 올려야 합니다. Git 2.98은 3.0에서 SHA-256과 reftable이 기본값이 된다고 예고해, Git 위에 도구를 만든 팀은 지금 호환성을 시험해야 합니다.",
+      "highlights": [
+        {
+          "category": "Spring",
+          "title": "cve-2026-59491 - HIGH - ParagraphPdfDocumentReader is vulnerable to a denial of service when processing untrusted PDF input.",
+          "link": "https://spring.io/security/cve-2026-59491",
+          "source": "Spring Security",
+          "headline": "Spring AI PDF 리더 DoS 취약점, HIGH 등급",
+          "summary": "12월 17일 공개된 CVE-2026-59491은 Spring AI의 ParagraphPdfDocumentReader가 조작된 PDF에서 무한 루프에 빠져 메모리를 소진하는 서비스 거부 취약점입니다. 외부에서 올라온 PDF를 RAG 파이프라인에 넣는 Spring AI 애플리케이션이 대상입니다.",
+          "detail": "Spring AI의 ParagraphPdfDocumentReader가 비정상적인 PDF 구조를 만나면 끝없이 반복하며 메모리를 다 써 버리는 결함이 확인되었습니다. 심각도는 HIGH이며, 신뢰할 수 없는 PDF를 이 리더로 처리하는 애플리케이션만 영향을 받습니다.\n\n문서 업로드를 받아 임베딩하는 서비스라면 오픈소스 2.1.1 또는 2.0.4로 올려야 합니다. 당장 올릴 수 없다면 PagePdfDocumentReader로 바꾸거나, 신뢰할 수 없는 PDF를 이 리더에 넘기지 않거나, 업로드 출처를 검증하는 것이 우회책입니다.\n\n영향 버전은 2.1.0과 2.0.1~2.0.3입니다. Enterprise Support 고객용 수정본은 2.1.0.1과 2.0.3.1입니다."
+        },
+        {
+          "category": "TypeScript",
+          "title": "Announcing TypeScript 7.1",
+          "link": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+          "source": "TypeScript Blog",
+          "headline": "TypeScript 7.1 출시, 타입 검사 최대 2배 빨라져",
+          "summary": "12월 17일 정식 출시된 TypeScript 7.1은 7.0 대비 타입 검사 시간과 메모리를 크게 줄이고, 분배 조건부 타입 검사를 엄격하게 바꿨습니다. 7.0을 쓰는 팀은 업그레이드 시 조건부 타입 오류와 DOM 타입 변경을 확인해야 합니다.",
+          "detail": "TypeScript 7.1은 --target es2026을 안정화하고, source phase import와 ambient 모듈의 import attributes 선언을 지원합니다. typescript/sync·async·fs·ast 같은 새 API 진입점과 스냅샷 기반 증분 API도 들어왔습니다.\n\n동작 변경이 두 가지 있습니다. 조건부 타입의 false 분기에서 분배된 타입 파라미터를 원래 타입과 같게 취급하지 않아 기존 코드가 오류를 낼 수 있고, lib.d.ts의 DOM 선언 갱신으로 검사 결과가 달라질 수 있습니다. 업그레이드 전 CI에서 tsc를 돌려 보는 것이 좋습니다.\n\n--noEmit, 검사 스레드 4개 기준으로 mui-docs는 19.1초에서 8.77초, 메모리 7,043MiB에서 3,580MiB로 줄었습니다. vscode 저장소는 19.4초에서 14.9초가 되었습니다."
+        },
+        {
+          "category": "AI",
+          "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+          "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "source": "Anthropic",
+          "headline": "Claude Opus 5.6·Sonnet 5.6 출시, 가격 동결",
+          "summary": "Anthropic이 12월 21일 Claude Opus 5.6과 Sonnet 5.6을 출시했습니다. 가격은 이전 세대와 같지만 thinking이 항상 켜지고 분야별 안전 분류기가 추가되어, API로 모델을 교체하는 팀은 호출 설정을 점검해야 합니다.",
+          "detail": "모델 ID는 claude-opus-5-6과 claude-sonnet-5-6이며 Claude Platform, AWS, Google Cloud, Microsoft Foundry에서 쓸 수 있습니다. 두 모델 모두 thinking을 끌 수 없어 끄는 요청은 오류를 반환하므로, thinking 없이 쓰던 호출은 effort를 Low로 두고 max_tokens를 늘려야 합니다.\n\n생물학, 사이버보안, 암호·고등수학, LLM 사전학습 연구 요청에는 분류기가 붙어 대개 이전 모델로 넘겨지며, Anthropic이 밝힌 발동률은 0.5% 미만입니다. Claude Code 기본 effort에서 Sonnet 5.6은 도구를 더 많이 써서 비용이 약 10% 늘어납니다.\n\n가격은 100만 토큰당 Opus $4/$20, Sonnet $2/$10으로 동결되었습니다. FrontierCode 2.0 점수는 Opus 5.6이 57.6%로 Opus 5.5의 47.3%보다 높습니다. 2.5배 빠른 fast 모드는 Google Cloud에서만 먼저 제공됩니다."
+        },
+        {
+          "category": "AI",
+          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+          "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "source": "OpenAI",
+          "headline": "OpenAI GPT-6.2 Cyber 공개, Daybreak 접근 확대",
+          "summary": "OpenAI가 12월 21일 익스플로잇 탐지·패치용 GPT-6.2 Cyber를 공개하고, 보안 작업 거부를 줄인 모델 접근을 Daybreak 프로그램으로 넓혔습니다. 보안팀이 대상이며, 일반 API 공개가 아니라 신청과 선정을 거쳐야 합니다.",
+          "detail": "GPT-6.2 Cyber는 Daybreak Red의 일부 고객에게 Amazon Bedrock 등을 통해 제공됩니다. Daybreak Red 전체 고객은 보안 작업 거부를 줄인 GPT-6.3 Astra를, 더 넓은 Daybreak Blue 참여자는 GPT-6 Astra와 GPT-6.1 Sol을 시험할 수 있습니다.\n\n방어 목적으로 쓰려는 보안 조직은 Daybreak 페이지에서 신청해야 하며, 일반 API 가용성과 가격은 발표되지 않았습니다. 바이너리 스캐닝은 비공개 프리뷰이고, 암호 분야 접근은 Daybreak for Cryptography 파일럿으로 따로 신청합니다.\n\nOpenAI 측정 기준 ExploitBench Plus에서 임의 코드 실행 성공률은 82.7%로 Gemini Titanium의 63.5%보다 높습니다. 강화된 설정의 ExploitGym에서는 성공률이 78.3%에서 75.4%로 2.9%p만 떨어졌습니다."
+        },
+        {
+          "category": "Agents",
+          "title": "Getting the most out of Opus 5.6",
+          "link": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+          "source": "claude.dev",
+          "headline": "Opus 5.6 이전 가이드, API 설정 변경점",
+          "summary": "Opus 5.6 출시와 함께 나온 이 가이드는 Opus 5.5에서 옮겨 가는 에이전트가 바꿔야 할 API 설정과 프롬프트를 정리했습니다. Claude API로 코딩·리서치 에이전트를 운영하는 개발자가 대상입니다.",
+          "detail": "Opus 5.6은 다중 턴 요청에서 thinking 블록을 돌려보낼 때 이전 메시지, 도구, 시스템 프롬프트가 바뀌었는지 검증하고 바뀌었으면 400 오류를 반환합니다. 구조화 출력은 stop_reason이 schema_enforcement_failed이면 불완전할 수 있으니 파싱 전에 확인하고 재요청해야 합니다.\n\n에이전트 코딩에는 max_tokens 128,000과 스트리밍을 권하며, thinking도 이 한도에 포함됩니다. 컴팩션 예산은 최소 16,000토큰, xhigh·max effort에서는 64,000토큰을 잡아야 요약이 비지 않습니다.\n\neffort 단계는 모델 간에 대응하지 않으므로 Opus 5.5에서 쓰던 값을 다시 시험해야 하며 기본값은 medium입니다. 명령 대기가 5분을 넘기는 에이전트는 1시간 캐시를 비용과 함께 검토하라고 권합니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Highlights from Git 2.98",
+          "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+          "source": "GitHub Security",
+          "headline": "Git 2.98 출시, Git 3.0 기본값 변경 예고",
+          "summary": "12월 21일 나온 Git 2.98은 Git 3.0이 가까워졌음을 알리며, 3.0에서 SHA-256과 reftable이 새 저장소 기본값이 되고 소스 빌드에 Rust가 필요해진다고 밝혔습니다. Git을 감싸는 도구와 빌드 환경을 운영하는 팀이 대상입니다.",
+          "detail": "Git 3.0.0은 새 저장소의 객체 ID 기본값을 SHA-256으로, ref 저장 기본값을 reftable로 바꾸고 소스 빌드에 Rust를 요구합니다. SHA-1을 가정하거나 디스크에서 ref를 직접 읽는 서드파티 도구, Rust 툴체인이 없는 빌드 환경은 지금부터 두 설정으로 시험해야 합니다. 일정은 확정되지 않았습니다.\n\n2.98 자체에도 동작 변경이 있습니다. git log --follow가 이전 동작으로 돌아가고, .git-blame-ignore-revs를 자동으로 읽으며 전체 커밋 ID가 아니면 git blame이 실패합니다. transfer.connectivityCheck 기본값은 full입니다.\n\nGitHub은 증분 연결성 검사로 대형 모노레포 11곳의 검사 CPU가 68~98% 줄고 p95 검사 시간이 147ms에서 58ms로 줄었다고 밝혔습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
+          "link": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+          "source": "Meta Engineering",
+          "headline": "Meta, 양자내성암호 전환 2027년 말로 앞당겨",
+          "summary": "Meta가 AI를 활용한 암호 분석으로 기존 표준의 안전 여유가 줄었다며, 공개키 암호의 양자내성(PQC) 전환을 2027년 말까지 마치기로 했습니다. 암호화뿐 아니라 인증서와 서명까지 함께 옮기는 계획이라 장기 보안 로드맵을 세우는 팀이 참고할 만합니다.",
+          "detail": "Meta는 핵심 시스템부터 2027년 말까지 PQC 완화 조치를 끝내기로 했습니다. 하이브리드 연결도 고전 인증서에 기대면 약하다는 이유로 인증서·서명·소프트웨어 신뢰 체계를 암호화와 함께 옮깁니다. WhatsApp은 서버 연결에 이미 하이브리드 PQC를 쓰고, 종단간 암호화에도 1:1 메시지부터 적용하고 있습니다.\n\n재사용할 만한 방식은 코드 전체를 매일 스캔해 RSA·ECC 사용처마다 담당자 작업을 만드는 인벤토리입니다. 키 관리 시스템의 새 비대칭 키 기본값을 하이브리드로 두고, 키 순환 절차로 알고리즘을 바꾸며, 코드 리뷰가 고전 전용 공개키 사용을 잡아냅니다.\n\n알고리즘은 ML-KEM, ML-DSA, HQC, SLH-DSA이며 하이브리드가 어려운 곳은 임시로 P-256에서 P-384로 올립니다. 지연·CPU 비용 수치는 공개하지 않았습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "사람 손을 덜 타는 데이터 파이프라인",
+          "link": "https://toss.tech/article/dw-pipeline-automation",
+          "source": "Toss Tech",
+          "headline": "토스, dbt·Airflow 파이프라인 변경 자동 반영",
+          "summary": "토스가 Airflow 클러스터 5개와 dbt 모델을 쓰는 데이터 웨어하우스에서 소스 스키마 변경을 자동으로 반영해, 26일 동안 사람에게 넘어간 PR을 1건으로 줄인 방식을 공개했습니다. 여러 도메인 팀이 한 파이프라인 저장소를 쓰는 데이터 플랫폼 팀이 참고할 사례입니다.",
+          "detail": "도메인 Airflow 클러스터 5개가 git-sync로 같은 main 브랜치를 따르고, Pool과 Connection은 스케줄러 기동 시 플러그인이 코드에서 메타 DB로 반영합니다. 소스 YAML은 매일 자동 동기화되며 dbt parse 검사를 통과하면 자동 병합되고, 자동 수정이 안 되는 컬럼 삭제 등 세 경우만 사람이 봅니다.\n\n10월 15일부터 11월 9일까지 설명 갱신 약 350건, 새 소스 선언 약 260건이 들어왔고 사람에게 간 PR은 1건이었습니다. 소스 참조 컬럼 약 2,600개 중 약 9%만 자동 수정 대상으로 두어 보수적으로 운영합니다.\n\n센서 100여 개는 5분마다 갱신되는 Airflow Variable 캐시를 읽고 deferrable 모드로 바꿔 API 서버 과부하를 피했습니다. sqlglot 기반 컬럼 리니지는 DB 연결 없이 모델의 약 97%를 해석합니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "summary": "오늘은 GitHub이 코딩 에이전트의 각 턴마다 모델과 추론 강도를 고르는 Copilot Fusion을 공개한 소식이 핵심입니다. 단일 모델 대비 작업당 비용을 크게 낮췄다는 수치와 함께, 모델 전환이 프롬프트 캐시를 깨는 문제를 어떻게 다뤘는지 보여 주어 에이전트 비용을 설계하는 팀이 참고할 만합니다.",
       "highlights": [

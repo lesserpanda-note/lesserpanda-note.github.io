@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-23T03:01:20+09:00",
-  "count": 1372,
+  "updated": "2026-12-23T07:08:07+09:00",
+  "count": 1376,
   "items": [
+    {
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "link": "https://blog.cloudflare.com/autonomous-waf/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It…",
+      "ts": 1797972657,
+      "published": "2026-12-22T20:50:57+00:00",
+      "collected_at": "2026-12-23T07:03:55+09:00"
+    },
+    {
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "link": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "ts": 1797966000,
+      "published": "2026-12-22T19:00:00+00:00",
+      "collected_at": "2026-12-23T07:03:55+09:00"
+    },
+    {
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "link": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Cloudflare Realtime powers global, high-performance real-time products. After a traffic burst caused an incident in 2025, we built our own anti-DoS protection using eBPF socket filters at the edge.",
+      "ts": 1797964096,
+      "published": "2026-12-22T18:28:16+00:00",
+      "collected_at": "2026-12-23T07:03:55+09:00"
+    },
+    {
+      "title": "AI for Business Automation: How to Build and Run a Company With AI Agents, Tools, and Real Examples",
+      "link": "https://www.kdnuggets.com/abacus-ai-for-business-automation",
+      "source": "KDnuggets",
+      "category": "Agents",
+      "summary": "Find out how artificial intelligence (AI) is changing the way business processes are handled and how entrepreneurs can use AI-based agents and automation to grow and run their businesses.",
+      "ts": 1797963940,
+      "published": "2026-12-22T18:25:40+00:00",
+      "collected_at": "2026-12-23T07:03:55+09:00"
+    },
     {
       "title": "Release v26.3.83.10-lts",
       "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.3.83.10-lts",
@@ -161,6 +201,16 @@
       "ts": 1797940800,
       "published": "2026-12-22T12:00:00+00:00",
       "collected_at": "2026-12-23T03:00:18+09:00"
+    },
+    {
+      "title": "An update on OpenAI’s approach to safety cases",
+      "link": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "ts": 1797940800,
+      "published": "2026-12-22T12:00:00+00:00",
+      "collected_at": "2026-12-23T07:03:55+09:00"
     },
     {
       "title": "AI in science: 5 existential questions, answered",
@@ -13766,16 +13816,6 @@
       "ts": 1795387440,
       "published": "2026-11-22T22:44:00+00:00",
       "collected_at": "2026-11-23T09:04:21+09:00"
-    },
-    {
-      "title": "Select Styling Specimens",
-      "link": "https://simonwillison.net/2026/Nov/22/select-styling/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Tool: Select Styling Specimens I got frustrated at how HTML <select> boxes default to looking different in different browsers, and are (I think) quite ugly in Chrome: So I had Claude Fable 5.2 build me this page showing…",
-      "ts": 1795376706,
-      "published": "2026-11-22T19:45:06+00:00",
-      "collected_at": "2026-11-23T12:29:41+09:00"
     }
   ]
 }

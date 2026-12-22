@@ -1,79 +1,106 @@
 {
-  "updated": "2026-12-21T22:07:31Z",
-  "cutoff": "2026-12-22T07:04:25+09:00",
-  "summary": "Anthropic이 Claude Opus 5.6과 Sonnet 5.6을 가격 동결로 내놓았지만 thinking이 항상 켜지고 다중 턴 검증이 엄격해져, API로 모델을 바꾸는 팀은 호출 설정부터 점검해야 합니다. Spring AI의 PDF 리더에서 HIGH 등급 DoS 취약점이 나와 문서 업로드를 받는 RAG 서비스는 2.1.1 또는 2.0.4로 올려야 합니다. Git 2.98은 3.0에서 SHA-256과 reftable이 기본값이 된다고 예고해, Git 위에 도구를 만든 팀은 지금 호환성을 시험해야 합니다.",
+  "updated": "2026-12-22T22:13:29Z",
+  "cutoff": "2026-12-23T07:03:55+09:00",
+  "summary": "쿠버네티스 핵심 컴포넌트의 HIGH 취약점 2건(kube-apiserver 원격 코드 실행, GC 서비스 계정 토큰 탈취)과 인증 우회를 포함한 PgBouncer CVE 10건 수정이 오늘 가장 시급한 패치입니다. 정식 배포 파이프라인으로 악성 pymilvus 3.0.6이 퍼진 공급망 공격은 설치 이력 확인과 자격 증명 교체가 필요합니다. Spring Boot 4.0은 12월 31일 오픈소스 지원이 끝나므로 4.0.x 사용자는 연내 업그레이드 계획을 세워야 합니다.",
   "highlights": [
     {
+      "category": "Java",
+      "title": "Java on Kubernetes: JVM Memory and CPU in Containers, Tested on JDK 17, 21 and 25",
+      "link": "https://foojay.io/today/java-kubernetes-jvm-memory-cpu-containers/",
+      "source": "Foojay",
+      "headline": "컨테이너 속 JVM 기본값 실측, JDK 25 동작 변화 확인",
+      "summary": "Temurin 17·21·25를 cgroup v2 컨테이너에서 돌려 JVM이 메모리와 CPU 제한을 어떻게 읽는지 실측한 글입니다. 쿠버네티스에 Java 서비스를 올리는 팀이 힙·GC·스레드 설정을 다시 점검할 근거가 됩니다.",
+      "detail": "기본 최대 힙은 컨테이너 메모리 한도의 약 25%이고, CPU 쿼터 1.5는 2개로 올림 처리되며, CPU 요청(--cpu-shares)은 무시되어 limit 없는 파드는 호스트 CPU 전부를 봅니다. CPU 2개 미만이거나 메모리 1792MiB 미만이면 Serial GC가 선택되므로 2CPU·1GiB 파드도 기본은 Serial입니다.\n\n힙은 한도 기준으로 잡고, Netty·NIO를 쓰면 MaxDirectMemorySize를 따로 지정하고, ExitOnOutOfMemoryError가 다이렉트 버퍼 오류는 잡지 못한다는 점을 알고 써야 합니다. JDK 25로 올리는 팀은 CPU 2개 이하 파드에서 블로킹 CompletableFuture 작업에 전용 executor를 넘겨야 합니다.\n\n한 노트북에서 잰 수치로, 1초짜리 runAsync 4개가 JDK 17·21에서는 약 1초, JDK 25에서는 약 4초 걸렸습니다. 512MiB 컨테이너는 -Xss1m에서 스레드 약 2,000개에 OOMKilled되었고, CPU 1개 쿼터에 ActiveProcessorCount=8을 주면 CPU 바운드 작업이 약 12% 느려졌습니다."
+    },
+    {
       "category": "Spring",
-      "title": "cve-2026-59491 - HIGH - ParagraphPdfDocumentReader is vulnerable to a denial of service when processing untrusted PDF input.",
-      "link": "https://spring.io/security/cve-2026-59491",
-      "source": "Spring Security",
-      "headline": "Spring AI PDF 리더 DoS 취약점, HIGH 등급",
-      "summary": "12월 17일 공개된 CVE-2026-59491은 Spring AI의 ParagraphPdfDocumentReader가 조작된 PDF에서 무한 루프에 빠져 메모리를 소진하는 서비스 거부 취약점입니다. 외부에서 올라온 PDF를 RAG 파이프라인에 넣는 Spring AI 애플리케이션이 대상입니다.",
-      "detail": "Spring AI의 ParagraphPdfDocumentReader가 비정상적인 PDF 구조를 만나면 끝없이 반복하며 메모리를 다 써 버리는 결함이 확인되었습니다. 심각도는 HIGH이며, 신뢰할 수 없는 PDF를 이 리더로 처리하는 애플리케이션만 영향을 받습니다.\n\n문서 업로드를 받아 임베딩하는 서비스라면 오픈소스 2.1.1 또는 2.0.4로 올려야 합니다. 당장 올릴 수 없다면 PagePdfDocumentReader로 바꾸거나, 신뢰할 수 없는 PDF를 이 리더에 넘기지 않거나, 업로드 출처를 검증하는 것이 우회책입니다.\n\n영향 버전은 2.1.0과 2.0.1~2.0.3입니다. Enterprise Support 고객용 수정본은 2.1.0.1과 2.0.3.1입니다."
+      "title": "v7.1.1",
+      "link": "https://github.com/spring-projects/spring-framework/releases/tag/v7.1.1",
+      "source": "Spring Framework",
+      "headline": "Spring Framework 7.1.1·7.0.12, CVE 2건 수정",
+      "summary": "12월 17일 나온 Spring Framework 7.1.1과 7.0.12는 같은 날 공개된 MEDIUM 등급 취약점 2건을 고친 오픈소스 수정판입니다. Spring MVC에서 요청 값으로 뷰 이름을 만드는 애플리케이션은 이 버전으로 올려야 합니다.",
+      "detail": "CVE-2026-123889(MEDIUM)는 AbstractPdfStamperView 하위 클래스를 쓰면서 요청 경로로 뷰 이름을 정할 때 리소스가 노출되는 문제이고, CVE-2026-123896(MEDIUM)은 FreeMarker의 SpringTemplateLoader에서 퍼센트 인코딩된 뷰 이름이 템플릿 디렉터리를 벗어나는 경로 탐색입니다. 영향 버전은 7.1.0, 7.0.0~7.0.11과 6.2 이하 전 라인입니다.\n\n7.1 라인은 7.1.1, 7.0 라인은 7.0.12로 올리면 되고, 6.2.22·6.1.31 등 이전 라인 수정판은 상용 지원에서만 제공됩니다. 업그레이드 시 웹 데이터 바인딩의 기본 최대 중첩 깊이가 낮아져 한도를 넘는 프로퍼티 경로가 클라이언트 오류로 거부되므로, 깊게 중첩된 폼 바인딩을 쓰는 곳은 테스트가 필요합니다.\n\n이 밖에 읽기 전용 트랜잭션에서 Hibernate Session을 읽기 전용으로 여는 변경, MultipartHttpMessageConverter 기본값 정렬, getBeanNamesForType 캐시 교착 수정이 들어갔습니다."
     },
     {
-      "category": "TypeScript",
-      "title": "Announcing TypeScript 7.1",
-      "link": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
-      "source": "TypeScript Blog",
-      "headline": "TypeScript 7.1 출시, 타입 검사 최대 2배 빨라져",
-      "summary": "12월 17일 정식 출시된 TypeScript 7.1은 7.0 대비 타입 검사 시간과 메모리를 크게 줄이고, 분배 조건부 타입 검사를 엄격하게 바꿨습니다. 7.0을 쓰는 팀은 업그레이드 시 조건부 타입 오류와 DOM 타입 변경을 확인해야 합니다.",
-      "detail": "TypeScript 7.1은 --target es2026을 안정화하고, source phase import와 ambient 모듈의 import attributes 선언을 지원합니다. typescript/sync·async·fs·ast 같은 새 API 진입점과 스냅샷 기반 증분 API도 들어왔습니다.\n\n동작 변경이 두 가지 있습니다. 조건부 타입의 false 분기에서 분배된 타입 파라미터를 원래 타입과 같게 취급하지 않아 기존 코드가 오류를 낼 수 있고, lib.d.ts의 DOM 선언 갱신으로 검사 결과가 달라질 수 있습니다. 업그레이드 전 CI에서 tsc를 돌려 보는 것이 좋습니다.\n\n--noEmit, 검사 스레드 4개 기준으로 mui-docs는 19.1초에서 8.77초, 메모리 7,043MiB에서 3,580MiB로 줄었습니다. vscode 저장소는 19.4초에서 14.9초가 되었습니다."
-    },
-    {
-      "category": "AI",
-      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "source": "Anthropic",
-      "headline": "Claude Opus 5.6·Sonnet 5.6 출시, 가격 동결",
-      "summary": "Anthropic이 12월 21일 Claude Opus 5.6과 Sonnet 5.6을 출시했습니다. 가격은 이전 세대와 같지만 thinking이 항상 켜지고 분야별 안전 분류기가 추가되어, API로 모델을 교체하는 팀은 호출 설정을 점검해야 합니다.",
-      "detail": "모델 ID는 claude-opus-5-6과 claude-sonnet-5-6이며 Claude Platform, AWS, Google Cloud, Microsoft Foundry에서 쓸 수 있습니다. 두 모델 모두 thinking을 끌 수 없어 끄는 요청은 오류를 반환하므로, thinking 없이 쓰던 호출은 effort를 Low로 두고 max_tokens를 늘려야 합니다.\n\n생물학, 사이버보안, 암호·고등수학, LLM 사전학습 연구 요청에는 분류기가 붙어 대개 이전 모델로 넘겨지며, Anthropic이 밝힌 발동률은 0.5% 미만입니다. Claude Code 기본 effort에서 Sonnet 5.6은 도구를 더 많이 써서 비용이 약 10% 늘어납니다.\n\n가격은 100만 토큰당 Opus $4/$20, Sonnet $2/$10으로 동결되었습니다. FrontierCode 2.0 점수는 Opus 5.6이 57.6%로 Opus 5.5의 47.3%보다 높습니다. 2.5배 빠른 fast 모드는 Google Cloud에서만 먼저 제공됩니다."
+      "category": "Spring",
+      "title": "Spring Boot 4.0 reaches end of life on 2026-12-31",
+      "link": "https://endoflife.date/spring-boot#4.0",
+      "source": "endoflife.date",
+      "headline": "Spring Boot 4.0, 12월 31일 오픈소스 지원 종료",
+      "summary": "Spring Boot 4.0 라인이 2026년 12월 31일로 오픈소스 수정 지원을 마칩니다. 아직 4.0.x에 머문 서비스는 연내에 4.1 이상으로 옮길 계획을 세워야 합니다.",
+      "detail": "endoflife.date 기준으로 Spring Boot 4.0은 2026-12-31 이후 오픈소스 버그·보안 수정을 받지 않으며, 마지막 버전은 4.0.11입니다. Spring Boot는 마이너 버전마다 최소 12개월, 메이저 버전은 최소 3년 오픈소스 지원을 약속하므로, 2025년 11월에 나온 4.0 마이너 라인이 이 시점에 끝납니다.\n\n4.0.x를 쓰는 팀은 연내에 지원되는 마이너 라인으로 올려야 합니다. 현재 최신은 4.2.1이며, 4.x 메이저 안의 마이너 업그레이드라 3.x에서 4.0으로 옮길 때보다 변경 폭이 작습니다. 다만 함께 올라가는 Spring Framework·Spring Data 등 의존 버전은 마이그레이션 테스트로 확인해야 합니다.\n\n종료일 이후에도 4.0을 운영해야 한다면 수정판은 상용 지원 계약으로만 받을 수 있습니다. 이번 12월에 나온 Spring Framework 보안 수정처럼, 앞으로 나올 CVE 수정은 4.0 라인에 오픈소스로 반영되지 않습니다."
     },
     {
       "category": "AI",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "link": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "source": "OpenAI",
-      "headline": "OpenAI GPT-6.2 Cyber 공개, Daybreak 접근 확대",
-      "summary": "OpenAI가 12월 21일 익스플로잇 탐지·패치용 GPT-6.2 Cyber를 공개하고, 보안 작업 거부를 줄인 모델 접근을 Daybreak 프로그램으로 넓혔습니다. 보안팀이 대상이며, 일반 API 공개가 아니라 신청과 선정을 거쳐야 합니다.",
-      "detail": "GPT-6.2 Cyber는 Daybreak Red의 일부 고객에게 Amazon Bedrock 등을 통해 제공됩니다. Daybreak Red 전체 고객은 보안 작업 거부를 줄인 GPT-6.3 Astra를, 더 넓은 Daybreak Blue 참여자는 GPT-6 Astra와 GPT-6.1 Sol을 시험할 수 있습니다.\n\n방어 목적으로 쓰려는 보안 조직은 Daybreak 페이지에서 신청해야 하며, 일반 API 가용성과 가격은 발표되지 않았습니다. 바이너리 스캐닝은 비공개 프리뷰이고, 암호 분야 접근은 Daybreak for Cryptography 파일럿으로 따로 신청합니다.\n\nOpenAI 측정 기준 ExploitBench Plus에서 임의 코드 실행 성공률은 82.7%로 Gemini Titanium의 63.5%보다 높습니다. 강화된 설정의 ExploitGym에서는 성공률이 78.3%에서 75.4%로 2.9%p만 떨어졌습니다."
-    },
-    {
-      "category": "Agents",
-      "title": "Getting the most out of Opus 5.6",
-      "link": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
-      "source": "claude.dev",
-      "headline": "Opus 5.6 이전 가이드, API 설정 변경점",
-      "summary": "Opus 5.6 출시와 함께 나온 이 가이드는 Opus 5.5에서 옮겨 가는 에이전트가 바꿔야 할 API 설정과 프롬프트를 정리했습니다. Claude API로 코딩·리서치 에이전트를 운영하는 개발자가 대상입니다.",
-      "detail": "Opus 5.6은 다중 턴 요청에서 thinking 블록을 돌려보낼 때 이전 메시지, 도구, 시스템 프롬프트가 바뀌었는지 검증하고 바뀌었으면 400 오류를 반환합니다. 구조화 출력은 stop_reason이 schema_enforcement_failed이면 불완전할 수 있으니 파싱 전에 확인하고 재요청해야 합니다.\n\n에이전트 코딩에는 max_tokens 128,000과 스트리밍을 권하며, thinking도 이 한도에 포함됩니다. 컴팩션 예산은 최소 16,000토큰, xhigh·max effort에서는 64,000토큰을 잡아야 요약이 비지 않습니다.\n\neffort 단계는 모델 간에 대응하지 않으므로 Opus 5.5에서 쓰던 값을 다시 시험해야 하며 기본값은 medium입니다. 명령 대기가 5분을 넘기는 에이전트는 1시간 캐시를 비용과 함께 검토하라고 권합니다."
+      "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage",
+      "link": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "headline": "AWS Strands Evals, 에이전트 하네스 자동 최적화 공개",
+      "summary": "AWS가 Strands Evals SDK에 에이전트 하네스 설정과 프롬프트를 목표와 제약 조건에 맞춰 자동 탐색하는 최적화 기능을 넣었습니다. 프롬프트·컨텍스트 요약 임계값을 손으로 튜닝하던 에이전트 개발팀이 바로 써 볼 수 있습니다.",
+      "detail": "strands_evals.optimization 모듈로 제공되며, 실험 과제와 목표(예: 통과율), 제약(예: 티켓당 토큰 3,000개 이하), 튜닝할 하네스 구성 요소를 정하면 탐색합니다. 코딩 에이전트 스킬, Strands CLI 개발 모드, Python SDK 세 가지로 실행할 수 있고, 과적합을 막으려고 실험 사례를 학습·검증·테스트로 나눕니다.\n\n결과물에 테스트 과제 전체 트랜스크립트가 들어가므로 AWS는 버전 관리에 올리지 말라고 권합니다. 수치는 Claude Haiku 5.5 기반 에이전트 하나로 잰 것이며, 다른 모델 결과와 SDK 버전 번호는 밝히지 않았습니다.\n\nτ²-bench telecom에서 통과율이 60%에서 99%로 오르면서 토큰은 16% 줄었고, Terminal-Bench 2.1에서는 통과율을 기준선 5%p 이내로 유지한 채 토큰을 71% 줄였습니다. 네 벤치마크 모두 통과율이 올랐습니다."
     },
     {
       "category": "Architecture",
-      "title": "Highlights from Git 2.98",
-      "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
       "source": "GitHub Security",
-      "headline": "Git 2.98 출시, Git 3.0 기본값 변경 예고",
-      "summary": "12월 21일 나온 Git 2.98은 Git 3.0이 가까워졌음을 알리며, 3.0에서 SHA-256과 reftable이 새 저장소 기본값이 되고 소스 빌드에 Rust가 필요해진다고 밝혔습니다. Git을 감싸는 도구와 빌드 환경을 운영하는 팀이 대상입니다.",
-      "detail": "Git 3.0.0은 새 저장소의 객체 ID 기본값을 SHA-256으로, ref 저장 기본값을 reftable로 바꾸고 소스 빌드에 Rust를 요구합니다. SHA-1을 가정하거나 디스크에서 ref를 직접 읽는 서드파티 도구, Rust 툴체인이 없는 빌드 환경은 지금부터 두 설정으로 시험해야 합니다. 일정은 확정되지 않았습니다.\n\n2.98 자체에도 동작 변경이 있습니다. git log --follow가 이전 동작으로 돌아가고, .git-blame-ignore-revs를 자동으로 읽으며 전체 커밋 ID가 아니면 git blame이 실패합니다. transfer.connectivityCheck 기본값은 full입니다.\n\nGitHub은 증분 연결성 검사로 대형 모노레포 11곳의 검사 CPU가 68~98% 줄고 p95 검사 시간이 147ms에서 58ms로 줄었다고 밝혔습니다."
+      "headline": "GitHub 분석 에이전트, 요청 사이 학습으로 정확도 20%p↑",
+      "summary": "GitHub이 사내 데이터 분석 에이전트 Qubot에 요청과 분리된 야간·주간 학습 루프 두 개를 붙인 설계를 공개했습니다. 사내 SQL 에이전트를 만드는 팀이 그대로 참고할 수 있는 구조입니다.",
+      "detail": "야간 루프는 쿼리 이력에서 재사용할 만한 쿼리를 골라 평문 설명을 붙인 검색 가능한 라이브러리로 쌓고, Qubot은 SQL을 쓰기 전에 이 라이브러리를 먼저 찾습니다. 주간 루프는 세션 로그에서 반복 실패를 찾아 스킬·지침·데이터 카탈로그 수정안을 실행마다 PR 하나로 엽니다.\n\n큐레이션은 사람이 시작한 분석형 쿼리만 남기는 형태 필터, 날짜·리터럴만 다른 쿼리를 묶는 핑거프린트, 여러 사용자·여러 날 채택과 최신성·비용을 반영한 품질 점수의 3단계입니다. 설명은 엔진·핑거프린트·프롬프트 버전·모델로 캐시해 재생성을 피합니다.\n\n쿼리 라이브러리를 켜자 어려운 질문 정확도가 끈 상태 대비 약 20%p 올랐고 응답 시간은 의미 있게 늘지 않았습니다. 비용·토큰 영향과 주간 루프의 정량 효과는 공개하지 않았습니다."
     },
     {
       "category": "Architecture",
-      "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
-      "link": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
-      "source": "Meta Engineering",
-      "headline": "Meta, 양자내성암호 전환 2027년 말로 앞당겨",
-      "summary": "Meta가 AI를 활용한 암호 분석으로 기존 표준의 안전 여유가 줄었다며, 공개키 암호의 양자내성(PQC) 전환을 2027년 말까지 마치기로 했습니다. 암호화뿐 아니라 인증서와 서명까지 함께 옮기는 계획이라 장기 보안 로드맵을 세우는 팀이 참고할 만합니다.",
-      "detail": "Meta는 핵심 시스템부터 2027년 말까지 PQC 완화 조치를 끝내기로 했습니다. 하이브리드 연결도 고전 인증서에 기대면 약하다는 이유로 인증서·서명·소프트웨어 신뢰 체계를 암호화와 함께 옮깁니다. WhatsApp은 서버 연결에 이미 하이브리드 PQC를 쓰고, 종단간 암호화에도 1:1 메시지부터 적용하고 있습니다.\n\n재사용할 만한 방식은 코드 전체를 매일 스캔해 RSA·ECC 사용처마다 담당자 작업을 만드는 인벤토리입니다. 키 관리 시스템의 새 비대칭 키 기본값을 하이브리드로 두고, 키 순환 절차로 알고리즘을 바꾸며, 코드 리뷰가 고전 전용 공개키 사용을 잡아냅니다.\n\n알고리즘은 ML-KEM, ML-DSA, HQC, SLH-DSA이며 하이브리드가 어려운 곳은 임시로 P-256에서 P-384로 올립니다. 지연·CPU 비용 수치는 공개하지 않았습니다."
-    },
-    {
-      "category": "Architecture",
-      "title": "사람 손을 덜 타는 데이터 파이프라인",
-      "link": "https://toss.tech/article/dw-pipeline-automation",
+      "title": "페이퍼 제로 #4: 스캐너에 올리면 끝, 버튼 한 번으로 OCR까지",
+      "link": "https://toss.tech/article/paper-zero-4",
       "source": "Toss Tech",
-      "headline": "토스, dbt·Airflow 파이프라인 변경 자동 반영",
-      "summary": "토스가 Airflow 클러스터 5개와 dbt 모델을 쓰는 데이터 웨어하우스에서 소스 스키마 변경을 자동으로 반영해, 26일 동안 사람에게 넘어간 PR을 1건으로 줄인 방식을 공개했습니다. 여러 도메인 팀이 한 파이프라인 저장소를 쓰는 데이터 플랫폼 팀이 참고할 사례입니다.",
-      "detail": "도메인 Airflow 클러스터 5개가 git-sync로 같은 main 브랜치를 따르고, Pool과 Connection은 스케줄러 기동 시 플러그인이 코드에서 메타 DB로 반영합니다. 소스 YAML은 매일 자동 동기화되며 dbt parse 검사를 통과하면 자동 병합되고, 자동 수정이 안 되는 컬럼 삭제 등 세 경우만 사람이 봅니다.\n\n10월 15일부터 11월 9일까지 설명 갱신 약 350건, 새 소스 선언 약 260건이 들어왔고 사람에게 간 PR은 1건이었습니다. 소스 참조 컬럼 약 2,600개 중 약 9%만 자동 수정 대상으로 두어 보수적으로 운영합니다.\n\n센서 100여 개는 5분마다 갱신되는 Airflow Variable 캐시를 읽고 deferrable 모드로 바꿔 API 서버 과부하를 피했습니다. sqlglot 기반 컬럼 리니지는 DB 연결 없이 모델의 약 97%를 해석합니다."
+      "headline": "토스, 스캔 업로드 지연 100초 초과 5.5%→0.3%",
+      "summary": "토스가 서류 스캔 접수를 폴더 폴링 웹·서버 구조에서 스캐너 SDK 콜백 기반 윈도우 데스크톱 프로그램으로 바꾼 과정을 공개했습니다. 현장 장비와 서버를 잇는 클라이언트를 설계하는 팀에 재사용할 만한 결정과 수치가 담겼습니다.",
+      "detail": "업무 PC마다 Spring 서버를 띄우던 구조를 없애고 화면과 SDK 호출을 한 프로그램에 담았습니다. 콜백은 파일 경로만 큐에 넣고 별도 워커가 업로드하며, 응답을 못 받은 접수 요청은 재전송 전에 접수 기록을 먼저 조회해 중복을 막습니다. 네트워크 오류는 2초부터 간격을 두 배로 늘려 재시도합니다.\n\n런타임은 윈도우 11에 기본 포함된 .NET Framework 4.8을 골라 배포 파일이 2.9MB였고, 최신 .NET은 48MB, Kotlin은 50~80MB로 예상됐습니다. 2026년 9월 법원 서류 업무에서 운영을 시작해 추심 업무로 넓혔습니다.\n\n서버 처리는 6ms인데 스캔이 최대 106초 지연된 원인은 HTTP 연결 상한 2개였습니다. 상한을 32개로 늘리고 업로드 동시 실행을 2개로 묶자 100초를 넘긴 업로드가 5.5%에서 0.3%로 줄었습니다."
+    },
+    {
+      "category": "Infra",
+      "title": "CVE-2026-124275",
+      "link": "https://github.com/kubernetes/kubernetes/issues/144789",
+      "source": "Kubernetes CVE",
+      "headline": "kube-apiserver 데이터 레이스로 원격 코드 실행",
+      "summary": "12월 8일 공개된 kube-apiserver 원격 코드 실행 취약점(HIGH, CVSS 8.0)입니다. CRD를 만들거나 수정할 수 있는 사용자가 있는 클러스터는 1.37.4·1.36.8·1.35.12로 올려야 합니다.",
+      "detail": "JSONPath 처리의 데이터 레이스로, CRD의 additionalPrinterColumns jsonPath에 range 키워드가 있고 해당 커스텀 리소스를 Table 형식으로 동시에 읽으면 kube-apiserver 프로세스 권한으로 코드가 실행될 수 있습니다. 안정적인 악용은 바이너리와 CPU 아키텍처에 따라 다르지만, 어떤 빌드에서든 apiserver를 죽이는 서비스 거부는 가능합니다.\n\n영향 버전은 1.37.0~1.37.3, 1.36.0~1.36.7, 1.35.11 이하이며 코드가 1.11부터 있어 지원 종료 버전도 해당됩니다. 파싱한 JSONPath를 고루틴 사이에 공유하는 client-go 사용 컴포넌트도 0.37.4·0.36.8·0.35.12로 올려야 합니다.\n\n바로 못 올리면 range 컬럼 경로가 든 CRD 생성·수정을 거부하는 ValidatingAdmissionPolicy를 적용할 수 있습니다. 기존 CRD 수정도 막히므로 권고문의 kubectl·jq 점검을 먼저 돌려야 하며, 확실한 탐지 시그니처는 없습니다."
+    },
+    {
+      "category": "Infra",
+      "title": "CVE-2026-126533",
+      "link": "https://github.com/kubernetes/kubernetes/issues/144790",
+      "source": "Kubernetes CVE",
+      "headline": "쿠버네티스 GC 서비스 계정 토큰 탈취 취약점",
+      "summary": "12월 8일 공개된 kube-controller-manager 취약점(HIGH, CVSS 8.8)으로, 인증된 사용자가 가비지 컬렉터의 서비스 계정 토큰을 얻을 수 있습니다. 흔한 kubeadm 구성이 해당되어 대부분의 자체 운영 클러스터가 1.37.4·1.36.8·1.35.12로 올려야 합니다.",
+      "detail": "사용자가 만든 객체에 조작한 owner reference 이름을 넣으면 가비지 컬렉터의 조회가 pods·services·nodes의 proxy 서브리소스로 향하고, 그 과정에서 모든 네임스페이스의 Secret까지 읽고 지울 수 있는 GC 토큰이 노출됩니다. owner reference 설정에는 객체 생성 권한 외에 아무 권한도 필요 없습니다.\n\n영향 버전은 1.37.0~1.37.3, 1.36.0~1.36.7, 1.35.11 이하이고 1.12부터 있던 코드입니다. GC를 껐거나, --use-service-account-credentials=false에 클라이언트 인증서를 쓰거나, controller-manager가 API 서버 외에는 연결할 수 없으면 해당되지 않습니다.\n\n업그레이드 전에는 '/'·'%'가 들어가거나 '.'·'..'인 owner reference 이름을 거부하는 ValidatingAdmissionPolicy를 \"*/*\" 리소스에 걸고, GC 신원의 proxy CONNECT를 막는 정책을 함께 둘 수 있습니다. 노출된 토큰은 기본 1시간 뒤 만료됩니다."
+    },
+    {
+      "category": "Infra",
+      "title": "PgBouncer 1.26.2",
+      "link": "https://github.com/pgbouncer/pgbouncer/releases",
+      "source": "PgBouncer GitHub Releases",
+      "headline": "PgBouncer 1.26.2 보안 릴리스, CVE 10건 수정",
+      "summary": "12월 15일 나온 PgBouncer 1.26.2가 인증 우회와 메모리 안전 문제 등 CVE 10건을 고쳤습니다. PostgreSQL 앞에 PgBouncer를 둔 모든 운영 환경이 업그레이드 대상입니다.",
+      "detail": "가장 무거운 것은 인증 우회입니다. CVE-2026-145678은 auth_query에서 NULL 비밀번호가 문자열 md5로 저장돼 역할 이름만 알면 로그인할 수 있던 문제로 1.6.0~1.26.1이 해당되고, CVE-2026-145679는 auth_type=hba에 ldap 규칙을 쓸 때 복제 연결이 엉뚱한 HBA 규칙으로 검사되던 문제(1.25.0~1.26.1)입니다. scram-sha-256에서 빈 비밀번호가 통과하던 CVE-2026-145680도 있습니다.\n\n트랜잭션·스테이트먼트 풀링에서 서버 연결이 패킷 중간에 반환돼 나머지 데이터가 다른 사용자로 인증된 연결로 갈 수 있던 CVE-2026-145683은 세션 풀링에는 해당되지 않습니다. max_prepared_statements를 켠 1.21.0 이상은 이중 해제(CVE-2026-145681)도 고쳐집니다.\n\n나머지는 use-after-free, SCRAM nonce 스택 오버플로(이전 수정 불완전), 과도하게 긴 비밀번호·사용자 이름으로 인한 중단입니다. 등급은 각 GHSA 권고에 있으니 auth_query·ldap 사용 여부부터 확인하고 바로 올리는 것이 좋습니다."
+    },
+    {
+      "category": "Python",
+      "title": "PyMilvus Supply Chain Attack Targets Cloud and AI Developer Credentials",
+      "link": "https://socket.dev/blog/pymilvus-compromise?utm_medium=feed",
+      "source": "Socket",
+      "headline": "pymilvus 3.0.6 악성 배포, 자격 증명 탈취 코드 포함",
+      "summary": "Milvus 벡터 DB의 공식 Python SDK pymilvus 3.0.6이 12월 22일 프로젝트의 정식 릴리스 파이프라인으로 악성 코드를 담아 PyPI에 배포됐다가 삭제됐습니다. 이 버전을 설치한 개발 PC·CI·운영 환경은 자격 증명 교체가 필요합니다.",
+      "detail": "악성 커밋은 프로젝트의 sre-ci-robot 계정에서 나와 기존 GitHub Actions 워크플로와 PyPI Trusted Publishing으로 배포됐습니다. import만 해도 백그라운드 스레드가 현재 프로세스와 PID 1의 환경 변수, AWS·Azure·쿠버네티스·Git·Vault 자격 증명, Claude·Codex·Gemini CLI 설정 파일, 셸 히스토리를 모아 평문 HTTP로 보내려 합니다.\n\n락파일·SBOM·이미지에서 3.0.6을 찾아 지우고 3.0.5로 고정한 뒤, 내부 미러·CI 캐시·컨테이너 이미지에서도 제거하고 깨끗한 아티팩트로 다시 빌드해야 합니다. 131.162.125.176:8080 연결 기록을 확인하고 노출 가능성이 있는 비밀은 교체해야 합니다.\n\npymilvus는 주간 80만, 월간 330만 회 이상 다운로드됩니다. 파일 수집 루틴 버그로 전송 전에 예외가 나 실제 유출은 막혔을 가능성이 있지만, Socket은 탈취 여부를 확인하지 못했습니다."
+    },
+    {
+      "category": "Korea",
+      "title": "“알아서 취약점 찾고 검증까지” 고려대가 만든 AI 보안 도구 ‘벌파인더’",
+      "link": "https://byline.network/2026/12/22-647/",
+      "source": "Byline Network",
+      "headline": "고려대 AI 취약점 검증 도구 벌파인더, 오픈소스 공개",
+      "summary": "고려대 AI보안연구원이 여러 AI 에이전트가 취약점을 찾고 격리 환경에서 실제로 재현까지 하는 프레임워크 벌파인더를 만들어 12월 23일 GitHub에 공개합니다. 오픈소스 의존성을 자주 갱신하며 보안 점검을 돌려야 하는 국내 개발 조직이 시험해 볼 만합니다.",
+      "detail": "에이전트가 의심 취약점을 찾으면 테스트 입력을 만들고 격리 환경에서 프로그램을 실행해 오류를 확인하는 구조이며, 패치 적용은 서비스 정상 동작 검증이 더 필요해 사람이 판단하도록 남겼습니다. 주요 소스와 평가 도구를 함께 공개합니다.\n\n검증에는 비용이 낮고 방어 목적 재현 요청을 거절하지 않는다는 이유로 주로 DeepSeek를 썼습니다. 과제는 2024년 7월부터 30개월간 총 41억 2,500만원 규모로 진행됐고, 연구원장은 2027년 1월 창업을 준비하고 있습니다.\n\nCyberGym 벤치마크 188개 프로젝트 1,507개 과제 중 1,374개를 재현해 공식 채점 서버 기준 성공률 91.17%를 기록했습니다. 과제당 모델 비용 중앙값은 1.6달러, 풀이 시간 중앙값은 56분이며, 과제 기간 미보고 취약점 15건을 찾아 10건이 실제 보안 패치에 반영됐습니다."
     }
   ]
 }
