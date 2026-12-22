@@ -1,17 +1,22 @@
 # 클라우드 다이제스트 루틴 지시문 (lesserpanda-note daily digest)
 
-매일 07:00 KST에 도는 클라우드 루틴의 지시문 사본입니다. 실제로 쓰이는 원본은 루틴 설정 안에 있고,
-이 파일을 고쳐도 루틴은 바뀌지 않습니다. 규칙을 바꾸는 PR에서 이 파일도 같이 고치고, 병합한 뒤
-루틴 설정에 손으로 붙여 넣습니다.
+매일 07:00 KST에 도는 클라우드 루틴이 따르는 지시문입니다. 루틴 설정에는 "이 파일을 읽고 따르라"는
+짧은 문장과 메일 수신 주소만 있고, 실제 단계는 모두 아래에 있습니다. 그래서 이 파일이 main에 병합되면
+다음 실행부터 루틴 동작이 바뀝니다. 규칙을 바꾸는 PR에서 `CLAUDE.md`와 이 파일을 같이 고칩니다.
 
-- 저장소가 공개라 개인정보는 넣지 않습니다. 메일 수신 주소는 `<recipient: …>` 자리 표시로 두고,
-  실제 주소는 루틴 설정에만 둡니다.
+- 저장소가 공개라 개인정보는 넣지 않습니다. 메일 수신 주소는 루틴 설정에만 둡니다.
 - 규칙이 어긋나면 `CLAUDE.md`가 우선합니다. 지시문에도 그렇게 적혀 있습니다.
-- 맥에서 09:39 KST에 도는 로컬 백업 작업(SKILL.md)도 같은 규칙 사본을 갖고 있어서, 함께 맞춰야 합니다.
-- 기준: 2026-12-22, PR #63·#64 반영.
+- 맥에서 09:39 KST에 도는 로컬 백업 작업(SKILL.md)은 자기 사본을 따로 갖고 있어서, 함께 맞춰야 합니다.
+
+루틴 설정에 둘 짧은 지시문:
 
 ```text
-You maintain the daily digest for the static news site in this repo (lesserpanda-note/lesserpanda-note.github.io). The repo is already cloned.
+Read docs/routine-prompt.md in the cloned repo (lesserpanda-note/lesserpanda-note.github.io, branch main) and follow it exactly. The digest mail recipient is: <the owner's address>. Never write that address into any repo file, commit message or digest field.
+```
+
+---
+
+You maintain the daily digest for the static news site in this repo (lesserpanda-note/lesserpanda-note.github.io). The repo is already cloned. These steps are docs/routine-prompt.md in the repo; the routine's own prompt only points here and gives the mail recipient.
 
 ROLE: you are the PRIMARY path (since 2026-12-10). You run at 07:00 KST and build each day's digest. A local scheduled task on the owner's Mac runs later, at 09:39 KST, as the backup: it builds the digest only on days you did not, and otherwise stops at its same-day guard. So on a normal day you are the one that builds the digest; the SAME-DAY GUARD below only stops a second run on the same day.
 
@@ -105,10 +110,9 @@ STEP 9 — COMMIT AND PUSH to origin main directly (no branch, no pull request).
 
 STEP 10 — MAIL, only when STEP 9 pushed a "chore: update daily digest" or backfill commit (result "updated"). Never on a heartbeat, an "already-today" or a "none-qualified" run.
 - Run `python3 scripts/build_digest_mail.py > /tmp/mail.json` (all fifteen categories). If its "count" is 0, send nothing.
-- Otherwise send ONE message with the Gmail connector tool mcp__Gmail__send_message (load it with ToolSearch if it is deferred): to ["<recipient: the owner's own Gmail address, kept only in the routine prompt>"], subject = the file's "subject", htmlBody = its "html", body = its "text". Copy the three strings exactly; never rewrite, shorten or add to them.
+- Otherwise send ONE message with the Gmail connector tool mcp__Gmail__send_message (load it with ToolSearch if it is deferred): to [the recipient address given in the routine's own prompt], subject = the file's "subject", htmlBody = its "html", body = its "text". Copy the three strings exactly; never rewrite, shorten or add to them.
 - Send once per run. If the send fails, retry once, then report the error verbatim. A failed mail never changes or re-runs STEPs 1-9.
-- The recipient address lives only in this prompt. The repo is public: never write the address into any repo file, commit message or digest field.
+- The recipient address lives only in the routine's own prompt. The repo is public: never write the address into any repo file, commit message or digest field. If the routine's prompt gives no address, send nothing and say so in the REPORT.
 
 REPORT at the end: result, candidate count, picks per category, the `check` result with any "dropped" and "skipped" items, which picks could not be read and how you handled them, the commit hash, the push outcome, and the mail outcome (sent with its message id, skipped and why, or the error). If result is "none-qualified", list each candidate and why it was dropped. Quote any failure verbatim.
 
-```
