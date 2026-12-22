@@ -30,7 +30,7 @@ WEEKDAYS = "월화수목금토일"
 CATEGORY_COLORS = {
     "Java": "#e76f00", "Kotlin": "#6a2ee8", "Spring": "#6db33f", "Node": "#3d7a2f",
     "Go": "#0098bd", "Rust": "#c0392b", "TypeScript": "#1d4ed8", "AI": "#7c3aed",
-    "Agents": "#0d9488", "Architecture": "#64748b", "Python": "#3776ab", "DataScience": "#06b6d4",
+    "Agents": "#0d9488", "Architecture": "#64748b", "Infra": "#a16207", "AIPlatform": "#7c2d12", "Python": "#3776ab", "DataScience": "#06b6d4",
     "Korea": "#d946ef",
 }
 CATEGORIES = list(CATEGORY_COLORS)

@@ -80,7 +80,12 @@ LIBRARY_RELEASE_FEEDS = frozenset({
 # collected one to five times a day, so a busy release day pushes posts out unread
 # (2026-12-17: Spring Boot 4.2.1, which fixed CVE-2026-59463..59466, never reached news.json).
 SPRING_TAG_FEEDS = frozenset({"Spring Boot", "Spring Framework"})
-PATCH_BUMP_FEEDS = LIBRARY_RELEASE_FEEDS | SPRING_TAG_FEEDS
+# Release-tag feeds of the infrastructure the services run on (category Infra) and of the
+# LLM platform tooling the readers operate (Langfuse, agentgateway; category AIPlatform). Their tags
+# carry no notes worth a highlight, so a patch tag is dropped unless it fixes a CVE.
+INFRA_TAG_FEEDS = frozenset({"MySQL", "MongoDB", "Redis", "ClickHouse", "Kafka", "Kubernetes"})
+TOOL_TAG_FEEDS = frozenset({"Langfuse", "agentgateway"})
+PATCH_BUMP_FEEDS = LIBRARY_RELEASE_FEEDS | SPRING_TAG_FEEDS | INFRA_TAG_FEEDS | TOOL_TAG_FEEDS
 # The project's own feeds of the languages, runtimes and frameworks the readers build on.
 # There a release that opens a feature line (Spring Boot 4.3.0, Go 1.28, TypeScript 7.1,
 # Python 3.15.0, Hibernate 8.0), a JDK GA, an LTS and an end of life change what they run,
@@ -93,7 +98,12 @@ FEATURE_RELEASE_FEEDS: dict[str, re.Pattern[str] | None] = {
     "Hibernate": None, "Inside Java": None, "Kotlin": None, "Go Blog": None, "Go Releases": None,
     "Rust Blog": None, "Rust Releases": None, "TypeScript Blog": None,
     "TypeScript Releases": re.compile(r"^TypeScript\b"), "Python Insider": None, "Node.js Blog": None,
+    "PostgreSQL": None, "MySQL": None, "MongoDB": None, "Redis": None, "ClickHouse": None, "Kafka": None,
+    "Kubernetes": re.compile(r"^Kubernetes\b"), "endoflife.date": None,
 }
+# Feeds whose x.y.0 is not a feature GA: Node's routine minors, and three databases that
+# spell their releases their own way (_db_release).
+NOT_DOTTED_GA = frozenset({"Node.js Blog", "PostgreSQL", "MongoDB", "ClickHouse"})
 # The security tripwire feeds; data/security.json collects the same advisories for the panel.
 SECURITY_FEEDS = frozenset({"Spring Security", "Node.js Security"})
 # Severities that leave a Spring Security advisory to the security panel alone.
@@ -158,6 +168,14 @@ _NODE_RELEASE_RE = re.compile(r"^Node\.js v?\d+\.\d+\.\d+")
 LINE_RELEASE_TITLES = {
     "Node.js Blog": _NODE_RELEASE_RE,
     "Go Releases": re.compile(r"^\[release-branch\.go\d+\.\d+\] go\d+\.\d+"),
+    "Spring Boot": re.compile(r"^v\d+\.\d+\.\d+$"),
+    "Spring Framework": re.compile(r"^v\d+\.\d+\.\d+$"),
+    "MySQL": re.compile(r"^mysql-\d+\.\d+\.\d+$"),
+    "MongoDB": re.compile(r"^r\d+\.\d+\.\d+$"),
+    "Redis": re.compile(r"^\d+\.\d+\.\d+$"),
+    "ClickHouse": re.compile(r"^v\d+\.\d+\.\d+\.\d+-(?:stable|lts)$"),
+    "Kafka": re.compile(r"^\d+\.\d+\.\d+$"),
+    "Kubernetes": re.compile(r"^Kubernetes v\d+\.\d+\.\d+$"),
 }
 # Go spells its prereleases into the tag, "[release-branch.go1.28] go1.28rc1", where the
 # version token below cannot see them (its lookbehind rejects the "go" prefix).
@@ -179,6 +197,16 @@ _LIFECYCLE_RE = re.compile(
 _NODE_LINE_MARK_RE = re.compile(r"\((?:LTS|Current|Alpha)\)")
 _ROUNDUP_WORD_RE = re.compile(r"\broundup\b", re.I)
 _NODE_LINE_RE = re.compile(r"^Node\.js v?(\d+)\.\d+\.\d+ \((LTS|Current)\)")
+# Databases that spell a release their own way. MongoDB tags "r8.2.3" (the version token
+# rejects the "r"); ClickHouse tags "v25.12.1.649-stable", whose month's first build (.1)
+# is its feature GA and whose testing and prestable channels are prereleases; PostgreSQL
+# announces a major as "PostgreSQL 19 Released!" with no dot, and its minor updates
+# ("PostgreSQL 18.2, 17.8 … Released!") are its patch releases.
+_MONGODB_TAG_RE = re.compile(r"^r(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)(?P<pre>-\S+)?$")
+_CLICKHOUSE_TAG_RE = re.compile(r"^v(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)\.\d+-(?P<channel>\w+)$")
+_PG_GA_RE = re.compile(r"^PostgreSQL \d+ (?:is )?Released", re.I)
+_PG_PRERELEASE_RE = re.compile(r"^PostgreSQL \d+ (?:Beta|RC)\s*\d", re.I)
+_PG_UPDATE_RE = re.compile(r"^PostgreSQL \d+\.\d+\b.*Released", re.I)
 
 # A version token: 5.0.0, v2.75.0, 2026.0.0, 1.0. The optional suffix marks a
 # prerelease in the spellings the feeds use: -alpha.0, -RC2, .CR1, .Beta4, " alpha 2",
@@ -226,17 +254,47 @@ def _is_release(item: dict) -> bool:
     return item.get("source") in PATCH_BUMP_FEEDS or _release_shaped(item.get("title", ""))
 
 
+def _db_release(item: dict) -> str | None:
+    """For the databases that spell a release their own way: "ga", "patch", "pre", "cluster"
+    (a MySQL Cluster tag, the same release for another product), or None (not a release)."""
+    source, title = item.get("source"), item.get("title", "")
+    if source == "MongoDB":
+        m = _MONGODB_TAG_RE.match(title)
+        if not m:
+            return None
+        return "pre" if m["pre"] else "ga" if int(m["patch"]) == 0 else "patch"
+    if source == "ClickHouse":
+        m = _CLICKHOUSE_TAG_RE.match(title)
+        if not m:
+            return None
+        if m["channel"].lower() not in ("stable", "lts"):
+            return "pre"
+        return "ga" if int(m["patch"]) == 1 else "patch"
+    if source == "PostgreSQL":
+        if _PG_PRERELEASE_RE.match(title):
+            return "pre"
+        if _PG_GA_RE.match(title):
+            return "ga"
+        return "patch" if _PG_UPDATE_RE.match(title) else None
+    if source == "MySQL" and title.startswith("mysql-cluster"):
+        return "cluster"
+    return None
+
+
 def _fixes_cve(item: dict) -> bool:
     """A final release that fixes a CVE: its title or summary names one, or the feed entry
     or a Spring advisory of the same day gave it `cves`. Any severity: the release is the
     version to upgrade to, even when each advisory alone stays in the security panel."""
     title = item.get("title", "")
-    if not _is_release(item):
+    db = _db_release(item)
+    if db in ("pre", "cluster"):
+        return False
+    if db is None and not _is_release(item):
         return False
     versions = _versions(title)
-    if versions and all(v["pre"] for v in versions):
+    if db is None and versions and all(v["pre"] for v in versions):
         return False
-    return bool(item.get("cves")) or bool(_FIX_WORDS_RE.search(f"{title} {item.get('summary', '')}"))
+    return bool(item.get("cves") or item.get("advisories")) or bool(_FIX_WORDS_RE.search(f"{title} {item.get('summary', '')}"))
 
 
 def _new_line(item: dict) -> bool:
@@ -258,9 +316,9 @@ def _new_line(item: dict) -> bool:
     starts = FEATURE_RELEASE_FEEDS[source]
     if starts is not None and not starts.match(title):
         return False
-    if item.get("lts_transition"):
+    if item.get("lts_transition") or _db_release(item) == "ga":
         return True
-    if source != "Node.js Blog" and _is_release(item):
+    if source not in NOT_DOTTED_GA and _is_release(item):
         versions = _versions(title)
         if versions and not versions[0]["pre"] and int(versions[0]["patch"] or 0) == 0:
             return True
@@ -316,6 +374,16 @@ def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = 
         return f"severity_{severity.lower()}"
     if item.get("source") == "Go Releases" and _GO_PRERELEASE_RE.match(title):
         return "prerelease"
+    db = _db_release(item)
+    if db == "pre":
+        return "prerelease"
+    if db == "cluster":
+        return "mysql_cluster"
+    if db == "patch" and item.get("source") in PATCH_BUMP_FEEDS:
+        if not (_SECURITY_WORDS_RE.search(f"{title} {item.get('summary', '')}") or item.get("cves") or item.get("advisories")):
+            return "patch_bump"
+    if db is not None:
+        return None
     if not _is_release(item):
         return None
     versions = _versions(title)
@@ -330,7 +398,7 @@ def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = 
         if not (_node_security_release(item, node_security_advisories) or item.get("cves")):
             return "node_point"
     if item.get("source") in PATCH_BUMP_FEEDS and not first["pre"] and patch >= 1:
-        if not (_SECURITY_WORDS_RE.search(f"{title} {item.get('summary', '')}") or item.get("cves")):
+        if not (_SECURITY_WORDS_RE.search(f"{title} {item.get('summary', '')}") or item.get("cves") or item.get("advisories")):
             return "patch_bump"
     return None
 
@@ -573,6 +641,19 @@ def spring_fixes(item: dict, advisories: Iterable[dict]) -> list[str]:
     return sorted(ids)
 
 
+def oracle_cpu_fixes(item: dict, security_items: Iterable[dict]) -> list[str]:
+    """Links of the Oracle Critical Patch Update advisories a MySQL tag ships: MySQL's
+    security fixes go out with Oracle's quarterly CPU, on its day, and the tag names none."""
+    if item.get("source") != "MySQL" or not item.get("published") or _db_release(item) == "cluster":
+        return []
+    released = _parse_time(item["published"])
+    return sorted(
+        a["link"] for a in security_items
+        if a.get("source") == "Oracle" and a.get("published") and "patch update" in a.get("title", "").lower()
+        and abs(_parse_time(a["published"]) - released) <= SPRING_ADVISORY_WINDOW
+    )
+
+
 def lts_transitions(items: Iterable[dict]) -> set[str]:
     """Links of Node releases that open a line's LTS: the line's first "(LTS)" release in
     news.json after a "(Current)" one."""
@@ -632,6 +713,9 @@ def cmd_candidates(args: argparse.Namespace) -> int:
             entry["cves"] = cves
         if it["link"] in lts:
             entry["lts_transition"] = True
+        cpu = oracle_cpu_fixes(it, security["items"])
+        if cpu:
+            entry["advisories"] = cpu
         severity = _advisory_severity({**it, "severity": severities.get(it["link"])})
         if severity:
             entry["severity"] = severity

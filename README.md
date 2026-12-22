@@ -1,6 +1,6 @@
 # lesserpanda-note
 
-백엔드·AI 에이전트 개발자를 위한 기술 뉴스 정적 사이트. Java·Spring·Node·AI 등 13개 카테고리의
+백엔드·AI 에이전트 개발자를 위한 기술 뉴스 정적 사이트. Java·Spring·Node·AI 등 15개 카테고리의
 RSS를 하루 여러 번 모으고, 매일 아침 그날 꼭 볼 소식만 골라 한국어 다이제스트로 정리한다.
 
 👉 **https://lesserpanda-note.github.io/**
@@ -55,7 +55,7 @@ security-announce@python.org(Python), rust-lang/rust·cargo 의 GitHub 보안 �
 
 - **Java** (JVM): Inside Java, InfoQ Java, Foojay, Hibernate
 - **Kotlin**: Kotlin (JetBrains 블로그)
-- **Spring**: Spring Blog (Spring Boot 릴리스 포함), Spring Security (CVE 권고)
+- **Spring**: Spring Blog (Spring Boot 릴리스 포함), Spring Boot · Spring Framework (GitHub 릴리스 태그), Spring Security (CVE 권고)
 - **Node**: Node.js Blog (릴리스), Node.js Security (보안 릴리스)
 - **Go**: Go Blog, Go Releases (golang/go 릴리스 태그)
 - **Rust**: Rust Blog, Rust Releases (rust-lang/rust 릴리스 태그)
@@ -63,9 +63,13 @@ security-announce@python.org(Python), rust-lang/rust·cargo 의 GitHub 보안 �
 - **AI** (모델·LLM 트렌드 포함): OpenAI, DeepMind, Google AI, Hugging Face, MIT Tech Review, InfoQ AI/ML, Anthropic, Ollama, Ahead of AI, Import AI, Hacker News (Grok / Llama / Anthropic), Transformers (라이브러리 릴리스)
 - **Agents**: Anthropic Engineering, Claude Blog, claude.dev, MCP Blog, Simon Willison, Latent Space, Hacker News (Claude Code / 에이전트 / 컨텍스트 엔지니어링 / MCP), 프레임워크 릴리스 (MCP servers · Pydantic AI · LlamaIndex · CrewAI)
 - **Architecture**: InfoQ Architecture, Martin Fowler, Cloudflare, GitHub Security, GitHub Engineering, Netflix TechBlog, Meta Engineering, 토스·카카오·NAVER D2·당근 기술블로그
+- **Infra** (서비스가 올라가는 DB·브로커·오케스트레이터): PostgreSQL (뉴스), MySQL · MongoDB · Kafka (GitHub 태그), Redis · ClickHouse · Kubernetes (GitHub 릴리스), Kubernetes 공식 CVE 피드
+- **AIPlatform** (운영하는 LLM 플랫폼 도구): Langfuse · agentgateway (GitHub 릴리스)
 - **Python**: Python Insider, Astral (uv·ruff), PyPI Blog·Socket (공급망·보안)
 - **DataScience**: KDnuggets, Towards Data Science, Statistical Modeling, NumPy·pandas (라이브러리 릴리스) — 실무 예측모델(scikit-learn·XGBoost·표 데이터·특성공학·통계기법). LLM·agent·RAG 글은 제목 기준으로 AI·Agents 에 자동 재분류(`reclassify`)한다.
 - **Korea** (국내 IT 업계): Byline Network — 국내 기업·기관의 기술 결정, 장애·보안 사고, 규제. `[리뷰]` 글은 선별에서 자동 제외한다.
+
+언어·프레임워크·Infra 제품의 지원 종료(EOL)는 endoflife.date API에서 30일 안에 끝나는 릴리스 라인을 항목으로 만든다(`EOL_PRODUCTS`).
 
 피드를 추가/제거하려면 `FEEDS` 리스트에 `(url, 출처명, 카테고리)` 항목을 넣으면 된다. 카테고리는 페이지 필터·그룹을 결정한다. DataScience 로 들어온 항목 중 제목이 LLM/agent/RAG 류이면 `reclassify` 가 AI·Agents 로 옮긴다(피드 단위 분류의 한계를 글 단위로 보정; 키워드 휴리스틱).
 

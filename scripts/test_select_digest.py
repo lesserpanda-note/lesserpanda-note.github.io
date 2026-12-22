@@ -83,6 +83,31 @@ EXCLUDE_CASES = [
     ("Spring Framework", "v7.0.3", "", "patch_bump"),  # shape
     ("Spring Boot", "v4.3.0", "", None),  # shape
     ("Spring Framework", "v7.1.0-M1", "", "prerelease"),  # shape
+    # #63 the infrastructure and LLM-tool tag feeds, each in its own spelling (all shape:
+    # the feeds were added on 2026-12-22 and have no item in news.json yet)
+    ("MySQL", "mysql-8.4.8", "", "patch_bump"),
+    ("MySQL", "mysql-9.6.0", "", None),
+    ("MySQL", "mysql-cluster-9.6.0", "", "mysql_cluster"),
+    ("MongoDB", "r8.2.4", "", "patch_bump"),
+    ("MongoDB", "r8.3.0", "", None),
+    ("MongoDB", "r8.3.0-rc1", "", "prerelease"),
+    ("Redis", "8.4.1", "Update urgency: SECURITY. Security fixes: CVE-2026-1 Lua use-after-free", None),
+    ("Redis", "8.4.1", "Update urgency: MODERATE. Bug fixes", "patch_bump"),
+    ("ClickHouse", "v25.12.1.649-stable", "", None),
+    ("ClickHouse", "v25.12.2.31-stable", "", "patch_bump"),
+    ("ClickHouse", "v25.8.14.4-lts", "", "patch_bump"),
+    ("ClickHouse", "v26.1.1.120-prestable", "", "prerelease"),
+    ("Kafka", "4.2.0", "", None),
+    ("Kafka", "4.1.2", "", "patch_bump"),
+    ("Kafka", "4.2.0-rc1", "", "prerelease"),
+    ("Kubernetes", "Kubernetes v1.36.0", "", None),
+    ("Kubernetes", "Kubernetes v1.35.3", "", "patch_bump"),
+    ("Kubernetes", "Kubernetes v1.36.0-alpha.2", "", "prerelease"),
+    ("PostgreSQL", "PostgreSQL 19 Beta 1 Released!", "", "prerelease"),
+    ("PostgreSQL", "PostgreSQL 18.2, 17.8, 16.12, 15.16, and 14.21 Released!", "", None),
+    ("PostgreSQL", "pgBackRest 2.58.0 Released", "", None),
+    ("Langfuse", "v3.131.1", "", "patch_bump"),
+    ("agentgateway", "v0.10.2", "Security: fixes GHSA-xxxx-yyyy-zzzz", None),
     # AC6 Node alpha and point releases out; new lines, minor/LTS releases and security in
     ("Node.js Blog", "Node.js 27.0.0-alpha.0.1.1 (Alpha)", "", "prerelease"),  # 11-17
     ("Node.js Blog", "Node.js 27.0.0-alpha.0.0.0 (Alpha)", "", "prerelease"),
@@ -127,6 +152,9 @@ SOURCE_CATEGORY = {
     "Towards Data Science": "DataScience", "Kotlin": "Kotlin", "InfoQ Java": "Java", "Python Insider": "Python",
     "Simon Willison": "Agents", "Go Blog": "Go", "Go Releases": "Go", "TypeScript Blog": "TypeScript",
     "TypeScript Releases": "TypeScript", "Inside Java": "Java", "Google AI": "AI", "Pydantic AI": "Agents",
+    "PostgreSQL": "Infra", "MySQL": "Infra", "MongoDB": "Infra", "Redis": "Infra", "ClickHouse": "Infra",
+    "Kafka": "Infra", "Kubernetes": "Infra", "Kubernetes CVE": "Infra", "Langfuse": "AIPlatform",
+    "agentgateway": "AIPlatform", "endoflife.date": "Spring",
 }
 
 # (source, title) -> expected tier
@@ -172,9 +200,26 @@ TIER_CASES = [
     ("TypeScript Releases", "vscode-typescript/v1.1.0", 2),  # 12-17: the VS Code extension's tag
     ("Hibernate", "Hibernate ORM 7.3.0.Final released", 1),  # shape
     ("Node.js Blog", "Node.js 26.15.1 (LTS)", 2),
+    # #63 the infrastructure feeds: GA and line changes in each feed's own spelling
+    ("PostgreSQL", "PostgreSQL 19 Released!", 1),  # shape
+    ("PostgreSQL", "PostgreSQL 18.2, 17.8, 16.12, 15.16, and 14.21 Released!", 2),  # shape, no CVE in summary
+    ("PostgreSQL", "PostgreSQL 14 reaches end of life", 1),  # shape
+    ("PostgreSQL", "pgBackRest 2.58.0 Released", 2),  # shape: an ecosystem release is not PostgreSQL's GA
+    ("MySQL", "mysql-9.6.0", 1),  # shape
+    ("MongoDB", "r8.3.0", 1),  # shape
+    ("Redis", "8.4.0", 1),  # shape
+    ("ClickHouse", "v25.12.1.649-stable", 1),  # shape: the month's first build
+    ("Kafka", "4.2.0", 1),  # shape
+    ("Kubernetes", "Kubernetes v1.36.0", 1),  # shape
+    ("Kubernetes CVE", "CVE-2026-1974: ingress-nginx admission controller RCE", 0),  # shape
+    ("Langfuse", "v3.131.0", 2),  # shape: a tool's minor is not a line change
+    ("Langfuse", "v4.0.0", 1),  # shape
+    ("endoflife.date", "Spring Boot 3.5 reaches end of life on 2026-06-30", 1),  # fetch_news.eol_items
     # a release that names a CVE in title or summary is a security release
     ("Spring Blog", "Spring AMQP 4.2.1, 4.1.4 and 4.0.8 Available", 0),  # 12-18, summary below
     ("Pydantic AI", "v1.107.11 (2026-11-24)", 0),  # summary below
+    ("Redis", "8.2.4", 0),  # shape, summary below
+    ("PostgreSQL", "PostgreSQL 18.3, 17.9 Released!", 0),  # shape, summary below
     ("Towards Data Science", "DuckDB 2.0 vs Polars 2.0 in Five Real-World Tests and One 14x Gap", 2),
     ("Kotlin", "Kotlin Benchmark 2.0: How AI Coding Agents Handle Harder Tasks and Closed-Source Code", 2),
     ("InfoQ Java", "Java News Roundup: Java4Shell, Oracle CSPUs, OpenJDK, Azul Payara, BellSoft, Helidon, LangChain4j", 2),
@@ -200,6 +245,8 @@ TIER_SUMMARIES = {
     "Spring AMQP 4.2.1, 4.1.4 and 4.0.8 Available": "On behalf of the team and everyone who contributed, I am pleased to "
     "announce that Spring AMQP 4.2.1 , 4.1.4 and 4.0.8 with bug & CVE fixes and dependency upgrades are available",
     "v1.107.11 (2026-11-24)": "What's Changed 🛡️ Security GHSA-7xcv-6766-v6v5 (medium, CVE-2026-136643)",
+    "8.2.4": "Update urgency: SECURITY. Security fixes: (CVE-2026-1) Lua scripts can trigger a use-after-free",
+    "PostgreSQL 18.3, 17.9 Released!": "This release fixes 2 security vulnerabilities (CVE-2026-2, CVE-2026-3)",
 }
 
 # (label, item, expected exclude_reason, expected tier): the `cves` fetch_news.py reads from
@@ -312,6 +359,10 @@ def _fix_and_line_cases() -> list[tuple[str, object, object]]:
         return {**item(source, title, "Spring"), "published": published}
     def node(title: str, published: str) -> dict:
         return {**item("Node.js Blog", title, "Node", link=f"https://nodejs.org/{title}"), "published": published}
+    oracle = [{"source": "Oracle", "title": "Oracle Critical Patch Update Advisory - January 2027",
+               "link": "https://www.oracle.com/security-alerts/cpujan2027.html", "published": "2027-01-20T20:00:00+00:00"},
+              {"source": "Oracle", "title": "Oracle Security Alert Advisory - CVE-2027-1",
+               "link": "https://www.oracle.com/security-alerts/alert-cve-2027-1.html", "published": "2027-01-20T20:00:00+00:00"}]
     nodes = [node("Node.js 26.9.0 (Current)", "2026-10-01T00:00:00+00:00"),
              node("Node.js 26.10.0 (LTS)", "2026-10-28T00:00:00+00:00"),
              node("Node.js 26.11.0 (LTS)", "2026-11-10T00:00:00+00:00"),
@@ -327,6 +378,14 @@ def _fix_and_line_cases() -> list[tuple[str, object, object]]:
          _select.spring_fixes(release("Spring Blog", "Spring Batch 6.1.1 and 6.0.7 available now!"), advisories), []),
         ("spring_fixes: an article fixes nothing",
          _select.spring_fixes(release("Spring Blog", "The X-Forwarded-* vs Forwarded Header Conundrum"), advisories), []),
+        ("oracle_cpu_fixes: a MySQL patch tag on a CPU day ships it",
+         _select.oracle_cpu_fixes({**item("MySQL", "mysql-8.4.8", "Infra"), "published": "2027-01-19T21:00:00+00:00"}, oracle),
+         ["https://www.oracle.com/security-alerts/cpujan2027.html"]),
+        ("oracle_cpu_fixes: a week later it ships nothing",
+         _select.oracle_cpu_fixes({**item("MySQL", "mysql-8.4.8", "Infra"), "published": "2027-01-26T21:00:00+00:00"}, oracle), []),
+        ("a MySQL patch tag with its CPU stays, tier 0",
+         (exclude_reason({**item("MySQL", "mysql-8.4.8", "Infra"), "advisories": ["x"]}),
+          tier({**item("MySQL", "mysql-8.4.8", "Infra"), "advisories": ["x"]})), (None, 0)),
         ("lts_transitions: only the first LTS release after Current",
          _select.lts_transitions(nodes), {nodes[1]["link"]}),
     ]
