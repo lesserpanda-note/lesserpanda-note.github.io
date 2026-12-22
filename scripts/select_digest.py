@@ -5,11 +5,13 @@ The digest routines (local SKILL.md and the cloud prompt) leave these to this sc
 and keep the rest for the model:
 
 - exclude_reason(): candidates that never qualify — quizzes, link-roundup newsletters,
-  Byline Network product reviews, patch bumps from library release feeds, prereleases,
-  Node point releases (unless they are a Node security release) and Spring Security
-  advisories rated MEDIUM or LOW.
-- tier(): the priority band inside a category — 0 security advisory, 1 new major
-  release, 2 everything else. Which item to take inside a band is the model's call.
+  Byline Network product reviews, patch bumps from library and Spring release-tag feeds
+  (unless they fix a CVE), prereleases, Node point releases (unless they are a Node
+  security release) and Spring Security advisories rated MEDIUM or LOW.
+- tier(): the priority band inside a category — 0 security advisory or a release that
+  fixes a CVE, 1 a change of release line (a major release; on the stack categories also
+  a feature GA, an LTS and an end of life), 2 everything else. Which item to take inside a
+  band is the model's call.
 - same_release(): one release shipped on several lines at once — Node 26/24/22 LTS,
   Go 1.27.x and 1.26.x — which the digest carries as one highlight, not one per line.
 - check(): the caps (10 in total, 3 per category), no excluded item, at most one
@@ -18,12 +20,18 @@ and keep the rest for the model:
 - headline_violations(): every highlight carries a `headline` of at most HEADLINE_MAX
   characters, the line the digest mail shows. Days before HEADLINE_SINCE are exempt.
 
-Every decision reads only news.json fields (title, source, category, summary, published),
-because the cloud routine cannot open article bodies. Two inputs come from
-data/security.json. One is the dates of Node's "Security Releases" advisories: the Node.js
-Blog feed has no summary, so its point releases can only be told apart from a security
-release by an advisory within NODE_ADVISORY_WINDOW of them. The other is the severity of
-Spring's advisories, which Spring revises after news.json has stored the title.
+Every decision reads only news.json fields (title, source, category, summary, published,
+and `cves`, the CVE ids fetch_news.py found anywhere in the feed entry, since the stored
+summary is cut at 220 characters), because the cloud routine cannot open article bodies.
+Three inputs come from data/security.json. One is the dates of Node's "Security Releases"
+advisories: the Node.js Blog feed has no summary, so its point releases can only be told
+apart from a security release by an advisory within NODE_ADVISORY_WINDOW of them. Another
+is the severity of Spring's advisories, which Spring revises after news.json has stored
+the title. The third is the Spring advisories themselves: a Spring release published
+within SPRING_ADVISORY_WINDOW of an advisory that names its project ships that fix, and
+`candidates` adds the advisory's id to the release's `cves`. One Node input comes from
+news.json itself: the first `(LTS)` release of a line news.json has seen as `(Current)`
+is its LTS transition (`lts_transition`).
 
 CLI, run from the repo root before and after the model's selection:
 
@@ -66,6 +74,26 @@ KST = timezone(timedelta(hours=9))
 LIBRARY_RELEASE_FEEDS = frozenset({
     "Transformers", "MCP servers", "Pydantic AI", "LlamaIndex", "CrewAI", "NumPy", "pandas",
 })
+# GitHub release-tag feeds of Spring projects ("v4.2.1"). Their patch tags are noise unless
+# they fix a CVE, like the library feeds'; unlike those, their x.y.0 is a feature GA. They
+# are there because the Spring Blog feed lists only its last four posts and the feed is
+# collected one to five times a day, so a busy release day pushes posts out unread
+# (2026-12-17: Spring Boot 4.2.1, which fixed CVE-2026-59463..59466, never reached news.json).
+SPRING_TAG_FEEDS = frozenset({"Spring Boot", "Spring Framework"})
+PATCH_BUMP_FEEDS = LIBRARY_RELEASE_FEEDS | SPRING_TAG_FEEDS
+# The project's own feeds of the languages, runtimes and frameworks the readers build on.
+# There a release that opens a feature line (Spring Boot 4.3.0, Go 1.28, TypeScript 7.1,
+# Python 3.15.0, Hibernate 8.0), a JDK GA, an LTS and an end of life change what they run,
+# so they are tier 1 with the majors; elsewhere only x.0 is. Only the vendor's own feeds:
+# a blog's "more-log4j2-2.2.0 has been released" (Foojay, 12-18) is not a stack release.
+# The pattern, where there is one, is what a title must start with: the TypeScript tags
+# also carry the VS Code extension's ("vscode-typescript/v1.1.0").
+FEATURE_RELEASE_FEEDS: dict[str, re.Pattern[str] | None] = {
+    "Spring Blog": re.compile(r"^Spring\b"), "Spring Boot": None, "Spring Framework": None,
+    "Hibernate": None, "Inside Java": None, "Kotlin": None, "Go Blog": None, "Go Releases": None,
+    "Rust Blog": None, "Rust Releases": None, "TypeScript Blog": None,
+    "TypeScript Releases": re.compile(r"^TypeScript\b"), "Python Insider": None, "Node.js Blog": None,
+}
 # The security tripwire feeds; data/security.json collects the same advisories for the panel.
 SECURITY_FEEDS = frozenset({"Spring Security", "Node.js Security"})
 # Severities that leave a Spring Security advisory to the security panel alone.
@@ -75,6 +103,10 @@ PANEL_ONLY_SEVERITIES = frozenset({"MEDIUM", "LOW"})
 # release. The advisory's feed time is often midnight UTC of the release day, the release
 # itself that afternoon (2026-11-11: 00:00Z advisory, 16:45Z releases).
 NODE_ADVISORY_WINDOW = timedelta(days=1)
+# A Spring release this close to a Spring advisory that names its project fixes it: Spring
+# publishes the advisories and the releases that fix them on the same day (2026-12-17: Boot
+# 4.2.1 and CVE-2026-59463..59466; 12-18: Spring AI 2.1.1 a day after its 12-17 advisories).
+SPRING_ADVISORY_WINDOW = timedelta(days=1)
 
 # Feeds that ship one release on several lines at once, and the title of one line's
 # release. The lines go out together (2026-12-09: Node 26.15.0, 24.24.0 and 22.24.0 at
@@ -115,6 +147,10 @@ REVIEW_FEEDS = frozenset({"Byline Network"})
 _REVIEW_RE = re.compile(r"^\[리뷰\]")
 _SECURITY_WORDS_RE = re.compile(r"\b(?:CVE|security|vulnerabilit(?:y|ies))\b", re.I)
 _CVE_RE = re.compile(r"\bCVE-\d{4}-\d+", re.I)
+# What makes a release a security release: a CVE named or counted ("with bug & CVE fixes",
+# Spring AMQP 4.2.1) or a GitHub advisory id. "security" alone is not enough here: "Python
+# security relock: lock files only" (LlamaIndex) fixes nothing.
+_FIX_WORDS_RE = re.compile(r"\bCVEs?\b|\bGHSA-", re.I)
 # Spring's title convention, "cve-2026-59330 - HIGH - ...", as fetch_news.py reads it.
 _SPRING_SEVERITY_RE = re.compile(r"\s-\s(CRITICAL|HIGH|MEDIUM|LOW)\s-\s")
 _SECURITY_RELEASE_RE = re.compile(r"\bsecurity releases?\b", re.I)
@@ -126,6 +162,23 @@ LINE_RELEASE_TITLES = {
 # Go spells its prereleases into the tag, "[release-branch.go1.28] go1.28rc1", where the
 # version token below cannot see them (its lookbehind rejects the "go" prefix).
 _GO_PRERELEASE_RE = re.compile(r"^\[release-branch\.go\d+\.\d+\] go\d+\.\d+(?:rc|beta)\d+\b")
+# ... and its feature release, "go1.28.0" (or "go1.28" before Go 1.21).
+_GO_GA_RE = re.compile(r"^\[release-branch\.go\d+\.\d+\] go\d+\.\d+(?:\.0)?$")
+# A JDK feature release, which carries no dotted version: "JDK 28 Is Now Generally
+# Available", "Java 29 GA".
+_JAVA_GA_RE = re.compile(
+    r"^(?:Oracle\s+)?(?:Open)?(?:JDK|Java(?:\s+SE)?)\s+\d+\b.*\b(?:general(?:ly)?\s+availab\w*|GA|released"
+    r"|is\s+(?:now\s+)?(?:here|out|available))\b", re.I)
+# A release line's lifecycle: LTS and end of life or support. Node marks every release of
+# an LTS line "(LTS)", so that marker is removed before matching (its transition is
+# `lts_transition`); a roundup that mentions an LTS is still a roundup.
+_LIFECYCLE_RE = re.compile(
+    r"\b(?:LTS|long[-\s]term\s+(?:security\s+)?support|end[-\s]of[-\s](?:life|support|updates)|EOL"
+    r"|reach(?:es|ed)?\s+(?:its\s+)?end|support\s+ends?|ends?\s+support|no\s+longer\s+(?:be\s+)?supported)\b",
+    re.I)
+_NODE_LINE_MARK_RE = re.compile(r"\((?:LTS|Current|Alpha)\)")
+_ROUNDUP_WORD_RE = re.compile(r"\broundup\b", re.I)
+_NODE_LINE_RE = re.compile(r"^Node\.js v?(\d+)\.\d+\.\d+ \((LTS|Current)\)")
 
 # A version token: 5.0.0, v2.75.0, 2026.0.0, 1.0. The optional suffix marks a
 # prerelease in the spellings the feeds use: -alpha.0, -RC2, .CR1, .Beta4, " alpha 2",
@@ -138,7 +191,7 @@ _VERSION_RE = re.compile(
 )
 # What may follow the version in a title that only announces a release.
 _RELEASE_WORDS = frozenset(
-    "and ga available now released release is out has been reaches general availability final".split()
+    "and ga available now released release is are out has been reaches general availability final".split()
 )
 _MAX_NAME_WORDS = 4
 # Article forms whose short name passes for a project's: Python's "What's New in Python
@@ -170,7 +223,52 @@ def _release_shaped(title: str) -> bool:
 
 
 def _is_release(item: dict) -> bool:
-    return item.get("source") in LIBRARY_RELEASE_FEEDS or _release_shaped(item.get("title", ""))
+    return item.get("source") in PATCH_BUMP_FEEDS or _release_shaped(item.get("title", ""))
+
+
+def _fixes_cve(item: dict) -> bool:
+    """A final release that fixes a CVE: its title or summary names one, or the feed entry
+    or a Spring advisory of the same day gave it `cves`. Any severity: the release is the
+    version to upgrade to, even when each advisory alone stays in the security panel."""
+    title = item.get("title", "")
+    if not _is_release(item):
+        return False
+    versions = _versions(title)
+    if versions and all(v["pre"] for v in versions):
+        return False
+    return bool(item.get("cves")) or bool(_FIX_WORDS_RE.search(f"{title} {item.get('summary', '')}"))
+
+
+def _new_line(item: dict) -> bool:
+    """Tier 1: a change of release line.
+
+    Everywhere a major release (x.0, x.0.0). From FEATURE_RELEASE_FEEDS also a feature
+    GA (x.y.0, x.y), except from the Node.js Blog, whose x.y.0 is a routine minor; a JDK GA;
+    Go's go1.N.0 tag; a Node line's first LTS release; and an LTS or end-of-life notice.
+    The seven library feeds are not among them: their minors are out.
+    """
+    title = item.get("title", "")
+    if _is_release(item) and any(
+        not v["pre"] and int(v["minor"]) == 0 and int(v["patch"] or 0) == 0 for v in _versions(title)
+    ):
+        return True
+    source = item.get("source")
+    if source not in FEATURE_RELEASE_FEEDS:
+        return False
+    starts = FEATURE_RELEASE_FEEDS[source]
+    if starts is not None and not starts.match(title):
+        return False
+    if item.get("lts_transition"):
+        return True
+    if source != "Node.js Blog" and _is_release(item):
+        versions = _versions(title)
+        if versions and not versions[0]["pre"] and int(versions[0]["patch"] or 0) == 0:
+            return True
+    if source == "Go Releases" and _GO_GA_RE.match(title):
+        return True
+    if _JAVA_GA_RE.match(title):
+        return True
+    return not _ROUNDUP_WORD_RE.search(title) and bool(_LIFECYCLE_RE.search(_NODE_LINE_MARK_RE.sub(" ", title)))
 
 
 def _node_security_release(item: dict, node_security_advisories: Collection[datetime]) -> bool:
@@ -229,10 +327,10 @@ def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = 
     first = versions[0]
     patch = int(first["patch"] or 0)
     if item.get("source") == "Node.js Blog" and _NODE_RELEASE_RE.match(title) and patch >= 1:
-        if not _node_security_release(item, node_security_advisories):
+        if not (_node_security_release(item, node_security_advisories) or item.get("cves")):
             return "node_point"
-    if item.get("source") in LIBRARY_RELEASE_FEEDS and not first["pre"] and patch >= 1:
-        if not _SECURITY_WORDS_RE.search(f"{title} {item.get('summary', '')}"):
+    if item.get("source") in PATCH_BUMP_FEEDS and not first["pre"] and patch >= 1:
+        if not (_SECURITY_WORDS_RE.search(f"{title} {item.get('summary', '')}") or item.get("cves")):
             return "patch_bump"
     return None
 
@@ -250,14 +348,13 @@ def same_release(a: dict, b: dict) -> bool:
 
 
 def tier(item: dict, node_security_advisories: Collection[datetime] = ()) -> int:
-    """Priority band inside a category: 0 security advisory, 1 new major release, 2 the rest."""
+    """Priority band inside a category: 0 security advisory or a release that fixes a CVE,
+    1 a change of release line (_new_line), 2 the rest."""
     title = item.get("title", "")
     if (item.get("source") in SECURITY_FEEDS or _CVE_RE.search(title) or _SECURITY_RELEASE_RE.search(title)
-            or _node_security_release(item, node_security_advisories)):
+            or _node_security_release(item, node_security_advisories) or _fixes_cve(item)):
         return TIER_SECURITY
-    if _is_release(item) and any(
-        not v["pre"] and int(v["minor"]) == 0 and int(v["patch"] or 0) == 0 for v in _versions(title)
-    ):
+    if _new_line(item):
         return TIER_MAJOR
     return TIER_OTHER
 
@@ -445,6 +542,55 @@ def spring_severities(security: dict) -> dict[str, str]:
     }
 
 
+def spring_advisories(security: dict) -> list[dict]:
+    """Spring Security advisories in data/security.json with a date, every severity."""
+    return [a for a in security["items"] if a.get("source") == "Spring Security" and a.get("published")]
+
+
+def _spring_project(item: dict) -> str | None:
+    """The Spring project a release is of: the tag feed's name, or the Spring Blog title's
+    words before its version ("Spring Boot 4.2.1 available now" -> "Spring Boot")."""
+    if item.get("source") in SPRING_TAG_FEEDS:
+        return item["source"]
+    if item.get("source") != "Spring Blog" or not _release_shaped(item.get("title", "")):
+        return None
+    first = _VERSION_RE.search(item["title"])
+    name = item["title"][: first.start()].strip() if first else ""
+    return name if name.lower().startswith("spring ") else None
+
+
+def spring_fixes(item: dict, advisories: Iterable[dict]) -> list[str]:
+    """CVE ids of the Spring advisories a Spring release fixes: those that name its project
+    and are published within SPRING_ADVISORY_WINDOW of it."""
+    project = _spring_project(item)
+    if not project or not item.get("published"):
+        return []
+    released = _parse_time(item["published"])
+    ids: set[str] = set()
+    for a in advisories:
+        if project.lower() in a.get("title", "").lower() and abs(_parse_time(a["published"]) - released) <= SPRING_ADVISORY_WINDOW:
+            ids.update(i.upper() for i in a.get("ids") or _CVE_RE.findall(a.get("title", "")))
+    return sorted(ids)
+
+
+def lts_transitions(items: Iterable[dict]) -> set[str]:
+    """Links of Node releases that open a line's LTS: the line's first "(LTS)" release in
+    news.json after a "(Current)" one."""
+    lines: dict[str, list[tuple[str, str, str]]] = {}
+    for it in items:
+        m = _NODE_LINE_RE.match(it.get("title", "")) if it.get("source") == "Node.js Blog" else None
+        if m and it.get("published"):
+            lines.setdefault(m[1], []).append((it["published"], m[2], it["link"]))
+    out = set()
+    for releases in lines.values():
+        releases.sort(key=lambda r: _parse_time(r[0]))
+        for prev, cur in zip(releases, releases[1:]):
+            if prev[1] == "Current" and cur[1] == "LTS":
+                out.add(cur[2])
+                break
+    return out
+
+
 def window_start(digest: dict) -> datetime:
     """Where the next window starts: the digest's `cutoff`, the newest collected_at in the
     news.json it was chosen from. A digest written before that field (#19) has only `updated`."""
@@ -475,10 +621,17 @@ def cmd_candidates(args: argparse.Namespace) -> int:
     security = _load("security.json")
     advisories = node_security_advisories(security)
     severities = spring_severities(security)
+    spring = spring_advisories(security)
+    lts = lts_transitions(items)
     by_category: dict[str, list[dict]] = {}
     excluded = []
     for it in window:
         entry = {k: it.get(k) for k in CANDIDATE_FIELDS}
+        cves = sorted({*(it.get("cves") or []), *spring_fixes(it, spring)})
+        if cves:
+            entry["cves"] = cves
+        if it["link"] in lts:
+            entry["lts_transition"] = True
         severity = _advisory_severity({**it, "severity": severities.get(it["link"])})
         if severity:
             entry["severity"] = severity

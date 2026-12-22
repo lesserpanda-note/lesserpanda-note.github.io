@@ -45,6 +45,14 @@ FEEDS = [
     # Spring portfolio CVE advisories — sporadic, so it contributes nothing most days and
     # everything on the day one lands. That is the point: it is the security tripwire.
     ("https://spring.io/security.atom", "Spring Security", "Spring"),
+    # The release tags of the two Spring projects every Spring app runs on. The Spring Blog
+    # feed lists only its last four posts and is collected one to five times a day, so a
+    # busy release day pushes posts out before a run reads them: Spring Boot 4.2.1
+    # (2026-12-17, CVE-2026-59463..59466) never reached news.json while the posts after it
+    # did. GitHub keeps the last ten tags. select_digest.py drops their patch tags unless a
+    # same-day Spring advisory names the project, which makes them the security release.
+    ("https://github.com/spring-projects/spring-boot/releases.atom", "Spring Boot", "Spring"),
+    ("https://github.com/spring-projects/spring-framework/releases.atom", "Spring Framework", "Spring"),
     # Node — the other backend runtime. The blog feed carries release announcements
     # (alphas and nightlies included, so the patch-bump rule does the filtering) and
     # the vulnerability feed is the security tripwire, like Spring Security above.
@@ -208,6 +216,7 @@ OUT = ROOT / "data" / "news.json"
 SOURCES_OUT = ROOT / "data" / "sources.json"
 
 _TAG_RE = re.compile(r"<[^>]+>")
+_CVE_ID_RE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
 _WS_RE = re.compile(r"\s+")
 
 # Some DataScience feeds (Towards Data Science, KDnuggets) publish a lot of
@@ -259,6 +268,15 @@ def reclassify(category: str, title: str) -> str:
     if _AI_RE.search(title):
         return "AI"
     return category
+
+
+def entry_cves(entry) -> list[str]:
+    """CVE ids anywhere in a feed entry: title, summary and full content. The stored summary
+    stops at SUMMARY_CHARS, and a release post lists its CVEs further down (Spring Boot
+    4.2.1: after the bug-fix count), so select_digest.py could not tell it fixed any."""
+    parts = [entry.get("title", ""), entry.get("summary", ""), entry.get("description", "")]
+    parts += [c.get("value", "") for c in entry.get("content") or []]
+    return sorted({m.upper() for m in _CVE_ID_RE.findall(html.unescape(" ".join(p or "" for p in parts)))})
 
 
 def clean_text(raw: str, limit: int = SUMMARY_CHARS) -> str:
@@ -325,6 +343,7 @@ def fetch_feed(url: str, source: str, category: str, collected_at: str) -> list[
         if not link or not title:
             continue
         ts = entry_epoch(e)
+        cves = entry_cves(e)
         items.append(
             {
                 "title": title,
@@ -338,6 +357,8 @@ def fetch_feed(url: str, source: str, category: str, collected_at: str) -> list[
                 # the first-seen merge below, so the digest can tell "collected today"
                 # apart from an item's original publish date.
                 "collected_at": collected_at,
+                # Only when the entry names any, so the file does not grow a field per item.
+                **({"cves": cves} if cves else {}),
             }
         )
     print(f"  ✓ {source}: {len(items)} items")
