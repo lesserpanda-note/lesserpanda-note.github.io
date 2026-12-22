@@ -45,6 +45,14 @@ FEEDS = [
     # Spring portfolio CVE advisories — sporadic, so it contributes nothing most days and
     # everything on the day one lands. That is the point: it is the security tripwire.
     ("https://spring.io/security.atom", "Spring Security", "Spring"),
+    # The release tags of the two Spring projects every Spring app runs on. The Spring Blog
+    # feed lists only its last four posts and is collected one to five times a day, so a
+    # busy release day pushes posts out before a run reads them: Spring Boot 4.2.1
+    # (2026-12-17, CVE-2026-59463..59466) never reached news.json while the posts after it
+    # did. GitHub keeps the last ten tags. select_digest.py drops their patch tags unless a
+    # same-day Spring advisory names the project, which makes them the security release.
+    ("https://github.com/spring-projects/spring-boot/releases.atom", "Spring Boot", "Spring"),
+    ("https://github.com/spring-projects/spring-framework/releases.atom", "Spring Framework", "Spring"),
     # Node — the other backend runtime. The blog feed carries release announcements
     # (alphas and nightlies included, so the patch-bump rule does the filtering) and
     # the vulnerability feed is the security tripwire, like Spring Security above.
@@ -185,7 +193,56 @@ FEEDS = [
     # script's User-Agent (2026-12-12). Two candidates stayed out: yozm.wishket.com
     # answers runners 405 and its feed has no dates; it.chosun.com runs 100+ items a day.
     ("https://byline.network/feed/", "Byline Network", "Korea"),
+    # Infra — the databases, broker and orchestrator the services run on. Official release
+    # channels only: PostgreSQL's news feed (major and minor-update announcements with their
+    # CVEs, EOL notices), the GitHub release or tag feeds of the rest, and Kubernetes'
+    # official CVE feed. MySQL's security fixes ship with Oracle's Critical Patch Update,
+    # which the security panel collects; select_digest.py links the two by date.
+    # Added 2026-12-22 without a live check (this environment's network refused the hosts):
+    # look at the first Actions run's log.
+    ("https://www.postgresql.org/news.rss", "PostgreSQL", "Infra"),
+    ("https://github.com/mysql/mysql-server/tags.atom", "MySQL", "Infra"),
+    ("https://github.com/mongodb/mongo/tags.atom", "MongoDB", "Infra"),
+    ("https://github.com/redis/redis/releases.atom", "Redis", "Infra"),
+    ("https://github.com/ClickHouse/ClickHouse/releases.atom", "ClickHouse", "Infra"),
+    ("https://github.com/apache/kafka/tags.atom", "Kafka", "Infra"),
+    ("https://github.com/kubernetes/kubernetes/releases.atom", "Kubernetes", "Infra"),
+    ("https://kubernetes.io/docs/reference/issues-security/official-cve-feed/feed.xml", "Kubernetes CVE", "Infra"),
+    # AIPlatform — the LLM platform tooling the readers operate: Langfuse (LLM
+    # observability) and agentgateway (agent and MCP gateway). Release tags only, so a
+    # patch tag counts only when it fixes a CVE. Neither publishes a support policy, so
+    # neither is in EOL_PRODUCTS.
+    ("https://github.com/langfuse/langfuse/releases.atom", "Langfuse", "AIPlatform"),
+    ("https://github.com/agentgateway/agentgateway/releases.atom", "agentgateway", "AIPlatform"),
 ]
+
+# End of life of the release lines the readers run, from endoflife.date's public API
+# (https://endoflife.date/api/<product>.json, one entry per release cycle with its "eol"
+# date, or true/false when it has none). A cycle whose end of life falls within the next
+# EOL_WINDOW_DAYS becomes one news item, so the digest can say when to migrate by. The
+# window is no longer than RETENTION_DAYS, so an item that ages out is past its window too
+# and does not come back as new. A product the API does not know (404) or a failed fetch
+# is skipped, like a dead feed. Added 2026-12-22 without a live check.
+EOL_PRODUCTS = [
+    ("eclipse-temurin", "Java (Eclipse Temurin)", "Java"),
+    ("spring-boot", "Spring Boot", "Spring"),
+    ("spring-framework", "Spring Framework", "Spring"),
+    ("kotlin", "Kotlin", "Kotlin"),
+    ("go", "Go", "Go"),
+    ("nodejs", "Node.js", "Node"),
+    ("typescript", "TypeScript", "TypeScript"),
+    ("python", "Python", "Python"),
+    ("rust", "Rust", "Rust"),
+    ("mysql", "MySQL", "Infra"),
+    ("postgresql", "PostgreSQL", "Infra"),
+    ("mongodb", "MongoDB", "Infra"),
+    ("redis", "Redis", "Infra"),
+    ("clickhouse", "ClickHouse", "Infra"),
+    ("apache-kafka", "Kafka", "Infra"),
+    ("kubernetes", "Kubernetes", "Infra"),
+]
+EOL_API = "https://endoflife.date/api/{}.json"
+EOL_WINDOW_DAYS = 30
 
 # GitHub Actions runners are UTC, so we can't trust the environment's local time —
 # pin KST as a fixed +09:00 offset and convert explicitly. Every timestamp we mint
@@ -208,6 +265,7 @@ OUT = ROOT / "data" / "news.json"
 SOURCES_OUT = ROOT / "data" / "sources.json"
 
 _TAG_RE = re.compile(r"<[^>]+>")
+_CVE_ID_RE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
 _WS_RE = re.compile(r"\s+")
 
 # Some DataScience feeds (Towards Data Science, KDnuggets) publish a lot of
@@ -259,6 +317,62 @@ def reclassify(category: str, title: str) -> str:
     if _AI_RE.search(title):
         return "AI"
     return category
+
+
+def eol_items(product: str, label: str, category: str, cycles: list, today: datetime,
+              collected_at: str) -> list[dict]:
+    """News items for the cycles of one endoflife.date product whose end of life falls
+    within EOL_WINDOW_DAYS from `today` (inclusive). `cycles` is the API's JSON."""
+    out = []
+    horizon = (today + timedelta(days=EOL_WINDOW_DAYS)).date()
+    for c in cycles if isinstance(cycles, list) else []:
+        eol, cycle = c.get("eol"), c.get("cycle")
+        if not isinstance(eol, str) or not cycle:
+            continue
+        try:
+            day = datetime.strptime(eol, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if not today.date() <= day <= horizon:
+            continue
+        lts = " LTS" if c.get("lts") else ""
+        out.append({
+            "title": f"{label} {cycle}{lts} reaches end of life on {eol}",
+            "link": f"https://endoflife.date/{product}#{cycle}",
+            "source": "endoflife.date",
+            "category": category,
+            "summary": f"{label} {cycle}{lts} stops receiving fixes on {eol}"
+                       + (f"; latest is {c['latest']}." if c.get("latest") else "."),
+            "ts": int(today.timestamp()),
+            "published": today.astimezone(timezone.utc).isoformat(),
+            "collected_at": collected_at,
+        })
+    return out
+
+
+def fetch_eol(collected_at: str) -> list[dict]:
+    """eol_items() for every EOL_PRODUCTS entry; a product that fails is skipped."""
+    today = datetime.now(timezone.utc)
+    items: list[dict] = []
+    for product, label, category in EOL_PRODUCTS:
+        try:
+            req = urllib.request.Request(EOL_API.format(product), headers={"User-Agent": USER_AGENT})
+            cycles = json.loads(read_url(req))
+        except Exception as exc:  # 404 for a product the API lacks, or the network
+            print(f"  ! endoflife.date {product}: {exc}", file=sys.stderr)
+            continue
+        items += eol_items(product, label, category, cycles, today, collected_at)
+    print(f"  ✓ endoflife.date: {len(items)} items")
+    return items
+
+
+def entry_cves(entry) -> list[str]:
+    """CVE ids anywhere in a feed entry: title, summary and full content. The stored summary
+    stops at SUMMARY_CHARS, and a release post lists its CVEs further down (Spring Boot
+    4.2.1: after the bug-fix count), so select_digest.py could not tell it fixed any."""
+    parts = [entry.get("title", ""), entry.get("summary", ""), entry.get("description", "")]
+    parts += [c.get("value", "") for c in entry.get("content") or []]
+    return sorted({m.upper() for m in _CVE_ID_RE.findall(html.unescape(" ".join(p or "" for p in parts)))})
 
 
 def clean_text(raw: str, limit: int = SUMMARY_CHARS) -> str:
@@ -325,6 +439,7 @@ def fetch_feed(url: str, source: str, category: str, collected_at: str) -> list[
         if not link or not title:
             continue
         ts = entry_epoch(e)
+        cves = entry_cves(e)
         items.append(
             {
                 "title": title,
@@ -338,6 +453,8 @@ def fetch_feed(url: str, source: str, category: str, collected_at: str) -> list[
                 # the first-seen merge below, so the digest can tell "collected today"
                 # apart from an item's original publish date.
                 "collected_at": collected_at,
+                # Only when the entry names any, so the file does not grow a field per item.
+                **({"cves": cves} if cves else {}),
             }
         )
     print(f"  ✓ {source}: {len(items)} items")
@@ -364,8 +481,8 @@ def source_home(feed_url: str) -> str:
     if host.startswith("feed.infoq.com") or host.startswith("feed.") and "infoq" in host:
         return "https://www.infoq.com/"
     # GitHub release feeds: .../owner/repo/releases.atom -> the repo page.
-    if host == "github.com" and p.path.endswith("/releases.atom"):
-        return f"https://github.com{p.path[: -len('/releases.atom')]}"
+    if host == "github.com" and p.path.endswith(("/releases.atom", "/tags.atom")):
+        return f"https://github.com{p.path.rsplit('/', 1)[0]}"
     # Medium publication feeds: medium.com/feed/<pub> -> medium.com/<pub>.
     if host == "medium.com" and p.path.startswith("/feed/"):
         return f"https://medium.com/{p.path[len('/feed/'):]}"
@@ -383,6 +500,8 @@ def write_sources() -> None:
             continue
         seen.add(key)
         by_category.setdefault(category, []).append({"name": source, "url": source_home(url)})
+    for category in dict.fromkeys(c for _, _, c in EOL_PRODUCTS):
+        by_category.setdefault(category, []).append({"name": "endoflife.date", "url": "https://endoflife.date/"})
     payload = {
         "updated": datetime.now(timezone.utc).isoformat(),
         "categories": [{"category": c, "sources": s} for c, s in by_category.items()],
@@ -417,6 +536,8 @@ def main() -> int:
     source_categories: dict[str, set[str]] = {}
     for _, source, category in FEEDS:
         source_categories.setdefault(source, set()).add(category)
+    for _, _, category in EOL_PRODUCTS:  # endoflife.date files each item under its product's category
+        source_categories.setdefault("endoflife.date", set()).add(category)
     on_disk = load_existing()
     existing = [
         it
@@ -435,6 +556,7 @@ def main() -> int:
     collected_at = datetime.now(KST).isoformat(timespec="seconds")
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         batches = list(pool.map(lambda feed: fetch_feed(*feed, collected_at), FEEDS))
+    batches.append(fetch_eol(collected_at))
     for items in batches:
         for item in items:
             merged.setdefault(item["link"], item)  # keep the first-seen copy (and its collected_at)

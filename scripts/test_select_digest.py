@@ -78,6 +78,36 @@ EXCLUDE_CASES = [
     ("Go Releases", "[release-branch.go1.28] go1.28rc2", "", "prerelease"),  # shape
     ("Go Releases", "[release-branch.go1.29] go1.29beta1", "", "prerelease"),  # shape
     ("Go Releases", "[release-branch.go1.28] go1.28.0", "", None),  # shape: the final
+    # the Spring release-tag feeds drop patch tags like the library feeds, minors stay
+    ("Spring Boot", "v4.2.1", "", "patch_bump"),  # shape: GitHub's spring-boot tag name
+    ("Spring Framework", "v7.0.3", "", "patch_bump"),  # shape
+    ("Spring Boot", "v4.3.0", "", None),  # shape
+    ("Spring Framework", "v7.1.0-M1", "", "prerelease"),  # shape
+    # #63 the infrastructure and LLM-tool tag feeds, each in its own spelling (all shape:
+    # the feeds were added on 2026-12-22 and have no item in news.json yet)
+    ("MySQL", "mysql-8.4.8", "", "patch_bump"),
+    ("MySQL", "mysql-9.6.0", "", None),
+    ("MySQL", "mysql-cluster-9.6.0", "", "mysql_cluster"),
+    ("MongoDB", "r8.2.4", "", "patch_bump"),
+    ("MongoDB", "r8.3.0", "", None),
+    ("MongoDB", "r8.3.0-rc1", "", "prerelease"),
+    ("Redis", "8.4.1", "Update urgency: SECURITY. Security fixes: CVE-2026-1 Lua use-after-free", None),
+    ("Redis", "8.4.1", "Update urgency: MODERATE. Bug fixes", "patch_bump"),
+    ("ClickHouse", "v25.12.1.649-stable", "", None),
+    ("ClickHouse", "v25.12.2.31-stable", "", "patch_bump"),
+    ("ClickHouse", "v25.8.14.4-lts", "", "patch_bump"),
+    ("ClickHouse", "v26.1.1.120-prestable", "", "prerelease"),
+    ("Kafka", "4.2.0", "", None),
+    ("Kafka", "4.1.2", "", "patch_bump"),
+    ("Kafka", "4.2.0-rc1", "", "prerelease"),
+    ("Kubernetes", "Kubernetes v1.36.0", "", None),
+    ("Kubernetes", "Kubernetes v1.35.3", "", "patch_bump"),
+    ("Kubernetes", "Kubernetes v1.36.0-alpha.2", "", "prerelease"),
+    ("PostgreSQL", "PostgreSQL 19 Beta 1 Released!", "", "prerelease"),
+    ("PostgreSQL", "PostgreSQL 18.2, 17.8, 16.12, 15.16, and 14.21 Released!", "", None),
+    ("PostgreSQL", "pgBackRest 2.58.0 Released", "", None),
+    ("Langfuse", "v3.131.1", "", "patch_bump"),
+    ("agentgateway", "v0.10.2", "Security: fixes GHSA-xxxx-yyyy-zzzz", None),
     # AC6 Node alpha and point releases out; new lines, minor/LTS releases and security in
     ("Node.js Blog", "Node.js 27.0.0-alpha.0.1.1 (Alpha)", "", "prerelease"),  # 11-17
     ("Node.js Blog", "Node.js 27.0.0-alpha.0.0.0 (Alpha)", "", "prerelease"),
@@ -114,6 +144,19 @@ EXCLUDE_CASES = [
     ("Cloudflare", "How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)", "", None),  # 11-21
 ]
 
+# The feed's category, which tier() reads for the stack rules (fetch_news.py FEEDS).
+SOURCE_CATEGORY = {
+    "Byline Network": "Korea", "Spring Security": "Spring", "Spring Blog": "Spring", "Spring Boot": "Spring",
+    "Node.js Security": "Node", "Node.js Blog": "Node", "Foojay": "Java", "Cloudflare": "Architecture",
+    "Hibernate": "Java", "InfoQ AI/ML": "AI", "Transformers": "AI", "Rust Blog": "Rust",
+    "Towards Data Science": "DataScience", "Kotlin": "Kotlin", "InfoQ Java": "Java", "Python Insider": "Python",
+    "Simon Willison": "Agents", "Go Blog": "Go", "Go Releases": "Go", "TypeScript Blog": "TypeScript",
+    "TypeScript Releases": "TypeScript", "Inside Java": "Java", "Google AI": "AI", "Pydantic AI": "Agents",
+    "PostgreSQL": "Infra", "MySQL": "Infra", "MongoDB": "Infra", "Redis": "Infra", "ClickHouse": "Infra",
+    "Kafka": "Infra", "Kubernetes": "Infra", "Kubernetes CVE": "Infra", "Langfuse": "AIPlatform",
+    "agentgateway": "AIPlatform", "endoflife.date": "Spring",
+}
+
 # (source, title) -> expected tier
 TIER_CASES = [
     # #35 Korean words after a version are not release words: these are news, tier 2
@@ -128,11 +171,55 @@ TIER_CASES = [
     ("Hibernate", "Hibernate Reactive 5.1.0.CR3 and 5.0.0.Final released", 1),
     ("InfoQ AI/ML", "Open Source DocumentDB 1.0 Reaches General Availability", 1),
     ("Node.js Blog", "Node.js 27.0.0 (Current)", 1),  # shape
-    ("Spring Blog", "Spring Boot 4.2.0 available now", 2),
     ("Transformers", "Release v6.0.0", 1),  # shape
-    ("Rust Blog", "Announcing Rust 1.100.0", 2),
-    ("Spring Blog", "Spring Batch 6.1 is now GA!", 2),
+    # on the stack categories a feature GA is a new line too (until 12-22 only x.0 was)
+    ("Spring Blog", "Spring Boot 4.2.0 available now", 1),
+    ("Rust Blog", "Announcing Rust 1.100.0", 1),
+    ("Spring Blog", "Spring Batch 6.1 is now GA!", 1),
+    ("TypeScript Blog", "Announcing TypeScript 7.1", 1),  # 12-17
+    ("Go Blog", "Go 1.28 is released", 1),  # shape
+    ("Go Releases", "[release-branch.go1.28] go1.28.0", 1),  # shape
+    ("Kotlin", "Kotlin 2.4.0 Released", 1),  # shape
+    ("Python Insider", "Python 3.15.0 is now available", 1),  # shape
+    ("Inside Java", "JDK 28 Is Now Generally Available", 1),  # shape
+    ("Spring Boot", "v4.3.0", 1),  # shape
+    # ... but not a patch, a library's minor, or the Node.js Blog's routine x.y.0
+    ("TypeScript Releases", "TypeScript 7.1.2", 2),  # 12-17
+    ("Go Releases", "[release-branch.go1.27] go1.27.5", 2),  # 12-08
+    ("Transformers", "Release v5.24.0", 2),
     ("Node.js Blog", "Node.js 26.13.0 (LTS)", 2),
+    ("Spring Blog", "Spring Cloud 2026.0.1 (aka Paddington) Has Been Released", 2),  # 12-18, no CVE in its summary
+    # LTS and end of life on the stack categories; Node's "(LTS)" line marker is neither
+    ("Kotlin", "Kotlin Long-Term Security Support", 1),  # 12-17
+    ("Python Insider", "Python 3.10 has reached end of life", 1),  # shape
+    ("Node.js Blog", "Node.js 22 End-of-Life", 1),  # shape
+    ("Spring Blog", "Spring Boot 3.5 OSS support ends", 1),  # shape
+    ("InfoQ Java", "Java News Roundup: JDK 25 LTS Update, Helidon, Quarkus", 2),  # shape: a roundup
+    ("Google AI", "Gemini 2.0 Flash reaches end of life", 2),  # shape: not a stack feed
+    ("Foojay", "more-log4j2-2.2.0 has been released", 2),  # 12-18: a blog, not the vendor's feed
+    ("TypeScript Releases", "vscode-typescript/v1.1.0", 2),  # 12-17: the VS Code extension's tag
+    ("Hibernate", "Hibernate ORM 7.3.0.Final released", 1),  # shape
+    ("Node.js Blog", "Node.js 26.15.1 (LTS)", 2),
+    # #63 the infrastructure feeds: GA and line changes in each feed's own spelling
+    ("PostgreSQL", "PostgreSQL 19 Released!", 1),  # shape
+    ("PostgreSQL", "PostgreSQL 18.2, 17.8, 16.12, 15.16, and 14.21 Released!", 2),  # shape, no CVE in summary
+    ("PostgreSQL", "PostgreSQL 14 reaches end of life", 1),  # shape
+    ("PostgreSQL", "pgBackRest 2.58.0 Released", 2),  # shape: an ecosystem release is not PostgreSQL's GA
+    ("MySQL", "mysql-9.6.0", 1),  # shape
+    ("MongoDB", "r8.3.0", 1),  # shape
+    ("Redis", "8.4.0", 1),  # shape
+    ("ClickHouse", "v25.12.1.649-stable", 1),  # shape: the month's first build
+    ("Kafka", "4.2.0", 1),  # shape
+    ("Kubernetes", "Kubernetes v1.36.0", 1),  # shape
+    ("Kubernetes CVE", "CVE-2026-1974: ingress-nginx admission controller RCE", 0),  # shape
+    ("Langfuse", "v3.131.0", 2),  # shape: a tool's minor is not a line change
+    ("Langfuse", "v4.0.0", 1),  # shape
+    ("endoflife.date", "Spring Boot 3.5 reaches end of life on 2026-06-30", 1),  # fetch_news.eol_items
+    # a release that names a CVE in title or summary is a security release
+    ("Spring Blog", "Spring AMQP 4.2.1, 4.1.4 and 4.0.8 Available", 0),  # 12-18, summary below
+    ("Pydantic AI", "v1.107.11 (2026-11-24)", 0),  # summary below
+    ("Redis", "8.2.4", 0),  # shape, summary below
+    ("PostgreSQL", "PostgreSQL 18.3, 17.9 Released!", 0),  # shape, summary below
     ("Towards Data Science", "DuckDB 2.0 vs Polars 2.0 in Five Real-World Tests and One 14x Gap", 2),
     ("Kotlin", "Kotlin Benchmark 2.0: How AI Coding Agents Handle Harder Tasks and Closed-Source Code", 2),
     ("InfoQ Java", "Java News Roundup: Java4Shell, Oracle CSPUs, OpenJDK, Azul Payara, BellSoft, Helidon, LangChain4j", 2),
@@ -150,6 +237,42 @@ RELEASE_SHAPE_CASES = [
     ("Announcing Rust 1.100.0", True),
     ("Kotlin 2.5.0 Released", True),
     ("ty 1.0", True),  # Astral, news.json 12-21
+    ("Python 3.15.3 and 3.14.11 are out", True),  # Python Insider, 12-08
+]
+
+# The feed summaries some TIER_CASES are judged with.
+TIER_SUMMARIES = {
+    "Spring AMQP 4.2.1, 4.1.4 and 4.0.8 Available": "On behalf of the team and everyone who contributed, I am pleased to "
+    "announce that Spring AMQP 4.2.1 , 4.1.4 and 4.0.8 with bug & CVE fixes and dependency upgrades are available",
+    "v1.107.11 (2026-11-24)": "What's Changed 🛡️ Security GHSA-7xcv-6766-v6v5 (medium, CVE-2026-136643)",
+    "8.2.4": "Update urgency: SECURITY. Security fixes: (CVE-2026-1) Lua scripts can trigger a use-after-free",
+    "PostgreSQL 18.3, 17.9 Released!": "This release fixes 2 security vulnerabilities (CVE-2026-2, CVE-2026-3)",
+}
+
+# (label, item, expected exclude_reason, expected tier): the `cves` fetch_news.py reads from
+# the whole feed entry, and `candidates` adds from same-day Spring advisories.
+BOOT_421 = ("Spring Boot 4.2.1 available now", "On behalf of the team and everyone who has contributed, I'm happy to "
+            "announce that Spring Boot 4.2.1 has been released and is now available from Maven Central. This release "
+            "includes 78 bug fixes, documentation improvements, and dependency upgrades…")  # page, 12-17
+CVES = ["CVE-2026-59463", "CVE-2026-59464"]
+CVE_CASES = [
+    ("a patch whose cut summary hides its CVEs is tier 2",
+     item("Spring Blog", *BOOT_421[:1], "Spring", BOOT_421[1]), None, 2),
+    ("with its cves it is tier 0",
+     {**item("Spring Blog", *BOOT_421[:1], "Spring", BOOT_421[1]), "cves": CVES}, None, 0),
+    ("a patch tag with cves stays, tier 0", {**item("Spring Boot", "v4.2.1", "Spring"), "cves": CVES}, None, 0),
+    ("a library patch with cves stays, tier 0", {**item("NumPy", "v2.5.6", "DataScience"), "cves": CVES}, None, 0),
+    ("a Python bugfix pair with cves is tier 0",
+     {**item("Python Insider", "Python 3.15.3 and 3.14.11 are out", "Python"), "cves": CVES}, None, 0),
+    ("... and tier 2 without", item("Python Insider", "Python 3.15.3 and 3.14.11 are out", "Python"), None, 2),
+    ("a prerelease with cves stays a prerelease",
+     {**item("Spring Blog", "Spring Boot 4.3.0-RC1 available now", "Spring"), "cves": CVES}, "prerelease", 2),
+    ("an article that names CVEs in its body is not a release",
+     {**item("Spring Blog", "The X-Forwarded-* vs Forwarded Header Conundrum", "Spring"), "cves": CVES}, None, 2),
+    ("a Node point release whose entry names a CVE stays",
+     {**item("Node.js Blog", "Node.js 24.24.1 (LTS)", "Node"), "cves": CVES}, None, 0),
+    ("a Node line's first LTS release is tier 1",
+     {**item("Node.js Blog", "Node.js 26.10.0 (LTS)", "Node"), "lts_transition": True}, None, 1),
 ]
 
 
@@ -216,6 +339,56 @@ SEVERITY_CASES = [
     ("AC4 no panel severity, LOW title is out", "cve-2026-1 - LOW - Spring advisory", None, "severity_low"),  # shape
     ("AC4 no severity anywhere stays", "cve-2026-1 - Spring advisory", None, None),  # shape
 ]
+
+
+def _fix_and_line_cases() -> list[tuple[str, object, object]]:
+    """spring_fixes(): a Spring release fixes the advisories of its project from the same day.
+    lts_transitions(): a Node line's first (LTS) release after a (Current) one."""
+    day = "2026-12-17T00:00:00+00:00"
+    advisories = [
+        {"source": "Spring Security", "published": day, "ids": ["CVE-2026-59463"],
+         "title": "cve-2026-59463 - MEDIUM - Anonymous WebFlux Actuator request sees values under when-authorized"},
+        {"source": "Spring Security", "published": day, "ids": ["CVE-2026-59464"],
+         "title": "cve-2026-59464 - MEDIUM - Spring Boot Cloud Foundry JWT header allows unauthenticated log injection"},
+        {"source": "Spring Security", "published": day, "ids": ["CVE-2026-59466"],
+         "title": "cve-2026-59466 - MEDIUM - Spring Session cookie is not marked Secure when a Spring Boot application is deployed"},
+        {"source": "Spring Security", "published": "2026-12-10T00:00:00+00:00", "ids": ["CVE-2026-1"],
+         "title": "cve-2026-1 - HIGH - Spring Boot advisory a week earlier"},
+    ]
+    def release(source: str, title: str, published: str = day) -> dict:
+        return {**item(source, title, "Spring"), "published": published}
+    def node(title: str, published: str) -> dict:
+        return {**item("Node.js Blog", title, "Node", link=f"https://nodejs.org/{title}"), "published": published}
+    oracle = [{"source": "Oracle", "title": "Oracle Critical Patch Update Advisory - January 2027",
+               "link": "https://www.oracle.com/security-alerts/cpujan2027.html", "published": "2027-01-20T20:00:00+00:00"},
+              {"source": "Oracle", "title": "Oracle Security Alert Advisory - CVE-2027-1",
+               "link": "https://www.oracle.com/security-alerts/alert-cve-2027-1.html", "published": "2027-01-20T20:00:00+00:00"}]
+    nodes = [node("Node.js 26.9.0 (Current)", "2026-10-01T00:00:00+00:00"),
+             node("Node.js 26.10.0 (LTS)", "2026-10-28T00:00:00+00:00"),
+             node("Node.js 26.11.0 (LTS)", "2026-11-10T00:00:00+00:00"),
+             node("Node.js 24.24.0 (LTS)", "2026-12-09T00:00:00+00:00")]
+    return [
+        ("spring_fixes: Boot 4.2.1 fixes the Boot advisories of its day",
+         _select.spring_fixes(release("Spring Blog", BOOT_421[0]), advisories), ["CVE-2026-59464", "CVE-2026-59466"]),
+        ("spring_fixes: the tag feed is matched by its name",
+         _select.spring_fixes(release("Spring Boot", "v4.2.1"), advisories), ["CVE-2026-59464", "CVE-2026-59466"]),
+        ("spring_fixes: a release a week later fixes nothing of that week",
+         _select.spring_fixes(release("Spring Blog", BOOT_421[0], "2026-12-03T00:00:00+00:00"), advisories), []),
+        ("spring_fixes: another project's release fixes none of them",
+         _select.spring_fixes(release("Spring Blog", "Spring Batch 6.1.1 and 6.0.7 available now!"), advisories), []),
+        ("spring_fixes: an article fixes nothing",
+         _select.spring_fixes(release("Spring Blog", "The X-Forwarded-* vs Forwarded Header Conundrum"), advisories), []),
+        ("oracle_cpu_fixes: a MySQL patch tag on a CPU day ships it",
+         _select.oracle_cpu_fixes({**item("MySQL", "mysql-8.4.8", "Infra"), "published": "2027-01-19T21:00:00+00:00"}, oracle),
+         ["https://www.oracle.com/security-alerts/cpujan2027.html"]),
+        ("oracle_cpu_fixes: a week later it ships nothing",
+         _select.oracle_cpu_fixes({**item("MySQL", "mysql-8.4.8", "Infra"), "published": "2027-01-26T21:00:00+00:00"}, oracle), []),
+        ("a MySQL patch tag with its CPU stays, tier 0",
+         (exclude_reason({**item("MySQL", "mysql-8.4.8", "Infra"), "advisories": ["x"]}),
+          tier({**item("MySQL", "mysql-8.4.8", "Infra"), "advisories": ["x"]})), (None, 0)),
+        ("lts_transitions: only the first LTS release after Current",
+         _select.lts_transitions(nodes), {nodes[1]["link"]}),
+    ]
 
 
 def _spring_cve(n: int) -> dict:
@@ -468,10 +641,10 @@ def _cutoff_cli_cases() -> tuple[int, int]:
 def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
     """(label, highlights, candidates, expect_violation)"""
     cats = ["Java", "Spring", "AI", "Agents", "Architecture", "Python"]
-    ten = [_article(c, n) for c in cats for n in range(2)][:10]
-    eleven = ten + [_article("DataScience", 0)]
-    three_java = [_article("Java", n) for n in range(3)]
-    four_java = three_java + [_article("Java", 3)]
+    twenty = [_article(c, n) for c in cats for n in range(4)][:20]
+    twenty_one = twenty + [_article("DataScience", 0)]
+    five_java = [_article("Java", n) for n in range(5)]
+    six_java = five_java + [_article("Java", 5)]
     cves = [_spring_cve(n) for n in range(4)]
     blog = [_article("Spring", n) for n in range(4)]
     quiz = item("Real Python", "Quiz: Python Conditional Statements", "Python")
@@ -483,10 +656,10 @@ def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
     agents_item = item("Simon Willison", "Gemini Decisions API", "Agents")
     moved = {**agents_item, "category": "AI"}
     return [
-        ("AC1 ten in total passes", ten, ten, False),
-        ("AC1 eleven in total fails", eleven, eleven, True),
-        ("AC1 three in a category passes", three_java, three_java, False),
-        ("AC1 four in a category fails", four_java, four_java, True),
+        ("AC1 twenty in total passes", twenty, twenty, False),
+        ("AC1 twenty-one in total fails", twenty_one, twenty_one, True),
+        ("AC1 five in a category passes", five_java, five_java, False),
+        ("AC1 six in a category fails", six_java, six_java, True),
         ("AC2 over-cap category skipping a tier-0 for a tier-2 fails", cves[:2] + blog[:1], cves + blog, True),
         ("AC2 over-cap category of tier-0 passes", cves[:3], cves + blog, False),
         ("AC2 over-cap category stopping short still keeps tier order", blog[:2], cves + blog, True),
@@ -522,7 +695,7 @@ def release_line_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
 def skip_cases() -> list[tuple[str, list[dict], list[dict], dict[str, str], bool]]:
     """(label, highlights, candidates, skipped, expect_violation) — the M1 gate's skip list"""
     cves = [_spring_cve(n) for n in range(2)]
-    blog = [_article("Spring", n) for n in range(3)]
+    blog = [_article("Spring", n) for n in range(4)]  # six eligible, over the cap of five
     picks = cves[:1] + blog[:2]
     return [
         ("AC2 an unpicked tier-0 with no reason fails", picks, cves + blog, {}, True),
@@ -648,10 +821,21 @@ def main() -> int:
             print(f"FAIL  exclude_reason({source!r}, {title!r}) = {got!r}, expected {expected!r}")
     for source, title, expected in TIER_CASES:
         total += 1
-        got = tier(item(source, title))
+        got = tier(item(source, title, SOURCE_CATEGORY[source], TIER_SUMMARIES.get(title, "")))
         if got != expected:
             failed += 1
             print(f"FAIL  tier({source!r}, {title!r}) = {got!r}, expected {expected!r}")
+    for label, case, expected_reason, expected_tier in CVE_CASES:
+        total += 1
+        got = (exclude_reason(case), tier(case))
+        if got != (expected_reason, expected_tier):
+            failed += 1
+            print(f"FAIL  cves: {label} -> {got!r}, expected {(expected_reason, expected_tier)!r}")
+    for label, got, expected in _fix_and_line_cases():
+        total += 1
+        if got != expected:
+            failed += 1
+            print(f"FAIL  {label} -> {got!r}, expected {expected!r}")
     for title, expected in RELEASE_SHAPE_CASES:
         total += 1
         got = _select._release_shaped(title)
@@ -676,10 +860,14 @@ def main() -> int:
     if got != sorted(NODE_ADVISORIES):
         failed += 1
         print(f"FAIL  node_security_advisories -> {got!r}")
-    # 11-11: three security releases and an article; the article alone breaks tier order
+    # 11-11: three security releases and articles; an article alone breaks tier order
     # only when check() judges the releases with the advisories the candidates carried.
+    # Two more articles keep the category over its cap of five, where tier order binds.
     node_day = [c[1] for c in NODE_SECURITY_CASES[:2]] + [
-        _node_release("Node.js 24.22.3 (LTS)", "2026-11-11T16:45:11+00:00"), NODE_SECURITY_CASES[-1][1]]
+        _node_release("Node.js 24.22.3 (LTS)", "2026-11-11T16:45:11+00:00"),
+        _node_release("Node.js 26 performance notes", "2026-11-11T09:00:00+00:00"),
+        _node_release("npm 12 workspaces in practice", "2026-11-11T10:00:00+00:00"),
+        NODE_SECURITY_CASES[-1][1]]
     article = node_day[-1:]
     for label, picks, advisories, expect_violation in [
         ("Node: the article over three security releases fails", article, NODE_ADVISORIES, True),
