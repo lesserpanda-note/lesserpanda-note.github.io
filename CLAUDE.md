@@ -2,6 +2,10 @@
 
 ## Daily Digest Routine
 
+The cloud routine's steps live in `docs/routine-prompt.md`; its own prompt only points there and gives
+the mail recipient. A change to that file on `main` changes the next run, so it goes through a PR like
+any rule change.
+
 The digest routine (`chore: update daily digest` / `chore: digest heartbeat`) commits **directly to `main`**, regardless of any session-level designated branch.
 
 Steps 6–11 of the digest routine (archive, write digest.json, write archive.json, write digest-status.json, commit, push) must all target `origin/main`. Do NOT commit to a feature branch for these files.
@@ -9,7 +13,8 @@ Steps 6–11 of the digest routine (archive, write digest.json, write archive.js
 ## Categories
 
 Fifteen, and every one of them is reviewed on its own each day. This list is the source of
-truth; the two routine prompts repeat it, so a change here has to be carried into both.
+truth; the cloud routine's steps (`docs/routine-prompt.md`) and the local backup's SKILL.md repeat
+it, so a change here has to be carried into both.
 
 | Category | Scope |
 |---|---|
@@ -107,6 +112,6 @@ This holds for both digest paths (the cloud 07:00 KST routine and the local
 
 After the cloud routine pushes a new digest, it runs `scripts/build_digest_mail.py` and sends
 the result through its Gmail connector. Recipients and their categories live only in the
-routine's prompt: the repo is public, so no mail address is written into it. A run that only
+routine's own prompt, not in `docs/routine-prompt.md`: the repo is public, so no mail address is written into it. A run that only
 writes a heartbeat sends nothing, and neither does one whose chosen categories have no
 highlight (`count` 0). The local backup does not send mail.
