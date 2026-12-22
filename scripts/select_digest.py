@@ -4,7 +4,8 @@
 The digest routines (local SKILL.md and the cloud prompt) leave these to this script
 and keep the rest for the model:
 
-- exclude_reason(): candidates that never qualify — quizzes, link-roundup newsletters,
+- exclude_reason(): candidates that never qualify — what lies outside the digest's scope
+  (Kotlin, Node, Go, Rust, TypeScript and Kubernetes), quizzes, link-roundup newsletters,
   Byline Network product reviews, patch bumps from library and Spring release-tag feeds
   (unless they fix a CVE), prereleases, Node point releases (unless they are a Node
   security release) and Spring Security advisories rated MEDIUM or LOW.
@@ -37,7 +38,7 @@ CLI, run from the repo root before and after the model's selection:
 
   python scripts/select_digest.py candidates [--since ISO] [--until ISO] > candidates.json
   python scripts/select_digest.py check --candidates candidates.json [--date YYYY-MM-DD]
-                                        [--skip URL duplicate|unreadable]...
+                                        [--skip URL duplicate|unreadable|off_stack]...
 
 `candidates` applies STEP 2 of the routine (the window since the last digest's `cutoff`) and
 the exclusions, grouped by category and tier, and reports the `cutoff` the digest chosen
@@ -136,7 +137,15 @@ PUBLISHED_WINDOW = timedelta(days=7)
 BACK_CATALOGUE_BURST = 3
 LATE_POST_LIMIT = timedelta(days=14)
 # Reasons the routine may give for leaving a higher-tier candidate out (M1 gate decision).
-SKIP_REASONS = ("duplicate", "unreadable")
+# `off_stack`: about software the reader does not run (CLAUDE.md, The reader), such as a
+# supply-chain attack on a package outside the stack (2026-12-23: pymilvus).
+SKIP_REASONS = ("duplicate", "unreadable", "off_stack")
+# What the site collects but the digest never carries (CLAUDE.md, Digest scope; the owner's
+# call on 2026-12-23): the categories of stacks the reader does not build on, and
+# Kubernetes within Infra, whose CVE feed filled two of three Infra slots that day.
+OUT_OF_SCOPE_CATEGORIES = frozenset({"Kotlin", "Node", "Go", "Rust", "TypeScript"})
+OUT_OF_SCOPE_SOURCES = frozenset({"Kubernetes", "Kubernetes CVE"})
+_OUT_OF_SCOPE_EOL_RE = re.compile(r"^Kubernetes\b")
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -358,6 +367,26 @@ def _advisory_severity(item: dict) -> str | None:
 
 def exclude_reason(item: dict, node_security_advisories: Collection[datetime] = ()) -> str | None:
     """Why a news.json item can never be a highlight, or None if it may be.
+
+    The rule reasons below come first, so a Node point release still reads `node_point`;
+    an item that passes them all and lies outside the digest's scope reads `out_of_scope`.
+    """
+    return _rule_reason(item, node_security_advisories) or _scope_reason(item)
+
+
+def _scope_reason(item: dict) -> str | None:
+    """`out_of_scope` for what the site collects but the digest never carries (CLAUDE.md,
+    Digest scope): the categories of stacks the reader does not run, and Kubernetes."""
+    if item.get("category") in OUT_OF_SCOPE_CATEGORIES or item.get("source") in OUT_OF_SCOPE_SOURCES:
+        return "out_of_scope"
+    if item.get("source") == "endoflife.date" and _OUT_OF_SCOPE_EOL_RE.match(item.get("title", "")):
+        return "out_of_scope"
+    return None
+
+
+def _rule_reason(item: dict, node_security_advisories: Collection[datetime] = ()) -> str | None:
+    """The exclusions by rule: quizzes, roundups, reviews, patch bumps, prereleases,
+    Node point releases and Spring advisories rated MEDIUM or LOW.
 
     A Spring Security item may carry the security panel's `severity`, as `candidates` saves
     it; without one it is judged by the severity in its title.

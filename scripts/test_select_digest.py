@@ -801,7 +801,63 @@ HEADLINE_CASES = [
 ]
 
 
+def scope_cases() -> list[tuple[str, dict, object]]:
+    """The digest's scope (CLAUDE.md, Digest scope), judged with the real sets in place.
+    Every other case here runs with the scope open, because it tests a rule that does not
+    depend on scope: Node and Go machinery stays in the script for the day either comes back."""
+    return [
+        ("a Kotlin article is out", item("kotlinlang.org", "Kotlin 2.4.0 Released", "Kotlin"), "out_of_scope"),
+        ("a TypeScript release is out", item("TypeScript Blog", "Announcing TypeScript 7.1", "TypeScript"), "out_of_scope"),
+        ("a Go release is out", item("Go Releases", "[release-branch.go1.28] go1.28.0", "Go"), "out_of_scope"),
+        ("a Rust post is out", item("Rust Blog", "Announcing Rust 1.99.0", "Rust"), "out_of_scope"),
+        ("a Node rule reason still wins", item("Node.js Blog", "Node.js 26.15.1 (LTS)", "Node"), "node_point"),
+        # 2026-12-23 carried two of these, dated 12-08, in three Infra slots
+        ("a Kubernetes CVE is out", item("Kubernetes CVE", "CVE-2026-124275", "Infra"), "out_of_scope"),
+        ("a Kubernetes release is out", item("Kubernetes", "Kubernetes v1.38.0", "Infra"), "out_of_scope"),
+        ("a Kubernetes end of life is out",
+         item("endoflife.date", "Kubernetes 1.35 reaches end of life on 2027-01-10", "Infra"), "out_of_scope"),
+        ("a Spring end of life stays",
+         item("endoflife.date", "Spring Boot 4.0 reaches end of life on 2026-12-31", "Spring"), None),
+        ("a PostgreSQL release stays", item("PostgreSQL", "PostgreSQL 19 Released!", "Infra"), None),
+        ("a Java article stays", item("Foojay", "Java on Kubernetes: JVM Memory and CPU in Containers", "Java"), None),
+        ("Langfuse stays", item("Langfuse", "v3.200.0", "AIPlatform"), None),
+    ]
+
+
+_SCOPE = ("OUT_OF_SCOPE_CATEGORIES", "OUT_OF_SCOPE_SOURCES")
+
+
 def main() -> int:
+    saved = {name: getattr(_select, name) for name in _SCOPE}
+    for name in _SCOPE:
+        setattr(_select, name, frozenset())
+    try:
+        total, failed = _rule_cases()
+    finally:
+        for name, value in saved.items():
+            setattr(_select, name, value)
+    for label, it, expected in scope_cases():
+        total += 1
+        got = exclude_reason(it)
+        if got != expected:
+            failed += 1
+            print(f"FAIL  scope: {label} -> {got!r}, expected {expected!r}")
+    # an off-stack security candidate may be left out of the tier order
+    total += 1
+    day = [_article("Python", n) for n in range(3)]
+    attack = item("Socket", "pymilvus 3.0.6 compromised: CVE-2026-150001", "Python")
+    got = check(day[:1], day + [attack], {attack["link"]: "off_stack"})
+    if got:
+        failed += 1
+        print(f"FAIL  check: an off_stack skip leaves a security candidate out -> {got!r}")
+    if failed:
+        print(f"\n{failed}/{total} FAILED")
+        return 1
+    print(f"all {total} select_digest cases passed")
+    return 0
+
+
+def _rule_cases() -> tuple[int, int]:
     failed = 0
     total = 0
     for headline, expected in HEADLINE_CASES:
@@ -935,11 +991,7 @@ def main() -> int:
         if code != 2:
             failed += 1
             print(f"FAIL  main({argv!r}) exit {code!r}, expected 2")
-    if failed:
-        print(f"\n{failed}/{total} FAILED")
-        return 1
-    print(f"all {total} select_digest cases passed")
-    return 0
+    return total, failed
 
 
 if __name__ == "__main__":
