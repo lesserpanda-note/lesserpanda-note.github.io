@@ -641,10 +641,10 @@ def _cutoff_cli_cases() -> tuple[int, int]:
 def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
     """(label, highlights, candidates, expect_violation)"""
     cats = ["Java", "Spring", "AI", "Agents", "Architecture", "Python"]
-    ten = [_article(c, n) for c in cats for n in range(2)][:10]
-    eleven = ten + [_article("DataScience", 0)]
-    three_java = [_article("Java", n) for n in range(3)]
-    four_java = three_java + [_article("Java", 3)]
+    twenty = [_article(c, n) for c in cats for n in range(4)][:20]
+    twenty_one = twenty + [_article("DataScience", 0)]
+    five_java = [_article("Java", n) for n in range(5)]
+    six_java = five_java + [_article("Java", 5)]
     cves = [_spring_cve(n) for n in range(4)]
     blog = [_article("Spring", n) for n in range(4)]
     quiz = item("Real Python", "Quiz: Python Conditional Statements", "Python")
@@ -656,10 +656,10 @@ def check_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
     agents_item = item("Simon Willison", "Gemini Decisions API", "Agents")
     moved = {**agents_item, "category": "AI"}
     return [
-        ("AC1 ten in total passes", ten, ten, False),
-        ("AC1 eleven in total fails", eleven, eleven, True),
-        ("AC1 three in a category passes", three_java, three_java, False),
-        ("AC1 four in a category fails", four_java, four_java, True),
+        ("AC1 twenty in total passes", twenty, twenty, False),
+        ("AC1 twenty-one in total fails", twenty_one, twenty_one, True),
+        ("AC1 five in a category passes", five_java, five_java, False),
+        ("AC1 six in a category fails", six_java, six_java, True),
         ("AC2 over-cap category skipping a tier-0 for a tier-2 fails", cves[:2] + blog[:1], cves + blog, True),
         ("AC2 over-cap category of tier-0 passes", cves[:3], cves + blog, False),
         ("AC2 over-cap category stopping short still keeps tier order", blog[:2], cves + blog, True),
@@ -695,7 +695,7 @@ def release_line_cases() -> list[tuple[str, list[dict], list[dict], bool]]:
 def skip_cases() -> list[tuple[str, list[dict], list[dict], dict[str, str], bool]]:
     """(label, highlights, candidates, skipped, expect_violation) — the M1 gate's skip list"""
     cves = [_spring_cve(n) for n in range(2)]
-    blog = [_article("Spring", n) for n in range(3)]
+    blog = [_article("Spring", n) for n in range(4)]  # six eligible, over the cap of five
     picks = cves[:1] + blog[:2]
     return [
         ("AC2 an unpicked tier-0 with no reason fails", picks, cves + blog, {}, True),
@@ -860,10 +860,14 @@ def main() -> int:
     if got != sorted(NODE_ADVISORIES):
         failed += 1
         print(f"FAIL  node_security_advisories -> {got!r}")
-    # 11-11: three security releases and an article; the article alone breaks tier order
+    # 11-11: three security releases and articles; an article alone breaks tier order
     # only when check() judges the releases with the advisories the candidates carried.
+    # Two more articles keep the category over its cap of five, where tier order binds.
     node_day = [c[1] for c in NODE_SECURITY_CASES[:2]] + [
-        _node_release("Node.js 24.22.3 (LTS)", "2026-11-11T16:45:11+00:00"), NODE_SECURITY_CASES[-1][1]]
+        _node_release("Node.js 24.22.3 (LTS)", "2026-11-11T16:45:11+00:00"),
+        _node_release("Node.js 26 performance notes", "2026-11-11T09:00:00+00:00"),
+        _node_release("npm 12 workspaces in practice", "2026-11-11T10:00:00+00:00"),
+        NODE_SECURITY_CASES[-1][1]]
     article = node_day[-1:]
     for label, picks, advisories, expect_violation in [
         ("Node: the article over three security releases fails", article, NODE_ADVISORIES, True),

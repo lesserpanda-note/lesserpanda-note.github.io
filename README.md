@@ -114,7 +114,7 @@ Actions**가 배치 역할을 한다. Pages Source는 "GitHub Actions"이고,
 남긴 날과 고른 카테고리에 기사가 없는 날에는 보내지 않는다. 로컬 백업은 메일을 보내지 않는다.
 
 선별에서 제목만으로 판단할 수 있는 부분(후보 기간, 퀴즈·링크 모음·패치 릴리스 같은 제외 규칙,
-tier, 하루 10건·카테고리당 3건 상한)은 `scripts/select_digest.py`의 `candidates`·`check`가 맡고,
+tier, 하루 20건·카테고리당 5건 상한)은 `scripts/select_digest.py`의 `candidates`·`check`가 맡고,
 같은 tier 안에서 무엇을 고를지와 `summary`·`detail` 작성은 모델이 한다. 규칙 원문은 `CLAUDE.md`에 있다.
 
 모델은 제목만으로 분명히 탈락하는 글을 뺀 뒤 남은 후보의 본문을 먼저 읽고(카테고리당 6건,

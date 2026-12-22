@@ -14,7 +14,7 @@ and keep the rest for the model:
   band is the model's call.
 - same_release(): one release shipped on several lines at once — Node 26/24/22 LTS,
   Go 1.27.x and 1.26.x — which the digest carries as one highlight, not one per line.
-- check(): the caps (10 in total, 3 per category), no excluded item, at most one
+- check(): the caps (20 in total, 5 per category), no excluded item, at most one
   highlight per release across lines, and, in a category with more eligible candidates
   than its cap, no lower band taken while a higher one was left out.
 - headline_violations(): every highlight carries a `headline` of at most HEADLINE_MAX
@@ -58,8 +58,8 @@ from collections.abc import Collection, Iterable, Mapping
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-MAX_HIGHLIGHTS = 10
-MAX_PER_CATEGORY = 3
+MAX_HIGHLIGHTS = 20  # 10 until 2026-12-22
+MAX_PER_CATEGORY = 5  # 3 until 2026-12-22
 # The digest mail's one Korean line per highlight (CLAUDE.md, Writing Style).
 HEADLINE_MAX = 40
 # The first day `check` holds to it. Earlier archived days predate the field or the cap
