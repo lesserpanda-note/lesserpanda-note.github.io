@@ -68,12 +68,12 @@
     },
     {
       "category": "Architecture",
-      "title": "페이퍼 제로 #4: 스캐너에 올리면 끝, 버튼 한 번으로 OCR까지",
-      "link": "https://toss.tech/article/paper-zero-4",
-      "source": "Toss Tech",
-      "headline": "토스, 스캔 업로드 지연 100초 초과 5.5%→0.3%",
-      "summary": "토스가 서류 스캔 접수를 폴더 폴링 웹·서버 구조에서 스캐너 SDK 콜백 기반 윈도우 데스크톱 프로그램으로 바꾼 과정을 공개했습니다. 원인이던 HTTP 연결 상한 2개를 32개로 늘리고 동시 업로드를 2개로 묶어, 100초를 넘긴 업로드를 5.5%에서 0.3%로 줄였습니다.",
-      "detail": "업무 PC마다 Spring 서버를 띄우던 구조를 없애고 화면과 SDK 호출을 한 프로그램에 담았습니다. 콜백은 파일 경로만 큐에 넣고 별도 워커가 업로드하며, 응답을 못 받은 접수 요청은 재전송 전에 접수 기록을 먼저 조회해 중복을 막습니다. 네트워크 오류는 2초부터 간격을 두 배로 늘려 재시도합니다.\n\n런타임은 윈도우 11에 기본 포함된 .NET Framework 4.8을 골라 배포 파일이 2.9MB였고, 최신 .NET은 48MB, Kotlin은 50~80MB로 예상됐습니다. 2026년 9월 법원 서류 업무에서 운영을 시작해 추심 업무로 넓혔습니다.\n\n서버 처리는 6ms인데 스캔이 최대 106초 지연된 원인은 HTTP 연결 상한 2개였습니다. 상한을 32개로 늘리고 업로드 동시 실행을 2개로 묶자 100초를 넘긴 업로드가 5.5%에서 0.3%로 줄었습니다."
+      "title": "Article: AI-Assisted Discovery of Legacy Systems: Recovering Business Context and System Structure in Apache OFBiz",
+      "link": "https://www.infoq.com/articles/ai-legacy-system-discovery-ofbiz/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "headline": "AI 에이전트로 레거시 시스템 파악하기, OFBiz 사례",
+      "summary": "InfoQ에 Claude 에이전트로 Apache OFBiz의 구조와 업무 맥락을 복원한 레거시 분석 사례가 12월 22일 실렸습니다. 에이전트에게 코드를 직접 읽히지 않고 분석 스크립트를 짜게 해야 결과가 재현되며, 모듈 경계와 데이터 소유권 결정은 사람이 맡아야 한다는 것이 핵심입니다.",
+      "detail": "사람이 먼저 사업 목표, 사용자와 외부 시스템, 품질 목표, 제약을 정리해 범위를 고정하고, 멀티 에이전트 대신 Claude 에이전트 하나와 대화하며 문서에서 구조를 요약했습니다. 서비스·ECA·엔티티 정의는 에이전트가 직접 읽지 않고 파싱 스크립트를 짜게 했고, 모든 발견은 파일·줄 단위로 원본과 대조해 가설로 다뤘습니다.\n\n모듈 경계, 허용할 모듈 간 의존, 데이터 소유권, 먼저 떼어 낼 기능은 사람이 Event Storming으로 정했습니다. 첫 대상은 공유 데이터를 주로 읽기만 하는 주문 처리 판단 기능으로, 레거시를 기준으로 병행 운영하며 옮겼습니다.\n\nECA 규칙 액션 363개 중 100개가 다른 컴포넌트의 서비스를 호출했고, 그중 39개가 주문-결제 흐름에 있었습니다. 주문 헤더는 9개 컴포넌트가 참조했습니다. 시간 절감이나 정확도 수치는 밝히지 않았습니다."
     },
     {
       "category": "Infra",
