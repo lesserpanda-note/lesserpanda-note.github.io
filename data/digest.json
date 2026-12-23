@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-22T22:13:29Z",
   "cutoff": "2026-12-23T07:03:55+09:00",
-  "summary": "쿠버네티스 핵심 컴포넌트의 HIGH 취약점 2건(kube-apiserver 원격 코드 실행, GC 서비스 계정 토큰 탈취)과 인증 우회를 포함한 PgBouncer CVE 10건 수정이 오늘 가장 시급한 패치입니다. 정식 배포 파이프라인으로 악성 pymilvus 3.0.6이 퍼진 공급망 공격은 설치 이력 확인과 자격 증명 교체가 필요합니다. Spring Boot 4.0은 12월 31일 오픈소스 지원이 끝나므로 4.0.x 사용자는 연내 업그레이드 계획을 세워야 합니다.",
+  "summary": "Spring Framework 7.1.1·7.0.12의 CVE 2건 수정과 인증 우회를 포함한 PgBouncer 1.26.2의 CVE 10건 수정이 오늘 챙길 패치입니다. Spring Boot 4.0은 12월 31일 오픈소스 지원이 끝나므로 4.0.x 서비스는 연내에 4.1 이상으로 옮겨야 합니다. 에이전트 쪽에서는 AWS의 하네스 자동 최적화와 DeepMind의 행동 단위 보안 감시가 수치와 함께 나왔습니다.",
   "highlights": [
     {
       "category": "Java",
@@ -9,7 +9,7 @@
       "link": "https://foojay.io/today/java-kubernetes-jvm-memory-cpu-containers/",
       "source": "Foojay",
       "headline": "컨테이너 속 JVM 기본값 실측, JDK 25 동작 변화 확인",
-      "summary": "Temurin 17·21·25를 cgroup v2 컨테이너에서 돌려 JVM이 메모리와 CPU 제한을 어떻게 읽는지 실측한 글입니다. 쿠버네티스에 Java 서비스를 올리는 팀이 힙·GC·스레드 설정을 다시 점검할 근거가 됩니다.",
+      "summary": "Temurin 17·21·25를 cgroup v2 컨테이너에서 돌려 JVM이 메모리와 CPU 제한을 어떻게 읽는지 실측한 글입니다. JDK 25로 올리는 서비스는 CPU 2개 이하 파드에서 블로킹 CompletableFuture 작업에 전용 executor를 넘기고, 힙은 컨테이너 메모리 한도 기준으로 다시 잡아야 합니다.",
       "detail": "기본 최대 힙은 컨테이너 메모리 한도의 약 25%이고, CPU 쿼터 1.5는 2개로 올림 처리되며, CPU 요청(--cpu-shares)은 무시되어 limit 없는 파드는 호스트 CPU 전부를 봅니다. CPU 2개 미만이거나 메모리 1792MiB 미만이면 Serial GC가 선택되므로 2CPU·1GiB 파드도 기본은 Serial입니다.\n\n힙은 한도 기준으로 잡고, Netty·NIO를 쓰면 MaxDirectMemorySize를 따로 지정하고, ExitOnOutOfMemoryError가 다이렉트 버퍼 오류는 잡지 못한다는 점을 알고 써야 합니다. JDK 25로 올리는 팀은 CPU 2개 이하 파드에서 블로킹 CompletableFuture 작업에 전용 executor를 넘겨야 합니다.\n\n한 노트북에서 잰 수치로, 1초짜리 runAsync 4개가 JDK 17·21에서는 약 1초, JDK 25에서는 약 4초 걸렸습니다. 512MiB 컨테이너는 -Xss1m에서 스레드 약 2,000개에 OOMKilled되었고, CPU 1개 쿼터에 ActiveProcessorCount=8을 주면 CPU 바운드 작업이 약 12% 느려졌습니다."
     },
     {
@@ -36,8 +36,17 @@
       "link": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
       "source": "InfoQ AI/ML",
       "headline": "AWS Strands Evals, 에이전트 하네스 자동 최적화 공개",
-      "summary": "AWS가 Strands Evals SDK에 에이전트 하네스 설정과 프롬프트를 목표와 제약 조건에 맞춰 자동 탐색하는 최적화 기능을 넣었습니다. 프롬프트·컨텍스트 요약 임계값을 손으로 튜닝하던 에이전트 개발팀이 바로 써 볼 수 있습니다.",
+      "summary": "AWS가 Strands Evals SDK에 에이전트 하네스 설정과 프롬프트를 목표와 제약 조건에 맞춰 자동 탐색하는 최적화 기능을 넣었습니다. Claude Haiku 5.5 기반 에이전트 하나로 잰 결과, τ²-bench 통과율이 60%에서 99%로 오르고 토큰은 16% 줄었습니다.",
       "detail": "strands_evals.optimization 모듈로 제공되며, 실험 과제와 목표(예: 통과율), 제약(예: 티켓당 토큰 3,000개 이하), 튜닝할 하네스 구성 요소를 정하면 탐색합니다. 코딩 에이전트 스킬, Strands CLI 개발 모드, Python SDK 세 가지로 실행할 수 있고, 과적합을 막으려고 실험 사례를 학습·검증·테스트로 나눕니다.\n\n결과물에 테스트 과제 전체 트랜스크립트가 들어가므로 AWS는 버전 관리에 올리지 말라고 권합니다. 수치는 Claude Haiku 5.5 기반 에이전트 하나로 잰 것이며, 다른 모델 결과와 SDK 버전 번호는 밝히지 않았습니다.\n\nτ²-bench telecom에서 통과율이 60%에서 99%로 오르면서 토큰은 16% 줄었고, Terminal-Bench 2.1에서는 통과율을 기준선 5%p 이내로 유지한 채 토큰을 71% 줄였습니다. 네 벤치마크 모두 통과율이 올랐습니다."
+    },
+    {
+      "category": "AI",
+      "title": "Bringing real-time security oversight to AI agents",
+      "link": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source": "DeepMind",
+      "headline": "DeepMind, 에이전트 행동 단위 보안 감시 초기 평가",
+      "summary": "Google DeepMind가 에이전트의 행동을 실행 전에 검사해 프롬프트 인젝션을 막는 내장 보안 감시 에이전트의 초기 평가를 12월 21일 공개했습니다. 개발자용 API나 SDK는 없고, 구글 내부와 Antigravity·Gemini 앱에 단계적으로 적용하고 있습니다.",
+      "detail": "감시 에이전트는 프롬프트와 출력만 보지 않고 에이전트가 실행하려는 행동 하나하나를 실행 전에 검사합니다. 구글 내부에서 이미 수천만 건의 개발자 작업을 지키고 있으며, Antigravity의 Auto 모드(명령 실행·웹 링크 접근부터)와 Gemini 앱의 코드 실행에 적용을 넓히는 중입니다. 기술 백서가 함께 공개됐습니다.\n\n에이전트에 도구 실행 권한을 주는 플랫폼이라면, 입력 필터 대신 행동 직전에 검사하는 구조와 그 효과 수치를 설계 참고로 삼을 수 있습니다. 다른 제품 적용 일정은 밝히지 않았습니다.\n\n순수 AI 모니터보다 공격 성공이 4배 적었고, Gray Swan AI 평가에서 Gemini 3.8 Flash 에이전트의 프롬프트 인젝션 성공이 기존 보호 장치만 쓸 때보다 3분의 1 가까이로 줄었습니다. 내부 업무에서는 행동의 약 99%가 중단 없이 통과했습니다. 구글 자체 시험과 외부 평가 한 곳의 결과이며, 초기 평가라고 밝혔습니다."
     },
     {
       "category": "Architecture",
@@ -45,8 +54,17 @@
       "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
       "source": "GitHub Security",
       "headline": "GitHub 분석 에이전트, 요청 사이 학습으로 정확도 20%p↑",
-      "summary": "GitHub이 사내 데이터 분석 에이전트 Qubot에 요청과 분리된 야간·주간 학습 루프 두 개를 붙인 설계를 공개했습니다. 사내 SQL 에이전트를 만드는 팀이 그대로 참고할 수 있는 구조입니다.",
+      "summary": "GitHub이 사내 데이터 분석 에이전트 Qubot에 요청과 분리된 야간·주간 학습 루프 두 개를 붙인 설계를 공개했습니다. 쿼리 라이브러리를 켜자 어려운 질문 정확도가 약 20%p 올랐고 응답 시간은 거의 늘지 않았습니다.",
       "detail": "야간 루프는 쿼리 이력에서 재사용할 만한 쿼리를 골라 평문 설명을 붙인 검색 가능한 라이브러리로 쌓고, Qubot은 SQL을 쓰기 전에 이 라이브러리를 먼저 찾습니다. 주간 루프는 세션 로그에서 반복 실패를 찾아 스킬·지침·데이터 카탈로그 수정안을 실행마다 PR 하나로 엽니다.\n\n큐레이션은 사람이 시작한 분석형 쿼리만 남기는 형태 필터, 날짜·리터럴만 다른 쿼리를 묶는 핑거프린트, 여러 사용자·여러 날 채택과 최신성·비용을 반영한 품질 점수의 3단계입니다. 설명은 엔진·핑거프린트·프롬프트 버전·모델로 캐시해 재생성을 피합니다.\n\n쿼리 라이브러리를 켜자 어려운 질문 정확도가 끈 상태 대비 약 20%p 올랐고 응답 시간은 의미 있게 늘지 않았습니다. 비용·토큰 영향과 주간 루프의 정량 효과는 공개하지 않았습니다."
+    },
+    {
+      "category": "Architecture",
+      "title": "Building a Data Monitoring System Where Anyone Can Create Monitors",
+      "link": "https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a?source=rss----4505f82a2dbd---4",
+      "source": "Daangn Tech",
+      "headline": "당근, MCP로 누구나 만드는 데이터 품질 모니터",
+      "summary": "당근 데이터가치창출팀이 SQL 체크 기반 데이터 품질 모니터링 시스템을 만들고, MCP 서버를 붙여 사내 에이전트와 Slack에서 누구나 모니터를 만들게 한 과정을 공개했습니다. 4개월 동안 실제 장애 17건을 잡았고, 8개 팀이 체크 1,239개를 만들었습니다.",
+      "detail": "모니터는 결과가 임계값을 벗어나면 실패로 보는 SQL 체크입니다. 모니터링 서버가 정의·결과·인시던트를 MySQL에 저장하고, Airflow DAG가 주기마다 실행할 체크를 받아 BigQuery에서 돌린 뒤 결과를 돌려보냅니다. 실패하면 인시던트가 생기고 지정된 Slack 채널에 담당자 멘션과 실패 설명이 올라갑니다.\n\n자주 쓰는 신선도·null·중복 체크는 파라미터 템플릿으로 두고, 데이터량은 소유자가 정한 임계값과 시간대·요일 패턴을 반영한 Prophet 이상 탐지 두 가지로 봅니다. MCP 서버는 모니터 생성·조회·수정, 시험 실행, 인시던트 조회를 에이전트에 열어 둡니다.\n\n계기는 iOS 행동 이벤트가 12일 동안 빠진 사고였습니다. 4개월간 확인된 실제 장애 17건은 파이프라인 8건, 서비스 5건, 수집 4건이었고, MCP 서버를 연 뒤 4개월 동안 체크 500개 이상이 새로 만들어졌습니다. 오탐 비율과 운영 비용은 밝히지 않았습니다."
     },
     {
       "category": "Architecture",
@@ -54,26 +72,8 @@
       "link": "https://toss.tech/article/paper-zero-4",
       "source": "Toss Tech",
       "headline": "토스, 스캔 업로드 지연 100초 초과 5.5%→0.3%",
-      "summary": "토스가 서류 스캔 접수를 폴더 폴링 웹·서버 구조에서 스캐너 SDK 콜백 기반 윈도우 데스크톱 프로그램으로 바꾼 과정을 공개했습니다. 현장 장비와 서버를 잇는 클라이언트를 설계하는 팀에 재사용할 만한 결정과 수치가 담겼습니다.",
+      "summary": "토스가 서류 스캔 접수를 폴더 폴링 웹·서버 구조에서 스캐너 SDK 콜백 기반 윈도우 데스크톱 프로그램으로 바꾼 과정을 공개했습니다. 원인이던 HTTP 연결 상한 2개를 32개로 늘리고 동시 업로드를 2개로 묶어, 100초를 넘긴 업로드를 5.5%에서 0.3%로 줄였습니다.",
       "detail": "업무 PC마다 Spring 서버를 띄우던 구조를 없애고 화면과 SDK 호출을 한 프로그램에 담았습니다. 콜백은 파일 경로만 큐에 넣고 별도 워커가 업로드하며, 응답을 못 받은 접수 요청은 재전송 전에 접수 기록을 먼저 조회해 중복을 막습니다. 네트워크 오류는 2초부터 간격을 두 배로 늘려 재시도합니다.\n\n런타임은 윈도우 11에 기본 포함된 .NET Framework 4.8을 골라 배포 파일이 2.9MB였고, 최신 .NET은 48MB, Kotlin은 50~80MB로 예상됐습니다. 2026년 9월 법원 서류 업무에서 운영을 시작해 추심 업무로 넓혔습니다.\n\n서버 처리는 6ms인데 스캔이 최대 106초 지연된 원인은 HTTP 연결 상한 2개였습니다. 상한을 32개로 늘리고 업로드 동시 실행을 2개로 묶자 100초를 넘긴 업로드가 5.5%에서 0.3%로 줄었습니다."
-    },
-    {
-      "category": "Infra",
-      "title": "CVE-2026-124275",
-      "link": "https://github.com/kubernetes/kubernetes/issues/144789",
-      "source": "Kubernetes CVE",
-      "headline": "kube-apiserver 데이터 레이스로 원격 코드 실행",
-      "summary": "12월 8일 공개된 kube-apiserver 원격 코드 실행 취약점(HIGH, CVSS 8.0)입니다. CRD를 만들거나 수정할 수 있는 사용자가 있는 클러스터는 1.37.4·1.36.8·1.35.12로 올려야 합니다.",
-      "detail": "JSONPath 처리의 데이터 레이스로, CRD의 additionalPrinterColumns jsonPath에 range 키워드가 있고 해당 커스텀 리소스를 Table 형식으로 동시에 읽으면 kube-apiserver 프로세스 권한으로 코드가 실행될 수 있습니다. 안정적인 악용은 바이너리와 CPU 아키텍처에 따라 다르지만, 어떤 빌드에서든 apiserver를 죽이는 서비스 거부는 가능합니다.\n\n영향 버전은 1.37.0~1.37.3, 1.36.0~1.36.7, 1.35.11 이하이며 코드가 1.11부터 있어 지원 종료 버전도 해당됩니다. 파싱한 JSONPath를 고루틴 사이에 공유하는 client-go 사용 컴포넌트도 0.37.4·0.36.8·0.35.12로 올려야 합니다.\n\n바로 못 올리면 range 컬럼 경로가 든 CRD 생성·수정을 거부하는 ValidatingAdmissionPolicy를 적용할 수 있습니다. 기존 CRD 수정도 막히므로 권고문의 kubectl·jq 점검을 먼저 돌려야 하며, 확실한 탐지 시그니처는 없습니다."
-    },
-    {
-      "category": "Infra",
-      "title": "CVE-2026-126533",
-      "link": "https://github.com/kubernetes/kubernetes/issues/144790",
-      "source": "Kubernetes CVE",
-      "headline": "쿠버네티스 GC 서비스 계정 토큰 탈취 취약점",
-      "summary": "12월 8일 공개된 kube-controller-manager 취약점(HIGH, CVSS 8.8)으로, 인증된 사용자가 가비지 컬렉터의 서비스 계정 토큰을 얻을 수 있습니다. 흔한 kubeadm 구성이 해당되어 대부분의 자체 운영 클러스터가 1.37.4·1.36.8·1.35.12로 올려야 합니다.",
-      "detail": "사용자가 만든 객체에 조작한 owner reference 이름을 넣으면 가비지 컬렉터의 조회가 pods·services·nodes의 proxy 서브리소스로 향하고, 그 과정에서 모든 네임스페이스의 Secret까지 읽고 지울 수 있는 GC 토큰이 노출됩니다. owner reference 설정에는 객체 생성 권한 외에 아무 권한도 필요 없습니다.\n\n영향 버전은 1.37.0~1.37.3, 1.36.0~1.36.7, 1.35.11 이하이고 1.12부터 있던 코드입니다. GC를 껐거나, --use-service-account-credentials=false에 클라이언트 인증서를 쓰거나, controller-manager가 API 서버 외에는 연결할 수 없으면 해당되지 않습니다.\n\n업그레이드 전에는 '/'·'%'가 들어가거나 '.'·'..'인 owner reference 이름을 거부하는 ValidatingAdmissionPolicy를 \"*/*\" 리소스에 걸고, GC 신원의 proxy CONNECT를 막는 정책을 함께 둘 수 있습니다. 노출된 토큰은 기본 1시간 뒤 만료됩니다."
     },
     {
       "category": "Infra",
@@ -81,26 +81,8 @@
       "link": "https://github.com/pgbouncer/pgbouncer/releases",
       "source": "PgBouncer GitHub Releases",
       "headline": "PgBouncer 1.26.2 보안 릴리스, CVE 10건 수정",
-      "summary": "12월 15일 나온 PgBouncer 1.26.2가 인증 우회와 메모리 안전 문제 등 CVE 10건을 고쳤습니다. PostgreSQL 앞에 PgBouncer를 둔 모든 운영 환경이 업그레이드 대상입니다.",
+      "summary": "12월 15일 나온 PgBouncer 1.26.2가 인증 우회와 메모리 안전 문제 등 CVE 10건을 고쳤습니다. PostgreSQL 앞에 PgBouncer를 두었다면 auth_query·ldap 사용 여부부터 확인하고 1.26.2로 올려야 합니다.",
       "detail": "가장 무거운 것은 인증 우회입니다. CVE-2026-145678은 auth_query에서 NULL 비밀번호가 문자열 md5로 저장돼 역할 이름만 알면 로그인할 수 있던 문제로 1.6.0~1.26.1이 해당되고, CVE-2026-145679는 auth_type=hba에 ldap 규칙을 쓸 때 복제 연결이 엉뚱한 HBA 규칙으로 검사되던 문제(1.25.0~1.26.1)입니다. scram-sha-256에서 빈 비밀번호가 통과하던 CVE-2026-145680도 있습니다.\n\n트랜잭션·스테이트먼트 풀링에서 서버 연결이 패킷 중간에 반환돼 나머지 데이터가 다른 사용자로 인증된 연결로 갈 수 있던 CVE-2026-145683은 세션 풀링에는 해당되지 않습니다. max_prepared_statements를 켠 1.21.0 이상은 이중 해제(CVE-2026-145681)도 고쳐집니다.\n\n나머지는 use-after-free, SCRAM nonce 스택 오버플로(이전 수정 불완전), 과도하게 긴 비밀번호·사용자 이름으로 인한 중단입니다. 등급은 각 GHSA 권고에 있으니 auth_query·ldap 사용 여부부터 확인하고 바로 올리는 것이 좋습니다."
-    },
-    {
-      "category": "Python",
-      "title": "PyMilvus Supply Chain Attack Targets Cloud and AI Developer Credentials",
-      "link": "https://socket.dev/blog/pymilvus-compromise?utm_medium=feed",
-      "source": "Socket",
-      "headline": "pymilvus 3.0.6 악성 배포, 자격 증명 탈취 코드 포함",
-      "summary": "Milvus 벡터 DB의 공식 Python SDK pymilvus 3.0.6이 12월 22일 프로젝트의 정식 릴리스 파이프라인으로 악성 코드를 담아 PyPI에 배포됐다가 삭제됐습니다. 이 버전을 설치한 개발 PC·CI·운영 환경은 자격 증명 교체가 필요합니다.",
-      "detail": "악성 커밋은 프로젝트의 sre-ci-robot 계정에서 나와 기존 GitHub Actions 워크플로와 PyPI Trusted Publishing으로 배포됐습니다. import만 해도 백그라운드 스레드가 현재 프로세스와 PID 1의 환경 변수, AWS·Azure·쿠버네티스·Git·Vault 자격 증명, Claude·Codex·Gemini CLI 설정 파일, 셸 히스토리를 모아 평문 HTTP로 보내려 합니다.\n\n락파일·SBOM·이미지에서 3.0.6을 찾아 지우고 3.0.5로 고정한 뒤, 내부 미러·CI 캐시·컨테이너 이미지에서도 제거하고 깨끗한 아티팩트로 다시 빌드해야 합니다. 131.162.125.176:8080 연결 기록을 확인하고 노출 가능성이 있는 비밀은 교체해야 합니다.\n\npymilvus는 주간 80만, 월간 330만 회 이상 다운로드됩니다. 파일 수집 루틴 버그로 전송 전에 예외가 나 실제 유출은 막혔을 가능성이 있지만, Socket은 탈취 여부를 확인하지 못했습니다."
-    },
-    {
-      "category": "Korea",
-      "title": "“알아서 취약점 찾고 검증까지” 고려대가 만든 AI 보안 도구 ‘벌파인더’",
-      "link": "https://byline.network/2026/12/22-647/",
-      "source": "Byline Network",
-      "headline": "고려대 AI 취약점 검증 도구 벌파인더, 오픈소스 공개",
-      "summary": "고려대 AI보안연구원이 여러 AI 에이전트가 취약점을 찾고 격리 환경에서 실제로 재현까지 하는 프레임워크 벌파인더를 만들어 12월 23일 GitHub에 공개합니다. 오픈소스 의존성을 자주 갱신하며 보안 점검을 돌려야 하는 국내 개발 조직이 시험해 볼 만합니다.",
-      "detail": "에이전트가 의심 취약점을 찾으면 테스트 입력을 만들고 격리 환경에서 프로그램을 실행해 오류를 확인하는 구조이며, 패치 적용은 서비스 정상 동작 검증이 더 필요해 사람이 판단하도록 남겼습니다. 주요 소스와 평가 도구를 함께 공개합니다.\n\n검증에는 비용이 낮고 방어 목적 재현 요청을 거절하지 않는다는 이유로 주로 DeepSeek를 썼습니다. 과제는 2024년 7월부터 30개월간 총 41억 2,500만원 규모로 진행됐고, 연구원장은 2027년 1월 창업을 준비하고 있습니다.\n\nCyberGym 벤치마크 188개 프로젝트 1,507개 과제 중 1,374개를 재현해 공식 채점 서버 기준 성공률 91.17%를 기록했습니다. 과제당 모델 비용 중앙값은 1.6달러, 풀이 시간 중앙값은 56분이며, 과제 기간 미보고 취약점 15건을 찾아 10건이 실제 보안 패치에 반영됐습니다."
     }
   ]
 }
