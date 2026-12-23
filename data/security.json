@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-22T05:18:00+09:00",
-  "count": 210,
+  "updated": "2026-12-23T20:36:30+09:00",
+  "count": 211,
   "items": [
     {
       "ecosystem": "Node",
@@ -583,6 +583,17 @@
       "severity": "MEDIUM",
       "ids": [
         "CVE-2026-59492"
+      ]
+    },
+    {
+      "ecosystem": "Spring",
+      "source": "Spring Security",
+      "title": "cve-2026-59493 - HIGH - Spring AI WebMVC MCP transport permits remote heap exhaustion through an unbounded request body",
+      "link": "https://spring.io/security/cve-2026-59493",
+      "published": "2026-12-17T00:00:00+00:00",
+      "severity": "HIGH",
+      "ids": [
+        "CVE-2026-59493"
       ]
     },
     {
