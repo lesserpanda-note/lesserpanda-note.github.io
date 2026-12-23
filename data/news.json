@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-23T08:16:30+09:00",
-  "count": 1379,
+  "updated": "2026-12-23T09:12:39+09:00",
+  "count": 1374,
   "items": [
+    {
+      "title": "datasette-export-database 0.3a3",
+      "link": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another proj…",
+      "ts": 1797983840,
+      "published": "2026-12-22T23:57:20+00:00",
+      "collected_at": "2026-12-23T09:12:10+09:00"
+    },
+    {
+      "title": "llm-anthropic 0.32",
+      "link": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude",
+      "ts": 1797983589,
+      "published": "2026-12-22T23:53:09+00:00",
+      "collected_at": "2026-12-23T09:12:10+09:00"
+    },
+    {
+      "title": "asgi-gzip 0.4",
+      "link": "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implemen…",
+      "ts": 1797983366,
+      "published": "2026-12-22T23:49:26+00:00",
+      "collected_at": "2026-12-23T09:12:10+09:00"
+    },
+    {
+      "title": "v2.84.0 (2026-12-22)",
+      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0",
+      "source": "Pydantic AI",
+      "category": "Agents",
+      "summary": "What's Changed 🚀 Features Record tools that leave a run in ToolAvailabilityDeltaPart.tools_removed , tell every model, refuse calls to them, and keep an unloaded capability's tool withdrawn after a compaction by @DouweM…",
+      "ts": 1797983194,
+      "published": "2026-12-22T23:46:34+00:00",
+      "collected_at": "2026-12-23T09:12:10+09:00"
+    },
+    {
+      "title": "Survey Statistics: nonignorable MRP",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/22/survey-statistics-nonignorable-mrp/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "As we saw last week, some more general statistics textbooks also have sections about surveys. Bayesian Data Analysis has lots, especially in Chapter 8. I’ve been rereading it, and found an example I hadn’t paid enough a…",
+      "ts": 1797981577,
+      "published": "2026-12-22T23:19:37+00:00",
+      "collected_at": "2026-12-23T09:12:10+09:00"
+    },
     {
       "title": "Introducing Autonomous WAF: The attack is in the pattern",
       "link": "https://blog.cloudflare.com/autonomous-waf/",
@@ -491,6 +541,16 @@
       "ts": 1797897600,
       "published": "2026-12-22T00:00:00+00:00",
       "collected_at": "2026-12-23T03:00:18+09:00"
+    },
+    {
+      "title": "This Week in Spring - December 22nd, 2026",
+      "link": "https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "Hi, Spring fans! Happy holidays to you! It's the last installment of This Week in Spring before Christmas arrives, and I am so looking forward to spending the holiday surrounded by family, friends, and amazing reading.…",
+      "ts": 1797897600,
+      "published": "2026-12-22T00:00:00+00:00",
+      "collected_at": "2026-12-23T09:12:10+09:00"
     },
     {
       "title": "Quoting Artificial Analysis",
@@ -13736,116 +13796,6 @@
       "ts": 1795394240,
       "published": "2026-11-23T00:37:20+00:00",
       "collected_at": "2026-11-24T09:55:07+09:00"
-    },
-    {
-      "title": "datasette 1.0a44",
-      "link": "https://simonwillison.net/2026/Nov/23/datasette/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette 1.0a44 Alpha release that settles a great deal of the outstanding JSON and internal APIs needed prior to the stable 1.0 release. Tags: datasette",
-      "ts": 1795392040,
-      "published": "2026-11-23T00:00:40+00:00",
-      "collected_at": "2026-12-02T06:27:13+09:00"
-    },
-    {
-      "title": "Reactive Messaging on Quarkus",
-      "link": "https://foojay.io/today/reactive-messaging-on-quarkus/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Using MicroProfile Reactive Messaging with Quarkus, Apache Kafka and virtual threads.",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-23T12:29:41+09:00"
-    },
-    {
-      "title": "No Programmer Knows Everything",
-      "link": "https://foojay.io/today/no-programmer-knows-everything/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Nobody knows everything about, well, anything. What matters is why each gap is there, what the rest of the team already covers, and whether anyone is allowed to say they don't know.",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-23T12:29:41+09:00"
-    },
-    {
-      "title": "Embedded Java: 20x Smaller Than Chrome, Faster Than Rust, Royalty Free",
-      "link": "https://foojay.io/today/embedded-linux-ui-in-18-mb/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Codename One now targets embedded Linux: a touch UI that needs a twentieth of a Chromium kiosk's memory and no GPU, and a headless backend that served more...",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-23T12:29:41+09:00"
-    },
-    {
-      "title": "Do You Know Which Java Build You Are Running?",
-      "link": "https://foojay.io/today/which-java-build-are-you-running/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Most developers know they run Java 21 or 25, but not which build. After the October and November 2026 security updates, that gap matters more than ever.",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-23T12:29:41+09:00"
-    },
-    {
-      "title": "Evolving the Java Language: An Inside Perspective",
-      "link": "https://inside.java/2026/11/23/evolving-java-language/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "In this JavaOne keynote, Java Language Architect Brian Goetz takes you inside the process of evolving Java. Through examples spanning lambdas, records, pattern matching, virtual threads, etc., he explores the decisions,…",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-23T17:43:47+09:00"
-    },
-    {
-      "title": "How to build and maintain an agentic evaluation",
-      "link": "https://huggingface.co/blog/agentic-evals",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-24T05:59:28+09:00"
-    },
-    {
-      "title": "Securing Python projects from supply-chain attacks",
-      "link": "https://astral.sh/blog/securing-from-supply-chain-attacks",
-      "source": "Astral",
-      "category": "Python",
-      "summary": "Practical ways to harden Python projects and GitHub Actions against supply-chain attacks using hash pins, lockfiles, and dependency cooldowns.",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "KPMG's Todd Lohr on AI when your data is also your clients' data",
-      "link": "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "The enterprise guide to securing coding agents",
-      "link": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "Introducing Claude Ship",
-      "link": "https://claude.com/resources/articles/introducing-claude-ship",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1795392000,
-      "published": "2026-11-23T00:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
     }
   ]
 }
