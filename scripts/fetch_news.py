@@ -113,11 +113,21 @@ FEEDS = [
     ("https://jack-clark.net/feed/", "Import AI", "AI"),
     ("https://hnrss.org/newest?q=Grok&points=10", "Hacker News", "AI"),
     ("https://hnrss.org/newest?q=Llama&points=10", "Hacker News", "AI"),
+    # Models the owner tracks (2026-12-23): Gemini, whose developer news the Google AI and
+    # DeepMind feeds carry only in part (developers.googleblog.com's feed stopped in 2025),
+    # and Qwen, the open-weight line people install locally, which has no feed of its own.
+    # Added without a live check: look at the first Actions run's log.
+    ("https://hnrss.org/newest?q=Gemini&points=50", "Hacker News", "AI"),
+    ("https://hnrss.org/newest?q=Qwen&points=20", "Hacker News", "AI"),
     # The model library itself — releases carry new architectures + security fixes.
     ("https://github.com/huggingface/transformers/releases.atom", "Transformers", "AI"),
     # Agents — Claude Code, agent frameworks, MCP, context engineering, LLM-app eng
     ("https://simonwillison.net/atom/everything/", "Simon Willison", "Agents"),
     ("https://www.latent.space/feed", "Latent Space", "Agents"),
+    # Agent-building method and evaluation practice from practitioners (2026-12-23, the
+    # owner asked for agent architecture and methodology first). Added without a live check.
+    ("https://hamel.dev/index.xml", "Hamel Husain", "Agents"),
+    ("https://eugeneyan.com/rss/", "Eugene Yan", "Agents"),
     ("https://hnrss.org/newest?q=Claude+Code&points=20", "Hacker News", "Agents"),
     ("https://hnrss.org/newest?q=AI+agents&points=50", "Hacker News", "Agents"),
     ("https://hnrss.org/newest?q=context+engineering&points=10", "Hacker News", "Agents"),
