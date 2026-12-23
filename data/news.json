@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-24T04:06:34+09:00",
-  "count": 1408,
+  "updated": "2026-12-24T07:08:12+09:00",
+  "count": 1406,
   "items": [
+    {
+      "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
+      "link": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "Databricks engineers described a software factory in which a lead agent coordinates role-based coding agents through a shared ticket board. They reported about 30% average cost savings from smart routing and named codeb…",
+      "ts": 1798063200,
+      "published": "2026-12-23T22:00:00+00:00",
+      "collected_at": "2026-12-24T07:03:54+09:00"
+    },
+    {
+      "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
+      "link": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Databricks engineers described a software factory in which a lead agent coordinates role-based coding agents through a shared ticket board. They reported about 30% average cost savings from smart routing and named codeb…",
+      "ts": 1798063200,
+      "published": "2026-12-23T22:00:00+00:00",
+      "collected_at": "2026-12-24T07:03:54+09:00"
+    },
+    {
+      "title": "Exact: an AI-Native Language and Framework to Build Native Cross-Platform Apps",
+      "link": "https://www.infoq.com/news/2026/12/exact-cross-platform-apps/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Created by the team behind the popular Expo framework for React, Exact is an \"agent native\", Rust-based framework for building cross-platform apps for iOS, Android, Linux, web, macOS, and other platforms from a single s…",
+      "ts": 1798059600,
+      "published": "2026-12-23T21:00:00+00:00",
+      "collected_at": "2026-12-24T07:03:54+09:00"
+    },
+    {
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "link": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source": "Cloudflare",
+      "category": "Architecture",
+      "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
+      "ts": 1798056664,
+      "published": "2026-12-23T20:11:04+00:00",
+      "collected_at": "2026-12-24T07:03:54+09:00"
+    },
     {
       "title": "6 Malicious Chrome Extensions Pose as Rust Game Companions to Steal Steam Sessions",
       "link": "https://socket.dev/blog/rust-steam-chrome-extensions?utm_medium=feed",
@@ -14079,66 +14119,6 @@
       "ts": 1795471843,
       "published": "2026-11-23T22:10:43+00:00",
       "collected_at": "2026-11-27T04:42:11+09:00"
-    },
-    {
-      "title": "13 Malicious NuGet Packages Target .NET Developers With Fake Job Assessments",
-      "link": "https://socket.dev/blog/malicious-nuget-packages-fake-job-assessments?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Socket researchers uncovered 13 malicious NuGet packages linked to fake developer job assessments, DLL side-loading, credential theft, and GitHub-based malware.",
-      "ts": 1795470922,
-      "published": "2026-11-23T21:55:22+00:00",
-      "collected_at": "2026-11-24T09:55:07+09:00"
-    },
-    {
-      "title": "Ladybird's first alpha release",
-      "link": "https://simonwillison.net/2026/Nov/23/ladybird/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Ladybird is an astonishingly ambitious project: a new browser, in 2026, with its own implementation of most of the key components - HTML parsing, CSS engine, layout, JavaScript, even WebAssembly. It still uses a few ext…",
-      "ts": 1795470395,
-      "published": "2026-11-23T21:46:35+00:00",
-      "collected_at": "2026-11-24T09:55:07+09:00"
-    },
-    {
-      "title": "OpenAI and Cisco introduce Shirudo",
-      "link": "https://openai.com/index/introducing-shirudo",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI and Cisco introduce Shirudo, an open-source runtime for Linux. It helps teams protect running systems while they roll out patches.",
-      "ts": 1795468800,
-      "published": "2026-11-23T21:20:00+00:00",
-      "collected_at": "2026-11-24T09:55:07+09:00"
-    },
-    {
-      "title": "llm-glm 0.1",
-      "link": "https://simonwillison.net/2026/Nov/23/llm-glm/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: llm-glm 0.1 See my coverage of GLM 5.4 . Tags: llm , generative-ai , glm , ai , ai-in-china , llms",
-      "ts": 1795465155,
-      "published": "2026-11-23T20:19:15+00:00",
-      "collected_at": "2026-12-01T11:29:49+09:00"
-    },
-    {
-      "title": "QCon San Francisco 2026: Securing AI Agents in Production",
-      "link": "https://www.infoq.com/news/2026/11/qcon-ai-agent-security/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "At QCon San Francisco, Google's Amanda Walker framed AI agents as an insider-risk problem operating at machine speed, and described identity, credential and containment patterns for running them safely in production. By…",
-      "ts": 1795464000,
-      "published": "2026-11-23T20:00:00+00:00",
-      "collected_at": "2026-11-24T05:59:28+09:00"
-    },
-    {
-      "title": "QCon San Francisco 2026: Securing AI Agents in Production",
-      "link": "https://www.infoq.com/news/2026/11/qcon-ai-agent-security/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "At QCon San Francisco, Google's Amanda Walker framed AI agents as an insider-risk problem operating at machine speed, and described identity, credential and containment patterns for running them safely in production. By…",
-      "ts": 1795464000,
-      "published": "2026-11-23T20:00:00+00:00",
-      "collected_at": "2026-11-24T05:59:28+09:00"
     }
   ]
 }

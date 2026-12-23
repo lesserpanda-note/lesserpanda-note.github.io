@@ -1,13 +1,17 @@
 {
-  "checked_at": "2026-12-22T22:13:48Z",
+  "checked_at": "2026-12-23T22:11:37Z",
   "result": "updated",
-  "candidates": 88,
-  "picked": 11,
+  "candidates": 66,
+  "picked": 4,
   "dropped": [],
   "skipped": [],
   "passed_over": {
-    "Agents": "Claude 5.6 관련 글은 전날 실린 발표의 재론이고, 3D Builds는 최종 사용자 기능, 나머지는 튜토리얼·HN 토론·인용이라 바뀌는 것이 없습니다.",
-    "AIPlatform": "Langfuse 4.99~4.103은 보안 수정이 없는 일반 마이너 릴리스입니다.",
-    "DataScience": "Spark 4.3 기능 글은 10월 30일 나온 릴리스의 소개이고 본문을 읽을 수 없었으며(403), 나머지는 일반 Python·강좌 목록·보안 제품 비교·의견 글입니다."
+    "AI": "Gemini Helium(12-20)·Gemini Live Duplex 1(12-18)은 이미 실린 이야기이고, OpenAI GPT-Ada는 API 없는 제한 프로그램, InfoQ 평가 글은 기존 기법 해설, Gemini 사후학습 인터뷰는 새 결정이 없으며 METR 평가·Gemini 채팅 제목 글은 본문을 읽지 못했습니다. Databricks 기사는 Architecture로 실었습니다.",
+    "Agents": "llm-anthropic 0.32는 모델 이름 추가뿐이고 Pydantic AI 2.84.0은 라이브러리 마이너, n8n Nod는 최종 사용자 제품, Boris Cherny 인용은 제품 결정이 없으며, Latent Space 대담은 12월 11일 출시된 persistent mode의 사용 팁입니다. Hamel·Eugene Yan 글은 호스트에 접속하지 못했습니다.",
+    "Infra": "Pgpool-II 4.8.0·pg_statviz 1.3·pg_parallel_bulkload는 독자가 운영하지 않는 주변 도구로 보안 수정 언급이 없고, postgresql.org와 pgpool.net 모두 접속하지 못했습니다. 행동 강령 위원회 소식은 범위 밖입니다.",
+    "AIPlatform": "Langfuse v4.104.0은 CVE 없는 마이너로, 보안 항목은 Langfuse 자체 AI Gateway의 HMAC 강화와 bowser ReDoS 의존성 갱신이라 agentgateway를 쓰는 독자가 서둘러 올릴 이유가 되지 않습니다.",
+    "Python": "Socket의 Chrome 확장 악성코드 글은 Python 스택과 무관합니다.",
+    "DataScience": "nonignorable MRP 글은 403으로 읽지 못했고(다른 출처 없음), StatRetro는 블로그 공지, '7 Steps' 글은 튜토리얼입니다.",
+    "Korea": "IITP AI 안전 R&D 기획은 정부 과제 예산이고, 나머지는 사업 분리·인터뷰·게임 체험기·기고·기업 성장 기사로 서비스 운영을 바꾸지 않습니다."
   }
 }
