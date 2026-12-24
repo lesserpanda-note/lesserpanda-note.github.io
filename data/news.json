@@ -1,7 +1,47 @@
 {
-  "updated": "2026-12-24T23:54:43+09:00",
-  "count": 1401,
+  "updated": "2026-12-25T05:42:25+09:00",
+  "count": 1391,
   "items": [
+    {
+      "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+      "link": "https://latent.space/p/greptile/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to...",
+      "ts": 1798140142,
+      "published": "2026-12-24T19:22:22+00:00",
+      "collected_at": "2026-12-25T05:42:03+09:00"
+    },
+    {
+      "title": "Release v26.8.75.5-lts",
+      "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.75.5-lts",
+      "source": "ClickHouse",
+      "category": "Infra",
+      "summary": "No content.",
+      "ts": 1798134565,
+      "published": "2026-12-24T17:49:25+00:00",
+      "collected_at": "2026-12-25T05:42:03+09:00"
+    },
+    {
+      "title": "Release v26.3.85.2-lts",
+      "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.3.85.2-lts",
+      "source": "ClickHouse",
+      "category": "Infra",
+      "summary": "No content.",
+      "ts": 1798130177,
+      "published": "2026-12-24T16:36:17+00:00",
+      "collected_at": "2026-12-25T05:42:03+09:00"
+    },
+    {
+      "title": "Release v26.12.6.9-stable",
+      "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.12.6.9-stable",
+      "source": "ClickHouse",
+      "category": "Infra",
+      "summary": "No content.",
+      "ts": 1798125916,
+      "published": "2026-12-24T15:25:16+00:00",
+      "collected_at": "2026-12-25T05:42:03+09:00"
+    },
     {
       "title": "Release v26.11.30.7-stable",
       "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.11.30.7-stable",
@@ -281,6 +321,19 @@
       "ts": 1798070400,
       "published": "2026-12-24T00:00:00+00:00",
       "collected_at": "2026-12-24T23:54:18+09:00"
+    },
+    {
+      "title": "Spring for Apache Kafka 4.2.1, 4.1.4, and 4.0.10 Available",
+      "link": "https://spring.io/blog/2026/12/24/spring-kafka-4",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "On behalf of the team and everyone who contributed, I'm happy to announce that Spring for Apache Kafka 4.2.1 , 4.1.4 and 4.0.10 are available in Maven Central. All three releases contain bug fixes, a CVE fix and depende…",
+      "ts": 1798070400,
+      "published": "2026-12-24T00:00:00+00:00",
+      "collected_at": "2026-12-25T05:42:03+09:00",
+      "cves": [
+        "CVE-2026-59498"
+      ]
     },
     {
       "title": "Datasette Edit (Datasette Advent Day 23)",
@@ -13919,156 +13972,6 @@
       "ts": 1795553055,
       "published": "2026-11-24T20:44:15+00:00",
       "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Turn artifacts into Mac and Windows apps",
-      "link": "https://claude.com/resources/articles/install-as-app",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1795548465,
-      "published": "2026-11-24T19:27:45+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "OpenAI reveals they solved VP ≠ VNP before Anthropic",
-      "link": "https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026 Comments URL: https://news.ycombinator.com/item?id=50632756 Points: 84 # Comments: 88",
-      "ts": 1795546512,
-      "published": "2026-11-24T18:55:12+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Socket Releases Free Patches for 100% of Critical CVEs in RubyGems",
-      "link": "https://socket.dev/blog/free-patches-critical-ruby-cves?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Fix critical RubyGems vulnerabilities without upgrading dependencies. Free security patches are now available with more ways to install and deploy them.",
-      "ts": 1795544834,
-      "published": "2026-11-24T18:27:14+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "MCP servers can now ship skills, run tasks, and more with Claude",
-      "link": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1795542795,
-      "published": "2026-11-24T17:53:15+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "Anthropic Staff Openly Talk About ‘Taking Over the World’, Claims Max Tegmark",
-      "link": "https://novaramedia.com/2026/11/24/anthropic-staff-openly-talk-about-taking-over-the-world-claims-top-mit-physicist/",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://novaramedia.com/2026/11/24/anthropic-staff-openly-talk-about-taking-over-the-world-claims-top-mit-physicist/ Comments URL: https://news.ycombinator.com/item?id=50631210 Points: 199 # Comments: 104",
-      "ts": 1795540245,
-      "published": "2026-11-24T17:10:45+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "How to Run Inkling 2 Mini Locally on an RTX 3090 Using Unsloth Studio",
-      "link": "https://www.kdnuggets.com/how-to-run-inkling-2-mini-locally-on-an-rtx-3090-using-unsloth-studio",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "American open-source AI is making a comeback, and this powerful local LLM is proving that fast inference, AI coding agents, and impressive results don't require expensive APIs.",
-      "ts": 1795539600,
-      "published": "2026-11-24T17:00:00+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "GPT 6.2 Astra Solves a Historical Mystery",
-      "link": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "GPT 6.2 Astra Solves a Historical Mystery Here's an interesting case-study in using GPT-6.2 Astra for historical research, from history professor Mark Humphries: With only minimal prompting, GPT-6.2 Astra was able to au…",
-      "ts": 1795539239,
-      "published": "2026-11-24T16:53:59+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Ask HN: Anthropic is accusing my company of distilling. How can I prove I'm not?",
-      "link": "https://news.ycombinator.com/item?id=50630809",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Basically the title. Anthropic is accusing me and my company of using their API for distillation. We are not. We do not train our own models. Our only usage which I think could get us flagged is automated regression ben…",
-      "ts": 1795538744,
-      "published": "2026-11-24T16:45:44+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton",
-      "link": "https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795538053,
-      "published": "2026-11-24T16:34:13+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "Patch release v5.24.1",
-      "link": "https://github.com/huggingface/transformers/releases/tag/v5.24.1",
-      "source": "Transformers",
-      "category": "AI",
-      "summary": "Patch release v5.24.1 A patch to fix a bunch of stuff for vLLM, a few distributed issues, and some model fixes (llama4, dory); see the full list vLLM related Fix backward compatibility of the cache rename for remote cod…",
-      "ts": 1795536788,
-      "published": "2026-11-24T16:13:08+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "How Gemini is changing the game for Golden State's organization and fans.",
-      "link": "https://blog.google/products-and-platforms/products/gemini/gemini-golden-state/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Google Gemini partners with Golden State to power fan experiences and business operations for the Warriors, Valkyries, and Chase Center. See the news.",
-      "ts": 1795536000,
-      "published": "2026-11-24T16:00:00+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "These are the gifts developers will actually want",
-      "link": "https://blog.github.com/news-insights/company-news/these-are-the-gifts-developers-will-actually-want/",
-      "source": "GitHub Security",
-      "category": "Architecture",
-      "summary": "The developer you’re shopping for hasn’t shared their holiday wish list with you yet? Check out these gifts, plus our Black Friday discount all week long. The post These are the gifts developers will actually want appea…",
-      "ts": 1795536000,
-      "published": "2026-11-24T16:00:00+00:00",
-      "collected_at": "2026-12-02T06:27:13+09:00"
-    },
-    {
-      "title": "Raising the stakes for enterprise networks with AI modernization",
-      "link": "https://www.technologyreview.com/2026/11/24/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/",
-      "source": "MIT Tech Review",
-      "category": "AI",
-      "summary": "Enterprise networks are under severe strain. As companies rush to deploy artificial intelligence, the technology is quickly becoming the biggest source of demand on the network. Now, agentic AI is adding to the load. Ta…",
-      "ts": 1795533316,
-      "published": "2026-11-24T15:15:16+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "From Messy to Clean: Taming Real-World CSV Files with pandas read_csv()",
-      "link": "https://www.kdnuggets.com/from-messy-to-clean-taming-real-world-csv-files-with-pandas-read_csv",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "The process of building a bulletproof Python loader based on Pandas' read_csv() function to turn messy data into pristine data.",
-      "ts": 1795532400,
-      "published": "2026-11-24T15:00:00+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "I Built a Bayesian Neural Network From One Neuron and Football Shots",
-      "link": "https://towardsdatascience.com/i-built-a-bayesian-neural-network-from-one-neuron-and-football-shots/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "Gaussian weights, the reparameterisation trick, and Monte Carlo sampling turn a single sigmoid neuron into a Bayesian expected-goals model on StatsBomb data. The post I Built a Bayesian Neural Network From One Neuron an…",
-      "ts": 1795532400,
-      "published": "2026-11-24T15:00:00+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
     }
   ]
 }
