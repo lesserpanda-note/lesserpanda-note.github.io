@@ -1,6 +1,48 @@
 {
   "digests": [
     {
+      "date": "2026-12-24",
+      "summary": "Spring AI의 WebMVC MCP 전송에서 인증 없이 힙을 고갈시킬 수 있는 HIGH 등급 취약점(CVE-2026-59493)이 나와, MCP 엔드포인트를 노출한 서비스는 2.1.1 또는 2.0.4로 올려야 합니다. 설계 쪽에서는 Databricks가 코딩 에이전트 팩토리와 모델 라우팅으로 비용을 약 30% 줄인 운영 수치를, Cloudflare가 토큰화·인코딩까지 분리한 LLM 서빙으로 p95 TTFT를 절반으로 줄인 결과를 공개했습니다. JDK 25의 AOT 캐시는 람다가 많은 코드에서 장기 처리량을 떨어뜨릴 수 있다는 실측도 나왔습니다.",
+      "highlights": [
+        {
+          "category": "Java",
+          "title": "Java’s AOT Cache from Java 24 to Java 28: What Each Version Adds",
+          "link": "https://foojay.io/today/java-aot-cache-java-24-to-28/",
+          "source": "Foojay",
+          "headline": "Java AOT 캐시, JDK 24~28 단계별 실측",
+          "summary": "Foojay가 JDK 24부터 28까지 AOT 캐시 관련 JEP 다섯 개를 직접 측정했고, JDK 25의 메서드 프로파일 캐시가 람다가 많은 코드에서 장기 처리량을 떨어뜨린 사례를 보고했습니다. JDK 25에서 AOT 캐시를 켜려는 서비스는 프로파일 포함·미포함 두 가지로 장기 부하를 측정한 뒤 적용해야 합니다.",
+          "detail": "JDK 24의 JEP 483은 로드·링크된 클래스를 캐시에 담고, JDK 25의 JEP 514는 캐시 생성을 명령 하나로 줄였으며 JEP 515는 메서드 프로파일까지 저장합니다. JDK 26의 JEP 516은 ZGC를 포함한 모든 GC에서 캐시를 쓰게 하고, 2027년 3월 9일 예정인 JDK 28의 JEP 544는 C1·C2 컴파일 코드까지 저장합니다(현재 얼리 액세스).\n\nJDK 25 서비스는 지금 단일 명령 방식을 쓸 수 있지만, 학습 워크로드를 운영과 같게 맞추고 JDK·클래스패스가 다르면 캐시가 무시된다는 점을 확인해야 합니다. 프로파일만 끄려면 진단 옵션 -XX:-AOTReplayTraining을 씁니다. JDK 21에는 해당하지 않습니다.\n\n저자 측정(M5 Pro, G1)에서 기동은 45.0ms에서 34.7ms로 약 23% 빨라졌습니다. 다만 람다가 많은 테스트는 프로파일 캐시 사용 시 한 라운드가 24.0ms에서 88.5ms로 느려졌습니다. JDK 28의 AOT 코드는 첫 라운드를 514ms에서 254ms로 줄였지만 캐시 크기가 약 37MB에서 85MB로 커졌습니다."
+        },
+        {
+          "category": "Spring",
+          "title": "cve-2026-59493 - HIGH - Spring AI WebMVC MCP transport permits remote heap exhaustion through an unbounded request body",
+          "link": "https://spring.io/security/cve-2026-59493",
+          "source": "Spring Security",
+          "headline": "Spring AI MCP WebMVC 전송, 힙 고갈 취약점(HIGH)",
+          "summary": "12월 17일 공개된 CVE-2026-59493(HIGH)은 Spring AI의 WebMVC MCP 전송이 요청 본문 전체를 크기 제한 없이 메모리에 읽어, 인증 없는 공격자가 큰 요청으로 힙을 고갈시킬 수 있는 서비스 거부 취약점입니다. WebMVC MCP 엔드포인트를 외부에 노출한 Spring AI 2.1.0·2.0.0~2.0.3 서비스는 2.1.1 또는 2.0.4로 올려야 합니다.",
+          "detail": "mcp-spring-webmvc 전송 계층이 들어오는 요청 본문을 상한 없이 통째로 읽기 때문에, 노출된 MCP 엔드포인트에 거대한 요청을 보내면 힙이 고갈되어 서비스가 멈춥니다. 영향은 가용성에 한정됩니다.\n\n대상은 Spring AI 2.1.0과 2.0.0~2.0.3이며, 수정 버전은 오픈소스 2.1.1·2.0.4, 엔터프라이즈 지원 2.1.0.1·2.0.3.1입니다. 신뢰할 수 없는 클라이언트에 WebMVC MCP 엔드포인트를 열지 않았거나 리버스 프록시·게이트웨이·서블릿 필터에서 이미 요청 본문 크기를 제한하고 있다면 영향이 없습니다.\n\n바로 올릴 수 없다면 MCP 엔드포인트 앞단에서 최대 요청 본문 크기를 강제하고 인증을 요구하라고 권고합니다. agentgateway 뒤에 Spring AI MCP 서버를 둔 경우 게이트웨이의 본문 크기 제한 설정을 함께 확인해야 합니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
+          "link": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "headline": "Databricks, 코딩 에이전트 소프트웨어 팩토리 운영기",
+          "summary": "Databricks는 QCon AI NY 2026에서 리드 에이전트가 역할별 에이전트를 티켓 보드로 조율하는 \"소프트웨어 팩토리\"를 소개했고, 스마트 라우팅 v2로 약 800명 A/B 테스트에서 평균 30% 비용을 줄였다고 밝혔습니다. 사내에 코딩 에이전트를 확산하는 팀은 하위 작업을 저렴한 모델에 넘기는 라우팅과 위임 권한(mandate) 설계를 이 구조에 맞춰 검토해야 합니다.",
+          "detail": "Databricks는 오픈소스 메타 하네스 Omnigent 위에서 PM·엔지니어·리뷰어 역할의 장기 실행 에이전트를 리드 에이전트가 공유 티켓 보드로 조율합니다. 팩토리마다 에이전트가 혼자 결정할 범위와 사람 승인이 필요한 범위를 정한 mandate를 두고, 개인 계정이 아닌 팀 신원으로 실행합니다. 클라우드 샌드박스의 에이전트는 제한된 MCP 권한으로 시작해 리드 에이전트에게 추가 권한을 요청합니다.\n\n스마트 라우팅 v2는 엔지니어가 고른 모델이 세션을 이끌고 범위가 좁은 작업을 저렴한 하위 에이전트에 넘깁니다. 에이전트가 만든 지름길이 코드베이스 패턴으로 굳는 문제 때문에 린트 규칙과 E2E 테스트에 투자했다고 합니다.\n\n클라우드 샌드박스 세션 비중은 5개월 만에 0%에서 70% 이상이 되었고, 같은 기간 AI 지출 중앙값은 10배 늘었습니다. 라우팅 A/B 테스트(약 800명)는 평균 약 30%, 가장 긴 세션에서 최대 50%를 절감했고 옵트아웃은 2% 미만이었습니다. 품질 유지는 사용자 보고와 벤치마크에 대한 정성적 주장이며 점수는 공개하지 않았습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+          "link": "https://blog.cloudflare.com/tepd-disaggregation/",
+          "source": "Cloudflare",
+          "headline": "Cloudflare, 토큰화·인코딩까지 분리한 LLM 서빙",
+          "summary": "Cloudflare가 prefill-decode 분리에 더해 토큰화와 비전 인코딩을 별도 서비스로 떼어낸 TEPD 구조를 DeepSeek-V4.1-Flash에 적용해 운영 p95 TTFT를 10.31초에서 4.96초로 51.9% 줄였습니다. vLLM으로 자체 모델을 서빙하는 팀은 KV 캐시 인지 라우팅과 CPU 토큰화 분리를 먼저 도입 후보로 검토해야 합니다.",
+          "detail": "TEPD는 Rust 로드밸런서가 토큰화·인코딩·prefill·decode를 조율합니다. 토큰화는 가중치를 올리지 않는 vLLM render 엔트리포인트로 CPU 전용 레플리카에서 하고, 비전 인코더는 전용 GPU에서 임베딩을 Mooncake RDMA로 prefill GPU에 직접 보냅니다. KV Lookup 서비스가 GPU·DRAM·Mooncake의 캐시 페이지를 추적해 라우팅하므로 클라이언트의 세션 고정 헤더가 필요 없어졌습니다.\n\n수치는 DeepSeek-V4.1-Flash-1214 한 모델 기준이며 비용 절감액은 측정하지 않았습니다. 운영에서 프롬프트 처리량이 24.2% 늘고 p99 prefill 대기가 4.43초에서 2.20초로 줄었습니다.\n\nKV 인지 라우팅 시험(QuALITY, 동시 48)에서 GPU 캐시 적중률이 58.2%에서 87.3%로 올랐고 엔진 대기 시간은 84% 줄었습니다. 문서 이미지 시험에서는 동시성 32에서 처리량이 PD 대비 4.2배, p90 TTFT가 3.16초에서 0.49초로 개선되었습니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "summary": "Spring Framework 7.1.1·7.0.12의 CVE 2건 수정과 인증 우회를 포함한 PgBouncer 1.26.2의 CVE 10건 수정이 오늘 챙길 패치입니다. Spring Boot 4.0은 12월 31일 오픈소스 지원이 끝나므로 4.0.x 서비스는 연내에 4.1 이상으로 옮겨야 합니다. 에이전트 쪽에서는 AWS의 하네스 자동 최적화와 DeepMind의 행동 단위 보안 감시가 수치와 함께 나왔습니다.",
       "highlights": [
