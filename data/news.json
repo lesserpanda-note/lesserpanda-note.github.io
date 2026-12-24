@@ -1,7 +1,97 @@
 {
-  "updated": "2026-12-24T08:46:13+09:00",
-  "count": 1409,
+  "updated": "2026-12-24T15:20:02+09:00",
+  "count": 1402,
   "items": [
+    {
+      "title": "토스증권 데이터 플랫폼 쿠버네티스의 Capacity Engineering",
+      "link": "https://toss.tech/article/data-platform-kubernetes",
+      "source": "Toss Tech",
+      "category": "Architecture",
+      "summary": "필요한 순간에, 필요한 곳에 컴퓨팅 자원을 공급하기",
+      "ts": 1798086660,
+      "published": "2026-12-24T04:31:00+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
+      "link": "https://d2.naver.com/news/8635019",
+      "source": "NAVER D2",
+      "category": "Architecture",
+      "summary": "2026년, NAVER D2를 통해 네이버 개발자 뿐만 아니라 다양한 직군에서 AI와 동료로 함께 일하며 현장에서 마주한 문제와 해결 과정을 어느 해 보다 다양한 시각으로 전달했습니다. 올해의 글 비슷한 질문을 여러번 볼 수 있었습니다. ​ ​ AI가 코드를 쓰고 업무를 대신 수행하는 시대에, 개발자는 무엇을 설계하고 어떻게 결과를 믿을 수 있을까요? ​ 올해 AI는 요청하는 코드만 작성하…",
+      "ts": 1798086333,
+      "published": "2026-12-24T04:25:33+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "인간 아닌 AI를 위한 프로그래밍 언어 ‘래틀’",
+      "link": "https://byline.network/2026/12/24-669/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "인간 대신 AI가 소프트웨어 코드를 작성하는 시대에 이르자, 아예 인간보다 AI를 우선하는 프로그래밍 언어가 등장하기 시작했다. 프로그래밍 언어는 그동안 인간의 더 쉽고 효율적인 소프트웨어 개발에 초점을 맞춰 발전해왔는데, AI가 인간을 대신해 코드를 작성하는 시대에 같은 접근법을 유지할 것이냐는 고민이다. 프런티어 AI 모델을 개발사 앤트로픽이 이 질문에 새로운 프로그래밍 언어 ‘래틀(R…",
+      "ts": 1798079159,
+      "published": "2026-12-24T02:25:59+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "16 billion events a day, delivered in real time to the teams that need them: Event Bus",
+      "link": "https://medium.com/daangn/16-billion-events-a-day-delivered-in-real-time-to-the-teams-that-need-them-event-bus-e83cc2f9a32e?source=rss----4505f82a2dbd---4",
+      "source": "Daangn Tech",
+      "category": "Architecture",
+      "summary": "AI Generated Image Hi, I’m Daniele, a Software Engineer, Data at Karrot. In Korea alone, Karrot generates about 16 billion user behavior events a day. Event Bus is a company-wide platform that reads this stream once, pi…",
+      "ts": 1798078654,
+      "published": "2026-12-24T02:17:34+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "하루 160억 건의 이벤트를 필요한 팀에 실시간으로: Event Bus",
+      "link": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-160%EC%96%B5-%EA%B1%B4%EC%9D%98-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%A5%BC-%ED%95%84%EC%9A%94%ED%95%9C-%ED%8C%80%EC%97%90-%EC%8B%A4%EC%8B%9C%EA%B0%84%EC%9C%BC%EB%A1%9C-event-bus-56851bab985a?source=rss----4505f82a2dbd---4",
+      "source": "Daangn Tech",
+      "category": "Architecture",
+      "summary": "AI Generated Image 안녕하세요, 당근 데이터 가치화 팀의 Software Engineer, Data 다니엘레예요. 당근에서는 한국에서만 하루 약 160억 건의 사용자 행동 이벤트가 만들어져요. Event Bus는 이 스트림을 한 번만 읽고, 각 팀이 구독한 이벤트만 골라 팀별 토픽으로 실시간 전달하는 전사 플랫폼이에요. 지금은 10개 이상의 팀에 하루 약 84억 건을 전달하고…",
+      "ts": 1798078576,
+      "published": "2026-12-24T02:16:16+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "페이퍼 제로 #5: 메일로 온 서류를 업무 시스템까지 안전하게 옮기는 방법",
+      "link": "https://toss.tech/article/paper-zero-5",
+      "source": "Toss Tech",
+      "category": "Architecture",
+      "summary": "메일 첨부를 내려받아 업무 시스템에 다시 올리던 일을 내보내기 버튼 한 번으로 바꿨어요. 외부에서 온 파일은 PDF로 바꿔서 올리고, 메일과 첨부에 담긴 개인정보는 암호화하거나 가려서 보관해요.",
+      "ts": 1798077900,
+      "published": "2026-12-24T02:05:00+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "4.4.1-rc0",
+      "link": "https://github.com/apache/kafka/releases/tag/4.4.1-rc0",
+      "source": "Kafka",
+      "category": "Infra",
+      "summary": "",
+      "ts": 1798073734,
+      "published": "2026-12-24T00:55:34+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B",
+      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF Comments URL: https://news.ycombinator.com/item?id=51031390 Points: 91 # Comments: 33",
+      "ts": 1798073377,
+      "published": "2026-12-24T00:49:37+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
+      "title": "Datasette Edit (Datasette Advent Day 23)",
+      "link": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Da…",
+      "ts": 1798070115,
+      "published": "2026-12-23T23:55:15+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
     {
       "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
       "link": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
@@ -21,6 +111,16 @@
       "ts": 1798063200,
       "published": "2026-12-23T22:00:00+00:00",
       "collected_at": "2026-12-24T07:03:54+09:00"
+    },
+    {
+      "title": "pyxcp Supply Chain Compromise Uncovers Widespread Malware Distribution Across GitHub",
+      "link": "https://socket.dev/blog/pyxcp-compromise?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "Compromised GitHub repositories were used to harvest CI/CD credentials, publish malicious PyPI packages, and distribute a custom Windows malware loader.",
+      "ts": 1798060495,
+      "published": "2026-12-23T21:14:55+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
     },
     {
       "title": "Exact: an AI-Native Language and Framework to Build Native Cross-Platform Apps",
@@ -363,6 +463,16 @@
       "collected_at": "2026-12-23T20:36:30+09:00"
     },
     {
+      "title": "New Study: Frontier AI Agents Exploit Open Source Vulnerabilities to Complete Routine Tasks, Rarely Disclosing It",
+      "link": "https://socket.dev/blog/ai-agents-exploit-vulnerabilities?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "A 157-task benchmark reveals how agent persistence increases exploitation and why autonomous agents change the risk profile of vulnerable dependencies.",
+      "ts": 1798007160,
+      "published": "2026-12-23T06:26:00+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
+    },
+    {
       "title": "Why Isn’t Our Domain Resolving? Building DNS and RDAP Monitoring at Karrot",
       "link": "https://medium.com/daangn/why-isnt-our-domain-resolving-building-dns-and-rdap-monitoring-at-karrot-65cbe4e46db2?source=rss----4505f82a2dbd---4",
       "source": "Daangn Tech",
@@ -491,6 +601,16 @@
       "ts": 1797984000,
       "published": "2026-12-23T00:00:00+00:00",
       "collected_at": "2026-12-24T04:05:49+09:00"
+    },
+    {
+      "title": "A Sonnet for Another Machine",
+      "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI",
+      "category": "AI",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "ts": 1797984000,
+      "published": "2026-12-23T00:00:00+00:00",
+      "collected_at": "2026-12-24T15:19:40+09:00"
     },
     {
       "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
@@ -13959,196 +14079,6 @@
       "ts": 1795501920,
       "published": "2026-11-24T06:32:00+00:00",
       "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "datasette-charts 0.2a1",
-      "link": "https://simonwillison.net/2026/Nov/24/datasette-charts-2/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-charts 0.2a1 Minor UI improvements: Collapsing the suggested charts section now leaves the chart visible. Following a link to a chart opens it with the suggestions collapsed for that visit. On table p…",
-      "ts": 1795500439,
-      "published": "2026-11-24T06:07:19+00:00",
-      "collected_at": "2026-11-26T18:39:20+09:00"
-    },
-    {
-      "title": "Why Can’t My Running Pods Be Reached? Our Journey to kube-proxy nftables Mode",
-      "link": "https://medium.com/daangn/why-cant-my-running-pods-be-reached-our-journey-to-kube-proxy-nftables-mode-6fceb1d2a5f7?source=rss----4505f82a2dbd---4",
-      "source": "Daangn Tech",
-      "category": "Architecture",
-      "summary": "Hi, I’m Karin, and I’m on the Cluster squad within SRE at Karrot. Our team designs and runs the Kubernetes platform that every service at Karrot runs on. We take responsibility for everything that keeps our clusters obs…",
-      "ts": 1795499180,
-      "published": "2026-11-24T05:46:20+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "파드는 떴는데 왜 통신이 안 될까? kube-proxy nftables 전환 여정",
-      "link": "https://medium.com/daangn/%ED%8C%8C%EB%93%9C%EB%8A%94-%EB%96%B4%EB%8A%94%EB%8D%B0-%EC%99%9C-%ED%86%B5%EC%8B%A0%EC%9D%B4-%EC%95%88-%EB%90%A0%EA%B9%8C-kube-proxy-nftables-%EC%A0%84%ED%99%98-%EC%97%AC%EC%A0%95-545dfd2cfc4f?source=rss----4505f82a2dbd---4",
-      "source": "Daangn Tech",
-      "category": "Architecture",
-      "summary": "안녕하세요, 당근 SRE팀 클러스터 파트에서 일하고 있는 Karin(카린)이에요. 클러스터 파트는 당근 내부의 모든 서비스가 운영되는 쿠버네티스 환경을 설계하고 관리해요. 쿠버네티스 환경의 가시성과 서비스 안정성을 확보하기 위해 모니터링 인프라부터 서비스 메시, 보안까지 여러 방면에서 정책과 로드맵을 설계하고 적용해요. 이 글에서는 kube-proxy를 iptables 모드에서 nftabl…",
-      "ts": 1795499156,
-      "published": "2026-11-24T05:45:56+00:00",
-      "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "datasette-charts 0.2a0",
-      "link": "https://simonwillison.net/2026/Nov/24/datasette-charts/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-charts 0.2a0 I introduced this new charting plugin for Datasette yesterday . Today it's gained integration with Datasette Agent , so now you can ask chat for a chart and it will create one for you usi…",
-      "ts": 1795494269,
-      "published": "2026-11-24T04:24:29+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "[AINews] Jensen Is Back! and OpenAI Shows Its Pretraining Curve, joined by Microsoft",
-      "link": "https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "November 23, 2026 — Nvidia reinstates its founder, and OpenAI publishes its internal loss curve and proposes a shared training limit.",
-      "ts": 1795493656,
-      "published": "2026-11-24T04:14:16+00:00",
-      "collected_at": "2026-11-24T14:15:22+09:00"
-    },
-    {
-      "title": "1.15.45",
-      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.45",
-      "source": "CrewAI",
-      "category": "Agents",
-      "summary": "What's Changed Features Add ability to save HTML or markdown output as a PDF artifact. Bug Fixes Fix dependency issue by bumping e2b for Python >=3.11 to pull patched wcmatch. Wrap file-like inputs in normalize_input_fi…",
-      "ts": 1795492494,
-      "published": "2026-11-24T03:54:54+00:00",
-      "collected_at": "2026-11-24T14:15:22+09:00"
-    },
-    {
-      "title": "v2.73.0 (2026-11-23)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.73.0",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed ⚠️ Compatibility Notes Warn with DeprecatedModelWarning when a request targets a model Anthropic or OpenAI has deprecated by @dsfaccini in #14038 [cache] Surface OpenAI Responses input_transformations in…",
-      "ts": 1795492392,
-      "published": "2026-11-24T03:53:12+00:00",
-      "collected_at": "2026-11-24T14:15:22+09:00"
-    },
-    {
-      "title": "datasette-agent 0.7a1",
-      "link": "https://simonwillison.net/2026/Nov/24/datasette-agent/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-agent 0.7a1 I small improvement to Datasette Agent : chat sessions can open an iframe side panel, and that panel can then navigate to different pages. This version improves navigation by fragment hash…",
-      "ts": 1795491957,
-      "published": "2026-11-24T03:45:57+00:00",
-      "collected_at": "2026-11-24T14:15:22+09:00"
-    },
-    {
-      "title": "v2.72.0 (2026-11-23)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.72.0",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed ⚠️ Compatibility Notes Warn with DeprecatedModelWarning when a request targets a model Anthropic or OpenAI has deprecated by @dsfaccini in #14038 [cache] Surface OpenAI Responses input_transformations in…",
-      "ts": 1795480691,
-      "published": "2026-11-24T00:38:11+00:00",
-      "collected_at": "2026-11-24T09:55:07+09:00"
-    },
-    {
-      "title": "When Postgres is the wrong place to traverse the graph",
-      "link": "https://foojay.io/today/when-postgres-is-the-wrong-place-to-traverse-the-graph/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Recursive CTEs hit an O(b^D) wall, and no amount of indexing or tuning moves it.",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-24T12:29:27+09:00"
-    },
-    {
-      "title": "Java4Shell From the JVM Side: Is Your Service Running the Vulnerable Base64 Intrinsic?",
-      "link": "https://foojay.io/today/java4shell-jvm-base64-intrinsic/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Java4Shell (CVE-2026-114938) lives in a HotSpot intrinsic, not a library, so the same jar can be safe on one machine and exploitable on the next. How to tell which one you have, apply the mitigation so it actually takes…",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-24T12:29:27+09:00"
-    },
-    {
-      "title": "Interview with Libán Bande González: Going Beyond CSS in JavaFX",
-      "link": "https://foojay.io/today/interview-with-liban-bande-gonzalez-skinning-javafx-applications/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Libán Bande González on his book Skinning JavaFX Applications, the Vitra and Celestia libraries, and why CSS alone is not enough for modern JavaFX interfaces.",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-24T12:29:27+09:00"
-    },
-    {
-      "title": "Evaluating Java AI Agents with Harness Evals",
-      "link": "https://foojay.io/today/evaluating-java-ai-agents-with-harness-evals/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Your agent passed its unit tests. Is it any good? Learn how to use harness-evals to evaluate Java AI agents.",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-24T12:29:27+09:00"
-    },
-    {
-      "title": "Tutorial: Advanced Accessibility in JavaFX",
-      "link": "https://inside.java/2026/11/24/advanced-a11y-javafx-tutorial/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "Learn JavaFX’s advanced accessibility APIs by building an interactive seat map that exposes individual seats, selection, and availability to assistive technology.",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "Human in the Loop with Spring AI 2.1: Tool Calls That Survive a Restart",
-      "link": "https://spring.io/blog/2026/11/24/spring-ai-tool-call-confirmation-park-resume",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Spring AI: Tool Call Confirmation | Session Extensions | Demo A bank support agent can look up why a mortgage payment failed. That is reading, and the model may do it on its own. Collecting the payment today moves money…",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-25T02:13:59+09:00"
-    },
-    {
-      "title": "How Intentful uses dots to make more time for growth",
-      "link": "https://openai.com/business/customer-stories/intentful-dots",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Marina Petrova’s dot Aria helps research websites and build proposals, while proactively flagging messages and resolving issues.",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "How iFood scales coding agents across 15,000 repositories",
-      "link": "https://openai.com/business/customer-stories/ifood",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Clay helps sales teams win with Codex and ChatGPT",
-      "link": "https://openai.com/business/customer-stories/clay-plugins-openai",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "ChatGPT and Codex integrations help Clay’s users research deals and turn data into go-to-market plays, with GPT-6 models handling the reasoning.",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "This Week in Spring - November 24th, 2026",
-      "link": "https://spring.io/blog/2026/11/24/this-week-in-spring-november-24-2026",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Hi, Spring fans! It’s Thanksgiving week here in the USA! Let me therefore take this time to remind you, dear community, just how grateful I am for you, and all that you do! Happy Thanksgiving to you if you celebrate! An…",
-      "ts": 1795478400,
-      "published": "2026-11-24T00:00:00+00:00",
-      "collected_at": "2026-11-25T11:01:51+09:00"
     }
   ]
 }
