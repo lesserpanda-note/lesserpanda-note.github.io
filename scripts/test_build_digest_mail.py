@@ -41,8 +41,20 @@ DIGEST = {
 }
 
 
+STATUS = {
+    "result": "updated", "candidates": 43, "picked": 6,
+    "unreadable": [
+        {"link": "https://medium.com/daangn/a?source=rss", "title": "a", "reason": "403"},
+        {"link": "https://medium.com/daangn/b", "title": "b", "reason": "403"},
+        {"link": "https://www.postgresql.org/about/news/x/", "title": "c", "reason": "host not allowed"},
+    ],
+}
+
+
 def cases() -> list[tuple[str, bool]]:
     all_cats = build(DIGEST)
+    counted = build(DIGEST, status=STATUS)
+    selection = "후보 43건 중 6건을 골랐습니다. 본문을 읽지 못해 뺀 후보가 3건 있습니다(medium.com 2건, postgresql.org 1건)."
     picked = build(DIGEST, ["AI", "Agents"])
     none = build(DIGEST, ["Rust"])
     html_all = all_cats["html"]
@@ -82,6 +94,13 @@ def cases() -> list[tuple[str, bool]]:
          build({**DIGEST, "highlights": [hl("AI", "x", summary="한 문장입니다.")]})["html"].count("한 문장입니다.") == 1),
         ("summary is HTML-escaped",
          "a &lt;b&gt; 입니다." in build({**DIGEST, "highlights": [hl("AI", "x", summary="a <b> 입니다.", headline="h")]})["html"]),
+        ("status adds the candidate count and the unread hosts above the footer",
+         selection in counted["html"] and selection in counted["text"]
+         and counted["text"].index(selection) < counted["text"].index("자세한 설명은")),
+        ("nothing unread: only the counts",
+         _mail.selection_line({**STATUS, "unreadable": []}) == "후보 43건 중 6건을 골랐습니다."),
+        ("no status, or a run that wrote no digest: no line",
+         "후보" not in all_cats["html"] and _mail.selection_line({**STATUS, "result": "none-qualified"}) == ""),
         ("detail never goes into the mail",
          "상세" not in build({**DIGEST, "highlights": [{**hl("AI", "x", headline="h"), "detail": "상세 설명입니다."}]})["html"]),
     ]
