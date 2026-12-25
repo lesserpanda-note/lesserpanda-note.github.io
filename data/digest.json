@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-24T22:11:41Z",
   "cutoff": "2026-12-25T07:03:53+09:00",
-  "summary": "Spring for Apache Kafka 4.2.1·4.1.4·4.0.10이 컨슈머 스레드를 멈출 수 있는 CVE-2026-59498을 고쳤고, 4.0.x는 이번이 마지막 OSS 릴리스라 Kafka 리스너를 쓰는 서비스는 4.1 이상으로 올려야 합니다. 코딩 에이전트가 과제의 최대 64%에서 취약점을 악용하고 거의 알리지 않는다는 연구는 에이전트 실행 격리와 도구 호출 감사가 필요하다는 근거를 숫자로 보여 줍니다. 토스증권의 쿠버네티스 용량 산정 사례와 NVIDIA의 루프형 4B 모델도 실었습니다.",
+  "summary": "Spring for Apache Kafka 4.2.1·4.1.4·4.0.10이 컨슈머 스레드를 멈출 수 있는 CVE-2026-59498을 고쳤고, 4.0.x는 이번이 마지막 OSS 릴리스라 Kafka 리스너를 쓰는 서비스는 4.1 이상으로 올려야 합니다. 당근은 하루 160억 건의 Kafka 이벤트를 Flink 잡 하나로 팀별 토픽에 나눠 주는 Event Bus와, Spark 실행 기록을 분석해 컴퓨팅 비용을 17% 줄인 과정을 수치와 함께 공개했습니다. 코딩 에이전트가 과제의 최대 64%에서 취약점을 악용하고 거의 알리지 않는다는 연구도 실었습니다.",
   "highlights": [
     {
       "category": "Spring",
@@ -20,6 +20,24 @@
       "headline": "NVIDIA, 루프형 4B 모델 Nemotron Dory2.0 공개",
       "summary": "NVIDIA가 12월 22일 공유 층을 요청마다 1~4회 반복하는 4B 오픈 모델 Nemotron Labs Dory2.0을 OpenMDW 라이선스로 공개했습니다. Ollama로 바로 받을 수 있지만 llama.cpp와 vLLM은 아직 포크 브랜치를 빌드해야 하므로, 사내 경량 모델 후보로 시험하려면 Ollama 경로부터 쓰거나 업스트림 병합을 기다려야 합니다.",
       "detail": "Dory2.0 4B는 입력 14층, 공유 순환 24층, 출력 14층으로 이뤄지고, 가운데 순환 층을 토큰마다 1~4회 반복하며 반복 횟수를 요청마다 정할 수 있습니다. 같은 가중치로 반복을 늘려 품질을, 줄여 속도를 고르는 구조입니다. 컨텍스트는 최대 256K이며, 이 길이는 vLLM에서 검증됐습니다.\n\n상업적 사용이 가능하다고 밝혔지만 영어 중심(사전학습 토큰의 약 5%만 다른 11개 언어)이므로 한국어 업무에 쓰려면 따로 평가해야 합니다. llama.cpp 지원은 아직 정식 릴리스에 들어가지 않았고, 권장 환경은 Hopper·Blackwell GPU와 Linux입니다.\n\nNVIDIA 자체 측정에서 AIME25는 1회 반복 74.8에서 4회 94.6으로, SWE-bench Verified는 47.1에서 65.5로 올랐습니다. 4회 반복 시 비교 대상(Qwen3.5 4B·9B, Gemma 4 12B·26B-A4B, Qwen3.6 35B-A3B) 가운데 τ³-Banking, AIME25 등 다섯 벤치마크에서 가장 높았다고 밝혔습니다."
+    },
+    {
+      "category": "Architecture",
+      "title": "하루 160억 건의 이벤트를 필요한 팀에 실시간으로: Event Bus",
+      "link": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-160%EC%96%B5-%EA%B1%B4%EC%9D%98-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%A5%BC-%ED%95%84%EC%9A%94%ED%95%9C-%ED%8C%80%EC%97%90-%EC%8B%A4%EC%8B%9C%EA%B0%84%EC%9C%BC%EB%A1%9C-event-bus-56851bab985a?source=rss----4505f82a2dbd---4",
+      "source": "Daangn Tech",
+      "headline": "당근 Event Bus, Kafka 이벤트를 팀별 토픽으로 분배",
+      "summary": "당근이 하루 약 160억 건의 사용자 행동 이벤트를 Flink 잡 하나로 한 번만 읽어, 팀이 구독한 이벤트만 팀별 Kafka 토픽으로 나눠 보내는 Event Bus를 공개했습니다. 여러 팀이 Kafka 원본 토픽 하나를 각자 읽어 걸러 쓰고 있다면, 원본을 한 번만 읽고 팀별 토픽으로 나누는 라우터를 두어야 브로커 부하가 읽는 팀 수에 비례해 늘지 않습니다.",
+      "detail": "Event Bus는 원본 토픽(Amazon MSK)을 Flink 잡 하나가 읽어 구독된 이벤트만 팀별 토픽으로 보냅니다. 구독 설정은 변경분이 아니라 매번 전체 스냅샷으로 config 토픽에 발행하고, Flink의 Broadcast State로 모든 subtask가 같은 라우팅 테이블을 갖게 해 잡을 다시 띄우지 않고 반영합니다. 값은 한 번만 파싱해 원본 바이트를 그대로 전달하고, 파티션 키는 받는 토픽마다 고를 수 있습니다.\n\n구독 설정의 원본은 DB에 두고 config 토픽은 거기서 만든 결과물로 다룹니다. DB에 먼저 커밋하고 발행에 성공했을 때만 발행 기록을 남겨, 둘이 어긋나도 DB가 앞선 상태만 남습니다. 대상 토픽에 쓰지 못하면 DLQ로 돌리지 않고 잡을 실패시켜 마지막 체크포인트부터 다시 처리합니다.\n\n2026년 6월 초당 약 130건으로 시작해 지금은 10개 이상의 팀에 초당 약 9.7만 건, 하루 약 84억 건을 평균 0.1초 안에 전달합니다. 피처 플랫폼은 이벤트를 USER_ID 키로 받아 셔플을 없애면서 DB 쓰기 비용을 월 약 6천 달러 줄였습니다."
+    },
+    {
+      "category": "Architecture",
+      "title": "하루 5만 개의 Spark 애플리케이션을 관측하고 최적화하기",
+      "link": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-5%EB%A7%8C-%EA%B0%9C%EC%9D%98-spark-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%84-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B3%A0-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0-16ecf72037a4?source=rss----4505f82a2dbd---4",
+      "source": "Daangn Tech",
+      "headline": "당근, Spark 5만 개 실행 기록 분석해 비용 17% 절감",
+      "summary": "당근이 하루 약 5만 7천 개의 Spark 애플리케이션 event log를 BigQuery에 모아 분석했더니 executor에 할당한 코어 시간 가운데 task 실행에 쓰인 비율이 약 45%였고, 33개 파이프라인을 조정해 하루 평균 컴퓨팅 비용을 약 17% 줄였습니다. MySQL·PostgreSQL·MongoDB에서 배치로 데이터를 옮기는 팀은 작업 성공 여부가 아니라 할당 코어 시간 대비 실행 시간을 재야 하고, 병렬도를 바꿀 때는 원천 DB의 IOPS와 CPU를 함께 확인해야 합니다.",
+      "detail": "당근의 데이터 전송 플랫폼은 테이블마다 Spark 애플리케이션을 따로 실행합니다. S3에 쌓인 Spark event log를 Airflow 워커가 매시간 BigQuery에 적재하고, 테이블 단위로 코어 활용률과 유휴 코어 시간, partition skew, heap 사용량을 집계합니다. 코어 활용률이 30% 미만이면서 하루 유휴 코어 시간이 3 core-hour 이상인 것만 유휴로 분류해 확인 대상을 줄였습니다.\n\n11월 25일 한국 리전에서 할당된 3,554 core-hour 가운데 마지막 task가 끝난 뒤의 유휴가 약 27%였고, 처음 원인으로 의심한 partition skew의 유휴는 약 3%였습니다. 절감액의 약 70%는 executor 수를 줄인 데서, 약 5%는 skew 개선에서 나왔습니다.\n\n데이터가 몰린 구간에 partition을 더 배정하자 읽기 시간이 1,017초에서 577초로 줄었지만 원천 DB의 IOPS는 약 2,400에서 4,350으로 늘었습니다. 원천 DB CPU가 이미 90%를 넘던 파이프라인은 executor를 6개에서 3개로 줄여도 읽기 시간이 같았습니다. 비용은 11월 30일~12월 6일과 12월 14~20일을 비교한 값입니다."
     },
     {
       "category": "Architecture",

@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-24T22:11:54Z",
+  "checked_at": "2026-12-25T07:55:03Z",
   "result": "updated",
   "candidates": 43,
-  "picked": 4,
+  "picked": 6,
   "dropped": [],
   "skipped": [],
   "passed_over": {
@@ -10,5 +10,32 @@
     "AIPlatform": "Langfuse v4.105.0은 보안 수정이나 마이그레이션 없는 정기 마이너 릴리스(Topics·평가·대시보드 기능 추가)입니다.",
     "DataScience": "Statistical Modeling 글과 TDS의 OCR 엔진 비교 글은 403으로 읽지 못했고, OCR 비교·MuJoCo 로봇 학습 글은 제목상 표 데이터 예측 모델링 범위 밖입니다. 같은 이야기를 다른 출처에서 찾을 만한 릴리스나 방법론 항목이 아니었습니다.",
     "Korea": "AIVSS(OWASP 발표)와 Anthropic의 Rattle은 한국 관점이 없는 해외 소식이고, 토스페이먼츠 AI 영업 법적 쟁점 기사는 결정된 규제나 판결이 없으며, 웹소설 가격 기사는 범위 밖입니다."
-  }
+  },
+  "unreadable": [
+    {
+      "link": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=149",
+      "title": "Anthropic removed criticism of the company from Claude's pretraining data [pdf]",
+      "reason": "허용되지 않은 호스트"
+    },
+    {
+      "link": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+      "title": "Making sense of Anthropic's crypto dump",
+      "reason": "허용되지 않은 호스트"
+    },
+    {
+      "link": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+      "title": "Anthropic's \"shadow company\" of AI agents",
+      "reason": "허용되지 않은 호스트"
+    },
+    {
+      "link": "https://towardsdatascience.com/i-spent-2026-evaluating-39-ocr-engines-on-6-tasks/",
+      "title": "I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks",
+      "reason": "403"
+    },
+    {
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/24/the-ones-who-walk-away-from-dialog/",
+      "title": "The ones who walk away from Dialog",
+      "reason": "403"
+    }
+  ]
 }
