@@ -1,7 +1,17 @@
 {
-  "updated": "2026-12-26T01:43:45+09:00",
-  "count": 1365,
+  "updated": "2026-12-26T06:59:11+09:00",
+  "count": 1359,
   "items": [
+    {
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "link": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://twitter.com/_sholtodouglas/status/2136543791209455758 Comments URL: https://news.ycombinator.com/item?id=51053188 Points: 83 # Comments: 67",
+      "ts": 1798228711,
+      "published": "2026-12-25T19:58:31+00:00",
+      "collected_at": "2026-12-26T06:58:32+09:00"
+    },
     {
       "title": "Pelican brass band Christmas carols",
       "link": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
@@ -11,6 +21,16 @@
       "ts": 1798213533,
       "published": "2026-12-25T15:45:33+00:00",
       "collected_at": "2026-12-26T01:40:15+09:00"
+    },
+    {
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "link": "https://news.ycombinator.com/item?id=51050528",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Just read through Anthropic’s privacy policy https://www.anthropic.com/legal/privacy Section 10 says about my inputs and outputs: To improve the Services and conduct research (excluding model training) Section 2 says: .…",
+      "ts": 1798212861,
+      "published": "2026-12-25T15:34:21+00:00",
+      "collected_at": "2026-12-26T06:58:32+09:00"
     },
     {
       "title": "Freakonomics, Nudge, Ted, Sean Carroll, etc.: The “professional wrestling” of science promotion",
@@ -151,6 +171,16 @@
       "ts": 1798178760,
       "published": "2026-12-25T06:06:00+00:00",
       "collected_at": "2026-12-25T18:09:00+09:00"
+    },
+    {
+      "title": "A Bootiful Podcast: Circle CI SVP Randy Shoup",
+      "link": "https://spring.io/blog/2026/12/25/a-bootiful-podcast-randy-shoup",
+      "source": "Spring Blog",
+      "category": "Spring",
+      "summary": "Hi, Spring fans! Happy holidays! If you want to see why the basics of software delivery matter more than ever, this conversation with Randy Schoup connects decades of distributed systems, architecture, and culture to th…",
+      "ts": 1798156800,
+      "published": "2026-12-25T00:00:00+00:00",
+      "collected_at": "2026-12-26T06:58:32+09:00"
     },
     {
       "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
@@ -13622,96 +13652,6 @@
       "ts": 1795644934,
       "published": "2026-11-25T22:15:34+00:00",
       "collected_at": "2026-12-23T09:26:52+09:00"
-    },
-    {
-      "title": "Much shorter version of GRH Lean verification from Anthropic",
-      "link": "https://github.com/lsernau/grh-lean",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://github.com/lsernau/grh-lean Comments URL: https://news.ycombinator.com/item?id=50648050 Points: 217 # Comments: 97",
-      "ts": 1795643290,
-      "published": "2026-11-25T21:48:10+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Where scientists draw the line on AI agents",
-      "link": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795632775,
-      "published": "2026-11-25T18:52:55+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Introducing Socket Calm: A Syntax Highlighting Theme for VS Code, Vim, and Neovim",
-      "link": "https://socket.dev/blog/socket-syntax-highlighting-theme?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Socket Calm is a free, open source syntax highlighting theme for VS Code, Vim, and Neovim, inspired by Socket's design system.",
-      "ts": 1795632746,
-      "published": "2026-11-25T18:52:26+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "v2.75.0 (2026-11-25)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.75.0",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed ⚠️ Compatibility Notes Keep workspace files below 'operator' authority out of the instructions in RepoContext , Skills and Memory , and add lowest_authority_under by @adtyavrdhn in #11837 Text from a work…",
-      "ts": 1795630860,
-      "published": "2026-11-25T18:21:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "datasette-charts 0.3a0",
-      "link": "https://simonwillison.net/2026/Nov/25/datasette-charts/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-charts 0.3a0 I added chart annotations to datasette-charts ! You can now render a chart and then annotate it with lines, shaded areas, labels, or a combination of the three. A chart with annotations l…",
-      "ts": 1795630610,
-      "published": "2026-11-25T18:16:50+00:00",
-      "collected_at": "2026-11-26T18:39:20+09:00"
-    },
-    {
-      "title": "Vibe Coding for Business Analytics: Custom CRM Dashboards, Reporting Apps, and AI Agents",
-      "link": "https://www.kdnuggets.com/2026/11/vibe-coding-for-business-analytics-custom-crm-dashboards-reporting-apps-and-ai-agents",
-      "source": "KDnuggets",
-      "category": "Agents",
-      "summary": "Discover how Alaio Vibecode, an AI app builder for Bitrix24, helps teams create custom CRM analytics dashboards, reporting tools, lead scoring apps, and AI agents.",
-      "ts": 1795629633,
-      "published": "2026-11-25T18:00:33+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Kotlin Heroes: Episode 15 – Anniversary Edition",
-      "link": "https://blog.jetbrains.com/kotlin/2026/11/kotlin-heroes-episode-15-anniversary-edition/",
-      "source": "Kotlin",
-      "category": "Kotlin",
-      "summary": "Kotlin turned 15 this year, and we’re celebrating with the 15th episode of Kotlin Heroes! 💜 Kotlin Heroes is a series of online programming contests, where participants solve algorithmic problems using Kotlin. Whether y…",
-      "ts": 1795627819,
-      "published": "2026-11-25T17:30:19+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "DeepMind's Gemini Robotics 2.5 Aims to Make Robots Safer, More Dexterous, and Faster Learners",
-      "link": "https://www.infoq.com/news/2026/11/deepmind-gemini-robotics-2-5/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "Google DeepMind introduced Gemini Robotics 2.5, a vision-language-action (VLA) model designed to improve robots' dexterity, reliability, and learning speed, while enabling safer operation in unstructured real-world envi…",
-      "ts": 1795626000,
-      "published": "2026-11-25T17:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "DeepMind's Gemini Robotics 2.5 Aims to Make Robots Safer, More Dexterous, and Faster Learners",
-      "link": "https://www.infoq.com/news/2026/11/deepmind-gemini-robotics-2-5/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Google DeepMind introduced Gemini Robotics 2.5, a vision-language-action (VLA) model designed to improve robots' dexterity, reliability, and learning speed, while enabling safer operation in unstructured real-world envi…",
-      "ts": 1795626000,
-      "published": "2026-11-25T17:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
     }
   ]
 }
