@@ -99,6 +99,11 @@ def cases() -> list[tuple[str, bool]]:
          and counted["text"].index(selection) < counted["text"].index("자세한 설명은")),
         ("nothing unread: only the counts",
          _mail.selection_line({**STATUS, "unreadable": []}) == "후보 43건 중 6건을 골랐습니다."),
+        ("a hand-written entry without a link still counts and never raises",
+         _mail.selection_line({**STATUS, "unreadable": ["https://metr.org/blog/x", {"title": "no link"}, None]})
+         == "후보 43건 중 6건을 골랐습니다. 본문을 읽지 못해 뺀 후보가 3건 있습니다(metr.org 1건)."
+         and _mail.selection_line({**STATUS, "unreadable": [{}]}).endswith("1건 있습니다.")
+         and _mail.selection_line({**STATUS, "unreadable": "none"}) == "후보 43건 중 6건을 골랐습니다."),
         ("no status, or a run that wrote no digest: no line",
          "후보" not in all_cats["html"] and _mail.selection_line({**STATUS, "result": "none-qualified"}) == ""),
         ("detail never goes into the mail",

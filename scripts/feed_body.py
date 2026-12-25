@@ -21,7 +21,7 @@ import sys
 import urllib.request
 from collections.abc import Callable, Iterable
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit
 
 import feedparser
 
@@ -56,15 +56,20 @@ def entry_body(entry: dict) -> str:
     return to_text(max(parts, key=len))
 
 
-def _without_query(link: str) -> str:
-    return urlsplit(link)._replace(query="", fragment="").geturl()
+def _untracked(link: str) -> str:
+    """The link without its tracking parameters. The rest of the query stays: it is what
+    tells one Hacker News item (`item?id=…`) from another."""
+    parts = urlsplit(link)
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+             if k != "source" and not k.startswith("utm_")]
+    return parts._replace(query=urlencode(query), fragment="").geturl()
 
 
 def find_entry(entries: Iterable[dict], link: str) -> dict | None:
-    """The entry for `link`. Medium appends a tracking query that can differ between two
-    reads of one feed, so a link that matches up to its query is the same article."""
+    """The entry for `link`. Medium appends `?source=rss-…`, which can differ between two
+    reads of one feed, so links that match up to their tracking parameters are one article."""
     entries = list(entries)
-    for same in (lambda a: a == link, lambda a: _without_query(a) == _without_query(link)):
+    for same in (lambda a: a == link, lambda a: _untracked(a) == _untracked(link)):
         for e in entries:
             if same(e.get("link") or ""):
                 return e
@@ -83,13 +88,18 @@ def body(link: str, items: Iterable[dict], read: Callable[[str], list[dict]] = r
     urls = [url for url, label, _category in fetch_news.FEEDS if label == source]
     if not urls:
         raise NoBody(f"{source} has no feed in FEEDS")
-    entry = None
-    for url in urls:
-        entry = find_entry(read(url), link)
+    entry, failed = None, None
+    for url in urls:  # a source can have several feeds; one that fails must not hide the others
+        try:
+            entry = find_entry(read(url), link)
+        except OSError as exc:
+            failed = exc
+            continue
         if entry:
             break
     if entry is None:
-        raise NoBody(f"the {source} feed no longer lists it")
+        raise NoBody(f"the {source} feed could not be read: {failed}" if failed
+                     else f"the {source} feed no longer lists it")
     text = entry_body(entry)
     if len(text) < MIN_BODY_CHARS:
         raise NoBody(f"the {source} feed carries only a teaser ({len(text)} characters)")
@@ -104,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     items = json.loads(NEWS.read_text(encoding="utf-8"))["items"]
     try:
         print(body(args[0], items))
-    except (NoBody, OSError) as exc:  # OSError: the feed itself could not be fetched
+    except NoBody as exc:
         print(f"no body: {exc}", file=sys.stderr)
         return 1
     return 0

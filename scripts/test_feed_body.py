@@ -55,6 +55,29 @@ def test_find_entry_ignores_a_changed_tracking_query():
     assert fb.find_entry(entries[:1], LINK) is None
 
 
+def test_find_entry_keeps_the_query_that_names_the_item():
+    entries = [{"link": "https://news.ycombinator.com/item?id=2"}]
+    assert fb.find_entry(entries, "https://news.ycombinator.com/item?id=1") is None
+    assert fb.find_entry(entries, "https://news.ycombinator.com/item?id=2&utm_source=x") is entries[0]
+
+
+def test_a_failing_feed_does_not_hide_the_sources_other_feeds():
+    items = [{"link": "https://news.ycombinator.com/item?id=1", "source": "Hacker News"}]
+    urls = []
+
+    def read(url):
+        urls.append(url)
+        if len(urls) == 1:
+            raise OSError("502")
+        return [{"link": items[0]["link"], "summary": ARTICLE}]
+    assert fb.body(items[0]["link"], items, read).startswith("Event Bus")
+    assert len(urls) == 2, urls
+
+    def down(_url):
+        raise OSError("timed out")
+    assert "could not be read: timed out" in raises(items[0]["link"], items, down)
+
+
 def test_body_reads_the_feed_of_the_items_source():
     read, urls = feed({"link": LINK, "summary": "소개", "content": [{"value": ARTICLE}]})
     assert fb.body(LINK, ITEMS, read).startswith("Event Bus")

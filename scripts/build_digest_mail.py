@@ -65,19 +65,23 @@ def summary_line(h: dict) -> str:
 
 def selection_line(status: dict | None) -> str:
     """'후보 43건 중 6건을 골랐습니다. 본문을 읽지 못해 뺀 후보가 5건 있습니다(medium.com 2건, …).'
-    Empty unless the status is that of a run that wrote a digest."""
+    Empty unless the status is that of a run that wrote a digest. The routine writes
+    `unreadable` by hand, so an entry may be a bare URL or lack its link: the footer never
+    costs the mail."""
     if not status or status.get("result") != "updated" or not status.get("candidates"):
         return ""
     line = f"후보 {status['candidates']}건 중 {status.get('picked', 0)}건을 골랐습니다."
-    unreadable = status.get("unreadable") or []
-    if unreadable:
-        hosts: dict[str, int] = {}
-        for u in unreadable:
-            host = (urlsplit(u["link"]).hostname or "").removeprefix("www.")
+    unreadable = status.get("unreadable")
+    if not isinstance(unreadable, list) or not unreadable:
+        return line
+    hosts: dict[str, int] = {}
+    for u in unreadable:
+        link = u if isinstance(u, str) else u.get("link", "") if isinstance(u, dict) else ""
+        host = (urlsplit(str(link)).hostname or "").removeprefix("www.")
+        if host:
             hosts[host] = hosts.get(host, 0) + 1
-        named = ", ".join(f"{h} {n}건" for h, n in hosts.items())
-        line += f" 본문을 읽지 못해 뺀 후보가 {len(unreadable)}건 있습니다({named})."
-    return line
+    named = ", ".join(f"{h} {n}건" for h, n in hosts.items())
+    return line + f" 본문을 읽지 못해 뺀 후보가 {len(unreadable)}건 있습니다" + (f"({named})." if named else ".")
 
 
 def date_label(updated: str) -> str:
