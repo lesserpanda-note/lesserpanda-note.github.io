@@ -1,7 +1,17 @@
 {
-  "updated": "2026-12-25T07:08:08+09:00",
-  "count": 1391,
+  "updated": "2026-12-25T10:26:12+09:00",
+  "count": 1379,
   "items": [
+    {
+      "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "link": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Dataset…",
+      "ts": 1798153095,
+      "published": "2026-12-24T22:58:15+00:00",
+      "collected_at": "2026-12-25T10:25:35+09:00"
+    },
     {
       "title": "OpenFrogNano-4B is a Tiny Coding Agents Built Using Loop RL that Outperforms its Qwen3.5-4 Foundatio",
       "link": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
@@ -13842,136 +13852,6 @@
       "ts": 1795572322,
       "published": "2026-11-25T02:05:22+00:00",
       "collected_at": "2026-11-25T12:28:51+09:00"
-    },
-    {
-      "title": "v2.74.0 (2026-11-24)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.74.0",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed 🛡️ Security GHSA-wm3r-gc4c-q7qg (medium, CVE-2026-136639): Pydantic AI Harness's PlaywrightBrowser private-address block did not refuse IPv6 site-local addresses ( fec0::/10 ), so on a network that still…",
-      "ts": 1795567436,
-      "published": "2026-11-25T00:43:56+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "v1.107.11 (2026-11-24)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v1.107.11",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed 🛡️ Security GHSA-7xcv-6766-v6v5 (medium, CVE-2026-136643): Online evaluation let OpenTelemetry baggage in the current context set attributes on its gen_ai.evaluation.result events that the evaluation left…",
-      "ts": 1795567436,
-      "published": "2026-11-25T00:43:56+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Put the structure of your Spring Boot service in a YAML model: architecture changes, AI coding and BI from one source",
-      "link": "https://foojay.io/today/one-yaml-model-for-spring-boot-architecture-ai-coding-bi/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A YAML domain model that regenerates the Spring Boot code when the architecture or stack changes, keeps AI-written code consistent, and exports an Apache Ossie model for BI.",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Java4Shell: Are We Exposed? And What It Tells Us About What's Coming",
-      "link": "https://foojay.io/today/java4shell-are-we-exposed/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Trace Java4Shell from container image to running host, see where scanners stop, and what it says about AI-scale discovery, EOL, NVD and SBOMs.",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Feature Toggles in Java, Without the If-Else",
-      "link": "https://foojay.io/today/feature-toggles-in-java-without-the-if-else/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Why the usual if-else feature toggle turns into debt, how to design toggles cleanly in Java, and how Flipjack moves the decision out of your code.",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Driving FFmpeg from Java Without Deadlocks or Broken Files",
-      "link": "https://foojay.io/today/driving-ffmpeg-from-java/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "ProcessBuilder and FFmpeg on JDK 21+: the stderr pipe deadlock, ffprobe JSON into records, live progress, clean cancellation and parallel encodes.",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "JDK 28: New jlink Security Properties Plugin - Quality Outreach Heads-up",
-      "link": "https://inside.java/2026/11/25/quality-heads-up/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "This Heads-Up is part of the regular communication sent to the projects involved; it covers a new jlink plugin to set security properties in custom runtimes.",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-25T21:19:57+09:00"
-    },
-    {
-      "title": "Hibernate Reactive 5.1.0.CR3 and 5.0.0.Final released",
-      "link": "https://in.relation.to/2026/11/25/hibernate-reactive-5_1_0_CR3/",
-      "source": "Hibernate",
-      "category": "Java",
-      "summary": "Hibernate Reactive 5.1.0.CR3 and Hibernate Reactive 5.0.0.Final are now available. Both are compatible with Hibernate ORM 8.0.0.CR2, which is now also the minimum version they support. They differ in the version of the…",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-26T00:48:32+09:00"
-    },
-    {
-      "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-      "link": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Migrating our Messages API to Rust",
-      "link": "https://www.anthropic.com/research/migrating-api-to-rust",
-      "source": "Anthropic Engineering",
-      "category": "Agents",
-      "summary": "How we migrated our Messages API from Python to Rust.",
-      "ts": 1795564800,
-      "published": "2026-11-25T00:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Survey Statistics: linking people",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/24/survey-statistics-linking-people/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "In 2011, while taking Alan Zaslavsky‘s survey course, I had just started talking to folks at the Human Rights Data Analysis Group (HRDAG). I saw their work using overlaps among data sources to estimate numbers of missin…",
-      "ts": 1795562965,
-      "published": "2026-11-24T23:29:25+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Three LLM inflection points in twelve months",
-      "link": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "I gave a keynote at the AI Engineer Code Summit a couple of weeks ago, constructed around the idea that there have been three significant inflection points in the abilities of LLMs and coding agents in the past twelve m…",
-      "ts": 1795561327,
-      "published": "2026-11-24T23:02:07+00:00",
-      "collected_at": "2026-11-25T09:54:18+09:00"
-    },
-    {
-      "title": "Anthropic CEO Dario Amodei and Sister Daniela Sold $561M in Stock During IPO",
-      "link": "https://www.forbes.com/sites/siladityaray/2026/11/24/anthropic-ceo-dario-amodei-sold-280-million-in-shares-as-part-of-record-ipo/",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://www.forbes.com/sites/siladityaray/2026/11/24/anthropic-ceo-dario-amodei-sold-280-million-in-shares-as-part-of-record-ipo/ Comments URL: https://news.ycombinator.com/item?id=50635706 Points: 50 # Com…",
-      "ts": 1795559239,
-      "published": "2026-11-24T22:27:19+00:00",
-      "collected_at": "2026-11-26T00:48:32+09:00"
     }
   ]
 }
