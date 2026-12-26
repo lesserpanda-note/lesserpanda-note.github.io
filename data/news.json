@@ -1,7 +1,17 @@
 {
-  "updated": "2026-12-26T07:10:36+09:00",
-  "count": 1361,
+  "updated": "2026-12-26T09:52:27+09:00",
+  "count": 1349,
   "items": [
+    {
+      "title": "v2.10.0",
+      "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+      "source": "MCP servers",
+      "category": "Agents",
+      "summary": "Packages Package Version Registry In this release @modelcontextprotocol/server-everything 2.5.1 npm published @modelcontextprotocol/server-filesystem 2.6.0 npm published @modelcontextprotocol/server-memory 2.2.4 npm unc…",
+      "ts": 1798242240,
+      "published": "2026-12-25T23:44:00+00:00",
+      "collected_at": "2026-12-26T09:52:13+09:00"
+    },
     {
       "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
       "link": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
@@ -13542,136 +13552,6 @@
       "ts": 1795665932,
       "published": "2026-11-26T04:05:32+00:00",
       "collected_at": "2026-11-26T18:39:20+09:00"
-    },
-    {
-      "title": "What Java4Shell Teaches About Patching Java at AI Speed",
-      "link": "https://foojay.io/today/what-java4shell-teaches-about-patching-java-at-ai-speed/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Four Java runtime updates in 29 days. Learn how teams are changing CI/CD and DevSecOps so Java patching becomes routine, not an emergency.",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "The 148 ms was waiting, not work",
-      "link": "https://foojay.io/today/the-148-ms-was-waiting-not-work/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A 148 ms closed-loop max, the samples wrk added around it, and a run beside a second JVM that read 2.4 s instead of 2 ms and still passed the gate.",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Jakarta EE 11 No Longer Has an Umbrella JAR",
-      "link": "https://foojay.io/today/jakarta-ee-11-umbrella-jar/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "The Jakarta EE umbrella JAR and its duplicate classes, JPMS split packages and Maven surprises are gone in EE 11. Your dependency stays the same.",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Finally final: embracing JEP 500",
-      "link": "https://foojay.io/today/finally-final-embracing-jep-500/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "JEP 500 makes final mean final. How Tentackle's TRIP serializer stopped writing final fields for good, and a blueprint you can reuse for your own framework.",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Episode 76 “Java in the Age of AI” [AtA]",
-      "link": "https://inside.java/podcast/76/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "A discussion of Java's expanding support for AI workloads, from current strengths to future capabilities",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-27T00:39:16+09:00"
-    },
-    {
-      "title": "Decision Models in Spring AI 2.1: Yes, No, and How Sure",
-      "link": "https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Spring AI: Decision Models | Decision Extensions | Demo Applications often need to make decisions with a predefined set of outcomes: Is this message a jailbreak attempt? Which team should handle this support ticket? How…",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-27T00:39:16+09:00"
-    },
-    {
-      "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
-      "link": "https://huggingface.co/blog/training-swarms",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-27T00:39:16+09:00"
-    },
-    {
-      "title": "A Bootiful Podcast: Cora Iberkleid on AI, Microservices, and the Future of Software Upgrades",
-      "link": "https://spring.io/blog/2026/11/26/a-bootiful-podcast-cora-iberkleid",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Hi, Spring fans! And Happy Thanksgiving to you, if you celebrate! I am VERY thankful for you! And today we've got an extra special episode! I'm joined by my friend and colleague and mentor Cora Iberkleid. What if AI isn…",
-      "ts": 1795651200,
-      "published": "2026-11-26T00:00:00+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
-    },
-    {
-      "title": "Quoting Scott Aaronson",
-      "link": "https://simonwillison.net/2026/Nov/25/scott-aaronson/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "It’s now obvious that we’ll be getting, not one-off solutions to this or that complexity question, but a whole new continent of mathematical truth, one that we’d previously only glimpsed through fog. Picture van Leeuwen…",
-      "ts": 1795649192,
-      "published": "2026-11-25T23:26:32+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Risky Biz Podcast: Eliminating Vulnerabilities Without Upgrading Dependencies",
-      "link": "https://socket.dev/blog/eliminating-vulnerabilities-without-upgrading-dependencies?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Socket CEO Feross Aboukhadijeh joins Risky Business Podcast to discuss eliminating open source vulnerabilities at scale without requiring dependency upgrades.",
-      "ts": 1795647032,
-      "published": "2026-11-25T22:50:32+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "The Revolution vs The Renaissance — Thariq Shihipar, OpenAI",
-      "link": "https://latent.space/p/the_revolution_vs_the_renaissance_thariq_shihipar_openai/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "AI can make software cheap enough to produce by the thousand and still give you more time to make one thing feel right. At AI Engineer CODE, Thariq Shihipar shows how those two futures can coexist. In his fighting game,…",
-      "ts": 1795645681,
-      "published": "2026-11-25T22:28:01+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "[AINews] Math Proofs Are Landing Faster Than We Can Read Them",
-      "link": "https://latent.space/p/ainews-math-proofs-are-landing-faster-than-we-can-read-them/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "November 25, 2026 — From Erdős problems to new bounds for matrix multiplication and Fourier transforms.",
-      "ts": 1795645421,
-      "published": "2026-11-25T22:23:41+00:00",
-      "collected_at": "2026-11-26T09:30:05+09:00"
-    },
-    {
-      "title": "Bare Metal Qwen",
-      "link": "https://github.com/alesha-pro/llm.asm/tree/main/02-baremetal-os",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://github.com/alesha-pro/llm.asm/tree/main/02-baremetal-os Comments URL: https://news.ycombinator.com/item?id=50648365 Points: 240 # Comments: 61",
-      "ts": 1795644934,
-      "published": "2026-11-25T22:15:34+00:00",
-      "collected_at": "2026-12-23T09:26:52+09:00"
     }
   ]
 }
