@@ -57,6 +57,9 @@ def cases() -> list[tuple[str, bool]]:
     selection = "후보 43건 중 6건을 골랐습니다. 본문을 읽지 못해 뺀 후보가 3건 있습니다(medium.com 2건, postgresql.org 1건)."
     picked = build(DIGEST, ["AI", "Agents"])
     none = build(DIGEST, ["Rust"])
+    empty = _mail.build_empty({
+        "checked_at": "2026-12-25T22:08:58Z", "result": "none-qualified", "candidates": 21, "picked": 0,
+        "unreadable": [{"link": "https://devnull.land/qwen4-glimmer-dec", "title": "x", "reason": "host not allowed"}]})
     html_all = all_cats["html"]
     return [
         ("date label is KST with weekday", date_label("2026-12-10T03:29:20Z") == "12월 10일 (목)"),
@@ -106,6 +109,14 @@ def cases() -> list[tuple[str, bool]]:
          and _mail.selection_line({**STATUS, "unreadable": "none"}) == "후보 43건 중 6건을 골랐습니다."),
         ("no status, or a run that wrote no digest: no line",
          "후보" not in all_cats["html"] and _mail.selection_line({**STATUS, "result": "none-qualified"}) == ""),
+        ("a day with no pick: one line with the count and the unread hosts, dated by the run",
+         empty["subject"] == "[lesserpanda-note] 12월 26일 (토) 다이제스트 · 실을 글 없음"
+         and empty["count"] == 0
+         and all("후보 21건 중 실을 글이 없었습니다. 본문을 읽지 못한 후보가 1건 있습니다(devnull.land 1건)." in empty[k]
+                 for k in ("html", "text"))
+         and re.search(re.escape(_mail.SITE_URL) + r"(?:\s|$)", empty["text"]) is not None),
+        ("a day with no candidate says so, without a count",
+         _mail.empty_line({"result": "no-new-items", "candidates": 0}) == "새로 수집된 글이 없었습니다."),
         ("detail never goes into the mail",
          "상세" not in build({**DIGEST, "highlights": [{**hl("AI", "x", headline="h"), "detail": "상세 설명입니다."}]})["html"]),
     ]

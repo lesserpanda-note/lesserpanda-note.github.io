@@ -152,6 +152,11 @@ After the cloud routine pushes a new digest, it runs `scripts/build_digest_mail.
 the result through its Gmail connector. Recipients and their categories live only in the
 routine's own prompt, not in `docs/routine-prompt.md`: the repo is public, so no mail address is written into it. Under the highlights the
 mail says how many candidates the run chose from and how many it could not read, by host, from
-`data/digest-status.json` (`candidates`, `picked`, `unreadable`). A run that only
-writes a heartbeat sends nothing, and neither does one whose chosen categories have no
-highlight (`count` 0). The local backup does not send mail.
+`data/digest-status.json` (`candidates`, `picked`, `unreadable`). A run that judged the
+day and carried nothing (`none-qualified`, `no-new-items`) sends a one-line mail built with
+`--empty`, giving the candidate count and the unread hosts, so that a morning without mail
+always means the routine did not run (on 2026-12-26 a none-qualified run sent nothing, and
+the owner could not tell it from a failure). An `already-today` or `gate-failed` run sends nothing, and neither does a
+digest whose chosen categories have no highlight (`count` 0). The local backup does not send
+mail; it makes a digest only when the cloud routine did not run that day, and leaves a day
+the cloud judged empty as it is.
