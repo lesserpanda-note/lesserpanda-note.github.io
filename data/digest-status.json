@@ -1,16 +1,14 @@
 {
-  "checked_at": "2026-12-26T00:51:32Z",
+  "checked_at": "2026-12-26T22:04:44Z",
   "result": "updated",
-  "candidates": 23,
-  "picked": 2,
+  "candidates": 17,
+  "picked": 1,
   "dropped": [],
   "skipped": [],
-  "unreadable": [],
   "passed_over": {
-    "AI": "모델·API 변경이 없었습니다. X 게시물, Ask HN 토론, 개인 환불 분쟁 PDF는 발표나 결정이 아니고, Qwen 4·Muse Glimmer 1.5 글은 한 사람의 장비에서 쓴 사용기로 릴리스 발표나 출처 있는 벤치마크가 없으며, Aurora 클러스터 그룹 프리뷰와 Hardwood 1.1은 독자가 쓰지 않는 AWS 기능과 Parquet 라이브러리입니다.",
-    "Architecture": "수치로 뒷받침된 설계 글이 없었습니다. 기술 부채 발표는 우선순위에 대한 의견이고, Aurora 클러스터 그룹은 독자가 쓰지 않는 클라우드의 프리뷰 기능, Hardwood 1.1은 스택 밖 Parquet 라이브러리의 마이너 릴리스입니다.",
-    "DataScience": "과학 대중화 비평 에세이 한 건뿐이고 적용할 방법이나 도구가 없습니다.",
-    "Java": "Hardwood 1.1 한 건뿐입니다. JVM용 Parquet 라이브러리의 마이너 릴리스로, 이 라이브러리를 쓰지 않으면 올리거나 바꿀 것이 없고 JDK·JEP 변경도 아닙니다.",
-    "Spring": "팟캐스트 한 건뿐입니다."
+    "AI": "Netflix 추론 플랫폼 글은 같은 기사가 Architecture로 실려 거기서 다뤘고, Cloudflare Infire는 Cloudflare 스스로 새 모델 배포에 더 쓰지 않는 참조 구현으로 최신 아키텍처를 지원하지 않으며, Claude 대시보드 스킬 글은 403으로 읽을 수 없는 개인 튜토리얼, Tesla Grok 글은 소비자 제품 불만입니다.",
+    "Agents": "MCP servers v2.10.0은 라이브러리 피드의 마이너 릴리스이고, Sholto Douglas 인용은 의견, Eugene Yan 글은 연말 회고, datasette-sparklines 0.1은 독자 스택 밖 개인 플러그인입니다.",
+    "DataScience": "법학자 인용 에세이와 '2027년에 써 볼 파이썬 라이브러리 12선' 목록 글뿐이라 새로 적용할 방법이나 릴리스가 없습니다.",
+    "Java": "Inside Java의 Project Amber 글은 Devoxx 강연 소개로, JEP 번호나 대상 JDK 없이 실험 중인 기능 다섯 가지를 설명할 뿐 결정된 언어·API 변경이 없습니다."
   }
 }
