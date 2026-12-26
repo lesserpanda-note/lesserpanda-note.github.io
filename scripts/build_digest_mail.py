@@ -79,7 +79,10 @@ def unread_hosts(status: dict) -> tuple[int, str]:
     hosts: dict[str, int] = {}
     for u in unreadable:
         link = u if isinstance(u, str) else u.get("link", "") if isinstance(u, dict) else ""
-        host = (urlsplit(str(link)).hostname or "").removeprefix("www.")
+        try:
+            host = (urlsplit(str(link)).hostname or "").removeprefix("www.")
+        except ValueError:  # "http://[bad": counted, not named
+            host = ""
         if host:
             hosts[host] = hosts.get(host, 0) + 1
     return len(unreadable), ", ".join(f"{h} {n}건" for h, n in hosts.items())
