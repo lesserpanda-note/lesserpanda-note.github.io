@@ -1,14 +1,15 @@
 {
-  "checked_at": "2026-12-26T22:04:44Z",
+  "checked_at": "2026-12-27T22:05:14Z",
   "result": "updated",
   "candidates": 17,
-  "picked": 1,
+  "picked": 2,
   "dropped": [],
   "skipped": [],
   "passed_over": {
-    "AI": "Netflix 추론 플랫폼 글은 같은 기사가 Architecture로 실려 거기서 다뤘고, Cloudflare Infire는 Cloudflare 스스로 새 모델 배포에 더 쓰지 않는 참조 구현으로 최신 아키텍처를 지원하지 않으며, Claude 대시보드 스킬 글은 403으로 읽을 수 없는 개인 튜토리얼, Tesla Grok 글은 소비자 제품 불만입니다.",
-    "Agents": "MCP servers v2.10.0은 라이브러리 피드의 마이너 릴리스이고, Sholto Douglas 인용은 의견, Eugene Yan 글은 연말 회고, datasette-sparklines 0.1은 독자 스택 밖 개인 플러그인입니다.",
-    "DataScience": "법학자 인용 에세이와 '2027년에 써 볼 파이썬 라이브러리 12선' 목록 글뿐이라 새로 적용할 방법이나 릴리스가 없습니다.",
-    "Java": "Inside Java의 Project Amber 글은 Devoxx 강연 소개로, JEP 번호나 대상 JDK 없이 실험 중인 기능 다섯 가지를 설명할 뿐 결정된 언어·API 변경이 없습니다."
+    "Agents": "TDS 프롬프트 인젝션 탐지기 비교 글은 403으로 본문을 읽지 못했고 웹 검색에서도 같은 글을 찾지 못했습니다. Goodfire 편은 팟캐스트이고 Simon Willison 글 세 편은 개인 글·인터뷰·정적 사이트 도구여서 기준에 미치지 못합니다.",
+    "AIPlatform": "Langfuse v4.106.0은 세션 처리와 대시보드 필터를 바꾼 일반 마이너 릴리스로, 보안 수정이나 업그레이드를 서둘러야 할 변경이 없습니다.",
+    "Python": "speed.python.org 대시보드 개편은 벤치마크 사이트 운영 소식이라 언어·패키징 변경이 아닙니다.",
+    "DataScience": "Statistical Modeling 글은 도박 회사에 관한 의견 글로 적용할 방법이나 도구가 없습니다.",
+    "Korea": "토큰증권 연재와 SOOP 휴머노이드 기사는 금융·제품 이야기로 서비스 구축·운영을 바꾸지 않습니다."
   }
 }
