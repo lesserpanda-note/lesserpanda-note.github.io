@@ -1,7 +1,27 @@
 {
-  "updated": "2026-12-27T07:06:07+09:00",
-  "count": 1342,
+  "updated": "2026-12-27T09:55:23+09:00",
+  "count": 1333,
   "items": [
+    {
+      "title": "Evil Martians Study Finds Static Types Do Not Help Agents Solve More Coding Problems",
+      "link": "https://www.infoq.com/news/2026/12/types-make-agents-no-better/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Evil Martians recently published an empirical study concluding that static types may not alter agents’ ability to solve coding problems (i.e., the pass rate). While the conclusion may or may not extend beyond the studie…",
+      "ts": 1798332000,
+      "published": "2026-12-27T00:40:00+00:00",
+      "collected_at": "2026-12-27T09:54:42+09:00"
+    },
+    {
+      "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+      "link": "https://latent.space/p/goodfire-2/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...",
+      "ts": 1798328660,
+      "published": "2026-12-26T23:44:20+00:00",
+      "collected_at": "2026-12-27T09:54:42+09:00"
+    },
     {
       "title": "1.15.55",
       "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.55",
@@ -13338,116 +13358,6 @@
       "ts": 1795762680,
       "published": "2026-11-27T06:58:00+00:00",
       "collected_at": "2026-11-27T21:41:17+09:00"
-    },
-    {
-      "title": "datasette-mcp 0.4",
-      "link": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-mcp 0.4 Fixed for compatibility with Datasette 1.0a44 . Tags: model-context-protocol , datasette",
-      "ts": 1795739177,
-      "published": "2026-11-27T00:26:17+00:00",
-      "collected_at": "2026-11-28T09:54:22+09:00"
-    },
-    {
-      "title": "AI agents now control part of DeepMind's compute for Gemini experiments",
-      "link": "https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/ Comments URL: https://news.ycombinator.com/item?id=50661218 Poi…",
-      "ts": 1795737798,
-      "published": "2026-11-27T00:03:18+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "When an agent dies after saying yes",
-      "link": "https://foojay.io/today/when-an-agent-dies-after-saying-yes/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A worker that dies after AGREE never sends its result. How the manager handles expired assignments, and what happens when a late response turns up anyway.",
-      "ts": 1795737600,
-      "published": "2026-11-27T00:00:00+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
-    },
-    {
-      "title": "On reviewing AI-generated code",
-      "link": "https://foojay.io/today/reviewing-ai-generated-code/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Reading every line an AI agent writes doesn't scale. Control isn't lost, but partitioned: tools own the mechanical, humans own intent and boundaries.",
-      "ts": 1795737600,
-      "published": "2026-11-27T00:00:00+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
-    },
-    {
-      "title": "No-Boilerplate, Warning-Free and Reproducible Builds on Maven 4",
-      "link": "https://foojay.io/today/no-boilerplate-maven-4-builds/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Maven 4 warns when plugin versions are not locked. A base POM fixes that and removes build boilerplate. Here is how, with the FlowLogix one.",
-      "ts": 1795737600,
-      "published": "2026-11-27T00:00:00+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
-    },
-    {
-      "title": "Building Token Budgets for Spring AI: The Problems I Didn't Expect",
-      "link": "https://foojay.io/today/building-token-budgets-for-spring-ai-the-problems-i-didnt-expect/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "A Spring Boot starter that budgets Spring AI ChatClient calls by tokens and cost, with per-call metering, atomic reservations, Redis support, and agent call limits.",
-      "ts": 1795737600,
-      "published": "2026-11-27T00:00:00+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
-    },
-    {
-      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-      "link": "https://huggingface.co/blog/video-trainium3",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1795737600,
-      "published": "2026-11-27T00:00:00+00:00",
-      "collected_at": "2026-11-27T21:41:17+09:00"
-    },
-    {
-      "title": "Announcing Rust 1.100.1",
-      "link": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
-      "source": "Rust Blog",
-      "category": "Rust",
-      "summary": "The Rust team has published a new point release of Rust, 1.100.1. Rust is a programming language that is empowering everyone to build reliable and efficient software. If you have a previous version of Rust installed via…",
-      "ts": 1795737600,
-      "published": "2026-11-27T00:00:00+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "v2.76.0 (2026-11-26)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed ⚠️ Compatibility Notes Reveal tools mid-session in realtime sessions on models that take tool updates, via RealtimeModelProfile.supports_tool_updates and UpdateTools by @DouweM in #12440 RealtimeInput , t…",
-      "ts": 1795736946,
-      "published": "2026-11-26T23:49:06+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
-    },
-    {
-      "title": "How Clay Builds GTM Agents — Jeff Barg, Head of AI",
-      "link": "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
-      "source": "Latent Space",
-      "category": "Agents",
-      "summary": "How $1,500 could qualify every company in the world, why customers hate the model selector, and how Clay is building go-to-market infrastructure for every agent",
-      "ts": 1795734168,
-      "published": "2026-11-26T23:02:48+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
-    },
-    {
-      "title": "Advent of Code 2026: ’Tis the Season to Code in Kotlin",
-      "link": "https://blog.jetbrains.com/kotlin/2026/11/advent-of-code-2026-in-kotlin/",
-      "source": "Kotlin",
-      "category": "Kotlin",
-      "summary": "December is almost here, and so is one of our favorite coding traditions! We’re excited to take part in Advent of Code once again and invite you to join us for another season of festive puzzles, clever Kotlin solutions,…",
-      "ts": 1795732500,
-      "published": "2026-11-26T22:35:00+00:00",
-      "collected_at": "2026-11-27T09:51:43+09:00"
     }
   ]
 }
