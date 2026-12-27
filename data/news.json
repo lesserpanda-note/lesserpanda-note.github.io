@@ -1,7 +1,87 @@
 {
-  "updated": "2026-12-27T16:21:51+09:00",
-  "count": 1336,
+  "updated": "2026-12-28T00:25:52+09:00",
+  "count": 1334,
   "items": [
+    {
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source": "DeepMind",
+      "category": "AI",
+      "summary": "",
+      "ts": 1798383031,
+      "published": "2026-12-27T14:50:31+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
+    {
+      "title": "Publishing Git repos with a static site generator",
+      "link": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which suppo…",
+      "ts": 1798374325,
+      "published": "2026-12-27T12:25:25+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
+    {
+      "title": "Prompt Injection Detectors in Practice: Testing Three Models on a Support Inbox",
+      "link": "https://towardsdatascience.com/prompt-injection-detectors-in-practice-testing-three-models-on-a-support-inbox/",
+      "source": "Towards Data Science",
+      "category": "Agents",
+      "summary": "A practical comparison of three open-source detectors and a local LLM, based on 79 emails to a made-up customer support inbox. And why the polite attacks are the ones that get through. The post Prompt Injection Detector…",
+      "ts": 1798374240,
+      "published": "2026-12-27T12:24:00+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
+    {
+      "title": "Endings and Beginnings",
+      "link": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who h…",
+      "ts": 1798372444,
+      "published": "2026-12-27T11:54:04+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
+    {
+      "title": "Bend 2: A New Fast Language for LLMs With Lean-Like Proofs That Compiles Seamlessly to CPUs and GPUs",
+      "link": "https://www.infoq.com/news/2026/12/bend-formal-autoresearch-loops/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+      "source": "InfoQ Architecture",
+      "category": "Architecture",
+      "summary": "Victor Taelin, a functional programming researcher, presented Bend 2 at the SF Lean Meetup. Bend 2 is a Python-like language with automatic parallelism that compiles straight to native machine code or GPU kernels with m…",
+      "ts": 1798370280,
+      "published": "2026-12-27T11:18:00+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
+    {
+      "title": "v3.227.3",
+      "link": "https://github.com/langfuse/langfuse/releases/tag/v3.227.3",
+      "source": "Langfuse",
+      "category": "AIPlatform",
+      "summary": "What's Changed fix(storage): retire idle S3 connections on v3 by @sumerman in #20535 chore: update field mapping by @Steffen911 in #22974 fix(release): cut v3 releases through the release GitHub App by @Steffen911 in #2…",
+      "ts": 1798368166,
+      "published": "2026-12-27T10:42:46+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
+    {
+      "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "link": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down.…",
+      "ts": 1798365956,
+      "published": "2026-12-27T10:05:56+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
+    {
+      "title": "Release v26.8.78.4-lts",
+      "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.78.4-lts",
+      "source": "ClickHouse",
+      "category": "Infra",
+      "summary": "No content.",
+      "ts": 1798359832,
+      "published": "2026-12-27T08:23:52+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
+    },
     {
       "title": "Release v26.12.9.19-stable",
       "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.12.9.19-stable",
@@ -51,6 +131,16 @@
       "ts": 1798332000,
       "published": "2026-12-27T00:40:00+00:00",
       "collected_at": "2026-12-27T09:54:42+09:00"
+    },
+    {
+      "title": "Modernising speed.python.org",
+      "link": "https://blog.python.org/2026/12/spe-refresh/",
+      "source": "Python Insider",
+      "category": "Python",
+      "summary": "What happened to the benchmark results on the Python Speed Center homepage?",
+      "ts": 1798329600,
+      "published": "2026-12-27T00:00:00+00:00",
+      "collected_at": "2026-12-28T00:25:20+09:00"
     },
     {
       "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
@@ -13278,116 +13368,6 @@
       "ts": 1795807901,
       "published": "2026-11-27T19:31:41+00:00",
       "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "Blending Unsupervised Clustering Tasks with Scikit-LLM",
-      "link": "https://www.kdnuggets.com/blending-unsupervised-clustering-tasks-with-scikit-llm",
-      "source": "KDnuggets",
-      "category": "AI",
-      "summary": "A two-stage pipeline for document clustering and LLM-driven topic discovery, aided by Scikit-LLM's summarization tools.",
-      "ts": 1795791600,
-      "published": "2026-11-27T15:00:00+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "Meta Brings Code Review Auto-Approval More Mainstream with PyTorch GreenLight",
-      "link": "https://www.infoq.com/news/2026/11/uber-agent-spend-steady/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "PyTorch now lets an AI reviewer approve pull requests from its own maintainers. GreenLight is an open-source take on RADAR, the system Meta uses to auto-land low-risk diffs after safety checks, a risk score and an LLM r…",
-      "ts": 1795790160,
-      "published": "2026-11-27T14:36:00+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "Netflix Builds Quasar to Measure the Blast Radius of Library API Changes",
-      "link": "https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Netflix developed Quasar, an internal tool that combines semantic code indexing and API comparisons to identify downstream consumers affected by library changes. Using SCIP, Amazon S3, and Athena, it traces API referenc…",
-      "ts": 1795790100,
-      "published": "2026-11-27T14:35:00+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "“Fans Aghast as New York Jets Say They’re Switching to AI”",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/27/fans-aghast-as-new-york-jets-say-theyre-switching-to-ai/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "Palko points to this amusing news story combining two of our interests here. The story is subtitled, “Jets finally acknowledging they need to outsource for intelligence as there is none in the building itself.”",
-      "ts": 1795789877,
-      "published": "2026-11-27T14:31:17+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "Speculative Decoding Makes Tool Calls Faster. Agents Need a Cache.",
-      "link": "https://towardsdatascience.com/speculative-decoding-makes-tool-calls-faster-agents-need-a-cache/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "Benchmarks with Qwen3 and Llama on llama.cpp show a draft model sped up code, JSON, and tool calls up to 1.7x, while uncached agent loops ran 6% slower. The post Speculative Decoding Makes Tool Calls Faster. Agents Need…",
-      "ts": 1795788000,
-      "published": "2026-11-27T14:00:00+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "Introducing the Kotlin Security Newsletter",
-      "link": "https://blog.jetbrains.com/kotlin/2026/11/introducing-the-kotlin-security-newsletter/",
-      "source": "Kotlin",
-      "category": "Kotlin",
-      "summary": "Today, we’re launching the Kotlin Security Newsletter, a single place where you can track security fixes across Kotlin and its ecosystem. We’ll collect recent security fixes across the projects we cover in one digest, p…",
-      "ts": 1795787771,
-      "published": "2026-11-27T13:56:11+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "10 GitHub Repositories to Master AI Decision Models",
-      "link": "https://www.kdnuggets.com/10-github-repositories-to-master-ai-decision-models",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Explore 10 GitHub repositories to learn how to build, train, fine-tune, deploy, and evaluate AI decision models that make faster, more efficient decisions.",
-      "ts": 1795784400,
-      "published": "2026-11-27T13:00:00+00:00",
-      "collected_at": "2026-11-28T07:05:00+09:00"
-    },
-    {
-      "title": "Code Mode vs. Tool Calling Benchmarks Find a 16-Tool Crossover",
-      "link": "https://towardsdatascience.com/code-mode-vs-tool-calling-benchmarks-find-a-16-tool-crossover/",
-      "source": "Towards Data Science",
-      "category": "Agents",
-      "summary": "For agent builders with many MCP integrations, Code Mode was 120x cheaper and 18x faster on 100-item fan-outs but less reliable on single lookups. The post Code Mode vs. Tool Calling Benchmarks Find a 16-Tool Crossover…",
-      "ts": 1795780800,
-      "published": "2026-11-27T12:00:00+00:00",
-      "collected_at": "2026-11-27T21:41:17+09:00"
-    },
-    {
-      "title": "Presentation: From Fan-Out to Fast: Sub-100ms API Design in Distributed Systems",
-      "link": "https://www.infoq.com/presentations/sub-100ms-latency-distributed-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Saranya Vedagiri explains how to design resilient, low-latency distributed APIs under 100ms. Drawing on practical scale at eBay, she discusses hop-by-hop latency budgets, async fanout tradeoffs, thread pool sizing, cach…",
-      "ts": 1795777200,
-      "published": "2026-11-27T11:00:00+00:00",
-      "collected_at": "2026-11-27T21:41:17+09:00"
-    },
-    {
-      "title": "v2.6.0",
-      "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0",
-      "source": "MCP servers",
-      "category": "Agents",
-      "summary": "Security fixes v2.6.0 fixes eight vulnerabilities in three servers, and completes two fixes that v2.5.0 left open. Upgrade mcp-server-git to 2026.11.27, @modelcontextprotocol/server-memory to 2.2.2 and mcp-server-fetch…",
-      "ts": 1795773490,
-      "published": "2026-11-27T09:58:10+00:00",
-      "collected_at": "2026-11-27T21:41:17+09:00"
-    },
-    {
-      "title": "Article: Engineering Reliable Telematics from Smartphone Sensors",
-      "link": "https://www.infoq.com/articles/engineering-reliable-smartphone-sensor-telematics/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Smartphones make telematics more accessible by combining location, motion sensors, computing power, and connectivity in a single device. But the convenience comes with a trade-off: device placement varies, sampling beha…",
-      "ts": 1795770000,
-      "published": "2026-11-27T09:00:00+00:00",
-      "collected_at": "2026-11-27T21:41:17+09:00"
     }
   ]
 }
