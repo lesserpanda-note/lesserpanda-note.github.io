@@ -1,7 +1,18 @@
 {
-  "updated": "2026-12-23T20:36:30+09:00",
-  "count": 211,
+  "updated": "2026-12-29T05:52:32+09:00",
+  "count": 212,
   "items": [
+    {
+      "ecosystem": "Python",
+      "source": "Python Security",
+      "title": "[CVE-2026-159501] asyncio.StreamWriter.start_tls() reads plaintext buffered before a client-side TLS upgrade as TLS-protected data",
+      "link": "https://mail.python.org/archives/list/security-announce@python.org/message/WUBVHC65VBB33ZEPHN5FZKN6Y64POSSZ/",
+      "published": "2026-12-28T18:37:22+00:00",
+      "severity": "MEDIUM",
+      "ids": [
+        "CVE-2026-159501"
+      ]
+    },
     {
       "ecosystem": "Node",
       "source": "Node.js Security",
