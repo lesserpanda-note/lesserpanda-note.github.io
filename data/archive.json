@@ -1,6 +1,30 @@
 {
   "digests": [
     {
+      "date": "2026-12-28",
+      "summary": "Google이 최신 Gemini 모델에 암호 해독 요청을 막는 안전장치를 넣고 금지 사용 정책을 고쳤습니다. Gemini로 보안 분석을 자동화하는 경우 오탐으로 인한 거부를 대비해야 합니다. 정적 타입과 LSP 플러그인이 코딩 에이전트 해결률을 높이지 못했다는 측정 결과는 에이전트 하네스에 붙인 도구의 비용을 다시 따져 볼 근거입니다.",
+      "highlights": [
+        {
+          "category": "AI",
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "source": "DeepMind",
+          "headline": "Gemini, 암호 해독 요청 차단 안전장치 도입",
+          "summary": "Google이 생성형 AI 금지 사용 정책에 널리 쓰이는 암호의 안전성을 낮추는 용도를 금지 항목으로 추가하고, 최신 Gemini 모델 Carbon과 Neon에 이런 요청을 막는 안전장치를 배포하기 시작했습니다. Gemini API로 암호 라이브러리 코드 리뷰나 보안 분석을 자동화하는 서비스는 정상 요청이 거부되는 오탐이 생길 수 있으니 거부 응답 처리 경로를 확인해야 합니다.",
+          "detail": "Google이 Generative AI Prohibited Use Policy에 널리 쓰이는 암호의 보안을 약화하는 데 모델을 쓰는 것을 금지한다고 명시했습니다. 최신 Gemini 모델 Carbon과 Neon에는 일반 암호 체계를 깨거나 그 기반 난이도 가정을 약화하려는 요청을 막는 안전장치가 배포되기 시작했습니다.\n\n양자내성 암호로의 코드 이전, 암호 라이브러리를 쓰는 소프트웨어의 보안 점검, 시스템 하드닝 같은 방어 목적 작업과 교육 목적의 암호 해독 알고리즘 학습은 계속 허용됩니다. 다만 Google은 일부 정당한 요청이 거부되는 오탐을 예상한다고 밝혔으므로, Gemini로 보안 분석을 돌리는 파이프라인은 거부 응답을 처리할 수 있어야 합니다.\n\n정책의 시행일과 다른 모델로의 확대 일정, 오탐률은 공개되지 않았습니다. 배경으로는 12월 2일 NSA·CISA 등이 낸 양자내성 암호 전환 가속 권고가 있으며, Google은 다른 7개 기업과 함께 이 전환 지원을 약속했습니다."
+        },
+        {
+          "category": "Architecture",
+          "title": "Evil Martians Study Finds Static Types Do Not Help Agents Solve More Coding Problems",
+          "link": "https://www.infoq.com/news/2026/12/types-make-agents-no-better/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
+          "source": "InfoQ Architecture",
+          "headline": "정적 타입, 코딩 에이전트 해결률 못 올려",
+          "summary": "Evil Martians가 공개 벤치마크와 자체 실험에서 정적 타입이나 타입 검사 도구가 코딩 에이전트의 문제 해결률을 높이지 못했다는 결과를 냈습니다. 에이전트 하네스에 LSP 플러그인이나 타입 검사기를 붙여 둔 경우, 자기 코드베이스에서 붙이기 전후 해결률과 소요 시간을 비교해 보고 효과가 없으면 빼야 합니다.",
+          "detail": "Evil Martians가 SWE-bench Multilingual 등 세 벤치마크(10개 언어)를 분석한 결과 TypeScript 과제의 해결률이 JavaScript보다 2~6포인트 낮았습니다. Ruby 실험에서는 네 모델이 37signals의 Fizzy 코드베이스에서 기능 요청 네 건을 일반 Ruby와 타입이 붙은 Ruby(RBS·Sorbet)로 풀었는데, 해결률은 달라지지 않았습니다.\n\n에이전트 하네스에 타입 도구를 붙인 팀은 비용을 다시 따져 봐야 합니다. 타입 도구가 에이전트 시간의 20%(Sorbet)~28%(RBS)를 차지했고, 실패한 과제는 모두 타입 검사기로 잡을 수 없는 로직·설계 오류였습니다.\n\nClaude Code(Opus 5.5)로 JS/TS 과제 25개를 돌린 실험에서는 typescript-lsp 플러그인을 붙이자 TypeScript 해결률이 92%에서 77%로 떨어졌습니다. 다만 과제가 7개 저장소에 걸쳐 있어 표본이 작고, 다른 모델·저장소로 일반화되지 않을 수 있다고 기사는 밝힙니다."
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "summary": "오늘은 Netflix가 QCon AI New York 2026에서 공개한 단일 ML 추론 플랫폼 설계 한 건을 다룹니다. 모델 300개 이상, 초당 약 100만 요청 규모에서 라우팅을 요청 경로 밖으로 빼고 학습·추론 산출물을 한 버전으로 묶어 배포한 방식과, 추론 위치별 처리량·지연 측정치가 LLM 게이트웨이를 운영하는 독자에게 바로 비교할 근거가 됩니다. 다른 범주의 후보는 강연 소개, 연말 회고, 독자가 쓰지 않는 클라우드 기능이어서 싣지 않았습니다.",
       "highlights": [

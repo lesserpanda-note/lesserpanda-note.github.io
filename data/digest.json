@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-27T22:05:03Z",
-  "cutoff": "2026-12-28T05:44:07+09:00",
-  "summary": "Google이 최신 Gemini 모델에 암호 해독 요청을 막는 안전장치를 넣고 금지 사용 정책을 고쳤습니다. Gemini로 보안 분석을 자동화하는 경우 오탐으로 인한 거부를 대비해야 합니다. 정적 타입과 LSP 플러그인이 코딩 에이전트 해결률을 높이지 못했다는 측정 결과는 에이전트 하네스에 붙인 도구의 비용을 다시 따져 볼 근거입니다.",
+  "updated": "2026-12-28T22:05:33Z",
+  "cutoff": "2026-12-29T05:52:32+09:00",
+  "summary": "오늘은 연말이라 스택에 걸린 릴리스와 보안 권고가 없었습니다. LG CNS가 고객 기술지원 시스템 침해로 고객사 임직원 정보가 유출됐다고 확인해, 해당 서비스 지원 창구를 쓰는 조직은 계정과 자료를 점검해야 합니다. 토스뱅크의 OCR 글은 Kafka 파티션 키와 GPU 추론 분리처럼 비동기 ML 파이프라인에 바로 가져다 쓸 운영 교훈을 숫자와 함께 보여 줍니다.",
   "highlights": [
     {
-      "category": "AI",
-      "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "source": "DeepMind",
-      "headline": "Gemini, 암호 해독 요청 차단 안전장치 도입",
-      "summary": "Google이 생성형 AI 금지 사용 정책에 널리 쓰이는 암호의 안전성을 낮추는 용도를 금지 항목으로 추가하고, 최신 Gemini 모델 Carbon과 Neon에 이런 요청을 막는 안전장치를 배포하기 시작했습니다. Gemini API로 암호 라이브러리 코드 리뷰나 보안 분석을 자동화하는 서비스는 정상 요청이 거부되는 오탐이 생길 수 있으니 거부 응답 처리 경로를 확인해야 합니다.",
-      "detail": "Google이 Generative AI Prohibited Use Policy에 널리 쓰이는 암호의 보안을 약화하는 데 모델을 쓰는 것을 금지한다고 명시했습니다. 최신 Gemini 모델 Carbon과 Neon에는 일반 암호 체계를 깨거나 그 기반 난이도 가정을 약화하려는 요청을 막는 안전장치가 배포되기 시작했습니다.\n\n양자내성 암호로의 코드 이전, 암호 라이브러리를 쓰는 소프트웨어의 보안 점검, 시스템 하드닝 같은 방어 목적 작업과 교육 목적의 암호 해독 알고리즘 학습은 계속 허용됩니다. 다만 Google은 일부 정당한 요청이 거부되는 오탐을 예상한다고 밝혔으므로, Gemini로 보안 분석을 돌리는 파이프라인은 거부 응답을 처리할 수 있어야 합니다.\n\n정책의 시행일과 다른 모델로의 확대 일정, 오탐률은 공개되지 않았습니다. 배경으로는 12월 2일 NSA·CISA 등이 낸 양자내성 암호 전환 가속 권고가 있으며, Google은 다른 7개 기업과 함께 이 전환 지원을 약속했습니다."
+      "category": "Architecture",
+      "title": "페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR",
+      "link": "https://toss.tech/article/paper-zero-6",
+      "source": "Toss Tech",
+      "headline": "토스뱅크 서류 OCR, Kafka·Triton 파이프라인 설계",
+      "summary": "토스뱅크가 스캔 서류를 읽어 값을 미리 채우는 OCR 시스템을 Kafka 비동기 처리와 Triton GPU 추론으로 구성하고 등록 시간을 36~58% 줄였습니다. Kafka에 키 없이 메시지를 보내는 처리 파이프라인은 한 파티션에 몰리지 않도록 문서 ID 같은 키를 지정해야 합니다.",
+      "detail": "토스뱅크는 페이지 분류, 필드 검출, 단어 검출, 문자 인식, 후처리의 5단계 모델 파이프라인으로 서류 OCR을 만들었습니다. 여러 쪽짜리 PDF는 수십 초가 걸려 동기 API 대신 Kafka 컨슈머로 요청을 받고, GPU 추론은 Triton 서버에, 전후처리는 CPU 컨슈머에 나눴습니다.\n\n운영에서 배운 점이 재사용할 만합니다. 키 없는 메시지가 한 파티션에 쌓이던 문제는 문서 ID를 키로 넣어 세 파티션에 분산했고, 결과 유실은 항목별 로그와 타임아웃 후 수동 입력 전환으로 막았습니다. 정확도는 직원이 확정한 값과 필드별로 비교해 CER을 추적하고 기준을 넘으면 알림을 보냅니다.\n\n등록 시간은 고정 양식 업무에서 58%, 자유 양식이 섞인 업무에서 36% 줄었고, 필드 일치율은 86.6%에서 98.2%입니다. 문서별 학습에 몇 달이 걸리고 2024년 문서로만 학습한 모델이 2025년 날짜를 잘못 읽는 과적합이 있어, 팀은 멀티모달 모델 기반 플랫폼으로 옮기고 있습니다."
     },
     {
-      "category": "Architecture",
-      "title": "Evil Martians Study Finds Static Types Do Not Help Agents Solve More Coding Problems",
-      "link": "https://www.infoq.com/news/2026/12/types-make-agents-no-better/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "headline": "정적 타입, 코딩 에이전트 해결률 못 올려",
-      "summary": "Evil Martians가 공개 벤치마크와 자체 실험에서 정적 타입이나 타입 검사 도구가 코딩 에이전트의 문제 해결률을 높이지 못했다는 결과를 냈습니다. 에이전트 하네스에 LSP 플러그인이나 타입 검사기를 붙여 둔 경우, 자기 코드베이스에서 붙이기 전후 해결률과 소요 시간을 비교해 보고 효과가 없으면 빼야 합니다.",
-      "detail": "Evil Martians가 SWE-bench Multilingual 등 세 벤치마크(10개 언어)를 분석한 결과 TypeScript 과제의 해결률이 JavaScript보다 2~6포인트 낮았습니다. Ruby 실험에서는 네 모델이 37signals의 Fizzy 코드베이스에서 기능 요청 네 건을 일반 Ruby와 타입이 붙은 Ruby(RBS·Sorbet)로 풀었는데, 해결률은 달라지지 않았습니다.\n\n에이전트 하네스에 타입 도구를 붙인 팀은 비용을 다시 따져 봐야 합니다. 타입 도구가 에이전트 시간의 20%(Sorbet)~28%(RBS)를 차지했고, 실패한 과제는 모두 타입 검사기로 잡을 수 없는 로직·설계 오류였습니다.\n\nClaude Code(Opus 5.5)로 JS/TS 과제 25개를 돌린 실험에서는 typescript-lsp 플러그인을 붙이자 TypeScript 해결률이 92%에서 77%로 떨어졌습니다. 다만 과제가 7개 저장소에 걸쳐 있어 표본이 작고, 다른 모델·저장소로 일반화되지 않을 수 있다고 기사는 밝힙니다."
+      "category": "Korea",
+      "title": "LG CNS, 기술지원 시스템도 침해…고객사 개인정보 유출",
+      "link": "https://byline.network/2026/12/28-717/",
+      "source": "Byline Network",
+      "headline": "LG CNS 기술지원 시스템 침해, 고객사 정보 유출",
+      "summary": "LG CNS가 12월 19일 고객 기술지원 문의 시스템에 대한 무단 접근으로 고객사 임직원 사번과 이름이 유출됐거나 유출 가능성이 있다고 12월 28일 확인했습니다. FACTOVA, DevOn, ChatGPT Enterprise 등 해당 서비스의 기술지원을 받는 조직은 지원 시스템에 남긴 계정과 자료를 점검하고 LG CNS의 추가 공지를 확인해야 합니다.",
+      "detail": "LG CNS는 12월 19일 고객 기술지원 문의 시스템에서 무단 접근을 탐지해 KISA에 신고했고, 12월 28일 고객사 개인정보 유출을 확인했습니다. 대상은 FACTOVA, DevOn, LifeCare, EAP, DAP-MLDL, ChatGPT Enterprise 등 6개 서비스군이며, 유출 항목은 사번과 이름입니다. LG CNS가 운영하는 투썸플레이스 인사 시스템에서는 주민등록번호와 급여 기록까지 유출됐습니다.\n\n이 서비스의 지원 창구를 쓰는 조직은 지원 티켓에 남긴 계정, 설정 파일, 로그 같은 자료를 점검하고 관련 자격 증명을 교체해야 합니다. 영향받은 고객사와 건수는 아직 공개되지 않았습니다.\n\n앞서 12월 6일 LG 계열사 클라우드 PC 침해로 LG에너지솔루션이 15개 생산 거점을 87시간 멈췄고, 과기정통부는 12월 10일 이를 중대 사고로 분류해 민관 합동 조사를 하고 있습니다. 두 사건의 연관성과 최초 침투 경로는 아직 밝혀지지 않았습니다."
     }
   ]
 }
