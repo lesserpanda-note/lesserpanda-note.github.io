@@ -1,25 +1,43 @@
 {
-  "updated": "2026-12-28T22:05:33Z",
-  "cutoff": "2026-12-29T05:52:32+09:00",
-  "summary": "오늘은 연말이라 스택에 걸린 릴리스와 보안 권고가 없었습니다. LG CNS가 고객 기술지원 시스템 침해로 고객사 임직원 정보가 유출됐다고 확인해, 해당 서비스 지원 창구를 쓰는 조직은 계정과 자료를 점검해야 합니다. 토스뱅크의 OCR 글은 Kafka 파티션 키와 GPU 추론 분리처럼 비동기 ML 파이프라인에 바로 가져다 쓸 운영 교훈을 숫자와 함께 보여 줍니다.",
+  "updated": "2026-12-29T22:06:21Z",
+  "cutoff": "2026-12-30T07:03:46+09:00",
+  "summary": "Anthropic이 Claude 데스크톱 앱에 넣었던 PC 정보 수집 시험 모듈을 제거했고, 업무용 PC에서 개인 계정을 쓴 경우 영향을 받았을 수 있습니다. FastAPI 0.169.0은 app.mcp()로 MCP 서버를 내장했지만 기본 인증이 없어 도입 시 별도 인증 설정이 필요합니다. 국내에서는 클라우드 콜센터 업체의 SQL 인젝션 사고로 고객사 10곳의 전화번호가 유출되었습니다.",
   "highlights": [
     {
-      "category": "Architecture",
-      "title": "페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR",
-      "link": "https://toss.tech/article/paper-zero-6",
-      "source": "Toss Tech",
-      "headline": "토스뱅크 서류 OCR, Kafka·Triton 파이프라인 설계",
-      "summary": "토스뱅크가 스캔 서류를 읽어 값을 미리 채우는 OCR 시스템을 Kafka 비동기 처리와 Triton GPU 추론으로 구성하고 등록 시간을 36~58% 줄였습니다. Kafka에 키 없이 메시지를 보내는 처리 파이프라인은 한 파티션에 몰리지 않도록 문서 ID 같은 키를 지정해야 합니다.",
-      "detail": "토스뱅크는 페이지 분류, 필드 검출, 단어 검출, 문자 인식, 후처리의 5단계 모델 파이프라인으로 서류 OCR을 만들었습니다. 여러 쪽짜리 PDF는 수십 초가 걸려 동기 API 대신 Kafka 컨슈머로 요청을 받고, GPU 추론은 Triton 서버에, 전후처리는 CPU 컨슈머에 나눴습니다.\n\n운영에서 배운 점이 재사용할 만합니다. 키 없는 메시지가 한 파티션에 쌓이던 문제는 문서 ID를 키로 넣어 세 파티션에 분산했고, 결과 유실은 항목별 로그와 타임아웃 후 수동 입력 전환으로 막았습니다. 정확도는 직원이 확정한 값과 필드별로 비교해 CER을 추적하고 기준을 넘으면 알림을 보냅니다.\n\n등록 시간은 고정 양식 업무에서 58%, 자유 양식이 섞인 업무에서 36% 줄었고, 필드 일치율은 86.6%에서 98.2%입니다. 문서별 학습에 몇 달이 걸리고 2024년 문서로만 학습한 모델이 2025년 날짜를 잘못 읽는 과적합이 있어, 팀은 멀티모달 모델 기반 플랫폼으로 옮기고 있습니다."
+      "category": "AI",
+      "title": "Anthropic under fire for hoovering up metadata on Claude users",
+      "link": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+      "source": "Hacker News",
+      "headline": "Claude 데스크톱, 기기 점검 모듈 Umber Finch 제거",
+      "summary": "Anthropic이 Claude 데스크톱 앱에 몰래 넣어 PC 정보를 수집하던 시험 모듈 'Umber Finch'를 12월 28일 제거했다고 밝혔습니다. 업무용 PC에서 개인 계정으로 Claude 데스크톱을 쓴 사람은 앱을 20.3155.2 이상으로 올리고, 회사 보안 정책상 신고 대상인지 확인해야 합니다.",
+      "detail": "Windows용 Claude 데스크톱 앱에서 암호화된 정보 수집 모듈 Umber Finch가 발견되었습니다. 서버가 복호화 키와 점검 항목을 내려주면 기기 식별번호, 하드웨어 일련번호, TPM 공개키, OS 버전, 백신·디스크 암호화 상태, VPN·프록시·원격 접속 여부, 회사 관리 PC 여부를 확인하는 방식입니다. Anthropic은 계정 농장과 재판매를 잡기 위한 시험이었고 대화 내용은 읽지 않았다고 설명했습니다.\n\nAnthropic 설명으로는 12월 15일부터 27일까지 개인용 데스크톱 계정의 10% 미만이 대상이었고, Team·Enterprise·API 계정과 터미널의 Claude Code는 제외되었습니다. 다만 업무용 PC에서 개인 계정을 썼다면 대상이었을 수 있으므로, 사내 보안 담당과 공유하는 편이 안전합니다.\n\n모듈은 Windows·macOS용 20.3155.2에서 빠졌습니다. iOS·Android 앱의 유사 코드는 수집만 멈췄고 이후 업데이트로 제거될 예정이며, 수집 데이터는 법정 보관분을 빼고 삭제 중이라고 밝혔습니다."
+    },
+    {
+      "category": "Agents",
+      "title": "FastAPI now supports MCP (powered by FastMCP)",
+      "link": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "source": "Hacker News",
+      "headline": "FastAPI 0.169.0, app.mcp()로 MCP 서버 내장",
+      "summary": "12월 27일 나온 FastAPI 0.169.0이 app.mcp() 한 줄로 FastMCP 기반 MCP 서버를 앱에 붙이는 기능을 추가했습니다. 기존 FastAPI 엔드포인트를 MCP 도구로 내놓을 때는 FastAPI의 의존성과 인증이 MCP 도구에 적용되지 않으므로 app.mcp(auth=...)로 따로 인증을 걸어야 합니다.",
+      "detail": "FastAPI 0.169.0(12월 27일)부터 fastapi[standard,mcp]를 설치하고 app.mcp()를 호출하면 /mcp 경로에 FastMCP 서버가 생깁니다. @mcp.tool을 붙인 함수가 MCP 도구가 되고, @app.get과 함께 쌓으면 같은 함수를 REST 엔드포인트와 MCP 도구로 동시에 제공합니다. 전송 방식은 Streamable HTTP이며, 경로는 app.mcp(\"/assistant\")처럼 바꿀 수 있습니다.\n\n기본값에는 인증이 없어 서버에 닿는 누구나 도구를 호출할 수 있습니다. 전역 의존성을 포함한 FastAPI의 Depends는 MCP 도구에 적용되지 않으며, Depends로만 받는 현재 사용자 같은 인자는 도구 인자로 노출될 수 있습니다. 두 쪽에서 같은 의존성을 쓰려면 FastMCP의 Depends를 함께 Annotated로 묶어야 합니다.\n\n공개 도메인에서 운영하면 FASTAPI_PUBLIC_URL을 설정해야 FastMCP가 그 호스트의 요청을 받습니다. 사내 Python 서비스에 MCP를 붙이려던 경우 별도 서버 없이 이 방식으로 옮길 수 있습니다."
+    },
+    {
+      "category": "Infra",
+      "title": "pgbadger v14.0 has been released",
+      "link": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506/",
+      "source": "PostgreSQL",
+      "headline": "pgBadger 14.0, pgAudit 지원·최대 8배 빨라져",
+      "summary": "PostgreSQL 로그 분석기 pgBadger 14.0이 12월 26일 출시되어 pgAudit 로그 집계와 쿼리 이력 기능을 더했습니다. 증분 모드로 쓰는 곳은 업그레이드 후 첫 실행이 지난 날짜 파일을 모두 병합해 오래 걸리므로 --no-merge 여부를 정하고, 주간 보고서는 --rebuild로 다시 만들어야 합니다.",
+      "detail": "pgBadger 14.0은 pgAudit 로그를 읽어 클래스·사용자·DB·호스트·애플리케이션별 감사 구문, 가장 많이 접근한 객체, 최근 역할·스키마 변경, 거부된 구문을 텍스트와 JSON 보고서에 담습니다. --query-history를 켜면 증분 보고서의 상위 쿼리마다 지난 며칠 중 며칠 나타났는지, 새 쿼리인지를 보여 줍니다. --include-db, --include-user, --include-app, --include-client 필터도 추가되었습니다.\n\n증분 모드 사용자는 일부 주간 보고서의 번호와 디렉터리가 바뀌므로 --rebuild로 재생성해야 합니다. 첫 실행은 완료된 모든 날의 바이너리 파일을 하나로 합치므로 시간이 오래 걸리며, 원치 않으면 --no-merge를 씁니다.\n\n프로젝트는 이전 버전보다 2~8배 빠르고 메모리를 크게 덜 쓴다고 밝혔지만 워크로드별 벤치마크는 공개하지 않았습니다. 증분 보고서는 -j, -J로 병렬 생성됩니다."
     },
     {
       "category": "Korea",
-      "title": "LG CNS, 기술지원 시스템도 침해…고객사 개인정보 유출",
-      "link": "https://byline.network/2026/12/28-717/",
+      "title": "매트릭스클라우드 해킹으로 오뚜기 등 고객사 10곳서 전화번호 2만여건 유출",
+      "link": "https://byline.network/2026/12/29-604/",
       "source": "Byline Network",
-      "headline": "LG CNS 기술지원 시스템 침해, 고객사 정보 유출",
-      "summary": "LG CNS가 12월 19일 고객 기술지원 문의 시스템에 대한 무단 접근으로 고객사 임직원 사번과 이름이 유출됐거나 유출 가능성이 있다고 12월 28일 확인했습니다. FACTOVA, DevOn, ChatGPT Enterprise 등 해당 서비스의 기술지원을 받는 조직은 지원 시스템에 남긴 계정과 자료를 점검하고 LG CNS의 추가 공지를 확인해야 합니다.",
-      "detail": "LG CNS는 12월 19일 고객 기술지원 문의 시스템에서 무단 접근을 탐지해 KISA에 신고했고, 12월 28일 고객사 개인정보 유출을 확인했습니다. 대상은 FACTOVA, DevOn, LifeCare, EAP, DAP-MLDL, ChatGPT Enterprise 등 6개 서비스군이며, 유출 항목은 사번과 이름입니다. LG CNS가 운영하는 투썸플레이스 인사 시스템에서는 주민등록번호와 급여 기록까지 유출됐습니다.\n\n이 서비스의 지원 창구를 쓰는 조직은 지원 티켓에 남긴 계정, 설정 파일, 로그 같은 자료를 점검하고 관련 자격 증명을 교체해야 합니다. 영향받은 고객사와 건수는 아직 공개되지 않았습니다.\n\n앞서 12월 6일 LG 계열사 클라우드 PC 침해로 LG에너지솔루션이 15개 생산 거점을 87시간 멈췄고, 과기정통부는 12월 10일 이를 중대 사고로 분류해 민관 합동 조사를 하고 있습니다. 두 사건의 연관성과 최초 침투 경로는 아직 밝혀지지 않았습니다."
+      "headline": "매트릭스클라우드 SQL 인젝션, 전화번호 2만4천건 유출",
+      "summary": "클라우드 콜센터 솔루션 업체 매트릭스클라우드가 12월 25일 SQL 인젝션으로 뚫려 오뚜기·동원F&B 등 고객사 10곳의 고객 전화번호 약 2만4000건이 유출되었습니다. 녹음 파일 이름에 전화번호를 넣는 식으로 식별정보를 파일명이나 키에 담는 서비스는 이를 내부 ID로 바꿔야 합니다.",
+      "detail": "클라우드 고객상담센터(CCaaS) 솔루션 업체 매트릭스클라우드의 서버가 12월 25일 웹 프로그램 취약점을 노린 SQL 인젝션 공격을 받아, 음성콜백 녹음 파일 이름 목록을 탈취당했습니다. 파일 이름에 고객 전화번호가 들어 있어 음성콜백을 쓰는 고객사 10곳의 번호 약 2만4000건이 유출되었습니다. 이름, 주소, 상담 내용, 녹음 음성은 포함되지 않았다고 회사는 밝혔습니다.\n\n동원F&B 5168건, 오뚜기 1621건이 확인되었고, 회사는 26일 KISA에 침해사고를, 28일 개인정보 유출을 신고했습니다. 수탁사 사고가 위탁사 고객 정보 유출로 이어진 사례이므로, 외부 SaaS에 고객 데이터를 맡기는 서비스는 통보 절차와 저장 데이터 범위를 다시 확인해야 합니다.\n\n회사는 취약 프로그램을 고치거나 중단하고 DB·관리 시스템 인증정보를 교체했으며, KMS를 도입하고 파일명에서 전화번호를 제거했습니다."
     }
   ]
 }
