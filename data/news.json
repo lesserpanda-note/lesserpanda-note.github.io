@@ -1,7 +1,147 @@
 {
-  "updated": "2026-12-29T21:44:51+09:00",
-  "count": 1367,
+  "updated": "2026-12-30T05:50:36+09:00",
+  "count": 1383,
   "items": [
+    {
+      "title": "Datasette video advent calendar retrospective",
+      "link": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made th…",
+      "ts": 1798575875,
+      "published": "2026-12-29T20:24:35+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "Claude Deleted the Work. Anthropic Filed the Patent. You're Holding the Bag",
+      "link": "https://darklight1.substack.com/p/claude-deleted-work-anthropic-patent-liability",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://darklight1.substack.com/p/claude-deleted-work-anthropic-patent-liability Comments URL: https://news.ycombinator.com/item?id=51108219 Points: 55 # Comments: 14",
+      "ts": 1798570936,
+      "published": "2026-12-29T19:02:16+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "Anthropic: The Terrible, Horrible, No Good, Bad Company",
+      "link": "https://osano.ai/words/anthropic-is-evil",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://osano.ai/words/anthropic-is-evil Comments URL: https://news.ycombinator.com/item?id=51107845 Points: 333 # Comments: 141",
+      "ts": 1798569308,
+      "published": "2026-12-29T18:35:08+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "QCon AI New York 2026: The Future of the Engineering Org",
+      "link": "https://www.infoq.com/news/2026/12/future-engineering-org/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "InfoQ AI/ML",
+      "category": "AI",
+      "summary": "At QCon AI New York 2026, Peter Bell, Founder and CTO of Gather.dev, presented how AI coding agents are reshaping the software development lifecycle, organizational knowledge, team structures, and engineering careers. B…",
+      "ts": 1798567560,
+      "published": "2026-12-29T18:06:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "A Grid Prompt Made Gemini Storyboard Shots 1.57x More Distinct",
+      "link": "https://towardsdatascience.com/a-grid-prompt-made-gemini-storyboard-shots-157x-more-distinct/",
+      "source": "Towards Data Science",
+      "category": "AI",
+      "summary": "Testing a storyboard product at three layers — the model, the task, and the agent — exposed retries that hid a 57% first-draw failure rate. The post A Grid Prompt Made Gemini Storyboard Shots 1.57x More Distinct appeare…",
+      "ts": 1798567200,
+      "published": "2026-12-29T18:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "Estimating the True Quality of Your AI Application With an Imperfect LLM Judge",
+      "link": "https://towardsdatascience.com/estimating-the-true-quality-of-your-ai-application-with-an-imperfect-llm-judge/",
+      "source": "Towards Data Science",
+      "category": "AI",
+      "summary": "How to account for LLM judge errors and uncertainty when measuring product quality The post Estimating the True Quality of Your AI Application With an Imperfect LLM Judge appeared first on Towards Data Science .",
+      "ts": 1798562536,
+      "published": "2026-12-29T16:42:16+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "Anthropic ignores training opt-out if your account is flagged for safety review",
+      "link": "https://web.archive.org/web/20261215104839/https://www.anthropic.com/legal/privacy",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://web.archive.org/web/20261215104839/https://www.anthropic.com/legal/privacy Comments URL: https://news.ycombinator.com/item?id=51105698 Points: 78 # Comments: 15",
+      "ts": 1798560513,
+      "published": "2026-12-29T16:08:33+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "v4.107.0",
+      "link": "https://github.com/langfuse/langfuse/releases/tag/v4.107.0",
+      "source": "Langfuse",
+      "category": "AIPlatform",
+      "summary": "What's Changed ci(model-price-audit): allow platform.openai.com for OpenAI pricing sources by @hassiebp in #22635 fix(web): jump to the next trace with J and K by @nkabardin in #22916 test(worker): drop misleading compi…",
+      "ts": 1798560288,
+      "published": "2026-12-29T16:04:48+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "source": "GitHub Security",
+      "category": "Architecture",
+      "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeyp…",
+      "ts": 1798560000,
+      "published": "2026-12-29T16:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "60 of our biggest announcements in 2026",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals",
+      "ts": 1798556400,
+      "published": "2026-12-29T15:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "The latest AI news we announced in December 2026",
+      "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "source": "Google AI",
+      "category": "AI",
+      "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+      "ts": 1798556400,
+      "published": "2026-12-29T15:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "Adaptive sequential Monte Carlo for structured cross validation in Bayesian hierarchical models",
+      "link": "https://statmodeling.stat.columbia.edu/2026/12/29/adaptive-sequential-monte-carlo-for-structured-cross-validation-in-bayesian-hierarchical-models/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Geonhee and I write: Importance sampling is commonly used for cross validation (CV) in Bayesian models, because it only involves reweighting existing posterior draws without needing to re-estimate the model by re-runnin…",
+      "ts": 1798554925,
+      "published": "2026-12-29T14:35:25+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "[토큰증권 시대②] 증권을 블록체인으로 발행하면 뭐가 달라질까",
+      "link": "https://byline.network/2026/12/1229-8/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "토큰증권 제도 도입으로 가장 먼저 변화가 예상되는 분야는 조각투자 시장이다. 그간 혁신금융서비스 특례를 받은 일부 사업자만 제한적으로 상품을 발행할 수 있었지만, 제도 시행 이후에는 정해진 요건을 갖춘 사업자라면 제도권 안에서 토큰증권을 발행할 수 있게 된다. 규제 특례에 의존하던 시장이 정식 제도 아래에서 사업을 펼칠 기반을 마련하는 것이다.",
+      "ts": 1798554254,
+      "published": "2026-12-29T14:24:14+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "The 10 GitHub Repositories That Defined 2026 (and Are Still Worth Starring)",
+      "link": "https://www.kdnuggets.com/the-10-github-repositories-that-defined-2026-and-are-still-worth-starring",
+      "source": "KDnuggets",
+      "category": "DataScience",
+      "summary": "Explore the most popular GitHub repositories of 2026, featuring open-source AI agents, agent skills, coding tools, context optimization, workflow automation, and autonomous research.",
+      "ts": 1798549200,
+      "published": "2026-12-29T13:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
     {
       "title": "Release v26.8.80.15-lts",
       "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.80.15-lts",
@@ -31,6 +171,16 @@
       "ts": 1798542000,
       "published": "2026-12-29T11:00:00+00:00",
       "collected_at": "2026-12-29T21:44:07+09:00"
+    },
+    {
+      "title": "Anthropic has lost the plot",
+      "link": "https://garymarcus.substack.com/p/anthropic-has-lost-the-plot",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://garymarcus.substack.com/p/anthropic-has-lost-the-plot Comments URL: https://news.ycombinator.com/item?id=51101800 Points: 172 # Comments: 42",
+      "ts": 1798541394,
+      "published": "2026-12-29T10:49:54+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
     },
     {
       "title": "Release v26.3.87.14-lts",
@@ -113,6 +263,16 @@
       "collected_at": "2026-12-29T21:44:07+09:00"
     },
     {
+      "title": "Anthropic under fire for hoovering up metadata on Claude users",
+      "link": "https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502 Comments URL: https://news.ycombinator.com/item?id=51099141 Points: 78 # Comments: 1",
+      "ts": 1798520600,
+      "published": "2026-12-29T05:03:20+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
       "title": "AI 에이전트 표준화 경쟁, 새로운 미들웨어의 탄생",
       "link": "https://byline.network/2026/12/29-595/",
       "source": "Byline Network",
@@ -151,6 +311,56 @@
       "ts": 1798502400,
       "published": "2026-12-29T00:00:00+00:00",
       "collected_at": "2026-12-29T12:45:05+09:00"
+    },
+    {
+      "title": "Episode 79 “String Templates Are Hard” [AtA]",
+      "link": "https://inside.java/podcast/79/",
+      "source": "Inside Java",
+      "category": "Java",
+      "summary": "An exploration of the surprisingly complex challenges of introducing a usable, safe, powerful, and performant string templating mechanism",
+      "ts": 1798502400,
+      "published": "2026-12-29T00:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "LibreDB Studio 2.5.0 released",
+      "link": "https://www.postgresql.org/about/news/libredb-studio-250-released-3501/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "LibreDB Studio 2.5.0, an MIT-licensed SQL IDE that runs in the browser, is now available. It is self-hosted, and runs as a Docker image, a Helm chart or an npm package. Version 2 moved every database engine into provide…",
+      "ts": 1798502400,
+      "published": "2026-12-29T00:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "pgCluu v5.1 has been released",
+      "link": "https://www.postgresql.org/about/news/pgcluu-v51-has-been-released-3507/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Toronto, Canada - December 27, 2026 pgCluu PostgreSQL Cluster Utilization pgCluu is a Perl program used to perform a full audit of a PostgreSQL Cluster performances. It is divided in two parts, a collector used to grab…",
+      "ts": 1798502400,
+      "published": "2026-12-29T00:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "pgbadger v14.0 has been released",
+      "link": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Toronto, Canada - December 26, 2026 pgBadger pgBadger is a PostgreSQL performance analyzer, built for speed with fully detailed reports based on your PostgreSQL log files. pgBadger 14.0 was released today. This is a maj…",
+      "ts": 1798502400,
+      "published": "2026-12-29T00:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
+    },
+    {
+      "title": "pg_dbms_job v2.2 released",
+      "link": "https://www.postgresql.org/about/news/pg_dbms_job-v22-released-3505/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Antananarivo, Madagascar - December 24, 2026 PostgreSQL DBMS_JOB compatibility extension pg_dbms_job is a new PostgreSQL extension to create, manage and use Oracle-style DBMS_JOB scheduled job. The use and behavior is j…",
+      "ts": 1798502400,
+      "published": "2026-12-29T00:00:00+00:00",
+      "collected_at": "2026-12-30T05:50:07+09:00"
     },
     {
       "title": "공정위가 승인해도…네이버·두나무 결합 무산될 수 있는 이유",
@@ -13648,56 +13858,6 @@
       "ts": 1795988762,
       "published": "2026-11-29T21:46:02+00:00",
       "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
-      "link": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://twitter.com/AndrewCurran_/status/2127127873802911864 Comments URL: https://news.ycombinator.com/item?id=50691466 Points: 476 # Comments: 407",
-      "ts": 1795982042,
-      "published": "2026-11-29T19:54:02+00:00",
-      "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "Leaked Gemini API Key Could Lead to Entire Google Account Suspension",
-      "link": "https://twitter.com/edandersen/status/2127012038471987306",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://twitter.com/edandersen/status/2127012038471987306 Comments URL: https://news.ycombinator.com/item?id=50691211 Points: 51 # Comments: 7",
-      "ts": 1795980462,
-      "published": "2026-11-29T19:27:42+00:00",
-      "collected_at": "2026-12-23T09:26:52+09:00"
-    },
-    {
-      "title": "Paper Tiger: A short and sincere review",
-      "link": "https://statmodeling.stat.columbia.edu/2026/11/29/paper-tiger-a-short-and-sincere-review/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "We saw Paper Tiger. It was good—well executed in all respects, excellent performances, amazing set design, well-paced, good cinematography and sound, the whole thing—and it has an absolutely wonderful retro-style movie…",
-      "ts": 1795963423,
-      "published": "2026-11-29T14:43:43+00:00",
-      "collected_at": "2026-11-30T04:24:02+09:00"
-    },
-    {
-      "title": "Google account banned due to Gemini usage?",
-      "link": "https://twitter.com/complex_maths/status/2126864616538165581",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://twitter.com/complex_maths/status/2126864616538165581 Comments URL: https://news.ycombinator.com/item?id=50687973 Points: 598 # Comments: 373",
-      "ts": 1795960867,
-      "published": "2026-11-29T14:01:07+00:00",
-      "collected_at": "2026-12-23T09:26:52+09:00"
-    },
-    {
-      "title": "Crowdsourcing AI Agents to Solve P Equals NP",
-      "link": "https://pequalnp.com/pnp",
-      "source": "Hacker News",
-      "category": "Agents",
-      "summary": "Article URL: https://pequalnp.com/pnp Comments URL: https://news.ycombinator.com/item?id=50687817 Points: 92 # Comments: 87",
-      "ts": 1795959784,
-      "published": "2026-11-29T13:43:04+00:00",
-      "collected_at": "2026-11-30T10:59:50+09:00"
     }
   ]
 }
