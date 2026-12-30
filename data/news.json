@@ -1,7 +1,57 @@
 {
-  "updated": "2026-12-30T07:07:48+09:00",
-  "count": 1386,
+  "updated": "2026-12-30T10:54:57+09:00",
+  "count": 1380,
   "items": [
+    {
+      "title": "Redis 8.8 reaches end of life on 2027-01-29",
+      "link": "https://endoflife.date/redis#8.8",
+      "source": "endoflife.date",
+      "category": "Infra",
+      "summary": "Redis 8.8 stops receiving fixes on 2027-01-29; latest is 8.8.6.",
+      "ts": 1798595694,
+      "published": "2026-12-30T01:54:54.926380+00:00",
+      "collected_at": "2026-12-30T10:54:33+09:00"
+    },
+    {
+      "title": "Jarvis",
+      "link": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark Jarvis experience I've ever had. Tags: genera…",
+      "ts": 1798594091,
+      "published": "2026-12-30T01:28:11+00:00",
+      "collected_at": "2026-12-30T10:54:33+09:00"
+    },
+    {
+      "title": "Quoting Amos Wenger",
+      "link": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no…",
+      "ts": 1798593563,
+      "published": "2026-12-30T01:19:23+00:00",
+      "collected_at": "2026-12-30T10:54:33+09:00"
+    },
+    {
+      "title": "구글 해킹으로 제미나이 4 모델 2종 코드 유출",
+      "link": "https://byline.network/2026/12/30-645/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "구글이 해킹을 당해 최신 인공지능(AI) 모델 2종의 코드가 유출됐다. 유출 대상에는 소프트웨어 취약점을 찾아내고 공격 코드를 개발하는 등 고도의 사이버 역량을 갖춘 프런티어 AI 모델도 포함됐다. 구글은 29일(현지시간) 공식 블로그를 통해 지난 24~25일 자사 AI 모델을 구동하는 독립형 클라우드 테스트 환경에서 사이버 침해사고가 발생했다고 밝혔다. 모회사 알파벳도 이날 미국 증권거래…",
+      "ts": 1798592668,
+      "published": "2026-12-30T01:04:28+00:00",
+      "collected_at": "2026-12-30T10:54:33+09:00"
+    },
+    {
+      "title": "[요즘 채용] 신입도 실력부터 증명하라…달라진 스타트업 채용",
+      "link": "https://byline.network/2026/12/8492340820482304/",
+      "source": "Byline Network",
+      "category": "Korea",
+      "summary": "올해 스타트업에서 신입이 지원할 수 있는 정규직 채용 공고는 늘었지만, 신입만을 대상으로 하는 공고는 줄어들었다. 신입과 경력직이 같은 자리를 두고 경쟁하는 채용 공고가 늘어난 영향이다. 인턴 채용 공고 가운데 정규직 전환형 인턴의 비중도 높아졌다. 이를 두고 스타트업이 신입을 정규직으로 바로 채용하기보다 실무 역량을 검증한 뒤 채용을 결정하려는 경향이 강해졌다는 해석이 나온다.",
+      "ts": 1798583454,
+      "published": "2026-12-29T22:30:54+00:00",
+      "collected_at": "2026-12-30T10:54:33+09:00"
+    },
     {
       "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
       "link": "https://latent.space/p/the_future_of_computing_is_a_conversation_kwindla_hultman_kramer_deepgram/",
@@ -11,6 +61,16 @@
       "ts": 1798581426,
       "published": "2026-12-29T21:57:06+00:00",
       "collected_at": "2026-12-30T07:03:46+09:00"
+    },
+    {
+      "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+      "link": "https://latent.space/p/dailygram/",
+      "source": "Latent Space",
+      "category": "Agents",
+      "summary": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head…",
+      "ts": 1798581426,
+      "published": "2026-12-29T21:57:06+00:00",
+      "collected_at": "2026-12-30T10:54:33+09:00"
     },
     {
       "title": "v1.9.0-alpha.2: ui: show table rows as cards on small screens (#5178)",
@@ -13768,126 +13828,6 @@
       "ts": 1796003743,
       "published": "2026-11-30T01:55:43+00:00",
       "collected_at": "2026-11-30T22:04:11+09:00"
-    },
-    {
-      "title": "JDK 28: jlink strip-debug Plugin Filters External Debug Symbols - Quality Outreach Heads-up",
-      "link": "https://inside.java/2026/11/30/quality-heads-up/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "jlink strip-debug plugin now omits external native debug files from input modules.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "Zero-Boilerplate Tests of Database and UI, with TestContainers, FlowLogix and Jakarta EE",
-      "link": "https://foojay.io/today/no-boilerplate-jee-testing/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Arquillian tests used to be hard to set up and slow. Now a Jakarta EE test, UI tests included, is two annotations. No deployment method and no setup, and quick execution.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "Type-Safe SQL with jOOQ and Embedded Analytics with DuckDB",
-      "link": "https://foojay.io/today/jooq-with-duckdb/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Combine jOOQ's type-safe SQL builder with DuckDB's analytical engine for powerful Java data applications.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "Foojay Podcast #106: Are We Still Writing Code? How AI Changes the Way Java Developers Work",
-      "link": "https://foojay.io/today/foojay-podcast-106/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Anton Arhipov of JetBrains reacts to four JFall interviews on code quality, junior developers, the cost of AI and keeping your hands on the code.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "An Introduction to OpenID AuthZEN and authzen-enforcer, a Java SDK",
-      "link": "https://foojay.io/today/an-introduction-to-openid-authzen-and-authzen-enforcer/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "An introduction to OpenID AuthZEN, the standard API between PEPs and PDPs, with Keycloak as the PDP and authzen-enforcer, a Java SDK.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "From ChatMemory to the Session API in Spring AI 2.1",
-      "link": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Spring AI: Session API | Migrating to Session Memory | Demo With Spring AI 2.1, the ChatMemory API, its repositories and the MessageChatMemoryAdvisor are deprecated, and they will be removed in Spring AI 3.0.0. The depr…",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-11-30T20:49:02+09:00"
-    },
-    {
-      "title": "Spring Office Hours Podcast: S5E31 - Spring Boot 4.2 Release Party with Phil Webb",
-      "link": "https://spring.io/blog/2026/11/30/spring-office-hours-podcast-S5E31",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Spring Boot 4.2 is here—and we’re throwing a release party to celebrate! Join Dan Vega and DaShaun Carter for a special edition of Spring Office Hours as they welcome Phil Webb, co-creator of Spring Boot, to celebrate t…",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-12-01T11:29:49+09:00"
-    },
-    {
-      "title": "People must remain in control of the future",
-      "link": "https://openai.com/index/people-must-remain-in-control-of-the-future",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-12-01T11:29:49+09:00"
-    },
-    {
-      "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
-      "link": "https://openai.com/business/customer-stories/smart-biz-it-dots",
-      "source": "OpenAI",
-      "category": "AI",
-      "summary": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-12-01T11:29:49+09:00"
-    },
-    {
-      "title": "An introduction to wheel variants for Python package maintainers",
-      "link": "https://astral.sh/blog/wheel-variants-for-maintainers",
-      "source": "Astral",
-      "category": "Python",
-      "summary": "How Python package maintainers can describe wheel variants and how installers choose a compatible build.",
-      "ts": 1795996800,
-      "published": "2026-11-30T00:00:00+00:00",
-      "collected_at": "2026-12-01T11:29:49+09:00"
-    },
-    {
-      "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
-      "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in Apr…",
-      "ts": 1795996689,
-      "published": "2026-11-29T23:58:09+00:00",
-      "collected_at": "2026-11-30T10:59:50+09:00"
-    },
-    {
-      "title": "sqlite-utils 4.2.2",
-      "link": "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: sqlite-utils 4.2.2 A pretty sizable bugfix release for sqlite-utils , featuring contributions from Sanidhya Saluja, Caldera, Ilya Khalafi, Syed Ahnaf Raza, Pengyi Peng, Agustin Saiz, Yewan Moon, Zihan Dai, Tanb…",
-      "ts": 1795991302,
-      "published": "2026-11-29T22:28:22+00:00",
-      "collected_at": "2026-11-30T10:59:50+09:00"
     }
   ]
 }
