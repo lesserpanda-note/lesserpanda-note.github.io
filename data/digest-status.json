@@ -1,15 +1,13 @@
 {
-  "checked_at": "2026-12-31T22:06:02Z",
+  "checked_at": "2027-01-01T22:05:04Z",
   "result": "updated",
-  "candidates": 34,
-  "picked": 5,
+  "candidates": 22,
+  "picked": 1,
   "dropped": [],
   "skipped": [],
   "passed_over": {
-    "Java": "Foojay의 JavaFX 12월 링크 모음은 링크만 나열한 글이라 새 JDK·언어 변경이 없습니다.",
-    "Spring": "Bootiful Podcast 에피소드와 This Year in Spring 링크 모음뿐이라 릴리스·보안 공지가 없습니다.",
-    "Agents": "Latent Space 연말 결산과 헬스케어 팟캐스트, KDnuggets 인기 글 목록이라 새 에이전트 설계·수치가 없습니다.",
-    "DataScience": "Statistical Modeling의 글쓰기 관련 의견 글로 새로 적용할 방법·라이브러리가 없습니다.",
-    "Korea": "페이히어 POS 영업 전략 기사와 FMV 게임 소개 기사로 서비스 구축·운영에 영향을 주는 규제·장애·기술 결정이 없습니다."
+    "Agents": "unkernel 링크 글과 Ben Collins 인용 글뿐으로, 에이전트 개발에 쓸 설계·방법론이나 도구 변경이 없었습니다.",
+    "Infra": "credcheck 6.1·pg_statement_rollback 1.7(보안·크래시 수정)과 pg_ebr 1.0, DBblue는 모두 독자가 운영하지 않는 서드파티 PostgreSQL 확장·배포판입니다.",
+    "DataScience": "Statistical Modeling의 2026년 회고 글 한 건뿐으로, 새로 적용할 방법이나 도구가 없었습니다."
   }
 }
