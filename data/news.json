@@ -1,7 +1,27 @@
 {
-  "updated": "2027-01-01T20:21:44+09:00",
-  "count": 1344,
+  "updated": "2027-01-02T04:59:30+09:00",
+  "count": 1323,
   "items": [
+    {
+      "title": "What we shared with the world in 2026",
+      "link": "https://statmodeling.stat.columbia.edu/2027/01/01/what-happened-in-2026/",
+      "source": "Statistical Modeling",
+      "category": "DataScience",
+      "summary": "Lots of bad things happened in the world last year, and I won’t be talking about that. Also lots of amazing art was created and made available to the world; I got nothin’ on that either. What I will share … Continue rea…",
+      "ts": 1798812043,
+      "published": "2027-01-01T14:00:43+00:00",
+      "collected_at": "2027-01-02T04:58:47+09:00"
+    },
+    {
+      "title": "3 Claude Skills Every Data Scientist Needs in 2027",
+      "link": "https://towardsdatascience.com/3-claude-skills-every-data-scientist-needs-in-2027/",
+      "source": "Towards Data Science",
+      "category": "AI",
+      "summary": "A CLAUDE.md data dictionary, 100 hand-labeled comments scored on precision and recall, and a fresh-session review that hunts for leakage and bad splits. The post 3 Claude Skills Every Data Scientist Needs in 2027 appear…",
+      "ts": 1798804800,
+      "published": "2027-01-01T12:00:00+00:00",
+      "collected_at": "2027-01-02T04:58:47+09:00"
+    },
     {
       "title": "Release v26.8.83.3-lts",
       "link": "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.8.83.3-lts",
@@ -71,6 +91,46 @@
       "ts": 1798767552,
       "published": "2027-01-01T01:39:12+00:00",
       "collected_at": "2027-01-01T11:49:50+09:00"
+    },
+    {
+      "title": "pg_statement_rollback v1.7 has been released",
+      "link": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Toronto, Canada - December 29th, 2026 Server side rollback at statement level for PostgreSQL pg_statement_rollback is a PostgreSQL extension to add server side transaction with rollback at statement level like in Oracle…",
+      "ts": 1798761600,
+      "published": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T04:58:47+09:00"
+    },
+    {
+      "title": "credcheck v6.1 has been released",
+      "link": "https://www.postgresql.org/about/news/credcheck-v61-has-been-released-3511/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Antananarivo, Madagascar - December 31, 2026 PostgreSQL credcheck extension The credcheck PostgreSQL extension provides general credential checks, which are evaluated during user creation, during password change and use…",
+      "ts": 1798761600,
+      "published": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T04:58:47+09:00"
+    },
+    {
+      "title": "pg_ebr v1.0 has been released",
+      "link": "https://www.postgresql.org/about/news/pg_ebr-v10-has-been-released-3510/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Toronto, Canada - December 31, 2026 PostgreSQL Edition-Based Redefinition extension pg_ebr brings Oracle Edition-Based Redefinition (EBR) to PostgreSQL. Several versions of the views, functions, procedures, types and tr…",
+      "ts": 1798761600,
+      "published": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T04:58:47+09:00"
+    },
+    {
+      "title": "DBblue Phase 1 Released - A PostgreSQL-Based Database Server for Business Applications",
+      "link": "https://www.postgresql.org/about/news/dbblue-phase-1-released-a-postgresql-based-database-server-for-business-applications-3504/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Cybrosys Technologies announces the first release of DBblue , a database server built on PostgreSQL 19 for business applications such as Odoo. The Phase 1 release (package version 19.0) introduces 20 features designed t…",
+      "ts": 1798761600,
+      "published": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T04:58:47+09:00"
     },
     {
       "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
@@ -13198,276 +13258,6 @@
       "ts": 1796241600,
       "published": "2026-12-02T20:00:00+00:00",
       "collected_at": "2026-12-03T09:51:56+09:00"
-    },
-    {
-      "title": "How do you build securely when AI is writing more of the code?",
-      "link": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
-      "source": "GitHub Security",
-      "category": "Architecture",
-      "summary": "AI writes more code, faster, but security still needs your judgment. See how GitHub combines static and AI-powered security analysis, right where you work. The post How do you build securely when AI is writing more of t…",
-      "ts": 1796236234,
-      "published": "2026-12-02T18:30:34+00:00",
-      "collected_at": "2026-12-03T09:51:56+09:00"
-    },
-    {
-      "title": "AWS Context Goes Generally Available With Free Shared Graphs for Business Agents",
-      "link": "https://www.infoq.com/news/2026/12/aws-context-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-      "source": "InfoQ AI/ML",
-      "category": "AI",
-      "summary": "AWS has made AWS Context generally available, a service that builds a shared context graph of how an organization’s data, terms, and rules relate so agents can query that map instead of relying only on hand-written prom…",
-      "ts": 1796235240,
-      "published": "2026-12-02T18:14:00+00:00",
-      "collected_at": "2026-12-03T09:51:56+09:00"
-    },
-    {
-      "title": "New Alerts UI, Repository Monitoring, and Alert Management Features",
-      "link": "https://socket.dev/blog/new-alerts-ui-and-alert-management?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Explore Socket’s redesigned Alerts UI, multi-branch repository monitoring, and new tools for resolving findings, searching scans, and filtering security alerts.",
-      "ts": 1796234848,
-      "published": "2026-12-02T18:07:28+00:00",
-      "collected_at": "2026-12-03T09:51:56+09:00"
-    },
-    {
-      "title": "Using AI to Expand the Cryptanalytic Frontiers of AEGIS-128L",
-      "link": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
-      "source": "Meta Engineering",
-      "category": "Architecture",
-      "summary": "We used AI to take a sharper measure of the safety margin of AEGIS-128L, a fast industry-standard cipher. We beat the best published cryptanalysis results on two distinct fronts: Our attacks went further into the cipher…",
-      "ts": 1796234415,
-      "published": "2026-12-02T18:00:15+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "Patch release v5.25.1",
-      "link": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-      "source": "Transformers",
-      "category": "AI",
-      "summary": "Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: Honor tokenizer-configured control-token sanitization in chat templates ( #51599 ) by @younggyoseo F…",
-      "ts": 1796232634,
-      "published": "2026-12-02T17:30:34+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "1.15.48",
-      "link": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48",
-      "source": "CrewAI",
-      "category": "Agents",
-      "summary": "What's Changed Features Keep tool calls and results across conversational turns ( #10026 ) Pause a conversation turn for approval before listed tools run ( #10030 ) Let load_skill read a skill's reference files ( #10029…",
-      "ts": 1796232434,
-      "published": "2026-12-02T17:27:14+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Gemini 4 Live and Gemini 4 Live Translate",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ Comments URL: https://news.ycombinator.com/item?id=50732125 Points: 134 # Comments: 24",
-      "ts": 1796231581,
-      "published": "2026-12-02T17:13:01+00:00",
-      "collected_at": "2026-12-23T09:26:52+09:00"
-    },
-    {
-      "title": "v4.92.0",
-      "link": "https://github.com/langfuse/langfuse/releases/tag/v4.92.0",
-      "source": "Langfuse",
-      "category": "AIPlatform",
-      "summary": "What's Changed Features feat(ui-customization): add LANGFUSE_UI_HIDE_BOOK_A_CALL to hide Book a call links by @nimarb in #21248 feat(billing): show plan activation after returning from CHB checkout by @Steffen911 in #21…",
-      "ts": 1796231132,
-      "published": "2026-12-02T17:05:32+00:00",
-      "collected_at": "2026-12-22T09:21:25+09:00"
-    },
-    {
-      "title": "v2.78.0 (2026-12-02)",
-      "link": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.78.0",
-      "source": "Pydantic AI",
-      "category": "Agents",
-      "summary": "What's Changed ⚠️ Compatibility Notes Attach a workspace a capability function supplies before for_run , so for_run can read ctx.workspace by @DouweM in #10528 A for_run now sees a workspace a capability function suppli…",
-      "ts": 1796227641,
-      "published": "2026-12-02T16:07:21+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Datadog State of Java Report",
-      "link": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Java",
-      "source": "InfoQ Java",
-      "category": "Java",
-      "summary": "Datadog, a leading observability company, have released a detailed report on the state of the Java ecosystem. The report is based on directly observed data about how Java is actually being used. This makes it far more a…",
-      "ts": 1796227200,
-      "published": "2026-12-02T16:00:00+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Datadog State of Java Report",
-      "link": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Datadog, a leading observability company, have released a detailed report on the state of the Java ecosystem. The report is based on directly observed data about how Java is actually being used. This makes it far more a…",
-      "ts": 1796227200,
-      "published": "2026-12-02T16:00:00+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
-      "link": "https://huggingface.co/blog/allenai/molmoweb2",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1796227163,
-      "published": "2026-12-02T15:59:23+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
-      "link": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1796224007,
-      "published": "2026-12-02T15:06:47+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Can Your Model Admit When It’s Unsure? A Guide to Conformal Prediction",
-      "link": "https://www.kdnuggets.com/a-guide-to-conformal-prediction",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "A practical, distribution-free way to make any model report its own uncertainty.",
-      "ts": 1796223600,
-      "published": "2026-12-02T15:00:00+00:00",
-      "collected_at": "2026-12-03T09:51:56+09:00"
-    },
-    {
-      "title": "Uber Redesigns Ads Marketplace with Modular Architecture and Isolated Fleets",
-      "link": "https://www.infoq.com/news/2026/12/uber-generalized-ads-marketplace/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=Architecture+%26+Design",
-      "source": "InfoQ Architecture",
-      "category": "Architecture",
-      "summary": "Uber has redesigned its ads marketplace for formats, supply sources, and buying models across Eats, Rider, and offsite channels. The architecture separates supply, orchestration, and demand providers, using AdSpec and r…",
-      "ts": 1796223180,
-      "published": "2026-12-02T14:53:00+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Recent economics fraud scandal raises the general question: When do the perps ever apologize?",
-      "link": "https://statmodeling.stat.columbia.edu/2026/12/02/scientific-fraud-when-do-the-perps-ever-apologize/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "Two correspondents who’d like to remain anonymous pointed me to this horrifying/hilarious story of scientific fraud. From the journal’s retraction notice: Drawing on the secondary literature and the archival sources cit…",
-      "ts": 1796222501,
-      "published": "2026-12-02T14:41:41+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Run Claude on premises via AWS AI Factories",
-      "link": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1796221832,
-      "published": "2026-12-02T14:30:32+00:00",
-      "collected_at": "2026-12-03T12:28:37+09:00"
-    },
-    {
-      "title": "“What Makes a Great Composer? A Data-Driven Exploration of Music History”",
-      "link": "https://statmodeling.stat.columbia.edu/2026/12/02/what-makes-a-great-composer-a-data-driven-exploration-of-music-history/",
-      "source": "Statistical Modeling",
-      "category": "DataScience",
-      "summary": "Two economists, Karol Borowiecki and Marc Law, came out with a book called “What Makes a Great Composer? A Data-Driven Exploration of Music History,” about which Borowiecki writes: We use historical data on thousands of…",
-      "ts": 1796220451,
-      "published": "2026-12-02T14:07:31+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Varlock is joining Cloudflare",
-      "link": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
-      "source": "Cloudflare",
-      "category": "Architecture",
-      "summary": "Varlock is joining Cloudflare to bring structured schema validation and security guardrails to environment variables. Together, we are building open standards to protect secrets across local development, production, and…",
-      "ts": 1796220000,
-      "published": "2026-12-02T14:00:00+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Bayesian VECM for Long-Term Brand Effects, Explained and Stress-Tested",
-      "link": "https://towardsdatascience.com/bayesian-vecm-for-long-term-brand-effects-explained-and-stress-tested/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "The model ties awareness and consideration to base sales, and simulations also test data length, effect size, and which MMM baseline to feed it. The post Bayesian VECM for Long-Term Brand Effects, Explained and Stress-T…",
-      "ts": 1796220000,
-      "published": "2026-12-02T14:00:00+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "New ways to build with Claude on AWS",
-      "link": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1796219677,
-      "published": "2026-12-02T13:54:37+00:00",
-      "collected_at": "2026-12-03T12:28:37+09:00"
-    },
-    {
-      "title": "Claude Managed Agents for Amazon Bedrock is now available in public preview",
-      "link": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1796219158,
-      "published": "2026-12-02T13:45:58+00:00",
-      "collected_at": "2026-12-03T12:28:37+09:00"
-    },
-    {
-      "title": "10 GitHub Repositories to Master SQL for Data Science",
-      "link": "https://www.kdnuggets.com/10-github-repositories-to-master-sql-for-data-science",
-      "source": "KDnuggets",
-      "category": "DataScience",
-      "summary": "Ten free GitHub repositories, arranged as a learning path, that take you from SQL interview practice and realistic sample data to window functions, query performance tuning, and production analytics with dbt.",
-      "ts": 1796216400,
-      "published": "2026-12-02T13:00:00+00:00",
-      "collected_at": "2026-12-03T09:51:56+09:00"
-    },
-    {
-      "title": "Kotlin 2.5.0 Released",
-      "link": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/",
-      "source": "Kotlin",
-      "category": "Kotlin",
-      "summary": "The Kotlin 2.5.0 release is out and Kotlin/Wasm is Stable! Here are the main highlights: For the complete list of changes, see What’s new in Kotlin 2.5.0 or the release notes on GitHub. We’ve launched the Kotlin Securit…",
-      "ts": 1796213724,
-      "published": "2026-12-02T12:15:24+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Wednesday, December 9, 2026 Security Releases",
-      "link": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
-      "source": "Node.js Blog",
-      "category": "Node",
-      "summary": "",
-      "ts": 1796212800,
-      "published": "2026-12-02T12:00:00+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "A More Accurate AI Video Detector Missed Twice as Many Audio Fakes",
-      "link": "https://towardsdatascience.com/a-more-accurate-ai-video-detector-missed-twice-as-many-audio-fakes/",
-      "source": "Towards Data Science",
-      "category": "DataScience",
-      "summary": "On the balanced 1,000-clip test, the older model wins once a missed fake costs over three units, but a one-in-five forgery mix flips the choice. The post A More Accurate AI Video Detector Missed Twice as Many Audio Fake…",
-      "ts": 1796212800,
-      "published": "2026-12-02T12:00:00+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
-    },
-    {
-      "title": "Value classes in Kotlin 2.5.0 and beyond",
-      "link": "https://blog.jetbrains.com/kotlin/2026/12/value-classes-in-kotlin-2-5-0-and-beyond/",
-      "source": "Kotlin",
-      "category": "Kotlin",
-      "summary": "Kotlin 2.5.0 brings a long-awaited feature: full value classes! They are available in the Alpha stage, and in this blog post we’ll explain what full value classes are, how they compare to data classes, and how they conn…",
-      "ts": 1796211332,
-      "published": "2026-12-02T11:35:32+00:00",
-      "collected_at": "2026-12-03T02:33:34+09:00"
     }
   ]
 }
