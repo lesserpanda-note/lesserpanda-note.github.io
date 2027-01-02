@@ -1,7 +1,37 @@
 {
-  "updated": "2027-01-02T07:05:42+09:00",
-  "count": 1324,
+  "updated": "2027-01-02T10:19:24+09:00",
+  "count": 1321,
   "items": [
+    {
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "link": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "source": "Simon Willison",
+      "category": "Agents",
+      "summary": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been trans…",
+      "ts": 1798847898,
+      "published": "2027-01-01T23:58:18+00:00",
+      "collected_at": "2027-01-02T10:15:53+09:00"
+    },
+    {
+      "title": "Grok 5 has more horrendous terms than Anthropic",
+      "link": "https://twitter.com/digitalnoah/status/2139037363905220667",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://twitter.com/digitalnoah/status/2139037363905220667 Comments URL: https://news.ycombinator.com/item?id=51152869 Points: 20 # Comments: 2",
+      "ts": 1798841432,
+      "published": "2027-01-01T22:10:32+00:00",
+      "collected_at": "2027-01-02T10:15:53+09:00"
+    },
+    {
+      "title": "Grok TOU Claims Irrevocable Right to Use, Reproduce, and Redistribute Your Work",
+      "link": "https://spacexsi.com/legal/terms-of-service",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://spacexsi.com/legal/terms-of-service Comments URL: https://news.ycombinator.com/item?id=51152617 Points: 17 # Comments: 2",
+      "ts": 1798839854,
+      "published": "2027-01-01T21:44:14+00:00",
+      "collected_at": "2027-01-02T10:15:53+09:00"
+    },
     {
       "title": "v2.11.0",
       "link": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0",
@@ -21,6 +51,16 @@
       "ts": 1798825061,
       "published": "2027-01-01T17:37:41+00:00",
       "collected_at": "2027-01-02T07:03:43+09:00"
+    },
+    {
+      "title": "Anthropic says it 'unintentionally' sent chat and location data to a third party",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift Comments URL: https://news.ycombinator.com/item?id=51149095 Points: 59 # Comments: 12",
+      "ts": 1798824037,
+      "published": "2027-01-01T17:20:37+00:00",
+      "collected_at": "2027-01-02T10:15:53+09:00"
     },
     {
       "title": "Grok/Cursor collects prompts sent to local models. Can train on them by default",
@@ -171,6 +211,16 @@
       "ts": 1798761600,
       "published": "2027-01-01T00:00:00+00:00",
       "collected_at": "2027-01-02T04:58:47+09:00"
+    },
+    {
+      "title": "Branchkit: open source database branching for your local PostgreSQL",
+      "link": "https://www.postgresql.org/about/news/branchkit-open-source-database-branching-for-your-local-postgresql-3508/",
+      "source": "PostgreSQL",
+      "category": "Infra",
+      "summary": "Branchkit is free, open source database branching for your local PostgreSQL. It's a new command-line tool that clones your dev database per git branch or worktree, data included, so you and your AI agents can change, di…",
+      "ts": 1798761600,
+      "published": "2027-01-01T00:00:00+00:00",
+      "collected_at": "2027-01-02T10:15:53+09:00"
     },
     {
       "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?",
@@ -13188,86 +13238,6 @@
       "ts": 1796264124,
       "published": "2026-12-03T02:15:24+00:00",
       "collected_at": "2026-12-03T12:28:37+09:00"
-    },
-    {
-      "title": "A Bootiful Podcast: Vaadin's Leif Åstrand and Marcus Hellberg",
-      "link": "https://spring.io/blog/2026/12/03/a-bootiful-podcast-vaadin",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "Hi, Spring fans! At Vaadin Create 2026 in Barcelona, this episode captures a fast-paced, highly energized conversation with Vaadin's Leif Åstrand and Marcus Hellberg about the future of software development in the age o…",
-      "ts": 1796256000,
-      "published": "2026-12-03T00:00:00+00:00",
-      "collected_at": "2026-12-03T09:51:56+09:00"
-    },
-    {
-      "title": "Handling Irreducibility in a Just-in-Time Compiler",
-      "link": "https://inside.java/2026/12/03/irreducibility-in-jit/",
-      "source": "Inside Java",
-      "category": "Java",
-      "summary": "This article discusses a thesis on how to handle irreducible control flow in the JVM's C2 compiler.",
-      "ts": 1796256000,
-      "published": "2026-12-03T00:00:00+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "You Can Delete Feign Now: Spring Boot 4's Built-in HTTP Clients",
-      "link": "https://foojay.io/today/spring-boot-4-http-interface-clients/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Spring Boot 4 builds @HttpExchange clients from one annotation and a base URL. A runnable demo, plus how to move off RestTemplate and Feign.",
-      "ts": 1796256000,
-      "published": "2026-12-03T00:00:00+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "Why My Kids are Learning to Program - The New Baseline",
-      "link": "https://foojay.io/today/why-my-kids-are-learning-to-program/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "An AI agent can now build a Codename One app and submit it to the App Store and Google Play for someone who has never written a line of Java. I'm teaching...",
-      "ts": 1796256000,
-      "published": "2026-12-03T00:00:00+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "Featured Foojay Authors for December 2026: Markus Spann and Angelo Rubini",
-      "link": "https://foojay.io/today/featured-foojay-authors-for-december-2026/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Our Featured Authors for December are Markus Spann and Angelo Rubini. Here is what they write about, and where to start reading.",
-      "ts": 1796256000,
-      "published": "2026-12-03T00:00:00+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "Accreted Specifications",
-      "link": "https://foojay.io/today/bcn-accreted-specifications/",
-      "source": "Foojay",
-      "category": "Java",
-      "summary": "Code accretes because reality keeps delivering requirements nobody wrote down. The damage from this comes when the code is the only record of why, and the way out is to recover and record that specification.",
-      "ts": 1796256000,
-      "published": "2026-12-03T00:00:00+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "Introducing Spring AI Agent: Type-Safe Agentic Foundations for Java and Kotlin",
-      "link": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
-      "source": "Spring Blog",
-      "category": "Spring",
-      "summary": "On behalf of the Spring AI team, I'm excited to introduce Spring AI Agent, a new project that brings type-safe agentic foundations to Java and Kotlin. An agent is a model plus a harness, and Spring AI already lets you b…",
-      "ts": 1796256000,
-      "published": "2026-12-03T00:00:00+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "Datasette Charts: Datasette Advent Day 2",
-      "link": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Datasette Charts: Datasette Advent Day 2 Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist si…",
-      "ts": 1796255943,
-      "published": "2026-12-02T23:59:03+00:00",
-      "collected_at": "2026-12-03T09:51:56+09:00"
     }
   ]
 }
