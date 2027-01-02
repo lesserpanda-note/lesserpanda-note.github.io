@@ -1,7 +1,27 @@
 {
-  "updated": "2027-01-03T00:30:08+09:00",
-  "count": 1307,
+  "updated": "2027-01-03T05:54:36+09:00",
+  "count": 1302,
   "items": [
+    {
+      "title": "16 Dagster PyPI Packages Compromised With Credential-Stealing Malware",
+      "link": "https://socket.dev/blog/dagster-supply-chain-attack?utm_medium=feed",
+      "source": "Socket",
+      "category": "Python",
+      "summary": "The affected packages have 12.8 million combined weekly downloads. The malware runs at Python startup, even if Dagster is never imported.",
+      "ts": 1798905660,
+      "published": "2027-01-02T16:01:00+00:00",
+      "collected_at": "2027-01-03T05:51:04+09:00"
+    },
+    {
+      "title": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+      "link": "https://www.bloomberg.com/news/articles/2027-01-01/anthropic-apologizes-for-sharing-claude-chat-and-location-data",
+      "source": "Hacker News",
+      "category": "AI",
+      "summary": "Article URL: https://www.bloomberg.com/news/articles/2027-01-01/anthropic-apologizes-for-sharing-claude-chat-and-location-data Comments URL: https://news.ycombinator.com/item?id=51160796 Points: 120 # Comments: 65",
+      "ts": 1798902439,
+      "published": "2027-01-02T15:07:19+00:00",
+      "collected_at": "2027-01-03T05:51:04+09:00"
+    },
     {
       "title": "“Challenging the Developmental Substructure Model for Autism: A Perspective From Causal Statistics”",
       "link": "https://statmodeling.stat.columbia.edu/2027/01/02/challenging-the-developmental-substructure-model-for-autism-a-perspective-from-causal-statistics/",
@@ -121,6 +141,16 @@
       "ts": 1798853958,
       "published": "2027-01-02T01:39:18+00:00",
       "collected_at": "2027-01-03T00:27:03+09:00"
+    },
+    {
+      "title": "CPython security vulnerability reports in 2026",
+      "link": "https://blog.python.org/2027/01/psrt-in-2026/",
+      "source": "Python Insider",
+      "category": "Python",
+      "summary": "A look back at the Python Security Response Team's 2026 in numbers, what changed over the course of the year, and what it might mean for 2027...",
+      "ts": 1798848000,
+      "published": "2027-01-02T00:00:00+00:00",
+      "collected_at": "2027-01-03T05:51:04+09:00"
     },
     {
       "title": "2026 in LLMs: The year of tools in a loop",
@@ -13018,86 +13048,6 @@
       "ts": 1796340032,
       "published": "2026-12-03T23:20:32+00:00",
       "collected_at": "2026-12-04T10:02:53+09:00"
-    },
-    {
-      "title": "Bare-metal C LLM engine for a 2006 PS3 (150.7 tok/s, 137x llama.cpp)",
-      "link": "https://github.com/veniallc/cell-llm",
-      "source": "Hacker News",
-      "category": "AI",
-      "summary": "Article URL: https://github.com/veniallc/cell-llm Comments URL: https://news.ycombinator.com/item?id=50751895 Points: 10 # Comments: 3",
-      "ts": 1796329515,
-      "published": "2026-12-03T20:25:15+00:00",
-      "collected_at": "2026-12-04T10:02:53+09:00"
-    },
-    {
-      "title": "datasette-graphql 3.1a0",
-      "link": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
-      "source": "Simon Willison",
-      "category": "Agents",
-      "summary": "Release: datasette-graphql 3.1a0 The most notable features in this release for the Datasette GraphQL API endpoint plugin: GraphQL queries now run as the signed-in actor, so they work on instances and tables that require…",
-      "ts": 1796324697,
-      "published": "2026-12-03T19:04:57+00:00",
-      "collected_at": "2026-12-04T10:02:53+09:00"
-    },
-    {
-      "title": "Understanding the business value of Claude Code",
-      "link": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
-      "source": "Claude Blog",
-      "category": "Agents",
-      "summary": "",
-      "ts": 1796321789,
-      "published": "2026-12-03T18:16:29+00:00",
-      "collected_at": "2026-12-04T19:19:50+09:00"
-    },
-    {
-      "title": "Introducing mid-conversation instructions in the Gemini API",
-      "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "Mid-conversation instruction and tool changes preview",
-      "ts": 1796320800,
-      "published": "2026-12-03T18:00:00+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "Introducing Socket Zero: Automated Vulnerability Remediation at Scale",
-      "link": "https://socket.dev/blog/zero?utm_medium=feed",
-      "source": "Socket",
-      "category": "Python",
-      "summary": "Socket Zero automates vulnerability remediation with upgrades and targeted patches, including fixes for 100% of known, patchable RubyGems CVEs.",
-      "ts": 1796317274,
-      "published": "2026-12-03T17:01:14+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
-    },
-    {
-      "title": "The latest AI news we announced in November 2026",
-      "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
-      "source": "Google AI",
-      "category": "AI",
-      "summary": "iframe showing a hero asset moving through image cards depicting different AI news updates",
-      "ts": 1796317200,
-      "published": "2026-12-03T17:00:00+00:00",
-      "collected_at": "2026-12-04T10:02:53+09:00"
-    },
-    {
-      "title": "v4.93.0",
-      "link": "https://github.com/langfuse/langfuse/releases/tag/v4.93.0",
-      "source": "Langfuse",
-      "category": "AIPlatform",
-      "summary": "What's Changed fix(web): align facet chevrons and titles with option rows by @nmtrang29 in #21382 fix(query-ast): bind different Map values as separate placeholders by @niklassemmler in #21374 fix(web): soft halo focus…",
-      "ts": 1796316046,
-      "published": "2026-12-03T16:40:46+00:00",
-      "collected_at": "2026-12-22T09:21:25+09:00"
-    },
-    {
-      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-      "link": "https://huggingface.co/blog/allenai/molmo3",
-      "source": "Hugging Face",
-      "category": "AI",
-      "summary": "",
-      "ts": 1796313332,
-      "published": "2026-12-03T15:55:32+00:00",
-      "collected_at": "2026-12-04T04:38:42+09:00"
     }
   ]
 }
